@@ -98,6 +98,37 @@ NAFNet 和 N0 的 PSNR、结构相似度几乎持平，说明在当前训练步�
 仍提升约 1.377 dB PSNR、0.07662 SSIM 和 0.05715 MS-SSIM，支持当前研究中
 “关键帧收益来自参考信息，而不是单帧网络变大”的判断。
 
+## 论文中的定位与表述
+
+NAFNet 在本文中作为**强单帧去噪 baseline**，不是本文的主要方法，也不承担
+利用 Key 帧的功能。它的作用是控制单帧恢复网络容量：如果 ReferenceWarpNet
+相对 NAFNet 仍然有稳定收益，则该收益更可能来自前后 Clean-Key 的时序参考和
+对齐，而不是单纯来自更复杂的单帧去噪器。
+
+推荐在论文中使用以下中文表述：
+
+> 为区分单帧恢复能力和关键帧参考信息的作用，本文在相同的 No-Key 训练与测试
+> 协议下比较了单帧恢复网络、轻量 NAFNet 去噪网络和 Clean-Key 参考恢复网络。
+> 实验结果表明，NAFNet 与单帧基线性能基本持平，说明单纯增加单帧恢复网络的
+> 结构复杂度无法解释关键帧辅助模型的收益。在 `-70dB` 测试集上，参考辅助模型
+> 相较单帧基线提升 1.368 dB PSNR，同时带来 0.07396 的 SSIM 增益和 0.05613
+> 的 MS-SSIM 增益，均方误差下降约 27.0%。进一步的 GOP 消融显示，GOP 从 5
+> 增加到 20 时，关键帧增益从 1.897 dB 降至 0.607 dB，说明模型收益与关键帧
+> 的可获得性和时序距离相关。
+
+对应的英文表述为：
+
+> To separate single-frame restoration capacity from the benefit of temporal
+> references, we compare a single-frame baseline, a lightweight NAFNet-style
+> denoiser, and a Clean-Key reference-assisted restoration model under the same
+> non-key-only protocol. NAFNet performs comparably to the single-frame baseline,
+> indicating that the gain of the reference-assisted model cannot be explained
+> by increased single-frame capacity alone. On the `-70 dB` test set, the
+> reference-assisted model improves PSNR by 1.368 dB over the single-frame
+> baseline, with gains of 0.07396 in SSIM and 0.05613 in MS-SSIM. The PSNR gain
+> decreases from 1.897 dB to 0.607 dB as GOP increases from 5 to 20, supporting
+> the role of Key-frame availability and temporal proximity.
+
 ## 文件
 
 - `nafnet.py`：灰度轻量 NAFNet 结构

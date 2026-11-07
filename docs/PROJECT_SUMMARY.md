@@ -283,9 +283,14 @@ Warp v2 `warp_neg70_cleankey_v2_20k/best.pt`。每张图从左到右依次展示
 | NAFNet | 当前退化帧 | 22.42499 | 0.65096 | 0.78342 | 0.05515 |
 | Warp v2 | 当前退化帧 + Clean-Key | 23.80209 | 0.72758 | 0.84057 | 0.04460 |
 
-NAFNet 与 N0 基本持平（PSNR 差异 -0.009 dB），而 Warp v2 相对 NAFNet
-仍有 +1.377 dB PSNR、+0.07662 SSIM 和 +0.05715 MS-SSIM。该对照支持
+NAFNet 与 N0 基本持平（PSNR 差异 -0.009 dB），因此本文将 NAFNet 定位为
+强单帧去噪 baseline，而不是本文的主要方法。Warp v2 相对 NAFNet 仍有
++1.377 dB PSNR、+0.07662 SSIM 和 +0.05715 MS-SSIM。该控制实验支持
 “Warp 的主要收益来自参考帧信息，而不是单帧去噪器变大”的判断。
+
+论文中可将该实验概括为：在相同 No-Key 协议下，NAFNet 与 N0 性能基本持平，
+而 Clean-Key 参考模型获得稳定增益；同时，GOP 从 5 增加到 20 时增益从
+1.897 dB 降至 0.607 dB，说明收益与 Key 帧可获得性和时序距离相关。
 
 ## 7. 当前结论
 
