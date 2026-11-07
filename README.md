@@ -1,0 +1,413 @@
+# KFM-Restore 本地基线工程
+
+这是针对本地统一 MetaIoT 数据集的第一版基线工程。它把计划中的 B0、B1、B2、B3、B4 结构统一到一个可复现实验入口中。
+
+当前阶段的完整研究总结见：
+
+```text
+docs/PROJECT_SUMMARY.md
+```
+
+仓库文件职责和 Git 纳入边界见：
+
+```text
+docs/FILE_GUIDE.md
+```
+
+数据目录：
+
+```text
+C:\baidunetdiskdownload\datakun\metaiot_received_dataset
+```
+
+## 模型变体
+
+| 名称 | 结构 |
+|---|---|
+| `b0` | 当前接收帧单帧恢复 |
+| `b1` | 当前帧与前后关键帧输入拼接 |
+| `b2` | 双向关键帧记忆，无元数据门控 |
+| `b3` | B2 + 元数据门控 + confidence/uncertainty heads |
+| `b4` | B3 + 1/4、1/8 尺度残差特征对齐 |
+
+## 先做数据校验
+
+```powershell
+& 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe' `
+  '.\validate_manifest.py' `
+  --data-root 'C:\baidunetdiskdownload\datakun\metaiot_received_dataset'
+```
+
+## 只做一次显存 dry-run
+
+该命令执行一个 batch 的 forward/backward，不进入训练循环，也不保存 checkpoint：
+
+```powershell
+& 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe' `
+  '.\dryrun_memory.py' `
+  --data-root 'C:\baidunetdiskdownload\datakun\metaiot_received_dataset' `
+  --model b2 `
+  --condition 0dB `
+  --batch-size 4 `
+  --crop-size 128
+```
+
+## 训练入口
+
+只有 dry-run 和数据检查通过后再运行：
+
+```powershell
+& 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe' `
+  '.\train.py' `
+  --data-root 'C:\baidunetdiskdownload\datakun\metaiot_received_dataset' `
+  --model b0 `
+  --condition 0dB `
+  --steps 10000 `
+  --batch-size 4 `
+  --crop-size 128 `
+  --out '.\runs\b0_0dB'
+```
+
+训练所有退化条件时，将 `--condition 0dB` 改为 `--condition all`。
+
+## 评估入口
+
+```powershell
+& 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe' `
+  '.\evaluate.py' `
+  --data-root 'C:\baidunetdiskdownload\datakun\metaiot_received_dataset' `
+  --checkpoint '.\runs\b0_0dB\last.pt' `
+  --model b0 `
+  --split test `
+  --out '.\runs\b0_0dB\test_metrics.json'
+```
+
+评估结果按 condition 和 key/non-key 分组输出 PSNR、MAE 样本统计。
+
+## 当前边界
+
+当前版本先使用同一退化条件下的接收帧作为关键帧，clean 图像只作为监督目标。它没有把服务器版本中的预对齐关键帧字段假设带入本地数据。B4 的残差对齐是轻量特征残差对齐代理，后续可以替换成真正的 modulated deformable convolution。
+
+## 已完成的工程验证
+
+- 全量 manifest 校验：216,000 条记录，缺失文件 0，train/val/test 序列交集 0；
+- B0、B1、B2、B4 的 `batch=4, crop=128` forward/backward dry-run 均通过；
+- B0 输出参数量约 1.24M；
+- B2 输出参数量约 3.46M；
+- B4 输出参数量约 3.46M；
+- 当前 dry-run 的输出形状均为 `[4, 1, 128, 128]`；
+- B0 和 B2 已完成 0dB 正式训练，并保存 checkpoint 与测试指标。
+
+## 数据吞吐优化
+
+逐文件读取会让小模型等待 PNG/BMP 解码。工程支持两级优化：
+
+1. 普通路径使用进程内解码缓存、persistent workers 和 prefetch；
+2. 对训练条件生成 NumPy memmap 数组，按 `[sequence, frame, H, W]` 直接切片。
+
+生成 0dB 数组缓存：
+
+```powershell
+& 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe' `
+  '.\build_array_cache.py' `
+  --data-root 'C:\baidunetdiskdownload\datakun\metaiot_received_dataset' `
+  --cache-root '.\array_cache_0dB' `
+  --conditions 0dB
+```
+
+## 已完成的正式运行
+
+### B0 单帧基线
+
+输出目录：
+
+```text
+runs\b0_0dB_optimized
+```
+
+配置为 `0dB / 10,000 steps / batch=16 / workers=4`。启用解码缓存、跳过 B0 不使用的关键帧读取后，GPU 利用率约为 75%～87%，吞吐约 760 images/s。
+
+0dB 测试集结果：
+
+```text
+输入接收帧 PSNR：约 22.67 dB
+B0 non-key PSNR：31.17 dB
+B0 key PSNR：30.93 dB
+```
+
+### B2 双向关键帧记忆
+
+输出目录：
+
+```text
+runs\b2_0dB_arraycache
+```
+
+配置为 `0dB / 10,000 steps / batch=16 / workers=4`，使用 clean/0dB memmap。训练阶段 GPU 利用率约为 84%～92%，吞吐约 350～362 images/s。
+
+0dB 测试集结果：
+
+```text
+输入接收帧 PSNR：约 22.67 dB
+B2 non-key PSNR：31.29 dB
+B2 key PSNR：31.10 dB
+```
+
+当前 B2 相对 B0 的提升较小，说明还需要继续训练或进入 B3 元数据门控、B4 残差对齐阶段，不能据此宣称关键帧机制已经充分发挥作用。
+
+### B4 GPU-side metadata + feature alignment + uncertainty
+
+> **实验语义说明（2026-11-07 修正）**：当前 MetaIoT manifest 的
+> `prev_key_path/next_key_path` 指向 `noisy/<condition>/...`，因此本节 B4
+> 实际测的是“退化 Key 辅助恢复”，不是“无损 Key 辅助恢复”。此前输出的
+> key PSNR 不应作为模型收益指标，正式比较应只统计独立 No-Key 测试集。
+> 修正后的数据接口、网络和指标协议见
+> `outputs/Keyframe_Reference_Correction_2026-11-07.md`。
+
+输出目录：
+
+```text
+runs\b4_0dB_gpu_diff_v2
+```
+
+配置为 `0dB / 10,000 steps / batch=16 / workers=4`，使用 0dB clean/noisy
+memmap。关键帧差分元数据在 batch 传到 GPU 后计算，避免 DataLoader 逐样本计算
+成为瓶颈。训练吞吐从约 317 images/s 提升到约 323 images/s；`nvidia-smi dmon`
+连续采样显示 SM 利用率约为 87%～92%，因此当前数据管线已经能够稳定供给 GPU。
+
+最佳验证 checkpoint 的 0dB 测试结果如下：
+
+```text
+输入接收帧 PSNR：约 22.67 dB
+B4 key PSNR：    31.15 dB
+B4 non-key PSNR：31.52 dB
+```
+
+### 修正协议：N0 No-Key 与 N1 Clean-Key
+
+2026-11-07 起，正式比较只统计 `is_key=false` 的 No-Key 帧。训练集和验证集
+过滤 Key 帧，N0 与 N1 使用相同的 0 dB 数据划分、裁剪、batch、步数和损失。
+N1 的前后 Key 通过 `key_source=clean` 从 `clean/` 按 Key 索引读取。
+
+N0 输出目录：
+
+```text
+runs\n0_0dB_nonkey_v2
+```
+
+N1 输出目录：
+
+```text
+runs\n1_0dB_cleankey_v1
+```
+
+0 dB 测试集只有 2,430 个 No-Key 帧：
+
+| 模型 | PSNR | SSIM | MS-SSIM | MAE |
+|---|---:|---:|---:|---:|
+| 输入 No-Key | 22.667 dB | 0.70218 | 0.82819 | 0.05476 |
+| N0 No-Key | 31.148 dB | 0.93978 | 0.96943 | 0.01881 |
+| N1 Clean-Key | 31.174 dB | 0.94238 | 0.97131 | 0.01898 |
+
+Clean-Key 相对独立 No-Key 重训练的增益为：
+
+```text
+PSNR：    +0.025 dB
+SSIM：    +0.00259
+MS-SSIM： +0.00189
+```
+
+这说明当前轻量 B4/`ref` 融合结构在 0 dB、GOP10 数据上的 Key 利用率仍然很低。
+它已经通过了数据语义修正，但还不足以证明 Key memory 能显著改善恢复。下一步
+应优先做显式运动匹配/warp、错误 Key 失效矩阵和按运动强度分组的指标，而不是
+继续增加普通卷积层数。
+
+完整对比结果：
+
+```text
+runs\corrected_comparison_0dB.json
+```
+
+逐条件的 No-Key 损伤程度与 clean Key 时序可匹配性分析：
+
+```text
+runs\condition_reference_analysis_test.json
+```
+
+该分析显示 `-50dB` 的输入 PSNR 与 0dB 接近，而 `-70dB` 和 wireless 才是当前
+测试集中的重损伤条件。后续实验已转向显式多尺度 flow/offset warp，并在
+`-70dB`、wireless 和 `-50dB` 上分别训练 No-Key 与 ReferenceWarpNet。
+
+对应文件：
+
+```text
+runs\b4_0dB_gpu_diff_v2\best.pt
+runs\b4_0dB_gpu_diff_v2\last.pt
+runs\b4_0dB_gpu_diff_v2\test_0dB_metrics_best.json
+runs\b4_0dB_gpu_diff_v2\test_0dB_metrics.json
+```
+
+与同一测试集的 B0/B2 相比，B4 最佳 checkpoint 的 non-key PSNR
+较 B0 提升约 0.35 dB、较 B2 提升约 0.23 dB；key PSNR 与 B2 接近，
+说明当前收益主要来自对非关键帧的时序恢复，后续应重点做关键帧利用率
+和跨退化条件泛化的消融实验。
+
+GPU 监控脚本：
+
+```text
+monitor_gpu.ps1
+```
+
+可在训练时另开 PowerShell 记录：
+
+```powershell
+.\monitor_gpu.ps1 -Seconds 600 -Output .\runs\gpu_monitor.csv
+```
+
+## ReferenceWarpNet 三条件正式对比
+
+本轮实验严格只统计测试集中的 No-Key 帧。N0 是独立训练的单帧 No-Key
+模型，Warp 是使用 `clean/` 中前后无损 Key 的显式多尺度 flow/offset warp
+模型；两者都使用相同的 2,430 个 No-Key 测试样本。Key 帧不经过恢复头，也不
+参与主指标平均。
+
+| 条件 | 输入 PSNR | N0 PSNR | Warp PSNR | Key 增益 | N0 SSIM | Warp SSIM | N0 MS-SSIM | Warp MS-SSIM |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| -50dB | 22.699 | 29.107 | 29.142 | +0.035 | 0.89929 | 0.90150 | 0.94941 | 0.95069 |
+| -70dB | 14.797 | 22.434 | 23.373 | **+0.939** | 0.65362 | 0.70322 | 0.78444 | 0.82272 |
+| wireless | 19.931 | 27.412 | 27.604 | +0.192 | 0.85746 | 0.86386 | 0.92576 | 0.93048 |
+
+结果文件：
+
+```text
+runs\warp_severe_comparison.json
+```
+
+三组结果支持以下判断：
+
+1. `-70dB` 是当前最能体现无损 Key 价值的条件。Warp 相对独立 N0 提升
+   0.939 dB PSNR、0.04961 SSIM、0.03828 MS-SSIM，MAE 下降 0.00821。
+2. `wireless` 也有稳定收益，提升 0.192 dB PSNR、0.00640 SSIM 和
+   0.00471 MS-SSIM。
+3. `-50dB` 的收益只有 0.035 dB，说明当前数据中的 `-50dB` 观测损伤并不比
+   wireless 或 `-70dB` 更严重，不能仅凭条件名称预期更大 Key 增益。
+
+本轮训练输出：
+
+```text
+runs\n0_neg50_nonkey_v1
+runs\warp_neg50_cleankey_v1
+runs\n0_neg70_nonkey_v1
+runs\warp_neg70_cleankey_v1
+runs\n0_wireless_nonkey_v1
+runs\warp_wireless_cleankey_v1
+```
+
+wireless Warp 的最终训练步数为 10,000，吞吐约 300 images/s；最终验证指标为
+29.517 dB PSNR、0.87438 SSIM、0.93213 MS-SSIM。测试时使用最佳验证
+checkpoint，避免把最后一步的轻微波动当作最终模型质量。
+
+## -70dB 第二阶段训练与配对显著性检验
+
+由于第一阶段在 -70dB 上已经观察到稳定增益，第二阶段从
+`runs\warp_neg70_cleankey_v1\best.pt` 继续训练到总计 20,000 steps，学习率降为
+`1e-4`，输出目录为：
+
+```text
+runs\warp_neg70_cleankey_v2_20k
+```
+
+第二阶段最佳 checkpoint 的测试结果为：
+
+```text
+Warp v1 PSNR：23.373 dB
+Warp v2 PSNR：23.802 dB
+N0 PSNR：     22.434 dB
+```
+
+因此 v2 相对独立 N0 的增益达到：
+
+```text
+PSNR：    +1.368 dB
+SSIM：    +0.07396
+MS-SSIM： +0.05613
+MAE：     -0.01113
+```
+
+配对 bootstrap 检验在同一组 2,430 个 No-Key 测试帧上进行。v2 相对 N0 的
+PSNR 增益 95% 置信区间为 `[+1.302, +1.435] dB`，SSIM 区间为
+`[+0.07117, +0.07681]`，MS-SSIM 区间为 `[+0.05384, +0.05855]`；三者
+均完全高于 0。PSNR 逐帧获益率为 85.80%，SSIM 获益率为 93.99%，
+MS-SSIM 获益率为 93.21%。
+
+配对检验文件：
+
+```text
+runs\paired_significance_neg50.json
+runs\paired_significance_neg70.json
+runs\paired_significance_wireless.json
+runs\paired_significance_neg70_v2.json
+```
+
+这说明当前显式 Key 对齐结构的收益具有统计稳定性，且在更严重损伤的
+-70dB 条件下，继续训练能够进一步扩大结构恢复收益。
+
+## Key 像素错误鲁棒性测试
+
+按照系统实际约束，只测试 Key 帧中少量像素值被错误替换的情况，不测试缺失、
+错序列、前后交换或空间错位。测试直接使用已经训练好的 checkpoint，在推理时
+对前后 Clean-Key 的独立像素按比例替换为随机 `[0, 1]` 值，不重新训练模型。
+
+测试比例为 0.1%、0.5%、1% 和 2%，结果文件为：
+
+```text
+runs\key_pixel_robustness_neg50_v1.json
+runs\key_pixel_robustness_neg70_v2.json
+runs\key_pixel_robustness_wireless_v1.json
+```
+
+2% 像素错误时相对干净 Key 的变化如下：
+
+| 条件 / 模型 | PSNR 变化 | SSIM 变化 | MS-SSIM 变化 | MAE 变化 |
+|---|---:|---:|---:|---:|
+| -50dB / Warp v1 | +0.00024 dB | +0.000004 | +0.000003 | -0.0000004 |
+| -70dB / Warp v2 | -0.14400 dB | -0.00959 | -0.00601 | +0.00103 |
+| wireless / Warp v1 | +0.00091 dB | +0.000002 | +0.000003 | -0.0000030 |
+
+这些结果表明，少量独立像素错误不会破坏 Key 参考分支。即使在最依赖 Key 的
+-70dB 条件下，2% 像素错误仍然保留了绝大部分恢复收益；-50dB 和 wireless
+的变化低于当前测试噪声水平。当前模型不需要为少量 Key 像素错误单独重新训练。
+
+## 不同 GOP 的性能
+
+为评估 Key 间隔影响，工程生成了 GOP=5 和 GOP=20 的 metadata 视图，图像和
+memmap 数据保持不变。Warp 在 -70dB 条件下分别独立训练 10,000 steps；N0
+使用同一个已训练 checkpoint，但在每个 GOP 对应的 No-Key 测试子集上重新评估，
+因此比较是配对的。
+
+| GOP | 每 100 帧 Key 数 | No-Key 测试数 | N0 PSNR | Warp PSNR | Key 增益 | SSIM 增益 | MS-SSIM 增益 |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 5 | 20 | 2,160 | 22.438 | 24.335 | **+1.897 dB** | +0.09719 | +0.06989 |
+| 10 | 10 | 2,430 | 22.434 | 23.373 | +0.939 dB | +0.04961 | +0.03828 |
+| 20 | 5 | 2,565 | 22.440 | 23.047 | +0.607 dB | +0.03627 | +0.02842 |
+
+配对 PSNR bootstrap 95% 置信区间为：
+
+```text
+GOP=5：  [+1.804, +1.991] dB
+GOP=10： [+0.882, +0.996] dB
+GOP=20： [+0.563, +0.651] dB
+```
+
+结果说明 GOP 越小，Key 越密集，当前 Warp 越容易获得有效的前后内容补全；
+GOP 越大，参考间隔和运动差异增加，收益下降，但 GOP=20 仍保持显著正收益。
+
+对应训练目录和汇总结果：
+
+```text
+runs\warp_gop5_neg70_v1
+runs\warp_gop20_neg70_v1
+runs\gop_comparison_neg70.json
+runs\paired_significance_gop5_neg70.json
+runs\paired_significance_gop20_neg70.json
+```

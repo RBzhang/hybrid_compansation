@@ -1,0 +1,66 @@
+{
+  "0dB": {
+    "count": 2430,
+    "input_psnr_db": 23.00705391643972,
+    "input_mae_255": 13.35876142596021,
+    "prev_key_to_target_mse_255": 2098.2887335531996,
+    "next_key_to_target_mse_255": 2076.15712935326,
+    "best_key_psnr_db": 18.97222938951573
+  },
+  "-10dB": {
+    "count": 2430,
+    "input_psnr_db": 23.042623015465196,
+    "input_mae_255": 13.321975749215962,
+    "prev_key_to_target_mse_255": 2098.2887335531996,
+    "next_key_to_target_mse_255": 2076.15712935326,
+    "best_key_psnr_db": 18.97222938951573
+  },
+  "-20dB": {
+    "count": 2430,
+    "input_psnr_db": 23.30111218208146,
+    "input_mae_255": 12.90115357446082,
+    "prev_key_to_target_mse_255": 2098.2887335531996,
+    "next_key_to_target_mse_255": 2076.15712935326,
+    "best_key_psnr_db": 18.97222938951573
+  },
+  "-40dB": {
+    "count": 2430,
+    "input_psnr_db": 23.23536908957979,
+    "input_mae_255": 12.997099781821294,
+    "prev_key_to_target_mse_255": 2098.2887335531996,
+    "next_key_to_target_mse_255": 2076.15712935326,
+    "best_key_psnr_db": 18.97222938951573
+  },
+  "-50dB": {
+    "count": 2430,
+    "input_psnr_db": 22.9838637896351,
+    "input_mae_255": 13.526044771013927,
+    "prev_key_to_target_mse_255": 2098.2887335531996,
+    "next_key_to_target_mse_255": 2076.15712935326,
+    "best_key_psnr_db": 18.97222938951573
+  },
+  "-60dB": {
+    "count": 2430,
+    "input_psnr_db": 20.05639007253595,
+    "input_mae_255": 19.796123807616684,
+    "prev_key_to_target_mse_255": 2098.2887335531996,
+    "next_key_to_target_mse_255": 2076.15712935326,
+    "best_key_psnr_db": 18.97222938951573
+  },
+  "-70dB": {
+    "count": 2430,
+    "input_psnr_db": 14.923062528337164,
+    "input_mae_255": 36.5200772564107,
+    "prev_key_to_target_mse_255": 2098.2887335531996,
+    "next_key_to_target_mse_255": 2076.15712935326,
+    "best_key_psnr_db": 18.97222938951573
+  },
+  "wireless": {
+    "count": 2430,
+    "input_psnr_db": 20.04198815672492,
+    "input_mae_255": 21.56694812578429,
+    "prev_key_to_target_mse_255": 2098.2887335531996,
+    "next_key_to_target_mse_255": 2076.15712935326,
+    "best_key_psnr_db": 18.97222938951573
+  }
+}

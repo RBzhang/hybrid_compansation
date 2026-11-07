@@ -1,0 +1,77 @@
+{
+  "condition": "-70dB",
+  "split": "test",
+  "count": 2160,
+  "n0_checkpoint": "runs\\n0_neg70_nonkey_v1\\best.pt",
+  "warp_checkpoint": "runs\\warp_gop5_neg70_v1\\best.pt",
+  "protocol": "paired per-frame comparison on identical No-Key test samples",
+  "bootstrap_draws": 5000,
+  "metrics": {
+    "psnr_db": {
+      "n": 2160,
+      "n0_mean": 22.438302993774414,
+      "warp_mean": 24.33531951904297,
+      "delta": {
+        "mean": 1.8970153331756592,
+        "median": 1.3150787353515625,
+        "std": 2.228070020675659,
+        "bootstrap_ci95_low": 1.8036322593688965,
+        "bootstrap_ci95_high": 1.9913649559020996,
+        "win_rate": 0.8518518518518519,
+        "nonnegative_rate": 0.8518518518518519
+      }
+    },
+    "ssim": {
+      "n": 2160,
+      "n0_mean": 0.65397709608078,
+      "warp_mean": 0.7511643767356873,
+      "delta": {
+        "mean": 0.09718729555606842,
+        "median": 0.07086393237113953,
+        "std": 0.09343230724334717,
+        "bootstrap_ci95_low": 0.09335897117853165,
+        "bootstrap_ci95_high": 0.10115423798561096,
+        "win_rate": 0.9273148148148148,
+        "nonnegative_rate": 0.9273148148148148
+      }
+    },
+    "ms_ssim": {
+      "n": 2160,
+      "n0_mean": 0.7848233580589294,
+      "warp_mean": 0.854714035987854,
+      "delta": {
+        "mean": 0.06989064812660217,
+        "median": 0.05498337745666504,
+        "std": 0.07016458362340927,
+        "bootstrap_ci95_low": 0.06699398159980774,
+        "bootstrap_ci95_high": 0.07282671332359314,
+        "win_rate": 0.9087962962962963,
+        "nonnegative_rate": 0.9087962962962963
+      }
+    },
+    "mae": {
+      "n": 2160,
+      "n0_mean": 0.05566177889704704,
+      "warp_mean": 0.0417226105928421,
+      "delta": {
+        "mean": -0.013939165510237217,
+        "median": -0.01015327125787735,
+        "std": 0.014377476647496223,
+        "bootstrap_ci95_low": -0.01456056535243988,
+        "bootstrap_ci95_high": -0.013362441211938858,
+        "win_rate": 0.07361111111111111,
+        "nonnegative_rate": 0.07361111111111111
+      }
+    }
+  },
+  "conditions": [
+    "0dB",
+    "-10dB",
+    "-20dB",
+    "-40dB",
+    "-50dB",
+    "-60dB",
+    "-70dB",
+    "wireless"
+  ]
+}

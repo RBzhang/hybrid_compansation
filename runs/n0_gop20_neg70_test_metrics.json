@@ -1,0 +1,28 @@
+{
+  "model": "b0",
+  "split": "test",
+  "checkpoint": "runs\\n0_neg70_nonkey_v1\\best.pt",
+  "groups": {
+    "-70dB/non_key": {
+      "count": 2565,
+      "psnr_mean": 22.43953165645488,
+      "mae_mean": 0.055681968328577504,
+      "ssim_mean": 0.6536751839849684,
+      "ms_ssim_mean": 0.7844886035249944,
+      "input_psnr_mean": 14.79793536537572,
+      "input_mae_mean": 0.14541733538546758,
+      "input_ssim_mean": 0.23223894276814153,
+      "input_ms_ssim_mean": 0.5547554890779491
+    }
+  },
+  "conditions": [
+    "0dB",
+    "-10dB",
+    "-20dB",
+    "-40dB",
+    "-50dB",
+    "-60dB",
+    "-70dB",
+    "wireless"
+  ]
+}

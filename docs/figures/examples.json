@@ -1,0 +1,51 @@
+{
+  "condition": "-70dB",
+  "split": "test",
+  "n0_checkpoint": "runs\\n0_neg70_nonkey_v1\\best.pt",
+  "warp_checkpoint": "runs\\warp_neg70_cleankey_v2_20k\\best.pt",
+  "selection": "lowest, median and highest per-frame Warp-minus-N0 PSNR gain",
+  "examples": [
+    {
+      "file": "docs\\figures\\example_01_243_f038.png",
+      "sequence": "243",
+      "frame": 38,
+      "n0_psnr": 23.867740631103516,
+      "warp_psnr": 24.73980140686035,
+      "gain": 0.8720607757568359,
+      "detail_box_xyxy": [
+        1,
+        33,
+        49,
+        81
+      ]
+    },
+    {
+      "file": "docs\\figures\\example_02_266_f057.png",
+      "sequence": "266",
+      "frame": 57,
+      "n0_psnr": 28.030532836914062,
+      "warp_psnr": 24.009063720703125,
+      "gain": -4.0214691162109375,
+      "detail_box_xyxy": [
+        0,
+        33,
+        48,
+        81
+      ]
+    },
+    {
+      "file": "docs\\figures\\example_03_266_f068.png",
+      "sequence": "266",
+      "frame": 68,
+      "n0_psnr": 20.039670944213867,
+      "warp_psnr": 28.84298324584961,
+      "gain": 8.803312301635742,
+      "detail_box_xyxy": [
+        0,
+        59,
+        48,
+        107
+      ]
+    }
+  ]
+}

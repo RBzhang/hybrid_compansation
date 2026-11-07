@@ -1,0 +1,32 @@
+{
+  "dataset_name": "metaiot_received_dataset",
+  "source_layout": "local receivedImage archives plus digital_image.zip",
+  "num_sequences": 270,
+  "frames_per_sequence": 100,
+  "total_clean_frames": 27000,
+  "conditions": [
+    "0dB",
+    "-10dB",
+    "-20dB",
+    "-40dB",
+    "-50dB",
+    "-60dB",
+    "-70dB",
+    "wireless"
+  ],
+  "total_records": 216000,
+  "records_by_split": {
+    "train": 172800,
+    "val": 21600,
+    "test": 21600
+  },
+  "image_size": [
+    320,
+    180
+  ],
+  "mode": "L",
+  "gop": 20,
+  "split_policy": "sequence-level 80/10/10",
+  "clean_root": "clean",
+  "noisy_root": "noisy"
+}

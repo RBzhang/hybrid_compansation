@@ -1,0 +1,23 @@
+{
+  "data_root": "gop_metadata\\gop20",
+  "model": "warp",
+  "condition": "-70dB",
+  "steps": 10000,
+  "batch_size": 16,
+  "crop_size": 128,
+  "base": 32,
+  "workers": 4,
+  "lr": 0.0002,
+  "weight_decay": 0.0001,
+  "eval_every": 1000,
+  "val_batches": 32,
+  "out": "runs\\warp_gop20_neg70_v1",
+  "device": "cuda",
+  "seed": 1234,
+  "cache_size": 0,
+  "prefetch_factor": 4,
+  "array_cache_root": "array_cache_severe",
+  "key_source": "clean",
+  "non_key_only": true,
+  "resume": null
+}

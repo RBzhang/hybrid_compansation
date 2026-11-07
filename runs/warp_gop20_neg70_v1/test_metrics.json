@@ -1,0 +1,28 @@
+{
+  "model": "warp",
+  "split": "test",
+  "checkpoint": "runs\\warp_gop20_neg70_v1\\best.pt",
+  "groups": {
+    "-70dB/non_key": {
+      "count": 2565,
+      "psnr_mean": 23.04699392783479,
+      "mae_mean": 0.04972622212073376,
+      "ssim_mean": 0.6899451298207103,
+      "ms_ssim_mean": 0.8129100606687817,
+      "input_psnr_mean": 14.79793536537572,
+      "input_mae_mean": 0.14541733538546758,
+      "input_ssim_mean": 0.23223894276814153,
+      "input_ms_ssim_mean": 0.5547554890779491
+    }
+  },
+  "conditions": [
+    "0dB",
+    "-10dB",
+    "-20dB",
+    "-40dB",
+    "-50dB",
+    "-60dB",
+    "-70dB",
+    "wireless"
+  ]
+}

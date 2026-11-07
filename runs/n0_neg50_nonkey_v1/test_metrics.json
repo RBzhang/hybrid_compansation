@@ -1,0 +1,28 @@
+{
+  "model": "b0",
+  "split": "test",
+  "checkpoint": "C:\\Users\\ZY\\Documents\\Codex\\2026-11-04\\qing\\work\\kfm_restore_baseline\\runs\\n0_neg50_nonkey_v1\\best.pt",
+  "groups": {
+    "-50dB/non_key": {
+      "count": 2430,
+      "psnr_mean": 29.10665638574357,
+      "mae_mean": 0.02418767680517501,
+      "ssim_mean": 0.8992938498410669,
+      "ms_ssim_mean": 0.9494101182914074,
+      "input_psnr_mean": 22.698751560258277,
+      "input_mae_mean": 0.05522112477831389,
+      "input_ssim_mean": 0.6540912140176129,
+      "input_ms_ssim_mean": 0.8123675133711026
+    }
+  },
+  "conditions": [
+    "0dB",
+    "-10dB",
+    "-20dB",
+    "-40dB",
+    "-50dB",
+    "-60dB",
+    "-70dB",
+    "wireless"
+  ]
+}

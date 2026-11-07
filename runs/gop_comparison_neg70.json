@@ -1,0 +1,79 @@
+{
+  "generated_at": "2026-11-07",
+  "condition": "-70dB",
+  "protocol": "same N0 checkpoint evaluated on the GOP-specific No-Key subset; Warp independently trained for 10000 steps per GOP",
+  "results": [
+    {
+      "gop": 5,
+      "key_interval_frames": 5,
+      "key_frames_per_100": 20,
+      "non_key_frames_per_sequence": 80,
+      "test_count": 2160,
+      "n0_psnr_db": 22.438302993774414,
+      "warp_psnr_db": 24.33531951904297,
+      "key_gain_psnr_db": 1.8970153331756592,
+      "key_gain_psnr_ci95": [
+        1.8036322593688965,
+        1.9913649559020996
+      ],
+      "n0_ssim": 0.65397709608078,
+      "warp_ssim": 0.7511643767356873,
+      "key_gain_ssim": 0.09718729555606842,
+      "n0_ms_ssim": 0.7848233580589294,
+      "warp_ms_ssim": 0.854714035987854,
+      "key_gain_ms_ssim": 0.06989064812660217,
+      "n0_mae": 0.05566177889704704,
+      "warp_mae": 0.0417226105928421,
+      "key_gain_mae": -0.013939165510237217,
+      "psnr_win_rate": 0.8518518518518519
+    },
+    {
+      "gop": 10,
+      "key_interval_frames": 10,
+      "key_frames_per_100": 10,
+      "non_key_frames_per_sequence": 90,
+      "test_count": 2430,
+      "n0_psnr_db": 22.43403434753418,
+      "warp_psnr_db": 23.373046875,
+      "key_gain_psnr_db": 0.9390146732330322,
+      "key_gain_psnr_ci95": [
+        0.8822007179260254,
+        0.9959232807159424
+      ],
+      "n0_ssim": 0.653615415096283,
+      "warp_ssim": 0.7032215595245361,
+      "key_gain_ssim": 0.049606189131736755,
+      "n0_ms_ssim": 0.7844375967979431,
+      "warp_ms_ssim": 0.8227216601371765,
+      "key_gain_ms_ssim": 0.03828403353691101,
+      "n0_mae": 0.05572319030761719,
+      "warp_mae": 0.04751759022474289,
+      "key_gain_mae": -0.008205601945519447,
+      "psnr_win_rate": 0.7374485596707819
+    },
+    {
+      "gop": 20,
+      "key_interval_frames": 20,
+      "key_frames_per_100": 5,
+      "non_key_frames_per_sequence": 95,
+      "test_count": 2565,
+      "n0_psnr_db": 22.439531326293945,
+      "warp_psnr_db": 23.046993255615234,
+      "key_gain_psnr_db": 0.6074622869491577,
+      "key_gain_psnr_ci95": [
+        0.5633224248886108,
+        0.651302695274353
+      ],
+      "n0_ssim": 0.6536751985549927,
+      "warp_ssim": 0.6899451017379761,
+      "key_gain_ssim": 0.03626994416117668,
+      "n0_ms_ssim": 0.7844885587692261,
+      "warp_ms_ssim": 0.8129100203514099,
+      "key_gain_ms_ssim": 0.02842145785689354,
+      "n0_mae": 0.055681969970464706,
+      "warp_mae": 0.0497262217104435,
+      "key_gain_mae": -0.0059557463973760605,
+      "psnr_win_rate": 0.6799220272904484
+    }
+  ]
+}

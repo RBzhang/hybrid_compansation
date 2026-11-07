@@ -1,0 +1,47 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "b0": {
+    "run": "b0_0dB_optimized",
+    "gpu_utilization_range_percent": "75-87",
+    "memory_used_mib": "~1077-1081",
+    "power_w": "~110-120",
+    "temperature_c": "~75-79",
+    "throughput_images_per_sec": "~760"
+  },
+  "b2": {
+    "run": "b2_0dB_arraycache",
+    "gpu_utilization_range_percent": "84-92",
+    "memory_used_mib": "~1454",
+    "power_w": "~110-119",
+    "temperature_c": "~74-82",
+    "throughput_images_per_sec": "~350-362",
+    "optimization": "clean and 0dB NumPy memmap cache"
+  },
+  "referencewarp": {
+    "runs": [
+      "warp_neg50_cleankey_v1",
+      "warp_neg70_cleankey_v1",
+      "warp_wireless_cleankey_v1"
+    ],
+    "batch_size": 16,
+    "workers": 4,
+    "steps": 10000,
+    "throughput_images_per_sec": {
+      "-50dB": "~300",
+      "-70dB": "~300",
+      "wireless": "~300"
+    },
+    "notes": "Stable CUDA training with array cache; final tests use best validation checkpoints."
+  },
+  "referencewarp_neg70_v2": {
+    "run": "warp_neg70_cleankey_v2_20k",
+    "steps_total": 20000,
+    "continued_from": "warp_neg70_cleankey_v1/best.pt",
+    "batch_size": 16,
+    "workers": 4,
+    "learning_rate": 0.0001,
+    "test_non_key_psnr_db": 23.8020909,
+    "test_non_key_ssim": 0.7275790,
+    "test_non_key_ms_ssim": 0.8405661
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "protocol": {
+    "condition": "0dB",
+    "split": "test",
+    "count": 2430,
+    "only_non_key": true,
+    "crop_size": 128,
+    "batch_size": 16,
+    "steps": 10000
+  },
+  "input": {
+    "psnr_db": 22.667347788712615,
+    "ssim": 0.7021839661853304,
+    "ms_ssim": 0.8281938309532134
+  },
+  "n0_no_key": {
+    "model": "b0",
+    "checkpoint": "runs/n0_0dB_nonkey_v2/best.pt",
+    "psnr_db": 31.148396056375386,
+    "ssim": 0.9397823974306201,
+    "ms_ssim": 0.9694298819014074,
+    "mae": 0.018813185782052974,
+    "delta_psnr_db": 8.48104826766277,
+    "delta_ssim": 0.23759843124528968,
+    "delta_ms_ssim": 0.14123605094607798
+  },
+  "n1_clean_key": {
+    "model": "ref",
+    "key_source": "clean",
+    "checkpoint": "runs/n1_0dB_cleankey_v1/best.pt",
+    "psnr_db": 31.17359353053717,
+    "ssim": 0.9423761182238536,
+    "ms_ssim": 0.9713149854921019,
+    "mae": 0.018977239545542025,
+    "delta_psnr_db": 8.506245741824555,
+    "delta_ssim": 0.24019215203852322,
+    "delta_ms_ssim": 0.14312115453888847
+  },
+  "key_gain_n1_minus_n0": {
+    "psnr_db": 0.025197474161784655,
+    "ssim": 0.002593720793233475,
+    "ms_ssim": 0.0018851035906944066,
+    "mae": 0.00016405376348935098
+  }
+}

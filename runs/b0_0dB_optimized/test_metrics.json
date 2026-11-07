@@ -1,0 +1,97 @@
+{
+  "model": "b0",
+  "split": "test",
+  "checkpoint": "C:\\Users\\ZY\\Documents\\Codex\\2026-11-04\\qing\\work\\kfm_restore_baseline\\runs\\b0_0dB_optimized\\last.pt",
+  "groups": {
+    "-10dB/key": {
+      "count": 270,
+      "psnr_mean": 30.81360070263898,
+      "mae_mean": 0.020081982423585873
+    },
+    "-10dB/non_key": {
+      "count": 2430,
+      "psnr_mean": 30.808331767423653,
+      "mae_mean": 0.01979347701517888
+    },
+    "-20dB/key": {
+      "count": 270,
+      "psnr_mean": 30.64768258553964,
+      "mae_mean": 0.020637848835300517
+    },
+    "-20dB/non_key": {
+      "count": 2430,
+      "psnr_mean": 30.74409666179139,
+      "mae_mean": 0.020096649248689535
+    },
+    "-40dB/key": {
+      "count": 270,
+      "psnr_mean": 30.632257977238407,
+      "mae_mean": 0.020125421854080977
+    },
+    "-40dB/non_key": {
+      "count": 2430,
+      "psnr_mean": 30.61939221684334,
+      "mae_mean": 0.020078910471403918
+    },
+    "-50dB/key": {
+      "count": 270,
+      "psnr_mean": 27.251002834461353,
+      "mae_mean": 0.03172249026872494
+    },
+    "-50dB/non_key": {
+      "count": 2430,
+      "psnr_mean": 27.121130457827093,
+      "mae_mean": 0.03230200878539939
+    },
+    "-60dB/key": {
+      "count": 270,
+      "psnr_mean": 18.375663492414688,
+      "mae_mean": 0.09289641388588482
+    },
+    "-60dB/non_key": {
+      "count": 2430,
+      "psnr_mean": 18.382327836433067,
+      "mae_mean": 0.09281758511507952
+    },
+    "-70dB/key": {
+      "count": 270,
+      "psnr_mean": 13.136407802723072,
+      "mae_mean": 0.17459751853236447
+    },
+    "-70dB/non_key": {
+      "count": 2430,
+      "psnr_mean": 13.131159408396654,
+      "mae_mean": 0.17495322549110087
+    },
+    "0dB/key": {
+      "count": 270,
+      "psnr_mean": 30.929401256419993,
+      "mae_mean": 0.019455536920577287
+    },
+    "0dB/non_key": {
+      "count": 2430,
+      "psnr_mean": 31.169926389058432,
+      "mae_mean": 0.018658997576852396
+    },
+    "wireless/key": {
+      "count": 270,
+      "psnr_mean": 20.935752769752785,
+      "mae_mean": 0.07065082342812308
+    },
+    "wireless/non_key": {
+      "count": 2430,
+      "psnr_mean": 20.91338742024614,
+      "mae_mean": 0.07102538033890626
+    }
+  },
+  "conditions": [
+    "0dB",
+    "-10dB",
+    "-20dB",
+    "-40dB",
+    "-50dB",
+    "-60dB",
+    "-70dB",
+    "wireless"
+  ]
+}

@@ -1,0 +1,24 @@
+# Python and local tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local data and array caches
+array_cache_*/
+data/
+dataset/
+metaiot_received_dataset/
+
+# GOP metadata manifests are generated locally and are too large for Git.
+gop_metadata/**/metadata/*.jsonl
+
+# Training artifacts
+runs/**/*.pt
+runs/**/metrics.jsonl
+*.log
+
+# Temporary outputs
+tmp/
+outputs_tmp/

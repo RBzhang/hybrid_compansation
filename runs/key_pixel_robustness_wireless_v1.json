@@ -1,0 +1,91 @@
+{
+  "condition": "wireless",
+  "split": "test",
+  "model": "warp",
+  "checkpoint": "runs\\warp_wireless_cleankey_v1\\best.pt",
+  "count": 2430,
+  "protocol": "clean Key frames with sparse independent pixel replacement by uniform random values",
+  "seed": 20261107,
+  "rates": {
+    "0.000000": {
+      "pixel_error_rate": 0.0,
+      "count": 2430,
+      "psnr_db": 27.603900992232585,
+      "ssim": 0.863860171886138,
+      "ms_ssim": 0.9304765766785469,
+      "mae": 0.0302054920321936,
+      "delta_vs_clean_key": {
+        "psnr_db": 0.0,
+        "ssim": 0.0,
+        "ms_ssim": 0.0,
+        "mae": 0.0
+      }
+    },
+    "0.001000": {
+      "pixel_error_rate": 0.001,
+      "count": 2430,
+      "psnr_db": 27.603948240319397,
+      "ssim": 0.8638605136071703,
+      "ms_ssim": 0.9304768924850495,
+      "mae": 0.03020531283116635,
+      "delta_vs_clean_key": {
+        "psnr_db": 4.7248086811890744e-05,
+        "ssim": 3.4172103235974305e-07,
+        "ms_ssim": 3.158065026154233e-07,
+        "mae": -1.7920102724985898e-07
+      }
+    },
+    "0.005000": {
+      "pixel_error_rate": 0.005,
+      "count": 2430,
+      "psnr_db": 27.60415716602969,
+      "ssim": 0.863860667733008,
+      "ms_ssim": 0.9304773434199424,
+      "mae": 0.030204593279847394,
+      "delta_vs_clean_key": {
+        "psnr_db": 0.0002561737971049638,
+        "ssim": 4.9584687000781e-07,
+        "ms_ssim": 7.66741395485937e-07,
+        "mae": -8.987523462053448e-07
+      }
+    },
+    "0.010000": {
+      "pixel_error_rate": 0.01,
+      "count": 2430,
+      "psnr_db": 27.60441306000384,
+      "ssim": 0.8638612930421476,
+      "ms_ssim": 0.9304781348126415,
+      "mae": 0.030203683234352633,
+      "delta_vs_clean_key": {
+        "psnr_db": 0.00051206777125401,
+        "ssim": 1.1211560096979767e-06,
+        "ms_ssim": 1.5581340946368982e-06,
+        "mae": -1.8087978409658811e-06
+      }
+    },
+    "0.020000": {
+      "pixel_error_rate": 0.02,
+      "count": 2430,
+      "psnr_db": 27.60481029047397,
+      "ssim": 0.8638617547083294,
+      "ms_ssim": 0.930479184835536,
+      "mae": 0.030202501684948497,
+      "delta_vs_clean_key": {
+        "psnr_db": 0.0009092982413854145,
+        "ssim": 1.5828221914260254e-06,
+        "ms_ssim": 2.6081569891589496e-06,
+        "mae": -2.990347245102054e-06
+      }
+    }
+  },
+  "conditions": [
+    "0dB",
+    "-10dB",
+    "-20dB",
+    "-40dB",
+    "-50dB",
+    "-60dB",
+    "-70dB",
+    "wireless"
+  ]
+}

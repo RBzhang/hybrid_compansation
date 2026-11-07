@@ -1,0 +1,291 @@
+# KFM-Restore 当前阶段项目总结
+
+日期：2026-11-07
+
+## 1. 问题背景
+
+项目研究的是混合模拟/数字回散射视频中的非关键帧恢复问题。接收端得到的
+No-Key 帧可能受到不同程度的噪声、压缩和无线链路损伤；视频中周期性存在内容
+完整的 Key 帧，可以作为当前损坏帧的时序参考。
+
+最初的方案把当前接收帧、前后 Key 帧和元数据直接送入统一恢复网络。早期
+B0/B2/B4 实验暴露出两个问题：
+
+1. 旧 manifest 中 `prev_key_path/next_key_path` 指向退化 Key，不能直接解释为
+   “无损 Key 帮助恢复”；
+2. 如果把 Key 帧本身也纳入恢复指标，容易把 Key 的透传质量和 No-Key 恢复
+   混在一起。
+
+因此当前阶段重新定义了任务：
+
+```text
+输入：当前退化 No-Key 帧 Y_t、前后无损 Key K^-_t/K^+_t、元数据 M_t
+输出：当前 No-Key 的恢复结果 X_hat_t
+Key 帧：作为参考输入和系统锚点，不经过恢复头
+主指标：只统计 is_key=false 的测试样本
+```
+
+当前工程重点验证两个问题：
+
+- 显式对齐的 Clean-Key 是否能为严重损伤帧提供额外收益；
+- Key 间隔 GOP 和少量 Key 像素错误对收益的影响。
+
+## 2. 数据集和划分
+
+本地统一数据集来自 MetaIoT-WHU-Intrant 数据。数据组织为：
+
+```text
+<data-root>/
+├── clean/<sequence>/<frame>.png
+├── noisy/<condition>/<sequence>/<frame>.bmp
+└── metadata/
+    ├── train.jsonl
+    ├── val.jsonl
+    └── test.jsonl
+```
+
+数据规模：
+
+```text
+序列数：270
+每序列帧数：100
+干净帧总数：27,000
+退化条件：0dB、-10dB、-20dB、-40dB、-50dB、-60dB、-70dB、wireless
+```
+
+划分按序列进行，避免同一视频序列泄漏到不同集合：
+
+```text
+train：序列 0–215，约 80%
+val：   序列 216–242，约 10%
+test：  序列 243–269，约 10%
+```
+
+默认 GOP=10 时，每个序列有 10 个 Key 帧和 90 个 No-Key 帧，所以每个条件的
+No-Key 测试样本为：
+
+```text
+27 个测试序列 × 90 个 No-Key 帧 = 2,430
+```
+
+GOP=5 和 GOP=20 的 No-Key 数量分别为 2,160 和 2,565。比较不同 GOP 时，
+N0 会在对应 GOP 的 No-Key 子集重新评估，避免把不同样本集合直接比较。
+
+## 3. Key 帧构建规则
+
+当前 Key 选择是 manifest 预先生成的固定规则，不是模型动态选择：
+
+```python
+is_key = frame % gop == 0
+prev_key_index = (frame // gop) * gop
+next_key_index = min(((frame + gop - 1) // gop) * gop, 99)
+```
+
+GOP=10 时，Key 索引为：
+
+```text
+0, 10, 20, 30, 40, 50, 60, 70, 80, 90
+```
+
+正式 Clean-Key 实验中，Dataset 根据 `sequence_id` 和 Key 索引从
+`clean/<sequence>/` 读取参考图像。当前网络始终接收固定的前后参考，不学习
+Key 选择本身。
+
+需要保留的边界说明：序列最后一段会把 `frame 99` 作为 `next_key_index`，
+尽管 `frame 99` 的 `is_key=false`。这是当前 metadata 生成脚本的尾帧截断规则，
+三个 GOP 的对比均一致使用该规则。
+
+## 4. 网络结构
+
+当前主模型为 `ReferenceWarpNet`，代码位于 `models.py`，模型入口名称为
+`warp`。
+
+```text
+当前退化帧 Y_t
+        │
+        ▼
+Observation Encoder ──> Q1, Q2, Q3
+
+前 Clean-Key K^- ──> Shared Key Encoder ──> V^-_1, V^-_2, V^-_3
+后 Clean-Key K^+ ──> Shared Key Encoder ──> V^+_1, V^+_2, V^+_3
+
+[Q_s, V^-_s] ──> Flow/Offset Head ──> warp(V^-_s)
+[Q_s, V^+_s] ──> Flow/Offset Head ──> warp(V^+_s)
+
+[Q_s, W^-_s, W^+_s, M_t] ──> Confidence Gate
+                                  │
+R_s = Q_s + g^-_s(W^-_s-Q_s) + g^+_s(W^+_s-Q_s)
+                                  │
+                          Fusion Decoder
+                                  │
+X_hat_t = clip(Y_t + Δ_t, 0, 1)
+```
+
+实现特点：
+
+- 当前帧和 Key 使用独立语义的编码分支；
+- 前后 Key 使用共享编码器；
+- 在 1/4 和 1/8 尺度预测二维 flow/offset；
+- 使用 `grid_sample` 对 Key 特征做可微分 warp；
+- confidence gate 允许网络在参考不可靠区域减小 Key 权重；
+- Decoder 预测当前帧残差，而不是重建 Key；
+- Key 帧不进入主恢复损失和主恢复指标。
+
+训练损失为：
+
+```text
+Charbonnier reconstruction loss
++ gradient loss
++ multiscale loss
+```
+
+SSIM 和 MS-SSIM 用于验证和测试。此前尝试把 SSIM 直接放入 AMP 训练损失时
+出现过 NaN/Inf，因此当前版本保留稳定的训练损失组合。
+
+## 5. 训练和测试协议
+
+主对照为：
+
+```text
+N0：只输入当前退化 No-Key，独立训练
+Warp：当前退化 No-Key + 前后 Clean-Key，独立训练
+```
+
+两者采用相同的序列划分、裁剪尺寸、batch size、训练步数和测试子集。
+测试指标包括：
+
+```text
+PSNR
+SSIM
+MS-SSIM
+MAE
+输入帧到恢复帧的指标增益
+```
+
+当前正式训练使用：
+
+```text
+crop：128 × 128
+batch：16
+base channels：32
+workers：4
+训练步数：10,000 或 20,000
+device：CUDA
+```
+
+训练使用 NumPy memmap，避免重复解码 PNG/BMP。训练完成后按验证 PSNR 保存
+`best.pt`，测试使用最佳验证 checkpoint。
+
+## 6. 主要结果
+
+### 6.1 三种损伤条件
+
+三种条件的第一阶段对比如下：
+
+| 条件 | 输入 PSNR | N0 PSNR | Warp PSNR | Key 增益 | SSIM 增益 | MS-SSIM 增益 |
+|---|---:|---:|---:|---:|---:|---:|
+| -50dB | 22.699 | 29.107 | 29.142 | +0.035 dB | +0.00221 | +0.00128 |
+| -70dB | 14.797 | 22.434 | 23.373 | +0.939 dB | +0.04961 | +0.03828 |
+| wireless | 19.931 | 27.412 | 27.604 | +0.192 dB | +0.00640 | +0.00471 |
+
+配对 bootstrap 检验表明三个条件的 PSNR 增益区间都高于 0。-70dB 的第一阶段
+增益区间为 `[+0.882, +0.996] dB`。
+
+### 6.2 -70dB 第二阶段
+
+从第一阶段 Warp 最佳 checkpoint 继续训练到 20,000 steps，得到：
+
+```text
+N0：      22.434 dB / 0.65362 SSIM / 0.78444 MS-SSIM
+Warp v1： 23.373 dB / 0.70322 SSIM / 0.82272 MS-SSIM
+Warp v2： 23.802 dB / 0.72758 SSIM / 0.84057 MS-SSIM
+```
+
+Warp v2 相对 N0：
+
+```text
+PSNR：    +1.368 dB，95% CI [+1.302, +1.435]
+SSIM：    +0.07396
+MS-SSIM： +0.05613
+MAE：     -0.01113
+```
+
+### 6.3 不同 GOP
+
+在 -70dB、每个模型训练 10,000 steps 的条件下：
+
+| GOP | Key 数/100 帧 | N0 PSNR | Warp PSNR | Key 增益 |
+|---:|---:|---:|---:|---:|
+| 5 | 20 | 22.438 | 24.335 | **+1.897 dB** |
+| 10 | 10 | 22.434 | 23.373 | +0.939 dB |
+| 20 | 5 | 22.440 | 23.047 | +0.607 dB |
+
+结果显示 GOP 越小，参考帧越密集，Warp 收益越大；GOP=20 仍保持显著正收益。
+
+### 6.4 Key 像素错误
+
+推理时将前后 Key 的 0.1%、0.5%、1% 和 2% 像素随机替换为 `[0, 1]` 值，
+不重新训练模型。2% 错误率下：
+
+```text
+-50dB：   PSNR 变化 +0.00024 dB
+-70dB：   PSNR 变化 -0.14400 dB
+wireless：PSNR 变化 +0.00091 dB
+```
+
+少量 Key 像素错误不会破坏参考分支；最依赖 Key 的 -70dB 条件仍保留大部分
+恢复收益。
+
+### 6.5 可视化示例
+
+以下示例来自 -70dB 测试集，使用 N0 `n0_neg70_nonkey_v1/best.pt` 和
+Warp v2 `warp_neg70_cleankey_v2_20k/best.pt`。每张图从左到右依次展示：
+
+```text
+输入 No-Key、clean 原始目标、N0 单帧恢复、Warp + Clean-Key 恢复
+```
+
+下排是同一红框区域的细节放大。示例按逐帧 Warp-N0 PSNR 差异选择，覆盖中等
+收益、参考分支失效或不利的样本，以及高收益样本。
+
+![中等收益示例](figures/example_01_243_f038.png)
+
+序列 243、帧 38 的 N0 PSNR 为 23.87 dB，Warp PSNR 为 24.74 dB，提升
+0.87 dB。细节区域中，Warp 比 N0 更接近 clean 目标的轮廓和局部亮度。
+
+![参考分支不利示例](figures/example_02_266_f057.png)
+
+序列 266、帧 57 的 N0 PSNR 为 28.03 dB，Warp PSNR 为 24.01 dB，下降
+4.02 dB。这个样本说明平均收益不代表每一帧都收益，参考内容在运动或纹理
+不匹配时可能使结果变差。
+
+![高收益示例](figures/example_03_266_f068.png)
+
+序列 266、帧 68 的 N0 PSNR 为 20.04 dB，Warp PSNR 为 28.84 dB，提升
+8.80 dB。细节放大显示，Warp 能利用 Clean-Key 恢复条纹结构，而 N0 仍保留
+明显的模糊。
+
+可视化生成脚本为 `generate_visual_examples.py`，示例元数据保存在
+`docs/figures/examples.json`。
+
+## 7. 当前结论
+
+当前阶段已经验证：
+
+1. Clean-Key 不应进入恢复目标，No-Key 才是主评价对象；
+2. 显式多尺度对齐比直接拼接 Key 更适合利用时序参考；
+3. Key 在严重损伤条件下的收益明显放大；
+4. GOP 越小，当前 Warp 的收益越大；
+5. 少量 Key 像素错误具有一定鲁棒性；
+6. Key 选择目前是固定 GOP 规则，尚未做自适应 Key 选择。
+
+## 8. 已知限制和下一步
+
+- 需要修正或单独分析序列尾部 `frame 99` 作为 `next_key_index` 的边界语义；
+- 需要按运动强度和遮挡程度分桶，解释不同 GOP 的收益差异；
+- 可以增加 LPIPS、视频时序一致性和局部结构指标；
+- 可以测试更长 GOP 或更高分辨率；
+- 可以把 flow/offset 约束、遮挡建模和参考一致性损失加入下一版训练。
+
+当前阶段不再优先测试系统中不会出现的缺失 Key、错序列 Key、前后交换 Key
+或空间错位 Key。

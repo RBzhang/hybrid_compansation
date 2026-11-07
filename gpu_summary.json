@@ -1,0 +1,155 @@
+{
+  "environment": {
+    "python": "C:\\Users\\ZY\\Documents\\Codex\\2026-07-18\\qin\\kun\\python.exe",
+    "pytorch": "2.11.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "vram_gib": 11.94
+  },
+  "runs": {
+    "b0_0dB_optimized": {
+      "steps": 10000,
+      "batch_size": 16,
+      "workers": 4,
+      "throughput_images_per_sec": "about 760",
+      "gpu_utilization_percent": "75-87",
+      "test_key_psnr_db": 30.9294,
+      "test_non_key_psnr_db": 31.1699
+    },
+    "b2_0dB_arraycache": {
+      "steps": 10000,
+      "batch_size": 16,
+      "workers": 4,
+      "throughput_images_per_sec": "about 350-362",
+      "gpu_utilization_percent": "84-92",
+      "test_key_psnr_db": 31.0971,
+      "test_non_key_psnr_db": 31.2946
+    },
+    "b4_0dB_gpu_diff_v2": {
+      "steps": 10000,
+      "batch_size": 16,
+      "workers": 4,
+      "throughput_images_per_sec": "about 323",
+      "gpu_utilization_percent": "87-92",
+      "best_test_key_psnr_db": 31.1464,
+      "best_test_non_key_psnr_db": 31.5248,
+      "last_test_key_psnr_db": 30.7940,
+      "last_test_non_key_psnr_db": 31.2018
+    },
+    "n0_0dB_nonkey_v2": {
+      "steps": 10000,
+      "batch_size": 16,
+      "workers": 4,
+      "key_source": "none",
+      "non_key_only": true,
+      "throughput_images_per_sec": "about 246 at completion",
+      "gpu_utilization_percent": "84-92",
+      "test_non_key_psnr_db": 31.1484,
+      "test_non_key_ssim": 0.9397824,
+      "test_non_key_ms_ssim": 0.9694299
+    },
+    "n1_0dB_cleankey_v1": {
+      "steps": 10000,
+      "batch_size": 16,
+      "workers": 4,
+      "key_source": "clean",
+      "non_key_only": true,
+      "throughput_images_per_sec": "about 258 at completion",
+      "gpu_utilization_percent": "87-92",
+      "test_non_key_psnr_db": 31.1736,
+      "test_non_key_ssim": 0.9423761,
+      "test_non_key_ms_ssim": 0.971315
+    },
+    "n0_neg50_nonkey_v1": {
+      "steps": 10000,
+      "batch_size": 16,
+      "workers": 4,
+      "key_source": "none",
+      "non_key_only": true,
+      "test_non_key_psnr_db": 29.1066564,
+      "test_non_key_ssim": 0.89929385,
+      "test_non_key_ms_ssim": 0.94941012
+    },
+    "warp_neg50_cleankey_v1": {
+      "steps": 10000,
+      "batch_size": 16,
+      "workers": 4,
+      "key_source": "clean",
+      "non_key_only": true,
+      "test_non_key_psnr_db": 29.1416332,
+      "test_non_key_ssim": 0.90150357,
+      "test_non_key_ms_ssim": 0.95069096
+    },
+    "n0_neg70_nonkey_v1": {
+      "steps": 10000,
+      "batch_size": 16,
+      "workers": 4,
+      "key_source": "none",
+      "non_key_only": true,
+      "test_non_key_psnr_db": 22.4340325,
+      "test_non_key_ssim": 0.65361537,
+      "test_non_key_ms_ssim": 0.78443764
+    },
+    "warp_neg70_cleankey_v1": {
+      "steps": 10000,
+      "batch_size": 16,
+      "workers": 4,
+      "key_source": "clean",
+      "non_key_only": true,
+      "test_non_key_psnr_db": 23.3730471,
+      "test_non_key_ssim": 0.70322155,
+      "test_non_key_ms_ssim": 0.82272167
+    },
+    "n0_wireless_nonkey_v1": {
+      "steps": 10000,
+      "batch_size": 16,
+      "workers": 4,
+      "key_source": "none",
+      "non_key_only": true,
+      "test_non_key_psnr_db": 27.4123862,
+      "test_non_key_ssim": 0.85746236,
+      "test_non_key_ms_ssim": 0.92576462
+    },
+    "warp_wireless_cleankey_v1": {
+      "steps": 10000,
+      "batch_size": 16,
+      "workers": 4,
+      "key_source": "clean",
+      "non_key_only": true,
+      "throughput_images_per_sec": "~300 at completion",
+      "gpu_utilization_percent": "observed stable during training",
+      "test_non_key_psnr_db": 27.6039010,
+      "test_non_key_ssim": 0.86386017,
+      "test_non_key_ms_ssim": 0.93047658
+    },
+    "warp_neg70_cleankey_v2_20k": {
+      "steps_total": 20000,
+      "continued_from": "warp_neg70_cleankey_v1/best.pt",
+      "batch_size": 16,
+      "workers": 4,
+      "key_source": "clean",
+      "non_key_only": true,
+      "lr": 0.0001,
+      "test_non_key_psnr_db": 23.8020909,
+      "test_non_key_ssim": 0.7275790,
+      "test_non_key_ms_ssim": 0.8405661
+    },
+    "warp_gop5_neg70_v1": {
+      "steps": 10000,
+      "gop": 5,
+      "batch_size": 16,
+      "workers": 4,
+      "test_non_key_psnr_db": 24.3353185,
+      "test_non_key_ssim": 0.7511644,
+      "test_non_key_ms_ssim": 0.8547140
+    },
+    "warp_gop20_neg70_v1": {
+      "steps": 10000,
+      "gop": 20,
+      "batch_size": 16,
+      "workers": 4,
+      "test_non_key_psnr_db": 23.0469939,
+      "test_non_key_ssim": 0.6899451,
+      "test_non_key_ms_ssim": 0.8129101
+    }
+  }
+}

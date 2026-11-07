@@ -1,0 +1,31 @@
+{
+  "model": "b4",
+  "split": "test",
+  "checkpoint": "C:\\Users\\ZY\\Documents\\Codex\\2026-11-04\\qing\\work\\kfm_restore_baseline\\runs\\b4_0dB_gpu_diff_v2\\best.pt",
+  "groups": {
+    "0dB/key": {
+      "count": 270,
+      "psnr_mean": 31.146407833805792,
+      "mae_mean": 0.01895824355866622,
+      "input_psnr_mean": 22.674309476216635,
+      "input_mae_mean": 0.05478761724575802
+    },
+    "0dB/non_key": {
+      "count": 2430,
+      "psnr_mean": 31.524792474189415,
+      "mae_mean": 0.01793574707988849,
+      "input_psnr_mean": 22.667347788712615,
+      "input_mae_mean": 0.05475646063470791
+    }
+  },
+  "conditions": [
+    "0dB",
+    "-10dB",
+    "-20dB",
+    "-40dB",
+    "-50dB",
+    "-60dB",
+    "-70dB",
+    "wireless"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "model": "b1",
+  "condition": "0dB",
+  "base": 32,
+  "crop_size": 128,
+  "batch_size": 4,
+  "steps": 10000,
+  "learning_rate": 0.0002
+}
