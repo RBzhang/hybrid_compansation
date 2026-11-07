@@ -4,6 +4,8 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
+from nafnet import NAFNetBaseline
+
 
 class ResidualBlock(nn.Module):
     def __init__(self, channels: int):
@@ -270,6 +272,8 @@ class KeyframeMemoryBaseline(nn.Module):
 
 def build_model(name: str, base: int = 32) -> nn.Module:
     name = name.lower()
+    if name == "nafnet":
+        return NAFNetBaseline(width=base)
     if name == "b0":
         return SingleFrameBaseline(base=base)
     if name == "b1":
@@ -288,4 +292,6 @@ def build_model(name: str, base: int = 32) -> nn.Module:
             use_flow_alignment=True,
             with_heads=True,
         )
-    raise ValueError(f"Unknown model {name!r}; choose b0, b1, b2, b3, b4, or kfm")
+    raise ValueError(
+        f"Unknown model {name!r}; choose nafnet, b0, b1, b2, b3, b4, or kfm"
+    )

@@ -16,7 +16,7 @@ from models import build_model
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data-root", required=True)
-    parser.add_argument("--model", default="b2", choices=("b0", "b1", "b2", "b3", "b4"))
+    parser.add_argument("--model", default="b2", choices=("nafnet", "b0", "b1", "b2", "b3", "b4"))
     parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--crop-size", type=int, default=128)
     parser.add_argument("--base", type=int, default=32)
@@ -40,7 +40,7 @@ def main() -> None:
         train=True,
         conditions=[args.condition],
         compute_key_diffs=False,
-        load_keys=args.model != "b0",
+        load_keys=args.model not in {"b0", "nafnet"},
         cache_size=args.cache_size,
         array_cache_root=args.array_cache_root,
     )

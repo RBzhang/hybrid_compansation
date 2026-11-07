@@ -9,7 +9,8 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 | 文件 | 用途 |
 |---|---|
 | `data.py` | 读取 metadata，加载当前帧、clean target 和前后 Key，支持 `key_source=clean`、`non_key_only`、memmap 和统一裁剪 |
-| `models.py` | 定义 B0/B1/B2/B4、ReferenceWarpNet 等模型及 `build_model` 工厂 |
+| `nafnet.py` | 灰度轻量 NAFNet 去噪 baseline，纯 No-Key 输入 |
+| `models.py` | 定义 NAFNet、B0/B1/B2/B4、ReferenceWarpNet 等模型及 `build_model` 工厂 |
 | `losses.py` | Charbonnier、gradient、multiscale、SSIM/MS-SSIM 相关损失和指标 |
 | `train.py` | 正式训练入口，支持验证、最佳 checkpoint 保存和 `--resume` 续训 |
 | `evaluate.py` | 标准测试入口，输出 No-Key/Key 分组的 PSNR、SSIM、MS-SSIM、MAE 和输入增益 |
@@ -39,6 +40,7 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 |---|---|
 | `README.md` | 快速开始、训练命令、测试命令和当前实验结果 |
 | `docs/PROJECT_SUMMARY.md` | 当前阶段完整研究总结，包括背景、网络、数据、实验和结论 |
+| `docs/NAFNET_BASELINE.md` | NAFNet baseline 的结构、训练配置、测试结果和与 N0/Warp 的公平比较 |
 | `docs/FILE_GUIDE.md` | 本文件，解释仓库内文件职责和 Git 边界 |
 | `docs/figures/` | 论文/报告可直接引用的定性恢复示例及生成说明 |
 

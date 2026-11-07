@@ -17,7 +17,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data-root", required=True)
     parser.add_argument("--checkpoint", required=True)
-    parser.add_argument("--model", required=True, choices=("b0", "b1", "b2", "b3", "b4", "ref", "b5", "warp", "refwarp", "b6"))
+    parser.add_argument("--model", required=True, choices=("nafnet", "b0", "b1", "b2", "b3", "b4", "ref", "b5", "warp", "refwarp", "b6"))
     parser.add_argument("--split", default="test", choices=("val", "test"))
     parser.add_argument("--condition", default="all")
     parser.add_argument("--crop-size", type=int, default=128)
@@ -43,7 +43,7 @@ def main() -> None:
         train=False,
         conditions=None if args.condition == "all" else [args.condition],
         compute_key_diffs=False,
-        load_keys=args.model != "b0",
+        load_keys=args.model not in {"b0", "nafnet"},
         cache_size=args.cache_size,
         array_cache_root=args.array_cache_root,
         key_source=args.key_source,

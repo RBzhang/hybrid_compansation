@@ -18,7 +18,7 @@ from models import build_model
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data-root", required=True)
-    parser.add_argument("--model", default="b0", choices=("b0", "b1", "b2", "b3", "b4", "ref", "b5", "warp", "refwarp", "b6"))
+    parser.add_argument("--model", default="b0", choices=("nafnet", "b0", "b1", "b2", "b3", "b4", "ref", "b5", "warp", "refwarp", "b6"))
     parser.add_argument("--condition", default="0dB")
     parser.add_argument("--steps", type=int, default=10000)
     parser.add_argument("--batch-size", type=int, default=4)
@@ -103,7 +103,7 @@ def main() -> None:
         train=True,
         conditions=None if args.condition == "all" else [args.condition],
         compute_key_diffs=False,
-        load_keys=args.model != "b0",
+        load_keys=args.model not in {"b0", "nafnet"},
         cache_size=args.cache_size,
         array_cache_root=args.array_cache_root,
         key_source=args.key_source,
@@ -116,7 +116,7 @@ def main() -> None:
         train=False,
         conditions=None if args.condition == "all" else [args.condition],
         compute_key_diffs=False,
-        load_keys=args.model != "b0",
+        load_keys=args.model not in {"b0", "nafnet"},
         cache_size=args.cache_size,
         array_cache_root=args.array_cache_root,
         key_source=args.key_source,

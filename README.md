@@ -1,6 +1,7 @@
 # KFM-Restore 本地基线工程
 
-这是针对本地统一 MetaIoT 数据集的第一版基线工程。它把计划中的 B0、B1、B2、B3、B4 结构统一到一个可复现实验入口中。
+这是针对本地统一 MetaIoT 数据集的基线工程。它把 NAFNet、B0、B1、B2、B3、
+B4 和 ReferenceWarpNet 统一到一个可复现实验入口中。
 
 当前阶段的完整研究总结见：
 
@@ -24,6 +25,7 @@ C:\baidunetdiskdownload\datakun\metaiot_received_dataset
 
 | 名称 | 结构 |
 |---|---|
+| `nafnet` | 灰度轻量 NAFNet，纯当前 No-Key 帧去噪 |
 | `b0` | 当前接收帧单帧恢复 |
 | `b1` | 当前帧与前后关键帧输入拼接 |
 | `b2` | 双向关键帧记忆，无元数据门控 |
@@ -83,6 +85,12 @@ C:\baidunetdiskdownload\datakun\metaiot_received_dataset
 ```
 
 评估结果按 condition 和 key/non-key 分组输出 PSNR、MAE 样本统计。
+
+NAFNet baseline 的结构、运行命令和 -70 dB 对比结果见：
+
+```text
+docs/NAFNET_BASELINE.md
+```
 
 ## 当前边界
 

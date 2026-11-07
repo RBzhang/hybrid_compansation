@@ -1,0 +1,111 @@
+# NAFNet 去噪 Baseline
+
+## 目的
+
+本实验增加一个只使用当前退化 No-Key 帧的 NAFNet baseline，用来回答一个
+必要的对照问题：ReferenceWarpNet 在 No-Key 帧上的收益，是否只是因为单帧
+网络容量更大，还是确实来自 Clean-Key 的时序参考。
+
+NAFNet 不读取 `prev_key`、`next_key` 或 Key 元数据。它和已有 N0 (`b0`)
+使用相同的数据划分、损伤条件、No-Key 过滤规则、裁剪方式、损失和测试指标。
+
+## 输入与数据协议
+
+- 数据根目录：`C:\baidunetdiskdownload\datakun\metaiot_received_dataset`
+- 训练条件：`-70dB`
+- 训练/验证/测试：沿用 `metadata/train.jsonl`、`val.jsonl`、`test.jsonl`
+- `non_key_only=true`，只保留 `is_key=false` 的帧
+- 输入：`noisy`，形状 `[B, 1, 128, 128]`，值域 `[0, 1]`
+- 监督：对应 clean 帧
+- Key 张量在 Dataset 中使用当前 noisy 帧作为占位符，NAFNet forward 明确忽略
+- 训练数据使用 `array_cache_severe` 中的 `clean.npy` 和 `noisy/-70dB.npy`
+
+## 结构
+
+实现位于 [`nafnet.py`](../nafnet.py)，并通过 [`models.py`](../models.py) 中的
+`build_model("nafnet")` 注册。
+
+当前实现保留 NAFNet 的关键结构，但按本地 12 GiB GPU 做轻量化：
+
+- 灰度输入输出：`in_channels=out_channels=1`
+- 三个尺度，宽度 `base=32`
+- 编码器 block 数：`[2, 2, 4]`
+- Middle block 数：`4`
+- 解码器 block 数：`[2, 2, 2]`
+- `LayerNorm2d`、`SimpleGate`、简化通道注意力
+- 每个 NAFBlock 的可学习残差缩放参数 `beta/gamma`
+- 2 倍下采样和 PixelShuffle 上采样
+- 全局残差输出：`restored = clamp(noisy + ending(features), 0, 1)`
+
+参数量约为 1.67M。batch=4、crop=128 的 forward/backward dry-run 峰值显存
+约 1.16 GiB。
+
+## 训练和测试
+
+训练输出目录：
+
+```text
+runs/nafnet_neg70_nonkey_v1
+```
+
+关键配置为 `10,000 steps / batch=16 / crop=128 / workers=4 / lr=2e-4`，
+使用 `array_cache_severe` 和 `--non-key-only`。训练期间 GPU 利用率主要在
+85%～97%，显存约 5.5 GiB/12.2 GiB，吞吐约 84～90 images/s。
+
+测试命令：
+
+```powershell
+& 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe' `
+  '.\evaluate.py' `
+  --data-root 'C:\baidunetdiskdownload\datakun\metaiot_received_dataset' `
+  --checkpoint '.\runs\nafnet_neg70_nonkey_v1\best.pt' `
+  --model nafnet `
+  --split test `
+  --condition=-70dB `
+  --crop-size 128 `
+  --batch-size 16 `
+  --base 32 `
+  --workers 4 `
+  --cache-size 0 `
+  --array-cache-root '.\array_cache_severe' `
+  --non-key-only `
+  --out '.\runs\nafnet_neg70_nonkey_v1\test_metrics_best.json'
+```
+
+## 结果
+
+完整测试集包含 2,430 个 `-70dB` No-Key 帧。统一比较见
+[`runs/nafnet_neg70_comparison.json`](../runs/nafnet_neg70_comparison.json)。
+
+| 方法 | 输入信息 | PSNR (dB) | SSIM | MS-SSIM | MAE |
+|---|---|---:|---:|---:|---:|
+| 输入 No-Key | 当前退化帧 | 14.79709 | 0.23231 | 0.55482 | 0.14544 |
+| N0 (`b0`) | 当前退化帧 | 22.43403 | 0.65362 | 0.78444 | 0.05572 |
+| NAFNet | 当前退化帧 | 22.42499 | 0.65096 | 0.78342 | 0.05515 |
+| Warp v2 | 当前退化帧 + 前后 Clean-Key | 23.80209 | 0.72758 | 0.84057 | 0.04460 |
+
+相对 N0，NAFNet 的差异为：
+
+```text
+PSNR：    -0.00904 dB
+SSIM：    -0.00265
+MS-SSIM： -0.00102
+MAE：     -0.00057
+```
+
+NAFNet 和 N0 的 PSNR、结构相似度几乎持平，说明在当前训练步数和跨序列测试
+划分下，单纯增加单帧去噪器的结构容量没有形成稳定收益。Warp v2 相对 NAFNet
+仍提升约 1.377 dB PSNR、0.07662 SSIM 和 0.05715 MS-SSIM，支持当前研究中
+“关键帧收益来自参考信息，而不是单帧网络变大”的判断。
+
+## 文件
+
+- `nafnet.py`：灰度轻量 NAFNet 结构
+- `models.py`：模型工厂注册
+- `train.py`：训练入口和纯 No-Key 数据读取规则
+- `evaluate.py`：统一测试入口
+- `dryrun_memory.py`：显存和 forward/backward 自检
+- `runs/nafnet_neg70_nonkey_v1/config.json`：训练配置
+- `runs/nafnet_neg70_nonkey_v1/test_metrics_best.json`：最佳验证 checkpoint 的完整测试指标
+- `runs/nafnet_neg70_nonkey_v1/test_metrics_last.json`：最后一步 checkpoint 的完整测试指标
+
