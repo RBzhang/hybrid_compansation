@@ -274,6 +274,12 @@ Warp v2 `warp_neg70_cleankey_v2_20k/best.pt`。每张图从左到右依次展示
 当前 No-Key 帧，不读取前后 Key，结构和训练配置见
 `docs/NAFNET_BASELINE.md`。
 
+当前主模型和 NAFNet baseline 的结构对比如下。左侧显示双向 Clean-Key 编码、
+多尺度 flow/offset 对齐、门控记忆融合和残差解码；右侧显示 NAFNet 的单帧
+多尺度编码解码路径。
+
+![当前主模型与 NAFNet 结构示意图](figures/architecture_overview.png)
+
 在 -70dB、2,430 个 No-Key 测试帧上的统一结果为：
 
 | 模型 | 输入信息 | PSNR | SSIM | MS-SSIM | MAE |

@@ -40,6 +40,21 @@ NAFNet 不读取 `prev_key`、`next_key` 或 Key 元数据。它和已有 N0 (`b
 参数量约为 1.67M。batch=4、crop=128 的 forward/backward dry-run 峰值显存
 约 1.16 GiB。
 
+## 网络结构示意图
+
+下图采用论文双面板布局：左侧是当前主模型 ReferenceWarpNet，右侧是只使用
+当前 No-Key 帧的 NAFNet baseline。颜色分别表示输入、无损 Key、特征变换、
+对齐/NAF blocks、融合和恢复输出；箭头中的多尺度标注对应实际实现中的
+`1×/2×/4×` 特征层级。
+
+![ReferenceWarpNet 与 NAFNet 结构示意图](figures/architecture_overview.png)
+
+矢量版本可用于论文排版：
+
+```text
+docs/figures/architecture_overview.svg
+```
+
 ## 训练和测试
 
 训练输出目录：

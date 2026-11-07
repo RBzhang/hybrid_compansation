@@ -22,3 +22,19 @@ $py = 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe'
   --array-cache-root '.\array_cache_severe' `
   --out-dir '.\docs\figures'
 ```
+
+## 网络结构图
+
+`architecture_overview.png` 和 `architecture_overview.svg` 是由
+`generate_architecture_figure.py` 生成的论文风格结构示意图，包含：
+
+1. 当前主模型 ReferenceWarpNet 的 No-Key 分支、双向 Clean-Key 分支、多尺度
+   flow/offset 对齐、metadata gate、Key memory 和残差解码；
+2. NAFNet 单帧 baseline 的三层编码器、middle blocks、跳连解码器和全局残差输出。
+
+重新生成：
+
+```powershell
+$py = 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe'
+& $py '.\docs\figures\generate_architecture_figure.py'
+```

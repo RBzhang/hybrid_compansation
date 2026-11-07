@@ -42,7 +42,7 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 | `docs/PROJECT_SUMMARY.md` | 当前阶段完整研究总结，包括背景、网络、数据、实验和结论 |
 | `docs/NAFNET_BASELINE.md` | NAFNet baseline 的结构、训练配置、测试结果和与 N0/Warp 的公平比较 |
 | `docs/FILE_GUIDE.md` | 本文件，解释仓库内文件职责和 Git 边界 |
-| `docs/figures/` | 论文/报告可直接引用的定性恢复示例及生成说明 |
+| `docs/figures/` | 论文/报告可直接引用的定性恢复示例、网络结构图及生成说明 |
 
 ## 不进入 Git 的内容
 
