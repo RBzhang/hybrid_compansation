@@ -1,0 +1,28 @@
+{
+  "model": "warp",
+  "split": "test",
+  "checkpoint": ".\\runs\\warp_neg70_cleankey_v2_20k\\best.pt",
+  "groups": {
+    "-60dB/non_key": {
+      "count": 2430,
+      "psnr_mean": 23.49693326518369,
+      "mae_mean": 0.04561679683924641,
+      "ssim_mean": 0.7343751519427869,
+      "ms_ssim_mean": 0.8395758866773221,
+      "input_psnr_mean": 19.839544129862215,
+      "input_mae_mean": 0.0796514413591643,
+      "input_ssim_mean": 0.4577403939800498,
+      "input_ms_ssim_mean": 0.7209216904247739
+    }
+  },
+  "conditions": [
+    "0dB",
+    "-10dB",
+    "-20dB",
+    "-40dB",
+    "-50dB",
+    "-60dB",
+    "-70dB",
+    "wireless"
+  ]
+}
