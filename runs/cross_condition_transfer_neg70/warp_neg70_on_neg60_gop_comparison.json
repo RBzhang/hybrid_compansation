@@ -1,0 +1,63 @@
+{
+  "train_condition": "-70dB",
+  "test_condition": "-60dB",
+  "model": "warp",
+  "checkpoint": "runs/warp_neg70_cleankey_v2_20k/best.pt",
+  "split": "test",
+  "non_key_only": true,
+  "retrained": false,
+  "protocol_note": "The same -70dB Warp checkpoint was evaluated directly on -60dB with GOP-specific metadata; clean Key frames were read from the target-condition clean cache.",
+  "results": [
+    {
+      "gop": 5,
+      "key_frames_per_100": 20,
+      "test_count": 2160,
+      "input_psnr_db": 19.835974342734726,
+      "warp_psnr_db": 23.97749899228414,
+      "delta_psnr_db": 4.141524649549414,
+      "input_ssim": 0.45753418794936607,
+      "warp_ssim": 0.7566372603178024,
+      "delta_ssim": 0.29910307236843636,
+      "input_ms_ssim": 0.7207271930796129,
+      "warp_ms_ssim": 0.8546869085618743,
+      "delta_ms_ssim": 0.1339597154822615,
+      "input_mae": 0.07968025495194726,
+      "warp_mae": 0.042410999112676276,
+      "delta_mae": -0.03726925583927099
+    },
+    {
+      "gop": 10,
+      "key_frames_per_100": 10,
+      "test_count": 2430,
+      "input_psnr_db": 19.839544133001883,
+      "warp_psnr_db": 23.4969401881528,
+      "delta_psnr_db": 3.6573960551509153,
+      "input_ssim": 0.45774039340362627,
+      "warp_ssim": 0.7343751553767993,
+      "delta_ssim": 0.27663476197317305,
+      "input_ms_ssim": 0.7209216914549776,
+      "warp_ms_ssim": 0.8395759523650747,
+      "delta_ms_ssim": 0.11865426091009701,
+      "input_mae": 0.07965144133003652,
+      "warp_mae": 0.04561678886704852,
+      "delta_mae": -0.034034652462987994
+    },
+    {
+      "gop": 20,
+      "key_frames_per_100": 5,
+      "test_count": 2565,
+      "input_psnr_db": 19.84404700281095,
+      "warp_psnr_db": 23.167986098321094,
+      "delta_psnr_db": 3.323939095510145,
+      "input_ssim": 0.4578678090553767,
+      "warp_ssim": 0.7181921796259592,
+      "delta_ssim": 0.26032437057058244,
+      "input_ms_ssim": 0.721008916602962,
+      "warp_ms_ssim": 0.829244490278627,
+      "delta_ms_ssim": 0.10823557367566505,
+      "input_mae": 0.07961944005875095,
+      "warp_mae": 0.04824392630248449,
+      "delta_mae": -0.03137551375626646
+    }
+  ]
+}

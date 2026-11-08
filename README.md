@@ -437,3 +437,23 @@ runs\gop_comparison_neg70.json
 runs\paired_significance_gop5_neg70.json
 runs\paired_significance_gop20_neg70.json
 ```
+
+### -60dB 跨 GOP 直接迁移
+
+固定使用 `runs\warp_neg70_cleankey_v2_20k\best.pt`，不重新训练，在 `-60dB`
+测试集上分别使用 GOP=5、10、20 的 metadata 视图测试 Warp：
+
+| GOP | No-Key 测试数 | 输入 PSNR | Warp PSNR | PSNR 增益 |
+|---:|---:|---:|---:|---:|
+| 5 | 2,160 | 19.836 | 23.977 | **+4.142 dB** |
+| 10 | 2,430 | 19.840 | 23.497 | **+3.657 dB** |
+| 20 | 2,565 | 19.844 | 23.168 | **+3.324 dB** |
+
+三个 GOP 都保持明显正收益，且 GOP 越小收益越大。逐项结果和协议记录在：
+
+```text
+runs\cross_condition_transfer_neg70\warp_on_neg60_gop5.json
+runs\cross_condition_transfer_neg70\warp_on_neg60_gop10.json
+runs\cross_condition_transfer_neg70\warp_on_neg60_gop20.json
+runs\cross_condition_transfer_neg70\warp_neg70_on_neg60_gop_comparison.json
+```

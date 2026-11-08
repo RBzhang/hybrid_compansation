@@ -164,6 +164,22 @@ NAFNet 在本文中作为**强单帧去噪 baseline**，不是本文的主要方
 场景，Warp 的增益分别为 3.657 dB 和 0.138 dB。后续若要形成通用模型，应采用
 多条件混合训练、损伤强度条件编码或条件自适应，而不能只依赖 -70dB 单条件权重。
 
+### Warp 在 -60dB 上的 GOP 测试
+
+固定使用 `runs/warp_neg70_cleankey_v2_20k/best.pt`，不重新训练，在
+`-60dB` 测试集上测试 GOP=5、10、20。结果只统计 No-Key 帧：
+
+| GOP | 测试帧数 | 输入 PSNR | Warp PSNR | PSNR 增益 | SSIM 增益 | MS-SSIM 增益 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 5 | 2,160 | 19.836 | 23.977 | **+4.142 dB** | +0.29910 | +0.13396 |
+| 10 | 2,430 | 19.840 | 23.497 | **+3.657 dB** | +0.27663 | +0.11865 |
+| 20 | 2,565 | 19.844 | 23.168 | **+3.324 dB** | +0.26032 | +0.10824 |
+
+同一权重在三个 GOP 上都取得明显正收益，且 GOP 越小收益越大。逐 GOP 结果见
+`runs/cross_condition_transfer_neg70/warp_on_neg60_gop5.json`、
+`warp_on_neg60_gop10.json`、`warp_on_neg60_gop20.json`，汇总见
+`warp_neg70_on_neg60_gop_comparison.json`。
+
 
 ## 文件
 

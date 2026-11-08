@@ -29,7 +29,7 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 | `configs/` | 早期 B0/B1/B2 配置示例 |
 | `monitor_gpu.ps1` | 训练期间记录 GPU 利用率、显存、温度和功耗 |
 | `gpu_summary.json` | 当前环境、吞吐、GPU 运行和主要 checkpoint 摘要 |
-| `runs/*.json` | 测试指标、配对显著性、GOP 对比和像素鲁棒性结果 |
+| `runs/*.json` | 测试指标、配对显著性、GOP 对比、跨条件迁移和像素鲁棒性结果 |
 | `runs/*/config.json` | 每次训练的完整命令参数和数据协议 |
 | `data/gop_metadata/gop5` | GOP=5 的 metadata 视图；图像来自工程内的 `data/metaiot_received_dataset` |
 | `data/gop_metadata/gop20` | GOP=20 的 metadata 视图；图像来自工程内的 `data/metaiot_received_dataset` |
