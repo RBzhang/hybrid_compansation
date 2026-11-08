@@ -3,6 +3,12 @@
 当前工程的代码、数据、缓存、实验配置和文档统一以本目录作为根目录：
 
 ```text
+C:\baidunetdiskdownload\kfm_restore_baseline
+```
+
+目录结构：
+
+```text
 kfm_restore_baseline/
 ├─ data/
 │  ├─ metaiot_received_dataset/   # 原始 MetaIoT 数据副本，约 13.7 GB

@@ -3,6 +3,12 @@
 这是针对本地统一 MetaIoT 数据集的基线工程。它把 NAFNet、B0、B1、B2、B3、
 B4 和 ReferenceWarpNet 统一到一个可复现实验入口中。
 
+工程根目录：
+
+```text
+C:\baidunetdiskdownload\kfm_restore_baseline
+```
+
 当前阶段的完整研究总结见：
 
 ```text
