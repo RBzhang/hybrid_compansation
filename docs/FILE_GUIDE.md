@@ -31,14 +31,15 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 | `gpu_summary.json` | 当前环境、吞吐、GPU 运行和主要 checkpoint 摘要 |
 | `runs/*.json` | 测试指标、配对显著性、GOP 对比和像素鲁棒性结果 |
 | `runs/*/config.json` | 每次训练的完整命令参数和数据协议 |
-| `gop_metadata/gop5` | GOP=5 的 metadata 视图；图像仍来自外部数据根目录 |
-| `gop_metadata/gop20` | GOP=20 的 metadata 视图；图像仍来自外部数据根目录 |
+| `data/gop_metadata/gop5` | GOP=5 的 metadata 视图；图像来自工程内的 `data/metaiot_received_dataset` |
+| `data/gop_metadata/gop20` | GOP=20 的 metadata 视图；图像来自工程内的 `data/metaiot_received_dataset` |
 
 ## 文档
 
 | 文件 | 用途 |
 |---|---|
 | `README.md` | 快速开始、训练命令、测试命令和当前实验结果 |
+| `docs/PROJECT_LAYOUT.md` | 工程统一目录树、数据复制校验和 Git 边界 |
 | `docs/PROJECT_SUMMARY.md` | 当前阶段完整研究总结，包括背景、网络、数据、实验和结论 |
 | `docs/NAFNET_BASELINE.md` | NAFNet baseline 的结构、训练配置、测试结果和与 N0/Warp 的公平比较 |
 | `docs/FILE_GUIDE.md` | 本文件，解释仓库内文件职责和 Git 边界 |
@@ -49,8 +50,8 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 以下内容保留在本地运行环境，但通过 `.gitignore` 排除：
 
 ```text
-array_cache_*/              # 数 GB 级 NumPy memmap
-gop_metadata/**/metadata/*.jsonl
+data/array_cache_*/              # 数 GB 级 NumPy memmap
+data/gop_metadata/**/metadata/*.jsonl
 runs/**/*.pt                # 模型 checkpoint
 runs/**/metrics.jsonl       # 高频训练日志
 __pycache__/
@@ -59,7 +60,7 @@ __pycache__/
 数据根目录默认位于：
 
 ```text
-C:\baidunetdiskdownload\datakun\metaiot_received_dataset
+data/metaiot_received_dataset
 ```
 
 Git 仓库只保存代码、配置、实验摘要和可复现的 metadata 说明，不保存原始数据

@@ -15,10 +15,16 @@ docs/PROJECT_SUMMARY.md
 docs/FILE_GUIDE.md
 ```
 
+工程统一目录布局和数据完整性记录见：
+
+```text
+docs/PROJECT_LAYOUT.md
+```
+
 数据目录：
 
 ```text
-C:\baidunetdiskdownload\datakun\metaiot_received_dataset
+data/metaiot_received_dataset
 ```
 
 ## 模型变体
@@ -37,7 +43,7 @@ C:\baidunetdiskdownload\datakun\metaiot_received_dataset
 ```powershell
 & 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe' `
   '.\validate_manifest.py' `
-  --data-root 'C:\baidunetdiskdownload\datakun\metaiot_received_dataset'
+  --data-root 'data/metaiot_received_dataset'
 ```
 
 ## 只做一次显存 dry-run
@@ -47,7 +53,7 @@ C:\baidunetdiskdownload\datakun\metaiot_received_dataset
 ```powershell
 & 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe' `
   '.\dryrun_memory.py' `
-  --data-root 'C:\baidunetdiskdownload\datakun\metaiot_received_dataset' `
+  --data-root 'data/metaiot_received_dataset' `
   --model b2 `
   --condition 0dB `
   --batch-size 4 `
@@ -61,7 +67,7 @@ C:\baidunetdiskdownload\datakun\metaiot_received_dataset
 ```powershell
 & 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe' `
   '.\train.py' `
-  --data-root 'C:\baidunetdiskdownload\datakun\metaiot_received_dataset' `
+  --data-root 'data/metaiot_received_dataset' `
   --model b0 `
   --condition 0dB `
   --steps 10000 `
@@ -77,7 +83,7 @@ C:\baidunetdiskdownload\datakun\metaiot_received_dataset
 ```powershell
 & 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe' `
   '.\evaluate.py' `
-  --data-root 'C:\baidunetdiskdownload\datakun\metaiot_received_dataset' `
+  --data-root 'data/metaiot_received_dataset' `
   --checkpoint '.\runs\b0_0dB\last.pt' `
   --model b0 `
   --split test `
@@ -118,8 +124,8 @@ docs/NAFNET_BASELINE.md
 ```powershell
 & 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe' `
   '.\build_array_cache.py' `
-  --data-root 'C:\baidunetdiskdownload\datakun\metaiot_received_dataset' `
-  --cache-root '.\array_cache_0dB' `
+  --data-root 'data/metaiot_received_dataset' `
+  --cache-root './data/array_cache_0dB' `
   --conditions 0dB
 ```
 

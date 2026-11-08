@@ -1,5 +1,5 @@
 {
-  "data_root": "C:\\baidunetdiskdownload\\datakun\\metaiot_received_dataset",
+  "data_root": "data\\metaiot_received_dataset",
   "model": "b2",
   "condition": "0dB",
   "steps": 10000,

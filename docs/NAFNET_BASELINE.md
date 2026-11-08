@@ -11,14 +11,14 @@ NAFNet 不读取 `prev_key`、`next_key` 或 Key 元数据。它和已有 N0 (`b
 
 ## 输入与数据协议
 
-- 数据根目录：`C:\baidunetdiskdownload\datakun\metaiot_received_dataset`
+- 数据根目录：`data/metaiot_received_dataset`
 - 训练条件：`-70dB`
 - 训练/验证/测试：沿用 `metadata/train.jsonl`、`val.jsonl`、`test.jsonl`
 - `non_key_only=true`，只保留 `is_key=false` 的帧
 - 输入：`noisy`，形状 `[B, 1, 128, 128]`，值域 `[0, 1]`
 - 监督：对应 clean 帧
 - Key 张量在 Dataset 中使用当前 noisy 帧作为占位符，NAFNet forward 明确忽略
-- 训练数据使用 `array_cache_severe` 中的 `clean.npy` 和 `noisy/-70dB.npy`
+- 训练数据使用 `data/array_cache_severe` 中的 `clean.npy` 和 `noisy/-70dB.npy`
 
 ## 结构
 
@@ -64,7 +64,7 @@ runs/nafnet_neg70_nonkey_v1
 ```
 
 关键配置为 `10,000 steps / batch=16 / crop=128 / workers=4 / lr=2e-4`，
-使用 `array_cache_severe` 和 `--non-key-only`。训练期间 GPU 利用率主要在
+使用 `data/array_cache_severe` 和 `--non-key-only`。训练期间 GPU 利用率主要在
 85%～97%，显存约 5.5 GiB/12.2 GiB，吞吐约 84～90 images/s。
 
 测试命令：
@@ -72,7 +72,7 @@ runs/nafnet_neg70_nonkey_v1
 ```powershell
 & 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe' `
   '.\evaluate.py' `
-  --data-root 'C:\baidunetdiskdownload\datakun\metaiot_received_dataset' `
+  --data-root 'data/metaiot_received_dataset' `
   --checkpoint '.\runs\nafnet_neg70_nonkey_v1\best.pt' `
   --model nafnet `
   --split test `
@@ -82,7 +82,7 @@ runs/nafnet_neg70_nonkey_v1
   --base 32 `
   --workers 4 `
   --cache-size 0 `
-  --array-cache-root '.\array_cache_severe' `
+  --array-cache-root '.\data/array_cache_severe' `
   --non-key-only `
   --out '.\runs\nafnet_neg70_nonkey_v1\test_metrics_best.json'
 ```

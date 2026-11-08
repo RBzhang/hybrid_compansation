@@ -1,5 +1,5 @@
 {
-  "data_root": "C:\\baidunetdiskdownload\\datakun\\metaiot_received_dataset",
+  "data_root": "data\\metaiot_received_dataset",
   "model": "b4",
   "condition": "0dB",
   "steps": 10000,
@@ -16,5 +16,5 @@
   "seed": 1234,
   "cache_size": 0,
   "prefetch_factor": 4,
-  "array_cache_root": "C:\\Users\\ZY\\Documents\\Codex\\2026-11-04\\qing\\work\\kfm_restore_baseline\\array_cache_0dB"
+  "array_cache_root": "data\\array_cache_0dB"
 }

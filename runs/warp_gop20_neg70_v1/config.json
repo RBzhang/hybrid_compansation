@@ -1,5 +1,5 @@
 {
-  "data_root": "gop_metadata\\gop20",
+  "data_root": "data\\gop_metadata\\gop20",
   "model": "warp",
   "condition": "-70dB",
   "steps": 10000,
@@ -16,7 +16,7 @@
   "seed": 1234,
   "cache_size": 0,
   "prefetch_factor": 4,
-  "array_cache_root": "array_cache_severe",
+  "array_cache_root": "data\\array_cache_severe",
   "key_source": "clean",
   "non_key_only": true,
   "resume": null

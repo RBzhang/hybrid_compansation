@@ -15,11 +15,11 @@
 ```powershell
 $py = 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe'
 & $py generate_visual_examples.py `
-  --data-root 'C:\baidunetdiskdownload\datakun\metaiot_received_dataset' `
+  --data-root 'data/metaiot_received_dataset' `
   --n0-checkpoint '.\runs\n0_neg70_nonkey_v1\best.pt' `
   --warp-checkpoint '.\runs\warp_neg70_cleankey_v2_20k\best.pt' `
   --condition '-70dB' `
-  --array-cache-root '.\array_cache_severe' `
+  --array-cache-root '.\data/array_cache_severe' `
   --out-dir '.\docs\figures'
 ```
 
