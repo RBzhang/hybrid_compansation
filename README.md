@@ -104,6 +104,12 @@ NAFNet baseline 的结构、运行命令和 -70 dB 对比结果见：
 docs/NAFNET_BASELINE.md
 ```
 
+-70dB 权重跨条件直接测试结果见：
+
+```text
+runs/cross_condition_transfer_neg70/summary.json
+```
+
 ## 当前边界
 
 当前版本先使用同一退化条件下的接收帧作为关键帧，clean 图像只作为监督目标。它没有把服务器版本中的预对齐关键帧字段假设带入本地数据。B4 的残差对齐是轻量特征残差对齐代理，后续可以替换成真正的 modulated deformable convolution。

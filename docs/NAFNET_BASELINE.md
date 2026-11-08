@@ -144,6 +144,26 @@ NAFNet 在本文中作为**强单帧去噪 baseline**，不是本文的主要方
 > decreases from 1.897 dB to 0.607 dB as GOP increases from 5 to 20, supporting
 > the role of Key-frame availability and temporal proximity.
 
+## -70dB 权重跨条件测试
+
+将 `runs/nafnet_neg70_nonkey_v1/best.pt` 和
+`runs/warp_neg70_cleankey_v2_20k/best.pt` 直接用于其他条件测试，未重新训练。
+完整结果见 `runs/cross_condition_transfer_neg70/summary.json`。
+
+| 测试条件 | 输入 PSNR | NAFNet(-70) | Warp(-70) |
+|---|---:|---:|---:|
+| 0dB | 22.667 | 19.070 | 22.450 |
+| -50dB | 22.699 | 19.612 | 22.680 |
+| wireless | 19.931 | 20.498 | 20.069 |
+| -70dB | 14.797 | 22.425 | 23.802 |
+
+结果表明，-70dB 权重对较轻损伤条件存在明显分布偏移：NAFNet 在 0dB 和 -50dB
+上发生负迁移；Warp 在 0dB 和 -50dB 上的 PSNR 也没有超过输入，但 SSIM 在
+-50dB 上提升 0.05276。wireless 是唯一一个两个模型都保持 PSNR 正增益的跨条件
+场景，但增益分别只有 0.567 dB 和 0.138 dB。后续若要形成通用模型，应采用
+多条件混合训练、损伤强度条件编码或条件自适应，而不能只依赖 -70dB 单条件权重。
+
+
 ## 文件
 
 - `nafnet.py`：灰度轻量 NAFNet 结构
