@@ -180,6 +180,33 @@ NAFNet 在本文中作为**强单帧去噪 baseline**，不是本文的主要方
 `warp_on_neg60_gop10.json`、`warp_on_neg60_gop20.json`，汇总见
 `warp_neg70_on_neg60_gop_comparison.json`。
 
+## -60dB 条件匹配训练结果
+
+为区分跨条件迁移误差和关键帧信息本身的收益，在 `-60dB` 上重新训练了 N0、
+NAFNet 和 Warp。三者均训练 10,000 steps，并使用相同的 No-Key 测试协议：
+
+| 模型 | 输入信息 | PSNR | SSIM | MS-SSIM | MAE |
+|---|---|---:|---:|---:|---:|
+| 输入 No-Key | 当前退化帧 | 19.840 | 0.45774 | 0.72092 | 0.07965 |
+| N0 | 当前退化帧 | 26.449 | 0.81728 | 0.90407 | 0.03378 |
+| NAFNet | 当前退化帧 | **26.627** | **0.82388** | **0.90884** | **0.03284** |
+| Warp | 当前退化帧 + 前后 Clean-Key | 26.402 | 0.81678 | 0.90371 | 0.03377 |
+
+此时 Warp 相对 N0 的 PSNR 差异为 `-0.0465 dB`，配对 bootstrap 95% 置信区间
+为 `[-0.0576, -0.0356] dB`。因此，当前 `-60dB` 条件下不能宣称 Clean-Key
+已经带来稳定增益；直接使用 `-70dB` 权重测试时观察到的 Warp 优势，包含了
+NAFNet 跨条件分布失配因素。
+
+对应文件：
+
+```text
+runs/nafnet_neg60_nonkey_v1/best.pt
+runs/n0_neg60_nonkey_v1/best.pt
+runs/warp_neg60_cleankey_v1/best.pt
+runs/neg60_three_model_comparison.json
+runs/paired_significance_neg60_v1.json
+```
+
 
 ## 文件
 

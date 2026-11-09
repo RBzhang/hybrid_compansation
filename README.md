@@ -457,3 +457,22 @@ runs\cross_condition_transfer_neg70\warp_on_neg60_gop10.json
 runs\cross_condition_transfer_neg70\warp_on_neg60_gop20.json
 runs\cross_condition_transfer_neg70\warp_neg70_on_neg60_gop_comparison.json
 ```
+
+### -60dB 条件匹配训练
+
+为排除 `-70dB` 权重跨条件迁移造成的单帧基线失配，进一步在 `-60dB` 上分别
+训练 N0、NAFNet 和 Warp，三者均为 10,000 steps、GOP=10、No-Key-only：
+
+| 模型 | PSNR | SSIM | MS-SSIM | MAE |
+|---|---:|---:|---:|---:|
+| N0 | 26.449 | 0.81728 | 0.90407 | 0.03378 |
+| NAFNet | **26.627** | **0.82388** | **0.90884** | **0.03284** |
+| Warp | 26.402 | 0.81678 | 0.90371 | 0.03377 |
+
+当前 10,000-step Warp 相对 N0 的 PSNR 差异为 `-0.0465 dB`，说明 `-60dB`
+条件匹配训练下尚未观察到稳定的 Clean-Key 额外收益。完整汇总见：
+
+```text
+runs\neg60_three_model_comparison.json
+runs\paired_significance_neg60_v1.json
+```
