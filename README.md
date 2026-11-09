@@ -476,3 +476,13 @@ runs\cross_condition_transfer_neg70\warp_neg70_on_neg60_gop_comparison.json
 runs\neg60_three_model_comparison.json
 runs\paired_significance_neg60_v1.json
 ```
+
+从 Warp v1 的最佳 checkpoint 继续训练到 20,000 steps、学习率降为 `1e-4` 后，
+Warp v2 在完整测试集上达到 26.666 dB，相对 N0 提升 `+0.217 dB`，95% CI 为
+`[+0.206, +0.229] dB`。因此 `-60dB` 上的关键帧收益需要足够训练步数才能稳定出现。
+
+```text
+runs\warp_neg60_cleankey_v2_20k
+runs\neg60_three_model_comparison_v2.json
+runs\paired_significance_neg60_v2.json
+```

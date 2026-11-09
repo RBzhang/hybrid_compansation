@@ -1,0 +1,151 @@
+{
+  "condition": "-60dB",
+  "split": "test",
+  "gop": 10,
+  "non_key_only": true,
+  "protocol": "Condition-matched training for N0 and NAFNet at 10000 steps; Warp v1 at 10000 steps and Warp v2 continued to 20000 steps with lr=1e-4.",
+  "results": [
+    {
+      "model": "n0",
+      "model_name": "b0",
+      "input_note": "current No-Key frame only",
+      "checkpoint": "runs/n0_neg60_nonkey_v1/best.pt",
+      "steps": 10000,
+      "best_val_step": 10000,
+      "best_val": {
+        "loss": 0.03004601481370628,
+        "mae": 0.02415561571251601,
+        "psnr": 29.30041152238846,
+        "ssim": 0.858961695805192,
+        "ms_ssim": 0.9232149627059698
+      },
+      "test": {
+        "count": 2430,
+        "psnr_mean": 26.448936358793283,
+        "ssim_mean": 0.8172762125485228,
+        "ms_ssim_mean": 0.9040708298055233,
+        "mae_mean": 0.03377859760305764,
+        "input_psnr_mean": 19.839544133001883,
+        "input_ssim_mean": 0.45774039340362627,
+        "input_ms_ssim_mean": 0.7209216914549776,
+        "input_mae_mean": 0.07965144133003652,
+        "delta_psnr_db": 6.6093922257913995,
+        "delta_ssim": 0.3595358191448965,
+        "delta_ms_ssim": 0.1831491383505457,
+        "delta_mae": -0.045872843726978876
+      }
+    },
+    {
+      "model": "nafnet",
+      "model_name": "nafnet",
+      "input_note": "current No-Key frame only",
+      "checkpoint": "runs/nafnet_neg60_nonkey_v1/best.pt",
+      "steps": 10000,
+      "best_val_step": 10000,
+      "best_val": {
+        "loss": 0.028790491982363164,
+        "mae": 0.023058107239194214,
+        "psnr": 29.618489623069763,
+        "ssim": 0.8663651924580336,
+        "ms_ssim": 0.928907185792923
+      },
+      "test": {
+        "count": 2430,
+        "psnr_mean": 26.62681882332382,
+        "ssim_mean": 0.8238790662936223,
+        "ms_ssim_mean": 0.9088433945375215,
+        "mae_mean": 0.032842028750405636,
+        "input_psnr_mean": 19.839544133001883,
+        "input_ssim_mean": 0.45774039340362627,
+        "input_ms_ssim_mean": 0.7209216914549776,
+        "input_mae_mean": 0.07965144133003652,
+        "delta_psnr_db": 6.7872746903219365,
+        "delta_ssim": 0.366138672889996,
+        "delta_ms_ssim": 0.18792170308254386,
+        "delta_mae": -0.04680941257963088
+      }
+    },
+    {
+      "model": "warp",
+      "model_name": "warp",
+      "input_note": "current No-Key frame + previous/next Clean-Key",
+      "checkpoint": "runs/warp_neg60_cleankey_v1/best.pt",
+      "steps": 10000,
+      "best_val_step": 10000,
+      "best_val": {
+        "loss": -0.1132354133296758,
+        "mae": 0.02432453539222479,
+        "psnr": 29.175123035907745,
+        "ssim": 0.8552015461027622,
+        "ms_ssim": 0.9214058052748442
+      },
+      "test": {
+        "count": 2430,
+        "psnr_mean": 26.40242144659223,
+        "ssim_mean": 0.8167822004836283,
+        "ms_ssim_mean": 0.9037079807416892,
+        "mae_mean": 0.033765583808070106,
+        "input_psnr_mean": 19.839544133001883,
+        "input_ssim_mean": 0.45774039340362627,
+        "input_ms_ssim_mean": 0.7209216914549776,
+        "input_mae_mean": 0.07965144133003652,
+        "delta_psnr_db": 6.562877313590345,
+        "delta_ssim": 0.359041807080002,
+        "delta_ms_ssim": 0.1827862892867116,
+        "delta_mae": -0.04588585752196641
+      }
+    },
+    {
+      "model": "warp_v2",
+      "model_name": "warp",
+      "input_note": "current No-Key frame + previous/next Clean-Key",
+      "checkpoint": "runs/warp_neg60_cleankey_v2_20k/best.pt",
+      "steps": 20000,
+      "best_val_step": 16000,
+      "best_val": {
+        "psnr": 29.637829959392548,
+        "ssim": 0.867320392280817,
+        "ms_ssim": 0.929247537627816,
+        "mae": 0.02304965944495052
+      },
+      "test": {
+        "count": 2430,
+        "psnr_mean": 26.666273258350515,
+        "ssim_mean": 0.8248353582841379,
+        "ms_ssim_mean": 0.909271206065951,
+        "mae_mean": 0.03278442988164508,
+        "input_psnr_mean": 19.839544133001883,
+        "input_ssim_mean": 0.45774039340362627,
+        "input_ms_ssim_mean": 0.7209216914549776,
+        "input_mae_mean": 0.07965144133003652,
+        "delta_psnr_db": 6.826729125348631,
+        "delta_ssim": 0.36709496488051163,
+        "delta_ms_ssim": 0.18834951461097338,
+        "delta_mae": -0.046867011448391435
+      }
+    }
+  ],
+  "warp_v2_minus_n0": {
+    "psnr_db": 0.2173368995572318,
+    "ssim": 0.007559145735615114,
+    "ms_ssim": 0.005200376260427686,
+    "mae": -0.0009941677214125588
+  },
+  "warp_v2_minus_nafnet": {
+    "psnr_db": 0.03945443502669477,
+    "ssim": 0.000956291990515612,
+    "ms_ssim": 0.0004278115284295225,
+    "mae": -5.759886876055553e-05
+  },
+  "paired_significance": {
+    "file": "runs/paired_significance_neg60_v2.json",
+    "psnr_delta_mean": 0.21733689308166504,
+    "psnr_ci95": [
+      0.20579220354557037,
+      0.22862713038921356
+    ],
+    "ssim_delta_mean": 0.007559145800769329,
+    "ms_ssim_delta_mean": 0.005200376268476248,
+    "mae_delta_mean": -0.0009941677562892437
+  }
+}

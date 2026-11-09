@@ -371,6 +371,22 @@ Warp 相对 NAFNet 的 `+2.828 dB` 优势部分来自 NAFNet 的退化分布失�
 完整汇总见 `runs/neg60_three_model_comparison.json`，配对检验见
 `runs/paired_significance_neg60_v1.json`。
 
+随后从 `warp_neg60_cleankey_v1/best.pt` 继续训练 Warp 到 20,000 steps，学习率
+降为 `1e-4`。Warp v2 的最佳验证点在 step 16,000，完整测试结果为：
+
+| 模型 | 测试 PSNR | SSIM | MS-SSIM | MAE |
+|---|---:|---:|---:|---:|
+| N0 | 26.449 | 0.81728 | 0.90407 | 0.03378 |
+| NAFNet | 26.627 | 0.82388 | 0.90884 | 0.03284 |
+| Warp v1（10k） | 26.402 | 0.81678 | 0.90371 | 0.03377 |
+| Warp v2（20k） | **26.666** | **0.82484** | **0.90927** | **0.03278** |
+
+Warp v2 相对 N0 的配对 PSNR 增益为 `+0.217 dB`，95% bootstrap 置信区间为
+`[+0.206, +0.229] dB`；SSIM 增益为 `+0.00756`，MS-SSIM 增益为 `+0.00520`，
+MAE 下降 `0.00099`。Warp v2 也比 NAFNet 高 `+0.039 dB` PSNR。该结果说明
+10,000 steps 对 `-60dB` Warp 尚未充分，继续训练后 Clean-Key 的额外收益重新出现。
+完整结果见 `runs/neg60_three_model_comparison_v2.json`，配对检验见
+`runs/paired_significance_neg60_v2.json`。
 
 ## 7. 当前结论
 
@@ -381,8 +397,9 @@ Warp 相对 NAFNet 的 `+2.828 dB` 优势部分来自 NAFNet 的退化分布失�
 3. Key 在严重损伤条件下的收益明显放大；
 4. GOP 越小，当前 Warp 的收益越大；
 5. 少量 Key 像素错误具有一定鲁棒性；
-6. 在 `-60dB` 条件匹配训练中，NAFNet 略优于 N0，而 10,000-step Warp 尚未
-   超过纯 No-Key 基线，关键帧收益需要更充分的训练或更强的对齐/融合约束；
+6. 在 `-60dB` 条件匹配训练中，10,000-step Warp 尚未超过纯 No-Key 基线，
+   继续训练到 20,000 steps 后，Warp v2 相对 N0 获得稳定的 `+0.217 dB`
+   PSNR 增益；
 7. 在 `-60dB` 跨条件测试中，Warp 在 GOP=5、10、20 均保持正收益，且 GOP 越小
    收益越大；
 8. Key 选择目前是固定 GOP 规则，尚未做自适应 Key 选择。

@@ -197,14 +197,34 @@ NAFNet 和 Warp。三者均训练 10,000 steps，并使用相同的 No-Key 测�
 已经带来稳定增益；直接使用 `-70dB` 权重测试时观察到的 Warp 优势，包含了
 NAFNet 跨条件分布失配因素。
 
+### Warp v2 继续训练结果
+
+从 `warp_neg60_cleankey_v1/best.pt` 继续训练到 20,000 steps，并将学习率降至
+`1e-4` 后，Warp v2 的最佳验证点为 step 16,000。完整测试结果如下：
+
+| 模型 | PSNR | SSIM | MS-SSIM | MAE |
+|---|---:|---:|---:|---:|
+| N0 | 26.449 | 0.81728 | 0.90407 | 0.03378 |
+| NAFNet | 26.627 | 0.82388 | 0.90884 | 0.03284 |
+| Warp v1（10k） | 26.402 | 0.81678 | 0.90371 | 0.03377 |
+| Warp v2（20k） | **26.666** | **0.82484** | **0.90927** | **0.03278** |
+
+Warp v2 相对 N0 的配对 PSNR 增益为 `+0.217 dB`，95% bootstrap 置信区间为
+`[+0.206, +0.229] dB`；PSNR 逐帧获益率为 81.11%。相对 NAFNet，Warp v2
+仍高 `+0.039 dB` PSNR。说明之前 v1 的无增益主要与训练不充分有关，而不是
+Clean-Key 在 `-60dB` 上必然无效。
+
 对应文件：
 
 ```text
 runs/nafnet_neg60_nonkey_v1/best.pt
 runs/n0_neg60_nonkey_v1/best.pt
 runs/warp_neg60_cleankey_v1/best.pt
+runs/warp_neg60_cleankey_v2_20k/best.pt
 runs/neg60_three_model_comparison.json
+runs/neg60_three_model_comparison_v2.json
 runs/paired_significance_neg60_v1.json
+runs/paired_significance_neg60_v2.json
 ```
 
 
