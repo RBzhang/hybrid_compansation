@@ -1,0 +1,53 @@
+{
+  "protocol": {
+    "condition": "-70dB",
+    "checkpoints": [
+      "runs/warp_neg70_cleankey_v2_20k/best.pt",
+      "runs/seed_variance_2026_11_25/warp_gop10_neg70dB_seed2024_v2_20k/best.pt"
+    ],
+    "crop_size": 0,
+    "note": "no training; ensembling/TTA only"
+  },
+  "variants": [
+    {
+      "variant": "single_0",
+      "count": 2430,
+      "psnr_mean": 24.313835191137997,
+      "ssim_mean": 0.723884343316035,
+      "ms_ssim_std_mean": 0.9127381641678359,
+      "tier_c_pass_rate": 0.0032921810699588477
+    },
+    {
+      "variant": "single_1",
+      "count": 2430,
+      "psnr_mean": 24.30614027957367,
+      "ssim_mean": 0.7256424058611991,
+      "ms_ssim_std_mean": 0.9120288404417627,
+      "tier_c_pass_rate": 0.003703703703703704
+    },
+    {
+      "variant": "ensemble",
+      "count": 2430,
+      "psnr_mean": 24.456247317938157,
+      "ssim_mean": 0.7295395952193334,
+      "ms_ssim_std_mean": 0.9146783015610259,
+      "tier_c_pass_rate": 0.0049382716049382715
+    },
+    {
+      "variant": "tta_single_0",
+      "count": 2430,
+      "psnr_mean": 24.347706432107053,
+      "ssim_mean": 0.7250978895420891,
+      "ms_ssim_std_mean": 0.9122957080234716,
+      "tier_c_pass_rate": 0.004526748971193415
+    },
+    {
+      "variant": "ensemble_tta",
+      "count": 2430,
+      "psnr_mean": 24.448899778515223,
+      "ssim_mean": 0.7293602197749134,
+      "ms_ssim_std_mean": 0.9137306153283689,
+      "tier_c_pass_rate": 0.0049382716049382715
+    }
+  ]
+}

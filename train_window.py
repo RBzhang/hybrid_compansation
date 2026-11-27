@@ -1,0 +1,224 @@
+"""Training entry point for the multi-frame window prototype.
+
+Same objective, optimiser and validation protocol as ``train.py``; the only
+differences are the data window (5 frames + 2 Clean-Keys) and the model.
+
+    & $py .\train_window.py --data-root data/metaiot_received_dataset `
+        --condition=-70dB --cache data/array_cache_severe `
+        --steps 10000 --batch-size 8 --crop-size 128 --lr 0.0002 `
+        --out runs/window_neg70_v1
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import random
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+from torch.utils.data import DataLoader
+
+from losses import ms_ssim_std_per_sample, restoration_loss, ssim_per_sample
+from window_data import WindowDataset, shared_window_crop, window_collate
+from window_models import build_window_model
+from window_models_v2 import build_window_model_v2
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--data-root", required=True)
+    parser.add_argument("--condition", required=True)
+    parser.add_argument("--cache", required=True)
+    parser.add_argument("--metadata-dir", default=None)
+    parser.add_argument("--steps", type=int, default=10000)
+    parser.add_argument("--batch-size", type=int, default=8)
+    parser.add_argument("--crop-size", type=int, default=128)
+    parser.add_argument("--base", type=int, default=32)
+    parser.add_argument("--neighbors", default="-2,-1,1,2")
+    parser.add_argument("--no-clean-keys", action="store_true")
+    parser.add_argument("--arch", default="v1", choices=("v1", "v2"))
+    parser.add_argument("--neighbor-source", default="noisy", choices=("noisy", "restored"))
+    parser.add_argument("--restored-cache", default=None)
+    parser.add_argument("--lr", type=float, default=2e-4)
+    parser.add_argument("--weight-decay", type=float, default=1e-4)
+    parser.add_argument("--eval-every", type=int, default=1000)
+    parser.add_argument("--val-batches", type=int, default=0, help="0 = the whole validation split")
+    parser.add_argument("--device", default="cuda")
+    parser.add_argument("--seed", type=int, default=1234)
+    parser.add_argument("--no-preload", action="store_true")
+    parser.add_argument("--resume", default=None)
+    parser.add_argument("--out", required=True)
+    return parser.parse_args()
+
+
+def seed_everything(seed: int) -> None:
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)
+
+
+def move(batch: dict, device: torch.device) -> dict:
+    """Copy to the GPU and convert uint8 -> float in [0, 1] there."""
+    moved = {
+        "noisy": batch["noisy"].to(device, non_blocking=True),
+        "clean": batch["clean"].to(device, non_blocking=True),
+        "neighbors": batch["neighbors"].to(device, non_blocking=True),
+        "meta": batch["meta"].to(device, non_blocking=True),
+    }
+    keys = batch.get("keys")
+    moved["keys"] = keys.to(device, non_blocking=True) if keys is not None else None
+    for key in ("noisy", "clean", "neighbors", "keys"):
+        value = moved[key]
+        if value is not None:
+            moved[key] = value.float().div_(255.0)
+    return moved
+
+
+@torch.no_grad()
+def evaluate(model, loader, device, max_batches: int) -> dict[str, float]:
+    model.eval()
+    totals = {"loss": 0.0, "psnr": 0.0, "ssim": 0.0, "ms_ssim_std": 0.0}
+    frames = 0
+    for index, batch in enumerate(loader):
+        # max_batches <= 0 evaluates the whole split: the first N batches of a
+        # sequential loader are a biased slice (they cover only the earliest
+        # sequences), which made "best checkpoint" selection noisy.
+        if max_batches > 0 and index >= max_batches:
+            break
+        batch = move(batch, device)
+        with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=device.type == "cuda"):
+            output = model(batch["noisy"], batch["neighbors"], batch["keys"], batch["meta"])
+            losses = restoration_loss(output, batch["clean"], use_uncertainty="uncertainty" in output)
+        restored = output["restored"].float()
+        mse = (restored - batch["clean"]).pow(2).flatten(1).mean(dim=1).clamp_min(1e-10)
+        totals["loss"] += float(losses["loss"]) * restored.shape[0]
+        totals["psnr"] += float((10.0 * torch.log10(1.0 / mse)).sum())
+        totals["ssim"] += float(ssim_per_sample(restored, batch["clean"]).sum())
+        totals["ms_ssim_std"] += float(ms_ssim_std_per_sample(restored, batch["clean"]).sum())
+        frames += restored.shape[0]
+    model.train()
+    return {key: value / max(frames, 1) for key, value in totals.items()}
+
+
+def main() -> None:
+    args = parse_args()
+    seed_everything(args.seed)
+    device = torch.device(args.device if args.device != "cuda" or torch.cuda.is_available() else "cpu")
+    offsets = [int(part) for part in args.neighbors.split(",") if part.strip()]
+    common = dict(
+        data_root=args.data_root,
+        condition=args.condition,
+        cache=args.cache,
+        metadata_dir=args.metadata_dir,
+        neighbor_offsets=offsets,
+        use_clean_keys=not args.no_clean_keys,
+        crop_size=args.crop_size,
+        preload=not args.no_preload,
+        neighbor_source=args.neighbor_source,
+        restored_cache=args.restored_cache,
+    )
+    train_set = WindowDataset(split="train", train=True, **common)
+    val_set = WindowDataset(split="val", train=False, **common)
+    train_loader = DataLoader(
+        train_set, batch_size=args.batch_size, shuffle=True, drop_last=True,
+        num_workers=0, pin_memory=device.type == "cuda", collate_fn=window_collate,
+    )
+    val_loader = DataLoader(
+        val_set, batch_size=args.batch_size, shuffle=False,
+        num_workers=0, pin_memory=device.type == "cuda", collate_fn=window_collate,
+    )
+    builder = build_window_model_v2 if args.arch == "v2" else build_window_model
+    model = builder(
+        base=args.base,
+        num_neighbors=len(offsets),
+        num_keys=0 if args.no_clean_keys else 2,
+    ).to(device)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
+    scaler = torch.amp.GradScaler("cuda", enabled=device.type == "cuda")
+    start_step = 0
+    best_psnr = float("-inf")
+    if args.resume:
+        checkpoint = torch.load(args.resume, map_location=device, weights_only=False)
+        model.load_state_dict(checkpoint["model"])
+        if "optimizer" in checkpoint:
+            optimizer.load_state_dict(checkpoint["optimizer"])
+            for group in optimizer.param_groups:
+                group["lr"] = args.lr
+        start_step = int(checkpoint.get("step", 0))
+        best_psnr = float(checkpoint.get("best_val_psnr", float("-inf")))
+    out_dir = Path(args.out)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "config.json").write_text(json.dumps(vars(args), indent=2, ensure_ascii=False), encoding="utf-8")
+    metrics_path = out_dir / "metrics.jsonl"
+    iterator = iter(train_loader)
+    model.train()
+    last_time = time.perf_counter()
+    last_step = start_step
+    for step in range(start_step + 1, args.steps + 1):
+        try:
+            batch = next(iterator)
+        except StopIteration:
+            iterator = iter(train_loader)
+            batch = next(iterator)
+        batch = shared_window_crop(batch, args.crop_size, train=True)
+        batch = move(batch, device)
+        optimizer.zero_grad(set_to_none=True)
+        with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=device.type == "cuda"):
+            output = model(batch["noisy"], batch["neighbors"], batch["keys"], batch["meta"])
+            losses = restoration_loss(output, batch["clean"], use_uncertainty="uncertainty" in output)
+        scaler.scale(losses["loss"]).backward()
+        scaler.step(optimizer)
+        scaler.update()
+        if step == 1 or step % 50 == 0 or step == args.steps:
+            now = time.perf_counter()
+            elapsed = max(now - last_time, 1e-6)
+            steps_logged = max(step - last_step, 1)
+            last_time, last_step = now, step
+            record = {
+                "step": step,
+                "loss": float(losses["loss"].detach().cpu()),
+                "rec": float(losses["rec"].detach().cpu()),
+                "gradient": float(losses["gradient"].detach().cpu()),
+                "multiscale": float(losses["multiscale"].detach().cpu()),
+                "img_per_sec": steps_logged * args.batch_size / elapsed,
+                "sec_per_step": elapsed / steps_logged,
+            }
+            if "uncertainty" in losses:
+                record["uncertainty"] = float(losses["uncertainty"].detach().cpu())
+            if "reference_weights" in output:
+                record["reference_weights"] = [round(float(w), 3) for w in output["reference_weights"].mean(dim=0).cpu()]
+            if step % args.eval_every == 0 or step == args.steps:
+                record["val"] = evaluate(model, val_loader, device, args.val_batches)
+                if record["val"]["psnr"] > best_psnr:
+                    best_psnr = record["val"]["psnr"]
+                    torch.save(
+                        {
+                            "model": model.state_dict(),
+                            "optimizer": optimizer.state_dict(),
+                            "args": vars(args),
+                            "best_val_psnr": best_psnr,
+                            "step": step,
+                        },
+                        out_dir / "best.pt",
+                    )
+            with metrics_path.open("a", encoding="utf-8") as handle:
+                handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+            print(json.dumps(record, ensure_ascii=False), flush=True)
+    torch.save(
+        {
+            "model": model.state_dict(),
+            "optimizer": optimizer.state_dict(),
+            "args": vars(args),
+            "best_val_psnr": best_psnr,
+            "step": args.steps,
+        },
+        out_dir / "last.pt",
+    )
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,61 @@
+{
+  "protocol": {
+    "condition": "-50dB",
+    "split": "test",
+    "checkpoint": "runs/warp_neg50_cleankey_v1/best.pt",
+    "crop_size": 0,
+    "note": "same checkpoint; only the two reference frames change"
+  },
+  "variants": [
+    {
+      "variant": "gop_clean",
+      "count": 2430,
+      "psnr_mean": 29.505796627154567,
+      "psnr_p5": 26.909800910949706,
+      "ssim_mean": 0.894556080387453,
+      "ms_ssim_std_mean": 0.976979333505709,
+      "tier_c_pass_rate": 0.5395061728395062,
+      "tier_b_pass_rate": 0.00041152263374485596
+    },
+    {
+      "variant": "adj1_clean",
+      "count": 2430,
+      "psnr_mean": 29.50488593882494,
+      "psnr_p5": 26.908813762664796,
+      "ssim_mean": 0.894538912998796,
+      "ms_ssim_std_mean": 0.976972341145017,
+      "tier_c_pass_rate": 0.5395061728395062,
+      "tier_b_pass_rate": 0.00041152263374485596
+    },
+    {
+      "variant": "adj2_clean",
+      "count": 2430,
+      "psnr_mean": 29.505169490924096,
+      "psnr_p5": 26.907799243927002,
+      "ssim_mean": 0.8945455134896094,
+      "ms_ssim_std_mean": 0.9769752373665939,
+      "tier_c_pass_rate": 0.5390946502057613,
+      "tier_b_pass_rate": 0.00041152263374485596
+    },
+    {
+      "variant": "adj1_noisy",
+      "count": 2430,
+      "psnr_mean": 29.502249273449305,
+      "psnr_p5": 26.907855224609374,
+      "ssim_mean": 0.8944741492531427,
+      "ms_ssim_std_mean": 0.9769471972567554,
+      "tier_c_pass_rate": 0.5378600823045268,
+      "tier_b_pass_rate": 0.00041152263374485596
+    },
+    {
+      "variant": "adj1_clean_prev_only",
+      "count": 2430,
+      "psnr_mean": 29.502734806704424,
+      "psnr_p5": 26.9085129737854,
+      "ssim_mean": 0.8944906877392114,
+      "ms_ssim_std_mean": 0.9769536350734931,
+      "tier_c_pass_rate": 0.5382716049382716,
+      "tier_b_pass_rate": 0.00041152263374485596
+    }
+  ]
+}

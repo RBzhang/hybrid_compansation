@@ -9,6 +9,17 @@
 NAFNet 不读取 `prev_key`、`next_key` 或 Key 元数据。它和已有 N0 (`b0`)
 使用相同的数据划分、损伤条件、No-Key 过滤规则、裁剪方式、损失和测试指标。
 
+> **2026-11-25 复评说明**：本文所有数字基于**旧** manifest。manifest 的尾部
+> Key 截断被修正后（见 `docs/PROTOCOL_FIX_2026-11-25.md`），NAFNet 与 N0 的
+> 数字**完全不变**（它们不读 Key），Warp 的数字下降：−70 dB Warp v2 由
+> 23.802 变为 **23.693 dB**，因此 −70 dB 的 Key 增益由 +1.368 调整为
+> **+1.259 dB**。NAFNet 与 N0 基本持平的结论不变。
+>
+> 另外，全帧（320×180）评估显示 **−60 dB 下 NAFNet（27.213）略高于 Warp v2
+> （27.188）**，而 128 裁剪下 Warp 仅高 0.039 dB。因此"Warp 优于这个强单帧
+> baseline"只能在 −70 dB 上成立，−60 dB 应表述为"相对 N0 有稳定增益、与 NAFNet
+> 相当"。
+
 ## 输入与数据协议
 
 - 数据根目录：`data/metaiot_received_dataset`
@@ -213,6 +224,12 @@ Warp v2 相对 N0 的配对 PSNR 增益为 `+0.217 dB`，95% bootstrap 置信区
 `[+0.206, +0.229] dB`；PSNR 逐帧获益率为 81.11%。相对 NAFNet，Warp v2
 仍高 `+0.039 dB` PSNR。说明之前 v1 的无增益主要与训练不充分有关，而不是
 Clean-Key 在 `-60dB` 上必然无效。
+
+但这一 `+0.039 dB` 不能作为"优于 NAFNet"的证据：全帧评估下 NAFNet 为
+**27.213**、Warp v2 为 **27.188**（见
+`runs/reaudit_2026_11_25/summary_full_frame.json`），方向反转且差距远小于
+条件间的方差。−60 dB 的可靠表述是：Warp 相对 N0 获得稳定 `+0.244 dB`（全帧），
+与强单帧 baseline 相当。
 
 对应文件：
 

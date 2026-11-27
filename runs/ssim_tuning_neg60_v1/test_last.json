@@ -1,0 +1,35 @@
+{
+  "model": "warp",
+  "split": "test",
+  "checkpoint": "runs/ssim_tuning_neg60_v1/last.pt",
+  "crop_size": 0,
+  "full_frame": true,
+  "metadata_dir": null,
+  "key_source": "clean",
+  "non_key_only": true,
+  "groups": {
+    "-60dB/non_key": {
+      "count": 2430,
+      "psnr_mean": 27.053306304868848,
+      "mae_mean": 0.030575109992958146,
+      "ssim_mean": 0.8215892232004016,
+      "ms_ssim_mean": 0.9012736642802203,
+      "ms_ssim_std_mean": 0.9559971024224787,
+      "input_psnr_mean": 20.05639025919722,
+      "input_mae_mean": 0.07763186309317993,
+      "input_ssim_mean": 0.40882335563991296,
+      "input_ms_ssim_mean": 0.6833800866280073,
+      "input_ms_ssim_std_mean": 0.8564546025093691
+    }
+  },
+  "conditions": [
+    "0dB",
+    "-10dB",
+    "-20dB",
+    "-40dB",
+    "-50dB",
+    "-60dB",
+    "-70dB",
+    "wireless"
+  ]
+}

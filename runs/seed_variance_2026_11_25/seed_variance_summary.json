@@ -1,0 +1,116 @@
+{
+  "protocol": {
+    "condition": "-70dB",
+    "split": "test",
+    "non_key_only": true,
+    "manifest": "corrected (2026-11-25)",
+    "training": "10,000 steps at lr 2e-4, then continuation to 20,000 steps at lr 1e-4 from that run's best.pt",
+    "gpu": "RTX 5070 Ti Laptop, batch 16, crop 128, workers 0 (sandbox), --preload-arrays"
+  },
+  "crops": {
+    "crop128": {
+      "n0": {
+        "psnr_mean": 22.434032462163227,
+        "ssim_mean": 0.6536153650332871,
+        "ms_ssim_mean": 0.7844376375155194,
+        "ms_ssim_std_mean": 0.8732570113959136,
+        "mae_mean": 0.05572319376922439,
+        "input_psnr_mean": 14.797090763123437
+      },
+      "runs": {
+        "seed1234_v1_10k": {
+          "psnr_mean": 23.286022511627447,
+          "ssim_mean": 0.6993938280599108,
+          "ms_ssim_mean": 0.8198013440571694,
+          "ms_ssim_std_mean": 0.8977836876984977,
+          "mae_mean": 0.048061193053614455,
+          "input_psnr_mean": 14.797090763123437,
+          "gain_over_n0": 0.8519900494642201
+        },
+        "seed2024_v1_10k": {
+          "psnr_mean": 23.291412172199767,
+          "ssim_mean": 0.7092657553070366,
+          "ms_ssim_mean": 0.8243278419039377,
+          "ms_ssim_std_mean": 0.8993033003659896,
+          "mae_mean": 0.04765925604865384,
+          "input_psnr_mean": 14.797090763123437,
+          "gain_over_n0": 0.8573797100365397
+        },
+        "seed1234_v2_20k": {
+          "psnr_mean": 23.693311541365006,
+          "ssim_mean": 0.7231042275458206,
+          "ms_ssim_mean": 0.8373322864373525,
+          "ms_ssim_std_mean": 0.9097768727889277,
+          "mae_mean": 0.04522899936102791,
+          "input_psnr_mean": 14.797090763123437,
+          "gain_over_n0": 1.2592790792017787
+        },
+        "seed2024_v2_20k": {
+          "psnr_mean": 23.68239226478608,
+          "ssim_mean": 0.7251814500049308,
+          "ms_ssim_mean": 0.8371749632397797,
+          "ms_ssim_std_mean": 0.908771597750393,
+          "mae_mean": 0.04522700131843978,
+          "input_psnr_mean": 14.797090763123437,
+          "gain_over_n0": 1.2483598026228542
+        }
+      },
+      "spread_10k_gain_db": 0.005389660572319599,
+      "spread_20k_gain_db": 0.010919276578924553,
+      "mean_20k_gain_db": 1.2538194409123165,
+      "spread_20k_psnr_db": 0.010919276578924553
+    },
+    "full": {
+      "n0": {
+        "psnr_mean": 23.05103828445874,
+        "ssim_mean": 0.6590209126472473,
+        "ms_ssim_mean": 0.7769228330610221,
+        "ms_ssim_std_mean": 0.8792988706272816,
+        "mae_mean": 0.05120186381685881,
+        "input_psnr_mean": 14.9230626875481
+      },
+      "runs": {
+        "seed1234_v1_10k": {
+          "psnr_mean": 23.913164675677265,
+          "ssim_mean": 0.7017798165112366,
+          "ms_ssim_mean": 0.8121149308274312,
+          "ms_ssim_std_mean": 0.9016827644879926,
+          "mae_mean": 0.04378307826449106,
+          "input_psnr_mean": 14.9230626875481,
+          "gain_over_n0": 0.8621263912185242
+        },
+        "seed2024_v1_10k": {
+          "psnr_mean": 23.897890647056172,
+          "ssim_mean": 0.7106866691828755,
+          "ms_ssim_mean": 0.8167549123121387,
+          "ms_ssim_std_mean": 0.9033312686922128,
+          "mae_mean": 0.04341716823923122,
+          "input_psnr_mean": 14.9230626875481,
+          "gain_over_n0": 0.8468523625974314
+        },
+        "seed1234_v2_20k": {
+          "psnr_mean": 24.313835191137997,
+          "ssim_mean": 0.723884343316035,
+          "ms_ssim_mean": 0.8295477859032007,
+          "ms_ssim_std_mean": 0.9127381641678359,
+          "mae_mean": 0.04122703375118505,
+          "input_psnr_mean": 14.9230626875481,
+          "gain_over_n0": 1.262796906679256
+        },
+        "seed2024_v2_20k": {
+          "psnr_mean": 24.30614027957367,
+          "ssim_mean": 0.7256424058611991,
+          "ms_ssim_mean": 0.8294021970082703,
+          "ms_ssim_std_mean": 0.9120288404417627,
+          "mae_mean": 0.04119276408443358,
+          "input_psnr_mean": 14.9230626875481,
+          "gain_over_n0": 1.2551019951149271
+        }
+      },
+      "spread_10k_gain_db": 0.015274028621092839,
+      "spread_20k_gain_db": 0.007694911564328777,
+      "mean_20k_gain_db": 1.2589494508970915,
+      "spread_20k_psnr_db": 0.007694911564328777
+    }
+  }
+}

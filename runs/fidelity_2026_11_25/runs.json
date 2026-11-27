@@ -1,0 +1,122 @@
+[
+  {
+    "label": "0dB N0",
+    "condition": "0dB",
+    "model": "b0",
+    "checkpoint": "runs/n0_0dB_nonkey_v2/best.pt",
+    "array_cache_root": "data/array_cache_0dB",
+    "key_source": "noisy",
+    "preload_arrays": true
+  },
+  {
+    "label": "0dB N1 clean-key",
+    "condition": "0dB",
+    "model": "ref",
+    "checkpoint": "runs/n1_0dB_cleankey_v1/best.pt",
+    "array_cache_root": "data/array_cache_0dB",
+    "key_source": "clean",
+    "preload_arrays": true
+  },
+  {
+    "label": "-50dB N0",
+    "condition": "-50dB",
+    "model": "b0",
+    "checkpoint": "runs/n0_neg50_nonkey_v1/best.pt",
+    "array_cache_root": "data/array_cache_severe",
+    "key_source": "noisy",
+    "preload_arrays": true
+  },
+  {
+    "label": "-50dB Warp v1",
+    "condition": "-50dB",
+    "model": "warp",
+    "checkpoint": "runs/warp_neg50_cleankey_v1/best.pt",
+    "array_cache_root": "data/array_cache_severe",
+    "key_source": "clean",
+    "preload_arrays": true
+  },
+  {
+    "label": "-60dB N0",
+    "condition": "-60dB",
+    "model": "b0",
+    "checkpoint": "runs/n0_neg60_nonkey_v1/best.pt",
+    "array_cache_root": "data/array_cache_neg60_transfer",
+    "key_source": "noisy",
+    "preload_arrays": true
+  },
+  {
+    "label": "-60dB Warp v2",
+    "condition": "-60dB",
+    "model": "warp",
+    "checkpoint": "runs/warp_neg60_cleankey_v2_20k/best.pt",
+    "array_cache_root": "data/array_cache_neg60_transfer",
+    "key_source": "clean",
+    "preload_arrays": true
+  },
+  {
+    "label": "-70dB N0",
+    "condition": "-70dB",
+    "model": "b0",
+    "checkpoint": "runs/n0_neg70_nonkey_v1/best.pt",
+    "array_cache_root": "data/array_cache_severe",
+    "key_source": "noisy",
+    "preload_arrays": true
+  },
+  {
+    "label": "-70dB Warp v2",
+    "condition": "-70dB",
+    "model": "warp",
+    "checkpoint": "runs/warp_neg70_cleankey_v2_20k/best.pt",
+    "array_cache_root": "data/array_cache_severe",
+    "key_source": "clean",
+    "preload_arrays": true
+  },
+  {
+    "label": "wireless N0",
+    "condition": "wireless",
+    "model": "b0",
+    "checkpoint": "runs/n0_wireless_nonkey_v1/best.pt",
+    "array_cache_root": "data/array_cache_severe",
+    "key_source": "noisy",
+    "preload_arrays": true
+  },
+  {
+    "label": "wireless Warp v1",
+    "condition": "wireless",
+    "model": "warp",
+    "checkpoint": "runs/warp_wireless_cleankey_v1/best.pt",
+    "array_cache_root": "data/array_cache_severe",
+    "key_source": "clean",
+    "preload_arrays": true
+  },
+  {
+    "label": "-10dB Warp(-70 weights, not trained)",
+    "condition": "-10dB",
+    "model": "warp",
+    "checkpoint": "runs/warp_neg70_cleankey_v2_20k/best.pt",
+    "array_cache_root": null,
+    "key_source": "clean",
+    "trained_on": "-70dB",
+    "note": "cross-condition only, no condition-matched training"
+  },
+  {
+    "label": "-20dB Warp(-70 weights, not trained)",
+    "condition": "-20dB",
+    "model": "warp",
+    "checkpoint": "runs/warp_neg70_cleankey_v2_20k/best.pt",
+    "array_cache_root": null,
+    "key_source": "clean",
+    "trained_on": "-70dB",
+    "note": "cross-condition only, no condition-matched training"
+  },
+  {
+    "label": "-40dB Warp(-70 weights, not trained)",
+    "condition": "-40dB",
+    "model": "warp",
+    "checkpoint": "runs/warp_neg70_cleankey_v2_20k/best.pt",
+    "array_cache_root": null,
+    "key_source": "clean",
+    "trained_on": "-70dB",
+    "note": "cross-condition only, no condition-matched training"
+  }
+]

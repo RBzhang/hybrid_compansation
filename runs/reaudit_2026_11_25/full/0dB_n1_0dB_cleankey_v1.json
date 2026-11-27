@@ -1,0 +1,35 @@
+{
+  "model": "ref",
+  "split": "test",
+  "checkpoint": ".\\runs\\n1_0dB_cleankey_v1\\best.pt",
+  "crop_size": 0,
+  "full_frame": true,
+  "metadata_dir": null,
+  "key_source": "clean",
+  "non_key_only": true,
+  "groups": {
+    "0dB/non_key": {
+      "count": 2430,
+      "psnr_mean": 31.117108666062844,
+      "mae_mean": 0.018272566200529108,
+      "ssim_mean": 0.9349040603073536,
+      "ms_ssim_mean": 0.9651402794284585,
+      "ms_ssim_std_mean": 0.985343451534279,
+      "input_psnr_mean": 23.007054241792655,
+      "input_mae_mean": 0.05238730226156643,
+      "input_ssim_mean": 0.6925053526589899,
+      "input_ms_ssim_mean": 0.815068342877023,
+      "input_ms_ssim_std_mean": 0.9229019754708059
+    }
+  },
+  "conditions": [
+    "0dB",
+    "-10dB",
+    "-20dB",
+    "-40dB",
+    "-50dB",
+    "-60dB",
+    "-70dB",
+    "wireless"
+  ]
+}

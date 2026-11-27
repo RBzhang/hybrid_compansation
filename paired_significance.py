@@ -26,8 +26,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--array-cache-root", default=None)
+    parser.add_argument("--metadata-dir", default=None)
+    parser.add_argument("--preload-arrays", action="store_true")
     parser.add_argument("--bootstrap", type=int, default=5000)
     parser.add_argument("--seed", type=int, default=1234)
+    parser.add_argument("--n0-model", default="b0")
+    parser.add_argument("--warp-model", default="warp")
     parser.add_argument("--out", required=True)
     return parser.parse_args()
 
@@ -52,8 +56,9 @@ def run_model(
     checkpoint_path: str,
     loader: DataLoader,
     device: torch.device,
+    base: int = 32,
 ) -> dict[str, np.ndarray]:
-    model = build_model(model_name, base=32).to(device)
+    model = build_model(model_name, base=base).to(device)
     checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)
     model.load_state_dict(checkpoint["model"])
     model.eval()
@@ -127,6 +132,8 @@ def main() -> None:
         array_cache_root=args.array_cache_root,
         key_source="clean",
         non_key_only=True,
+        metadata_dir=args.metadata_dir,
+        preload_arrays=args.preload_arrays,
     )
     loader = DataLoader(
         dataset,
@@ -136,8 +143,8 @@ def main() -> None:
         pin_memory=device.type == "cuda",
         collate_fn=collate_records,
     )
-    n0 = run_model("b0", args.n0_checkpoint, loader, device)
-    warp = run_model("warp", args.warp_checkpoint, loader, device)
+    n0 = run_model(args.n0_model, args.n0_checkpoint, loader, device, base=args.base)
+    warp = run_model(args.warp_model, args.warp_checkpoint, loader, device, base=args.base)
     rng = np.random.default_rng(args.seed)
     metrics = {}
     for key in ("psnr_db", "ssim", "ms_ssim", "mae"):
@@ -159,6 +166,7 @@ def main() -> None:
         "metrics": metrics,
         "conditions": CONDITION_ORDER,
     }
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(result, indent=2), encoding="utf-8")
     print(json.dumps(result, indent=2))
 

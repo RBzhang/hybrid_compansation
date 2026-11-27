@@ -293,5 +293,6 @@ def build_model(name: str, base: int = 32) -> nn.Module:
             with_heads=True,
         )
     raise ValueError(
-        f"Unknown model {name!r}; choose nafnet, b0, b1, b2, b3, b4, or kfm"
+        f"Unknown model {name!r}; choose nafnet, b0, b1, b2, b3 (kfm), "
+        "b4 (ref/b5), or warp (refwarp/b6)"
     )

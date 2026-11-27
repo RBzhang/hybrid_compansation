@@ -1,0 +1,142 @@
+{
+  "protocol": {
+    "split": "test",
+    "non_key_only": true,
+    "reference_source": "clean",
+    "psnr_scale": "peak=1 on the full 320x180 frame"
+  },
+  "conditions": {
+    "-50dB": {
+      "count": 2430,
+      "input_psnr": 22.98386356384619,
+      "prev_key_psnr": 16.04210612592797,
+      "next_key_psnr": 16.134857079160014,
+      "best_key_psnr": 17.468768312120584,
+      "motion_mean": 0.11416991716471152,
+      "key_headroom": -5.515095251725604
+    }
+  },
+  "gain_analysis": {
+    "condition": "-50dB",
+    "count": 2430,
+    "warp_label": "Warp v1",
+    "overall": {
+      "n0_psnr": 29.10665638574357,
+      "warp_psnr": 29.141792090930075,
+      "gain_psnr": 0.035135705186506355,
+      "win_rate": 0.5131687242798354,
+      "input_psnr_full": 22.98386356384619,
+      "best_key_psnr_full": 17.468768312120584
+    },
+    "correlations": {
+      "best_key_psnr_vs_gain": 0.03534938159473239,
+      "motion_vs_gain": -0.015250731082802605
+    },
+    "buckets_by_best_key_psnr": [
+      {
+        "name": "key_psnr 10.7-14.7 dB",
+        "count": 608,
+        "n0_psnr": 28.747054311789963,
+        "warp_psnr": 28.794120901509334,
+        "gain_psnr": 0.04706658971937079,
+        "win_rate": 0.524671052631579,
+        "mean_best_key_psnr": 13.435714418468777,
+        "mean_motion": 0.1583113490089186
+      },
+      {
+        "name": "key_psnr 14.7-16.5 dB",
+        "count": 607,
+        "n0_psnr": 29.165626981505845,
+        "warp_psnr": 29.18306740661822,
+        "gain_psnr": 0.017440425112377086,
+        "win_rate": 0.48929159802306427,
+        "mean_best_key_psnr": 15.60271977624135,
+        "mean_motion": 0.12479590020668761
+      },
+      {
+        "name": "key_psnr 16.5-19.2 dB",
+        "count": 607,
+        "n0_psnr": 29.51049130673856,
+        "warp_psnr": 29.52971262672588,
+        "gain_psnr": 0.019221319987314342,
+        "win_rate": 0.5074135090609555,
+        "mean_best_key_psnr": 17.60947442228999,
+        "mean_motion": 0.1049886584355568
+      },
+      {
+        "name": "key_psnr 19.2-41.3 dB",
+        "count": 608,
+        "n0_psnr": 29.004214136224043,
+        "warp_psnr": 29.060973343096283,
+        "gain_psnr": 0.05675920687223736,
+        "win_rate": 0.53125,
+        "mean_best_key_psnr": 23.224326897229407,
+        "mean_motion": 0.06858613719898705
+      }
+    ],
+    "buckets_by_motion": [
+      {
+        "name": "motion 0.0099-0.0917",
+        "count": 608,
+        "n0_psnr": 29.118684928668173,
+        "warp_psnr": 29.166266814658517,
+        "gain_psnr": 0.047581885990343596,
+        "win_rate": 0.5230263157894737,
+        "mean_best_key_psnr": 22.634271155136574,
+        "mean_motion": 0.06391295157702284
+      },
+      {
+        "name": "motion 0.0917-0.1149",
+        "count": 607,
+        "n0_psnr": 29.483814412325966,
+        "warp_psnr": 29.505820898090594,
+        "gain_psnr": 0.02200648576463074,
+        "win_rate": 0.500823723228995,
+        "mean_best_key_psnr": 17.731690303618908,
+        "mean_motion": 0.10433554968948566
+      },
+      {
+        "name": "motion 0.1149-0.1384",
+        "count": 607,
+        "n0_psnr": 29.04971416228293,
+        "warp_psnr": 29.087948605884634,
+        "gain_psnr": 0.038234443601705685,
+        "win_rate": 0.5107084019769358,
+        "mean_best_key_psnr": 15.73979993450255,
+        "mean_motion": 0.12569799857855432
+      },
+      {
+        "name": "motion 0.1384-0.2140",
+        "count": 608,
+        "n0_psnr": 28.774938710426028,
+        "warp_psnr": 28.80764221831372,
+        "gain_psnr": 0.03270350788768969,
+        "win_rate": 0.5180921052631579,
+        "mean_best_key_psnr": 13.766900594720818,
+        "mean_motion": 0.1627359545274981
+      }
+    ],
+    "by_next_key_valid": {
+      "valid": {
+        "name": "valid future Key",
+        "count": 2187,
+        "n0_psnr": 29.096801159967285,
+        "warp_psnr": 29.13404140812543,
+        "gain_psnr": 0.037240248158144855,
+        "win_rate": 0.5162322816643804,
+        "mean_best_key_psnr": 17.599183771320845,
+        "mean_motion": 0.1144636998979982
+      },
+      "invalid": {
+        "name": "no future Key (tail)",
+        "count": 243,
+        "n0_psnr": 29.195353417730136,
+        "warp_psnr": 29.211548236171897,
+        "gain_psnr": 0.016194818441759903,
+        "win_rate": 0.48559670781893005,
+        "mean_best_key_psnr": 16.29502917931822,
+        "mean_motion": 0.11152587256513137
+      }
+    }
+  }
+}

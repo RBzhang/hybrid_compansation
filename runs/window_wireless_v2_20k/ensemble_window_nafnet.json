@@ -1,0 +1,26 @@
+{
+  "condition": "wireless",
+  "variants": {
+    "window": {
+      "psnr_mean": 28.919332881817603,
+      "ssim_mean": 0.8817960549529197,
+      "ms_ssim_std_mean": 0.9740942082777926,
+      "tier_c_pass_rate": 0.30329218106995887,
+      "tier_b_pass_rate": 0.0016460905349794238
+    },
+    "single": {
+      "psnr_mean": 28.414483861177548,
+      "ssim_mean": 0.8680529657092114,
+      "ms_ssim_std_mean": 0.9712870052812521,
+      "tier_c_pass_rate": 0.12304526748971194,
+      "tier_b_pass_rate": 0.0
+    },
+    "ensemble": {
+      "psnr_mean": 28.96312856477965,
+      "ssim_mean": 0.881728021426456,
+      "ms_ssim_std_mean": 0.9749045616314735,
+      "tier_c_pass_rate": 0.2847736625514403,
+      "tier_b_pass_rate": 0.0
+    }
+  }
+}

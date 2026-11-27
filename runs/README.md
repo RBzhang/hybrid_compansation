@@ -11,6 +11,25 @@ warp_<condition>_cleankey_v<version>  # Clean-Key ReferenceWarpNet
 warp_gop<G>_<condition>_v<version>     # 指定 GOP 的 Warp
 ```
 
+## 目录约定
+
+| 目录 | 内容 |
+|---|---|
+| `audit_protocol_fix/` | 旧/新 manifest 的 A/B 评测、逐帧影响 JSON |
+| `reaudit_2026_11_25/` | 修正 manifest 上的全量重评：`crop128/`、`full/`、`gop_fixed/`、`analysis/` |
+| `seed_variance_2026_11_25/` | 随机种子方差训练输出（`warp_gop10_<cond>_seed<S>_v{1,2}_20k`） |
+| `cross_condition_transfer_neg70/` | -70 dB 权重的跨条件/跨 GOP 直接迁移结果 |
+
+`reaudit_2026_11_25/crop128|full/` 下每次评测都有三份文件：
+
+```text
+<condition>_<run>.json                 # 聚合指标（含 ms_ssim_std）
+<condition>_<run>.samples.jsonl        # 逐帧指标，供分桶/配对分析使用
+```
+
+`analysis/` 保存 Key 天花板与分桶结果，`summary_crop128.json` /
+`summary_full_frame.json` 是聚合后的条件×模型总表。
+
 ## 文件规则
 
 | 文件 | 用途 |
@@ -20,8 +39,8 @@ warp_gop<G>_<condition>_v<version>     # 指定 GOP 的 Warp
 | `paired_significance_*.json` | 同一帧上的 N0/Warp 配对差异和 bootstrap 区间 |
 | `gop_comparison_neg70.json` | GOP=5/10/20 的统一对比 |
 | `key_pixel_robustness_*.json` | Key 像素错误比例下的推理鲁棒性 |
-| `condition_reference_analysis_test.json` | 各损伤条件和参考帧时序难度分析 |
-| `gpu_summary.json` | 运行吞吐和 GPU 资源摘要 |
+| `condition_reference_analysis_test.json` | 各损伤条件和参考帧时序难度分析（旧版，使用旧 manifest；新版见 `reaudit_2026_11_25/analysis/key_ceiling_all_conditions.json`） |
+| `gpu_summary.json` | 运行吞吐和 GPU 资源摘要（吞吐数字来自旧日志公式，`reaudit` 之后以 `metrics.jsonl` 的 `sec_per_step` 为准） |
 
 `best.pt`、`last.pt` 和 `metrics.jsonl` 仍保留在本地运行目录中，便于继续训练
 和复现实验，但不进入 Git。

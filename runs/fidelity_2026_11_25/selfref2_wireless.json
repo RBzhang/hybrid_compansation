@@ -1,0 +1,71 @@
+{
+  "protocol": {
+    "condition": "wireless",
+    "split": "test",
+    "checkpoint": "runs/warp_wireless_cleankey_v1/best.pt",
+    "crop_size": 0,
+    "note": "same checkpoint; only the two reference frames change"
+  },
+  "variants": [
+    {
+      "variant": "gop_clean",
+      "count": 2430,
+      "psnr_mean": 27.990364378469963,
+      "psnr_p5": 25.299137115478516,
+      "ssim_mean": 0.8559797596538999,
+      "ms_ssim_std_mean": 0.9671550882941902,
+      "tier_c_pass_rate": 0.011934156378600824,
+      "tier_b_pass_rate": 0.0
+    },
+    {
+      "variant": "self_clean",
+      "count": 2430,
+      "psnr_mean": 28.01412708337415,
+      "psnr_p5": 25.295243740081787,
+      "ssim_mean": 0.8561032736129721,
+      "ms_ssim_std_mean": 0.967223250816879,
+      "tier_c_pass_rate": 0.011934156378600824,
+      "tier_b_pass_rate": 0.0
+    },
+    {
+      "variant": "adj1_clean",
+      "count": 2430,
+      "psnr_mean": 28.01308736958131,
+      "psnr_p5": 25.300600433349608,
+      "ssim_mean": 0.8561109661933326,
+      "ms_ssim_std_mean": 0.9672211055402402,
+      "tier_c_pass_rate": 0.011934156378600824,
+      "tier_b_pass_rate": 0.0
+    },
+    {
+      "variant": "adj2_clean",
+      "count": 2430,
+      "psnr_mean": 28.008903873898856,
+      "psnr_p5": 25.30227403640747,
+      "ssim_mean": 0.856091059333503,
+      "ms_ssim_std_mean": 0.9672077391127991,
+      "tier_c_pass_rate": 0.012345679012345678,
+      "tier_b_pass_rate": 0.0
+    },
+    {
+      "variant": "adj1_noisy",
+      "count": 2430,
+      "psnr_mean": 27.91643994413776,
+      "psnr_p5": 25.281514835357665,
+      "ssim_mean": 0.8568721190646843,
+      "ms_ssim_std_mean": 0.9673843751473682,
+      "tier_c_pass_rate": 0.01316872427983539,
+      "tier_b_pass_rate": 0.0
+    },
+    {
+      "variant": "adj1_clean_prev_only",
+      "count": 2430,
+      "psnr_mean": 27.974104655230487,
+      "psnr_p5": 25.27869462966919,
+      "ssim_mean": 0.856593047113085,
+      "ms_ssim_std_mean": 0.9673270828684661,
+      "tier_c_pass_rate": 0.012757201646090535,
+      "tier_b_pass_rate": 0.0
+    }
+  ]
+}

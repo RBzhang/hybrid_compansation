@@ -1,0 +1,55 @@
+{
+  "condition": "-70dB",
+  "checkpoint": "runs/warp_neg70_cleankey_v2_20k/best.pt",
+  "variants": [
+    {
+      "alpha": -0.2,
+      "psnr_mean": 24.30160295933853,
+      "ssim_mean": 0.7195926123072581,
+      "ms_ssim_std_mean": 0.9115464937785035,
+      "tier_c_pass_rate": 0.00205761316872428
+    },
+    {
+      "alpha": -0.1,
+      "psnr_mean": 24.317074652463813,
+      "ssim_mean": 0.7220328452287879,
+      "ms_ssim_std_mean": 0.912234766664819,
+      "tier_c_pass_rate": 0.0024691358024691358
+    },
+    {
+      "alpha": 0.0,
+      "psnr_mean": 24.313835191137997,
+      "ssim_mean": 0.723884343316035,
+      "ms_ssim_std_mean": 0.9127381641678359,
+      "tier_c_pass_rate": 0.0032921810699588477
+    },
+    {
+      "alpha": 0.1,
+      "psnr_mean": 24.29211676012832,
+      "ssim_mean": 0.7251854690872592,
+      "ms_ssim_std_mean": 0.9130659895914572,
+      "tier_c_pass_rate": 0.003703703703703704
+    },
+    {
+      "alpha": 0.2,
+      "psnr_mean": 24.252238896059893,
+      "ssim_mean": 0.7259686873773489,
+      "ms_ssim_std_mean": 0.9132271241258691,
+      "tier_c_pass_rate": 0.003703703703703704
+    },
+    {
+      "alpha": 0.4,
+      "psnr_mean": 24.12163444330663,
+      "ssim_mean": 0.726126159341247,
+      "ms_ssim_std_mean": 0.9130854895330751,
+      "tier_c_pass_rate": 0.0032921810699588477
+    },
+    {
+      "alpha": 0.6,
+      "psnr_mean": 23.932124540540908,
+      "ssim_mean": 0.7246457683083452,
+      "ms_ssim_std_mean": 0.9123857580585244,
+      "tier_c_pass_rate": 0.00205761316872428
+    }
+  ]
+}

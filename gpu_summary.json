@@ -5,6 +5,11 @@
     "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
     "vram_gib": 11.94
   },
+  "notes": [
+    "throughput numbers in this file were produced by the pre-2026-11-25 logging formula (step*batch/elapsed); resumed runs inflated them by up to one order of magnitude",
+    "from 2026-11-25 train.py logs img_per_sec and sec_per_step over the steps since the previous log entry",
+    "the local sandbox forbids DataLoader worker processes (named pipes), so re-audit/re-seed runs use --workers 0 and --preload-arrays; measured throughput is about 50 img/s for warp at batch 16 / 128 crop in the current power state"
+  ],
   "runs": {
     "b0_0dB_optimized": {
       "steps": 10000,
@@ -32,7 +37,7 @@
       "gpu_utilization_percent": "87-92",
       "best_test_key_psnr_db": 31.1464,
       "best_test_non_key_psnr_db": 31.5248,
-      "last_test_key_psnr_db": 30.7940,
+      "last_test_key_psnr_db": 30.794,
       "last_test_non_key_psnr_db": 31.2018
     },
     "n0_0dB_nonkey_v2": {
@@ -117,7 +122,7 @@
       "non_key_only": true,
       "throughput_images_per_sec": "~300 at completion",
       "gpu_utilization_percent": "observed stable during training",
-      "test_non_key_psnr_db": 27.6039010,
+      "test_non_key_psnr_db": 27.603901,
       "test_non_key_ssim": 0.86386017,
       "test_non_key_ms_ssim": 0.93047658
     },
@@ -130,7 +135,7 @@
       "non_key_only": true,
       "lr": 0.0001,
       "test_non_key_psnr_db": 23.8020909,
-      "test_non_key_ssim": 0.7275790,
+      "test_non_key_ssim": 0.727579,
       "test_non_key_ms_ssim": 0.8405661
     },
     "warp_gop5_neg70_v1": {
@@ -140,7 +145,7 @@
       "workers": 4,
       "test_non_key_psnr_db": 24.3353185,
       "test_non_key_ssim": 0.7511644,
-      "test_non_key_ms_ssim": 0.8547140
+      "test_non_key_ms_ssim": 0.854714
     },
     "warp_gop20_neg70_v1": {
       "steps": 10000,

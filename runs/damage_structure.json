@@ -1,0 +1,47 @@
+{
+  "-50dB": {
+    "count": 2430,
+    "mae_levels": 13.526045218416693,
+    "frac_pixels_error_gt_0.1": 0.12787732910379515,
+    "frac_pixels_error_gt_0.2": 0.015641546639231826,
+    "energy_share_worst_1pct": 0.16813373232084047,
+    "energy_share_worst_5pct": 0.4019120382306017,
+    "block16_psnr_p5": 19.491316766614652
+  },
+  "-60dB": {
+    "count": 2430,
+    "mae_levels": 19.79612478640835,
+    "frac_pixels_error_gt_0.1": 0.2924404435299497,
+    "frac_pixels_error_gt_0.2": 0.043145368941472334,
+    "energy_share_worst_1pct": 0.12038541229234802,
+    "energy_share_worst_5pct": 0.3262721808972182,
+    "block16_psnr_p5": 17.753111429901722
+  },
+  "-70dB": {
+    "count": 2430,
+    "mae_levels": 36.520080291685254,
+    "frac_pixels_error_gt_0.1": 0.5743083704846823,
+    "frac_pixels_error_gt_0.2": 0.2550025148605396,
+    "energy_share_worst_1pct": 0.09274232840709726,
+    "energy_share_worst_5pct": 0.2913314984597787,
+    "block16_psnr_p5": 13.48206153984179
+  },
+  "wireless": {
+    "count": 2430,
+    "mae_levels": 21.566949348292724,
+    "frac_pixels_error_gt_0.1": 0.3423108496227709,
+    "frac_pixels_error_gt_0.2": 0.030305962791495198,
+    "energy_share_worst_1pct": 0.08101859703552698,
+    "energy_share_worst_5pct": 0.24743539450897112,
+    "block16_psnr_p5": 18.28348249549629
+  },
+  "0dB": {
+    "count": 2430,
+    "mae_levels": 13.358761845890877,
+    "frac_pixels_error_gt_0.1": 0.11596847136488339,
+    "frac_pixels_error_gt_0.2": 0.01707955389803384,
+    "energy_share_worst_1pct": 0.18795488621165723,
+    "energy_share_worst_5pct": 0.4300135668903712,
+    "block16_psnr_p5": 19.206949252028192
+  }
+}

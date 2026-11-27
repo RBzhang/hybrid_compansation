@@ -49,15 +49,25 @@ def shared_crop(
     crop_size: int,
     train: bool,
 ) -> list[torch.Tensor]:
+    """Crop all inputs with the same spatial window.
+
+    ``crop_size <= 0`` means "no crop": the full frame is returned, which is
+    required for full-frame (320x180) evaluation.
+    """
     _, height, width = images[0].shape
     if any(image.shape != images[0].shape for image in images):
         raise ValueError(f"Input images do not have the same shape: {[tuple(x.shape) for x in images]}")
-    if crop_size <= 0 or crop_size > height or crop_size > width:
-        raise ValueError(f"crop_size={crop_size} is invalid for {(height, width)}")
 
-    top = random.randint(0, height - crop_size) if train else (height - crop_size) // 2
-    left = random.randint(0, width - crop_size) if train else (width - crop_size) // 2
-    result = [image[:, top : top + crop_size, left : left + crop_size] for image in images]
+    if crop_size <= 0:
+        size_h, size_w = height, width
+    elif crop_size > height or crop_size > width:
+        raise ValueError(f"crop_size={crop_size} is invalid for {(height, width)}")
+    else:
+        size_h, size_w = crop_size, crop_size
+
+    top = random.randint(0, height - size_h) if train else (height - size_h) // 2
+    left = random.randint(0, width - size_w) if train else (width - size_w) // 2
+    result = [image[:, top : top + size_h, left : left + size_w] for image in images]
     if train and random.random() < 0.5:
         result = [torch.flip(image, dims=[2]) for image in result]
     return result
@@ -93,6 +103,8 @@ class MetaIoTFrameDataset(Dataset):
         array_cache_root: str | Path | None = None,
         key_source: str = "noisy",
         non_key_only: bool = False,
+        metadata_dir: str | Path | None = None,
+        preload_arrays: bool = False,
     ):
         self.data_root = Path(data_root)
         self.split = split
@@ -106,8 +118,13 @@ class MetaIoTFrameDataset(Dataset):
             raise ValueError(f"key_source must be noisy or clean, got {key_source!r}")
         self.key_source = key_source
         self.non_key_only = non_key_only
+        self.preload_arrays = preload_arrays
         self._array_cache: dict[str, np.ndarray] = {}
-        records = read_jsonl(self.data_root / "metadata" / f"{split}.jsonl")
+        # `metadata_dir` allows evaluating an alternative manifest view (for
+        # example the corrected tail-key manifest) while image paths keep
+        # resolving against `data_root`.
+        self.metadata_dir = Path(metadata_dir) if metadata_dir else self.data_root / "metadata"
+        records = read_jsonl(self.metadata_dir / f"{split}.jsonl")
         allowed = set(conditions) if conditions is not None else None
         self.records = [
             record
@@ -139,7 +156,14 @@ class MetaIoTFrameDataset(Dataset):
                     raise ValueError("condition is required for noisy array cache")
                 path = self.array_cache_root / "noisy" / f"{condition}.npy"
             self._array_cache[key] = np.load(path, mmap_mode="r")
-        return self._array_cache[key]
+        array = self._array_cache[key]
+        if self.preload_arrays and array.base is not None:
+            # Pull the whole memmap into RAM once: on this machine random access
+            # to the memmap files is the training bottleneck, and each cache
+            # holds only two arrays (clean + one condition).
+            array = np.asarray(array)
+            self._array_cache[key] = array
+        return array
 
     def _read_record_image(
         self,

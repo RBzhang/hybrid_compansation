@@ -17,6 +17,9 @@ gop_metadata/**/metadata/*.jsonl
 # Training artifacts
 runs/**/*.pt
 runs/**/metrics.jsonl
+runs/**/*.samples.jsonl
+runs/**/*_samples.jsonl
+runs/**/samples_*/
 *.log
 
 # Temporary outputs

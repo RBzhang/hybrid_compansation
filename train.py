@@ -11,8 +11,10 @@ import torch
 from torch.utils.data import DataLoader
 
 from data import MetaIoTFrameDataset, add_batch_key_diffs, collate_records
-from losses import restoration_loss
+from losses import ms_ssim_score, ms_ssim_std_per_sample, restoration_loss, ssim_score
 from models import build_model
+
+KEY_DIFF_MODELS = {"b3", "b4", "ref", "b5", "warp", "refwarp", "b6"}
 
 
 def parse_args() -> argparse.Namespace:
@@ -36,6 +38,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--prefetch-factor", type=int, default=4)
     parser.add_argument("--array-cache-root", default=None)
     parser.add_argument("--key-source", choices=("noisy", "clean"), default="noisy")
+    parser.add_argument("--metadata-dir", default=None)
+    parser.add_argument("--preload-arrays", action="store_true")
+    parser.add_argument("--ssim-weight", type=float, default=0.0, help="optional weight for the (1-SSIM) loss term")
     parser.add_argument("--non-key-only", action="store_true")
     parser.add_argument("--resume", default=None)
     return parser.parse_args()
@@ -66,9 +71,19 @@ def evaluate(
     max_batches: int,
     add_key_diffs: bool = False,
 ) -> dict[str, float]:
+    """Validation pass.
+
+    Metrics are averaged per frame so that validation matches the test
+    protocol in ``evaluate.py``. ``psnr_batch`` keeps the legacy batch-level
+    average for reference only.
+    """
     model.eval()
-    totals = {"loss": 0.0, "mae": 0.0, "psnr": 0.0, "ssim": 0.0, "ms_ssim": 0.0}
-    count = 0
+    totals = {
+        "loss": 0.0, "mae": 0.0, "psnr": 0.0, "psnr_batch": 0.0,
+        "ssim": 0.0, "ms_ssim": 0.0, "ms_ssim_std": 0.0,
+    }
+    frames = 0
+    batches = 0
     for batch_index, batch in enumerate(loader):
         if batch_index >= max_batches:
             break
@@ -79,17 +94,34 @@ def evaluate(
             enabled=device.type == "cuda",
         ):
             output = model(batch["noisy"], batch["prev_key"], batch["next_key"], batch["meta"])
-            losses = restoration_loss(output, batch["clean"], use_uncertainty="uncertainty" in output)
-        mse = (output["restored"] - batch["clean"]).pow(2).mean().clamp_min(1e-10)
-        totals["loss"] += float(losses["loss"])
-        totals["mae"] += float((output["restored"] - batch["clean"]).abs().mean())
-        totals["psnr"] += float(10.0 * torch.log10(1.0 / mse))
-        from losses import ms_ssim_score, ssim_score
-        totals["ssim"] += float(ssim_score(output["restored"], batch["clean"]))
-        totals["ms_ssim"] += float(ms_ssim_score(output["restored"], batch["clean"]))
-        count += 1
+        # Validation loss is reported without the optional SSIM term so that the
+        # number stays comparable across runs.
+        losses = restoration_loss(output, batch["clean"], use_uncertainty="uncertainty" in output)
+        error = output["restored"] - batch["clean"]
+        mse_per_frame = error.pow(2).flatten(1).mean(dim=1).clamp_min(1e-10)
+        batch_mse = error.pow(2).mean().clamp_min(1e-10)
+        totals["loss"] += float(losses["loss"]) * error.shape[0]
+        totals["mae"] += float(error.abs().flatten(1).mean(dim=1).sum())
+        totals["psnr"] += float((10.0 * torch.log10(1.0 / mse_per_frame)).sum())
+        totals["psnr_batch"] += float(10.0 * torch.log10(1.0 / batch_mse))
+        totals["ssim"] += float(ssim_score(output["restored"], batch["clean"])) * error.shape[0]
+        totals["ms_ssim"] += float(ms_ssim_score(output["restored"], batch["clean"])) * error.shape[0]
+        totals["ms_ssim_std"] += float(
+            ms_ssim_std_per_sample(output["restored"], batch["clean"]).sum()
+        )
+        frames += error.shape[0]
+        batches += 1
     model.train()
-    return {key: value / max(count, 1) for key, value in totals.items()}
+    result = {
+        "loss": totals["loss"] / max(frames, 1),
+        "mae": totals["mae"] / max(frames, 1),
+        "psnr": totals["psnr"] / max(frames, 1),
+        "psnr_batch": totals["psnr_batch"] / max(batches, 1),
+        "ssim": totals["ssim"] / max(frames, 1),
+        "ms_ssim": totals["ms_ssim"] / max(frames, 1),
+        "ms_ssim_std": totals["ms_ssim_std"] / max(frames, 1),
+    }
+    return result
 
 
 def main() -> None:
@@ -108,6 +140,8 @@ def main() -> None:
         array_cache_root=args.array_cache_root,
         key_source=args.key_source,
         non_key_only=args.non_key_only,
+        metadata_dir=args.metadata_dir,
+        preload_arrays=args.preload_arrays,
     )
     val_set = MetaIoTFrameDataset(
         args.data_root,
@@ -121,6 +155,8 @@ def main() -> None:
         array_cache_root=args.array_cache_root,
         key_source=args.key_source,
         non_key_only=args.non_key_only,
+        metadata_dir=args.metadata_dir,
+        preload_arrays=args.preload_arrays,
     )
     loader_options = {
         "num_workers": args.workers,
@@ -166,6 +202,8 @@ def main() -> None:
     metrics_path = output_dir / "metrics.jsonl"
     iterator = iter(train_loader)
     start = time.perf_counter()
+    last_log_time = start
+    last_log_step = start_step
     best_val_psnr = resumed_best_val_psnr
     model.train()
     for step in range(start_step + 1, args.steps + 1):
@@ -174,7 +212,7 @@ def main() -> None:
         except StopIteration:
             iterator = iter(train_loader)
             batch = next(iterator)
-        batch = move_batch(batch, device, add_key_diffs=args.model in {"b3", "b4", "ref", "b5", "warp", "refwarp", "b6"})
+        batch = move_batch(batch, device, add_key_diffs=args.model in KEY_DIFF_MODELS)
         optimizer.zero_grad(set_to_none=True)
         with torch.autocast(
             device_type=device.type,
@@ -183,25 +221,49 @@ def main() -> None:
         ):
             output = model(batch["noisy"], batch["prev_key"], batch["next_key"], batch["meta"])
             losses = restoration_loss(output, batch["clean"], use_uncertainty="uncertainty" in output)
+        if args.ssim_weight:
+            # The SSIM term must stay fully in float32: under autocast the 11x11
+            # window convolutions run in fp16 and overflow, which makes the
+            # GradScaler skip every optimizer step (silently, with finite loss).
+            from losses import ssim_loss
+
+            ssim_term = ssim_loss(output["restored"].float(), batch["clean"].float())
+            losses["ssim_term"] = ssim_term.detach()
+            losses["loss"] = losses["loss"] + args.ssim_weight * ssim_term
         scaler.scale(losses["loss"]).backward()
         scaler.step(optimizer)
         scaler.update()
         if step == 1 or step % 50 == 0 or step == args.steps:
-            elapsed = max(time.perf_counter() - start, 1e-6)
+            # Throughput is measured over the steps since the previous log so
+            # that `--resume` does not inflate the number.
+            now = time.perf_counter()
+            elapsed = max(now - last_log_time, 1e-6)
+            steps_logged = max(step - last_log_step, 1)
+            last_log_time = now
+            last_log_step = step
             record = {
                 "step": step,
                 "loss": float(losses["loss"].detach().cpu()),
+                "loss_no_uncertainty": float(
+                    (losses["rec"] + 0.10 * losses["gradient"] + 0.10 * losses["multiscale"]).detach().cpu()
+                ),
                 "rec": float(losses["rec"].detach().cpu()),
                 "gradient": float(losses["gradient"].detach().cpu()),
-                "img_per_sec": step * args.batch_size / elapsed,
+                "multiscale": float(losses["multiscale"].detach().cpu()),
+                "img_per_sec": steps_logged * args.batch_size / elapsed,
+                "sec_per_step": elapsed / steps_logged,
             }
+            if "uncertainty" in losses:
+                record["uncertainty"] = float(losses["uncertainty"].detach().cpu())
+            if "ssim_term" in losses:
+                record["ssim_term"] = float(losses["ssim_term"].detach().cpu())
             if step % args.eval_every == 0 or step == args.steps:
                 record["val"] = evaluate(
                     model,
                     val_loader,
                     device,
                     args.val_batches,
-                    add_key_diffs=args.model in {"b3", "b4", "ref", "b5", "warp", "refwarp", "b6"},
+                    add_key_diffs=args.model in KEY_DIFF_MODELS,
                 )
                 val_psnr = record["val"]["psnr"]
                 if val_psnr > best_val_psnr:
@@ -228,6 +290,8 @@ def main() -> None:
             "model_name": args.model,
             "base": args.base,
             "args": vars(args),
+            "best_val_psnr": best_val_psnr,
+            "step": args.steps,
         },
         output_dir / "last.pt",
     )

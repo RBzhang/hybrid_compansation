@@ -12,11 +12,17 @@ C:\baidunetdiskdownload\kfm_restore_baseline
 kfm_restore_baseline/
 ├─ data/
 │  ├─ metaiot_received_dataset/   # 原始 MetaIoT 数据副本，约 13.7 GB
+│  │  ├─ metadata/                # 当前默认（修正尾部 Key 后）manifest
+│  │  └─ metadata_legacy/         # 旧 manifest，用于复现 2026-11-07～11-09 数字
 │  ├─ array_cache_0dB/            # 0 dB 训练 memmap
 │  ├─ array_cache_severe/         # -50/-70 dB、wireless 训练 memmap
-│  └─ gop_metadata/               # GOP=5/20 的 metadata 视图
+│  ├─ array_cache_neg60_transfer/ # -60 dB 训练 memmap
+│  └─ gop_metadata/               # gop5/gop20（旧）与 gop5_fix/gop20_fix（修正）
 ├─ docs/                          # 项目总结、实验说明和论文图
 ├─ runs/                          # 训练配置、指标和本地 checkpoint
+│  ├─ audit_protocol_fix/         # 旧/新 manifest 的 A/B 评测
+│  ├─ reaudit_2026_11_25/         # 修正 manifest 上的全量重评与分析
+│  └─ seed_variance_2026_11_25/   # 随机种子方差训练
 ├─ configs/                       # 早期实验配置
 ├─ data.py / models.py / nafnet.py
 ├─ train.py / evaluate.py

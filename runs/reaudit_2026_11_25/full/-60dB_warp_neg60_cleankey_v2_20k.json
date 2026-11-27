@@ -1,0 +1,35 @@
+{
+  "model": "warp",
+  "split": "test",
+  "checkpoint": ".\\runs\\warp_neg60_cleankey_v2_20k\\best.pt",
+  "crop_size": 0,
+  "full_frame": true,
+  "metadata_dir": null,
+  "key_source": "clean",
+  "non_key_only": true,
+  "groups": {
+    "-60dB/non_key": {
+      "count": 2430,
+      "psnr_mean": 27.1878086003747,
+      "mae_mean": 0.030106592776997343,
+      "ssim_mean": 0.8195256351934048,
+      "ms_ssim_mean": 0.9013560977492313,
+      "ms_ssim_std_mean": 0.9567457206455278,
+      "input_psnr_mean": 20.05639025919722,
+      "input_mae_mean": 0.07763186309317993,
+      "input_ssim_mean": 0.40882335563991296,
+      "input_ms_ssim_mean": 0.6833800866280073,
+      "input_ms_ssim_std_mean": 0.8564546025093691
+    }
+  },
+  "conditions": [
+    "0dB",
+    "-10dB",
+    "-20dB",
+    "-40dB",
+    "-50dB",
+    "-60dB",
+    "-70dB",
+    "wireless"
+  ]
+}

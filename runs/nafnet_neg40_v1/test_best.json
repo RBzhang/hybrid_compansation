@@ -1,0 +1,35 @@
+{
+  "model": "nafnet",
+  "split": "test",
+  "checkpoint": "runs\\nafnet_neg40_v1\\best.pt",
+  "crop_size": 0,
+  "full_frame": true,
+  "metadata_dir": null,
+  "key_source": "noisy",
+  "non_key_only": true,
+  "groups": {
+    "-40dB/non_key": {
+      "count": 2430,
+      "psnr_mean": 31.532225044077805,
+      "mae_mean": 0.01723694531553628,
+      "ssim_mean": 0.937313025515266,
+      "ms_ssim_mean": 0.9676865596830109,
+      "ms_ssim_std_mean": 0.9872803699087214,
+      "input_psnr_mean": 23.235369404451347,
+      "input_mae_mean": 0.050969021336593257,
+      "input_ssim_mean": 0.690788609868705,
+      "input_ms_ssim_mean": 0.8170486178663042,
+      "input_ms_ssim_std_mean": 0.9256514967959604
+    }
+  },
+  "conditions": [
+    "0dB",
+    "-10dB",
+    "-20dB",
+    "-40dB",
+    "-50dB",
+    "-60dB",
+    "-70dB",
+    "wireless"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "protocol": {
+    "split": "test",
+    "non_key_only": true,
+    "reference_source": "clean",
+    "psnr_scale": "peak=1 on the full 320x180 frame"
+  },
+  "conditions": {
+    "-10dB": {
+      "count": 2430,
+      "input_psnr": 23.042622824125313,
+      "prev_key_psnr": 16.04210612592797,
+      "next_key_psnr": 16.134857079160014,
+      "best_key_psnr": 17.468768312120584,
+      "motion_mean": 0.11416991716471152,
+      "key_headroom": -5.573854512004729
+    },
+    "-20dB": {
+      "count": 2430,
+      "input_psnr": 23.30111195698204,
+      "prev_key_psnr": 16.04210612592797,
+      "next_key_psnr": 16.134857079160014,
+      "best_key_psnr": 17.468768312120584,
+      "motion_mean": 0.11416991716471152,
+      "key_headroom": -5.8323436448614565
+    },
+    "-40dB": {
+      "count": 2430,
+      "input_psnr": 23.23536888229642,
+      "prev_key_psnr": 16.04210612592797,
+      "next_key_psnr": 16.134857079160014,
+      "best_key_psnr": 17.468768312120584,
+      "motion_mean": 0.11416991716471152,
+      "key_headroom": -5.766600570175836
+    },
+    "-50dB": {
+      "count": 2430,
+      "input_psnr": 22.98386356384619,
+      "prev_key_psnr": 16.04210612592797,
+      "next_key_psnr": 16.134857079160014,
+      "best_key_psnr": 17.468768312120584,
+      "motion_mean": 0.11416991716471152,
+      "key_headroom": -5.515095251725604
+    },
+    "-60dB": {
+      "count": 2430,
+      "input_psnr": 20.05638989377313,
+      "prev_key_psnr": 16.04210612592797,
+      "next_key_psnr": 16.134857079160014,
+      "best_key_psnr": 17.468768312120584,
+      "motion_mean": 0.11416991716471152,
+      "key_headroom": -2.587621581652545
+    },
+    "-70dB": {
+      "count": 2430,
+      "input_psnr": 14.92306235862768,
+      "prev_key_psnr": 16.04210612592797,
+      "next_key_psnr": 16.134857079160014,
+      "best_key_psnr": 17.468768312120584,
+      "motion_mean": 0.11416991716471152,
+      "key_headroom": 2.545705953492904
+    },
+    "0dB": {
+      "count": 2430,
+      "input_psnr": 23.00705371969285,
+      "prev_key_psnr": 16.04210612592797,
+      "next_key_psnr": 16.134857079160014,
+      "best_key_psnr": 17.468768312120584,
+      "motion_mean": 0.11416991716471152,
+      "key_headroom": -5.538285407572264
+    },
+    "wireless": {
+      "count": 2430,
+      "input_psnr": 20.04198794603805,
+      "prev_key_psnr": 16.04210612592797,
+      "next_key_psnr": 16.134857079160014,
+      "best_key_psnr": 17.468768312120584,
+      "motion_mean": 0.11416991716471152,
+      "key_headroom": -2.573219633917464
+    }
+  }
+}

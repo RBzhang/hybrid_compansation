@@ -1,0 +1,35 @@
+{
+  "model": "warp",
+  "split": "test",
+  "checkpoint": ".\\runs\\warp_neg70_cleankey_v2_20k\\best.pt",
+  "crop_size": 128,
+  "full_frame": false,
+  "metadata_dir": "data/metaiot_received_dataset/metadata_legacy",
+  "key_source": "clean",
+  "non_key_only": true,
+  "groups": {
+    "-70dB/non_key": {
+      "count": 2430,
+      "psnr_mean": 23.802090935255766,
+      "mae_mean": 0.044595508524235876,
+      "ssim_mean": 0.7275790135801574,
+      "ms_ssim_mean": 0.8405661455888317,
+      "ms_ssim_std_mean": 0.9119356374681732,
+      "input_psnr_mean": 14.797090763123437,
+      "input_mae_mean": 0.14543536274766725,
+      "input_ssim_mean": 0.23231384299787475,
+      "input_ms_ssim_mean": 0.5548224894843474,
+      "input_ms_ssim_std_mean": 0.7284744731805942
+    }
+  },
+  "conditions": [
+    "0dB",
+    "-10dB",
+    "-20dB",
+    "-40dB",
+    "-50dB",
+    "-60dB",
+    "-70dB",
+    "wireless"
+  ]
+}

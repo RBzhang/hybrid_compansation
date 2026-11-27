@@ -18,9 +18,25 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 | `evaluate_key_pixel_robustness.py` | 推理时向 Key 注入稀疏像素错误，评估参考分支鲁棒性 |
 | `generate_visual_examples.py` | 生成原始帧、No-Key 恢复、Clean-Key 恢复和局部细节放大图 |
 | `build_array_cache.py` | 将图像转换为 NumPy memmap，减少训练期间的文件解码开销 |
-| `validate_manifest.py` | 检查 manifest 文件、路径、序列划分和 Key 索引一致性 |
-| `analyze_condition_reference.py` | 分析不同退化条件的输入质量和 clean Key 时序可匹配性 |
+| `validate_manifest.py` | 检查 manifest 文件、路径、序列划分、Key 索引一致性，以及尾部 Key 泄漏 |
+| `analyze_condition_reference.py` | 分析不同退化条件的输入质量和 clean Key 时序可匹配性（旧版，使用旧 manifest） |
+| `analyze_reference_gain.py` | Key 参考天花板、按参考质量/运动量/未来 Key 是否存在的分桶收益分析 |
+| `compare_eval_dumps.py` | 对比两份 per-sample 评测结果，量化协议变化（manifest 修正、裁剪、指标）的影响 |
+| `summarize_eval_matrix.py` | 把批量评测输出聚合成条件×模型对比表 |
+| `run_eval_matrix.ps1` | 在修正 manifest 上批量评测全部主结果 checkpoint（128 裁剪 + 全帧） |
+| `run_seed_variance.ps1` | 补跑随机种子方差（两阶段 10k→20k 协议，可断点续跑） |
 | `dryrun_memory.py` | 在不进入正式训练的情况下做显存和 forward/backward 检查 |
+| `window_data.py` / `window_models.py` / `window_models_v2.py` / `train_window.py` / `evaluate_window.py` | 多帧窗口原型（5 帧滑窗 + 共享 flow 对齐 + 逐像素置信门控；v2 增加修复邻居与可标定门控）的数据、模型、训练与全帧评测 |
+| `run_window_conditions.ps1` / `summarize_window_results.py` | 多条件批处理与结果汇总 |
+| `experiment_reference_density.py` | 固定 checkpoint 只换参考帧，测参考密度/质量的收益上限 |
+| `experiment_ensemble_tta.py` | 双 seed 集成与水平翻转 TTA 的免费增益 |
+| `experiment_sharpening.py` | 输出锐化强度扫描（过平滑是否可后处理补救） |
+| `analyze_damage_structure.py` | 损伤空间结构分析（均匀噪声 vs 局部成片损坏），判断参考帧的可利用空间 |
+| `experiment_ensemble_window.py` | 多帧窗口模型与单帧去噪器的跨架构集成 |
+| `analyze_temporal_headroom.py` | Clean 帧时序参考质量曲线与经典平滑基线 |
+| `evaluate_fidelity_report.py` | 逐帧测量修复帧与原始帧的保真度差距（PSNR/RMSE/SSIM/MS-SSIM/梯度/高频/残差分解）并按三套口径判定可接受性 |
+| `plot_fidelity_report.py` | 生成保真度报告的三张图 |
+| `selftest.py` | 快速自检：裁剪/全帧、SSIM 与 MS-SSIM 数值性质、模型前向形状、manifest 泄漏与 Key 网格、数据集样本形状 |
 
 ## 配置和运行辅助文件
 
@@ -31,8 +47,14 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 | `gpu_summary.json` | 当前环境、吞吐、GPU 运行和主要 checkpoint 摘要 |
 | `runs/*.json` | 测试指标、配对显著性、GOP 对比、跨条件迁移和像素鲁棒性结果 |
 | `runs/*/config.json` | 每次训练的完整命令参数和数据协议 |
-| `data/gop_metadata/gop5` | GOP=5 的 metadata 视图；图像来自工程内的 `data/metaiot_received_dataset` |
-| `data/gop_metadata/gop20` | GOP=20 的 metadata 视图；图像来自工程内的 `data/metaiot_received_dataset` |
+| `runs/audit_protocol_fix/` | 旧/新 manifest 的 A/B 评测与逐帧影响 |
+| `runs/reaudit_2026_11_25/` | 修正 manifest 上的全部重评结果（128 裁剪、全帧、GOP、分析） |
+| `runs/seed_variance_2026_11_25/` | 随机种子方差的训练输出 |
+| `runs/fidelity_2026_11_25/` | 保真度评测：`runs.json` 运行清单、`fidelity_full_frame.json` 结果、`samples_full/` 逐帧指标 |
+| `data/gop_metadata/gop5`, `gop20` | GOP=5/20 的**旧** metadata 视图（保留用于复现） |
+| `data/gop_metadata/gop5_fix`, `gop20_fix` | GOP=5/20 的修正 metadata 视图 |
+| `data/metaiot_received_dataset/metadata` | 当前默认（修正后）manifest |
+| `data/metaiot_received_dataset/metadata_legacy` | 旧 manifest，用于复现 2026-11-07～11-09 的数字 |
 
 ## 文档
 
@@ -41,6 +63,14 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 | `README.md` | 快速开始、训练命令、测试命令和当前实验结果 |
 | `docs/PROJECT_LAYOUT.md` | 工程统一目录树、数据复制校验和 Git 边界 |
 | `docs/PROJECT_SUMMARY.md` | 当前阶段完整研究总结，包括背景、网络、数据、实验和结论 |
+| `docs/NETWORK_AND_RESULTS_SUMMARY.md` | **网络搭建、训练协议、结果与结论的总汇总（汇报/写作入口）** |
+| `docs/PROTOCOL_FIX_2026-11-25.md` | 尾部 Key 泄漏的修正、量化影响与旧数字复现方式 |
+| `docs/KEY_CEILING_AND_FULL_FRAME_2026-11-25.md` | Key 参考天花板、分桶收益、全帧评估与标准 MS-SSIM |
+| `docs/SEED_VARIANCE_2026-11-25.md` | −70 dB 的随机种子方差结果与待跑的 −60 dB 种子说明 |
+| `docs/WINDOW_PROTOTYPE_2026-11-25.md` | 多帧窗口原型 v1 的实现、−70/−60 dB 实测、失败原因与下一步 |
+| `docs/WINDOW_PROTOTYPE_V2_2026-11-26.md` | 多帧原型 v2：修复邻居 + 可标定门控 + 1/2 融合，−70 dB 结果与门控行为证据 |
+| `docs/HEADROOM_2026-11-25.md` | 可提升空间实测：参考密度上限、集成/TTA、SSIM 损失、可达性判定与路线图 |
+| `docs/FIDELITY_REPORT_2026-11-25.md` | 修复帧 vs 原始帧的保真度差距、三套验收口径与判定结论 |
 | `docs/NAFNET_BASELINE.md` | NAFNet baseline 的结构、训练配置、测试结果和与 N0/Warp 的公平比较 |
 | `docs/FILE_GUIDE.md` | 本文件，解释仓库内文件职责和 Git 边界 |
 | `docs/figures/` | 论文/报告可直接引用的定性恢复示例、网络结构图及生成说明 |

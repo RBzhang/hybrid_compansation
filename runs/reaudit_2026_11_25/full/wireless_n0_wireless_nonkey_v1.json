@@ -1,0 +1,35 @@
+{
+  "model": "b0",
+  "split": "test",
+  "checkpoint": ".\\runs\\n0_wireless_nonkey_v1\\best.pt",
+  "crop_size": 0,
+  "full_frame": true,
+  "metadata_dir": null,
+  "key_source": "noisy",
+  "non_key_only": true,
+  "groups": {
+    "wireless/non_key": {
+      "count": 2430,
+      "psnr_mean": 27.784764761198694,
+      "mae_mean": 0.028924356426261826,
+      "ssim_mean": 0.8481394531059657,
+      "ms_ssim_mean": 0.9164308761372978,
+      "ms_ssim_std_mean": 0.9634856411949597,
+      "input_psnr_mean": 20.041988295488398,
+      "input_mae_mean": 0.08457627355623147,
+      "input_ssim_mean": 0.5290205846107545,
+      "input_ms_ssim_mean": 0.7323666810866737,
+      "input_ms_ssim_std_mean": 0.8956656235726282
+    }
+  },
+  "conditions": [
+    "0dB",
+    "-10dB",
+    "-20dB",
+    "-40dB",
+    "-50dB",
+    "-60dB",
+    "-70dB",
+    "wireless"
+  ]
+}

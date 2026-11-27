@@ -1,0 +1,35 @@
+{
+  "model": "warp",
+  "split": "test",
+  "checkpoint": ".\\runs\\warp_wireless_cleankey_v1\\best.pt",
+  "crop_size": 0,
+  "full_frame": true,
+  "metadata_dir": null,
+  "key_source": "clean",
+  "non_key_only": true,
+  "groups": {
+    "wireless/non_key": {
+      "count": 2430,
+      "psnr_mean": 27.9922788545428,
+      "mae_mean": 0.028311662285477535,
+      "ssim_mean": 0.8560044634857296,
+      "ms_ssim_mean": 0.9225869490531247,
+      "ms_ssim_std_mean": 0.9671656285293799,
+      "input_psnr_mean": 20.041988295488398,
+      "input_mae_mean": 0.08457627355623147,
+      "input_ssim_mean": 0.5290205846107545,
+      "input_ms_ssim_mean": 0.7323666810866737,
+      "input_ms_ssim_std_mean": 0.8956656235726282
+    }
+  },
+  "conditions": [
+    "0dB",
+    "-10dB",
+    "-20dB",
+    "-40dB",
+    "-50dB",
+    "-60dB",
+    "-70dB",
+    "wireless"
+  ]
+}

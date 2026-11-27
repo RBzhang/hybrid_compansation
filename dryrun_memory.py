@@ -16,7 +16,7 @@ from models import build_model
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data-root", required=True)
-    parser.add_argument("--model", default="b2", choices=("nafnet", "b0", "b1", "b2", "b3", "b4"))
+    parser.add_argument("--model", default="warp", choices=("nafnet", "b0", "b1", "b2", "b3", "b4", "ref", "b5", "kfm", "warp", "refwarp", "b6"))
     parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--crop-size", type=int, default=128)
     parser.add_argument("--base", type=int, default=32)
@@ -64,7 +64,7 @@ def main() -> None:
     prev_key = batch["prev_key"].to(device, non_blocking=True)
     next_key = batch["next_key"].to(device, non_blocking=True)
     meta = batch["meta"].to(device, non_blocking=True)
-    if args.model in {"b3", "b4"}:
+    if args.model in {"b3", "b4", "ref", "b5", "warp", "refwarp", "b6"}:
         diff_batch = {
             "noisy": noisy,
             "prev_key": prev_key,
@@ -79,7 +79,7 @@ def main() -> None:
         enabled=device.type == "cuda",
     ):
         output = model(noisy, prev_key, next_key, meta)
-        losses = restoration_loss(output, clean, use_uncertainty=args.model in {"b3", "b4"})
+        losses = restoration_loss(output, clean, use_uncertainty=args.model in {"b3", "b4", "ref", "b5", "warp", "refwarp", "b6"})
     losses["loss"].backward()
     memory = None
     if device.type == "cuda":
