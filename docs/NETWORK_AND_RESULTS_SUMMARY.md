@@ -118,6 +118,8 @@ d1 = up1(d2) + f1 ;  X̂ = clamp(Y_t + head(d1))
 - 验证集子集偏差（只跑 512 帧顺序子集 → 改为全量）；
 - SSIM 项在 autocast 下 fp16 溢出导致 GradScaler 静默跳过全部更新（改 float32）；
 - 新增标准 MS-SSIM、全帧评测、逐帧导出、`--metadata-dir`、`--preload-arrays`；
+- `train.py --val-batches 0` 曾等于"跳过验证"（val 全 0，`best.pt` 被零分选中），
+  2026-11-27 统一为"≤0 = 全量验证"并改为默认值；
 - 新增自检 `selftest.py`（18 项）、结果聚合与作图脚本。
 
 ## 8. 结论

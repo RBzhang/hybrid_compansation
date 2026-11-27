@@ -493,6 +493,10 @@ Clean Key 直接作为恢复结果时，其 PSNR 与条件无关，恒为 **17.4
   `ms_ssim_mean`，新指标为 `ms_ssim_std_mean`。
 - 新增 `--metadata-dir`、`--crop-size 0`（全帧）、`--per-sample-out`、
   `--preload-arrays`（把 memmap 整体读入内存，用于本机 IO 受限时的训练）。
+- **`--val-batches 0` 的语义缺陷（2026-11-27 修复）**：`train.py` 的 0 曾表示
+  "跳过验证"（指标全为 0.0），`best.pt` 因此按 0 分选择；现在与 `train_window.py`
+  统一为"≤0 跑完整 val"，默认值也改为 0。凡用 0 跑过的历史 run 只能用 `last.pt`
+  或重训（训练本身不受影响）。
 
 ### 6.15 随机种子方差（−70 dB）
 
