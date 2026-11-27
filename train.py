@@ -30,7 +30,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--lr", type=float, default=2e-4)
     parser.add_argument("--weight-decay", type=float, default=1e-4)
     parser.add_argument("--eval-every", type=int, default=500)
-    parser.add_argument("--val-batches", type=int, default=32)
+    parser.add_argument("--val-batches", type=int, default=0, help="validation batches per pass; 0 = the whole val split")
     parser.add_argument("--out", required=True)
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--seed", type=int, default=1234)
@@ -75,7 +75,9 @@ def evaluate(
 
     Metrics are averaged per frame so that validation matches the test
     protocol in ``evaluate.py``. ``psnr_batch`` keeps the legacy batch-level
-    average for reference only.
+    average for reference only. ``max_batches <= 0`` evaluates the whole split
+    (same convention as ``train_window.py``); a positive value keeps the legacy
+    subset behaviour, which biases best-checkpoint selection.
     """
     model.eval()
     totals = {
@@ -85,7 +87,7 @@ def evaluate(
     frames = 0
     batches = 0
     for batch_index, batch in enumerate(loader):
-        if batch_index >= max_batches:
+        if max_batches > 0 and batch_index >= max_batches:
             break
         batch = move_batch(batch, device, add_key_diffs=add_key_diffs)
         with torch.autocast(
