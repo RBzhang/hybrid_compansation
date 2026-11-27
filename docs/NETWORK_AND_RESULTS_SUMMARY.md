@@ -92,7 +92,7 @@ d1 = up1(d2) + f1 ;  X̂ = clamp(Y_t + head(d1))
 | 机制验证（−60） | 邻居 14.9→24.3 dB 后，门控权重从"近邻 42%"变为"近邻 83%" |
 | 集成 / TTA / 锐化 | +0.14 / +0.03 / ≈0 dB，均非达标手段 |
 | SSIM 损失 | +0.002 SSIM / −0.135 dB（并踩到 AMP 静默跳步 bug，已修） |
-| GOP 消融（修正口径） | 5/10/20 → +1.770 / +0.852 / +0.517 dB，单调 |
+| GOP 消融（干净重训） | 5/10/20 → **+1.675 / +0.969 / +0.203 dB**（全帧，单调）；GOP=20 的旧混合口径值高估约 0.3 dB |
 | 质量路由（实测） | NAFNet ↔ window v2 按估计质量切换：5 条件平均 **+0.49 dB vs NAFNet**、+0.20 vs window，Tier C 36.5%→40.2%，等于逐条件最优 |
 
 ## 6. 关键发现（比数字更重要）
@@ -144,6 +144,7 @@ docs/HEADROOM_2026-11-25.md                 # 可提升空间实测与死支路�
 docs/WINDOW_PROTOTYPE_2026-11-25.md         # 多帧原型 v1（负结果与原因）
 docs/WINDOW_PROTOTYPE_V2_2026-11-26.md      # 多帧原型 v2：机制、−70/−60/wireless/−50/−40
 docs/QUALITY_ROUTING_2026-11-27.md          # 质量路由实测与估计器诊断
+docs/GOP_RETRAIN_2026-11-27.md              # GOP=5/10/20 干净重训与旧口径 A/B
 docs/SEED_VARIANCE_2026-11-25.md            # 种子方差
 runs/window_2026_11_25/summary.json          # 参考模型结果汇总
 runs/reaudit_2026_11_25/*                    # 修正 manifest 上的全量重评

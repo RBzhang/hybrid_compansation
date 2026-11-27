@@ -1,0 +1,35 @@
+{
+  "model": "warp",
+  "split": "test",
+  "checkpoint": "runs/warp_gop20fix_neg70_v1/best.pt",
+  "crop_size": 0,
+  "full_frame": true,
+  "metadata_dir": "data/gop_metadata/gop20_fix/metadata",
+  "key_source": "clean",
+  "non_key_only": true,
+  "groups": {
+    "-70dB/non_key": {
+      "count": 2565,
+      "psnr_mean": 23.257397309985542,
+      "mae_mean": 0.04831370191819254,
+      "ssim_mean": 0.6685193316048813,
+      "ms_ssim_mean": 0.7867165884776423,
+      "ms_ssim_std_mean": 0.8860257502420139,
+      "input_psnr_mean": 14.92343417868512,
+      "input_mae_mean": 0.14320564410317013,
+      "input_ssim_mean": 0.19316660369552136,
+      "input_ms_ssim_mean": 0.5065654103867492,
+      "input_ms_ssim_std_mean": 0.7155624339803618
+    }
+  },
+  "conditions": [
+    "0dB",
+    "-10dB",
+    "-20dB",
+    "-40dB",
+    "-50dB",
+    "-60dB",
+    "-70dB",
+    "wireless"
+  ]
+}

@@ -88,7 +88,12 @@ def build_row(gop: int, condition: str) -> dict:
         row["gain_ssim"] = row["warp_ssim"] - row["n0_ssim"]
         row["gain_ms_ssim"] = row["warp_ms_ssim"] - row["n0_ms_ssim"]
     if paired:
-        for name, key in (("psnr_db", "psnr"), ("ssim", "ssim"), ("ms_ssim", "ms_ssim")):
+        for name, key in (
+            ("psnr_db", "psnr"),
+            ("ssim", "ssim"),
+            ("ms_ssim", "ms_ssim"),
+            ("ms_ssim_std", "ms_ssim_std"),
+        ):
             metric = paired["metrics"].get(name)
             if not metric:
                 continue
@@ -111,20 +116,22 @@ def format_markdown(rows: list[dict], condition: str) -> str:
         "Warp retrained for each GOP on its own corrected metadata view; N0 is the same",
         "checkpoint evaluated on the same No-Key frames. Paired bootstrap: 5,000 draws.",
         "",
-        "| GOP | 帧数 | N0 PSNR | Warp PSNR | 增益 | 95% CI | 胜率 | N0 SSIM | Warp SSIM | ΔSSIM | ΔMS-SSIM |",
-        "|---:|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|",
+        "| GOP | 帧数 | N0 PSNR | Warp PSNR | 增益 | 95% CI | 胜率 | N0 SSIM | Warp SSIM | ΔSSIM | ΔMS-SSIM | ΔMS-SSIM 95% CI |",
+        "|---:|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|---|",
     ]
     for row in rows:
         if "gain_psnr" not in row:
-            lines.append(f"| {row['gop']} | — | — | — | 未完成 | — | — | — | — | — | — |")
+            lines.append(f"| {row['gop']} | — | — | — | 未完成 | — | — | — | — | — | — | — |")
             continue
         ci = row.get("paired_psnr_ci95") or [float("nan"), float("nan")]
+        ci_ms = row.get("paired_ms_ssim_std_ci95") or [float("nan"), float("nan")]
         win = row.get("paired_psnr_win_rate")
         lines.append(
             f"| {row['gop']} | {row['frames']:,} | {row['n0_psnr']:.3f} | {row['warp_psnr']:.3f} | "
             f"**{row['gain_psnr']:+.3f}** | [{ci[0]:+.3f}, {ci[1]:+.3f}] | "
             f"{(f'{win:.1%}' if win is not None else '—')} | {row['n0_ssim']:.4f} | "
-            f"{row['warp_ssim']:.4f} | {row['gain_ssim']:+.4f} | {row['gain_ms_ssim']:+.4f} |"
+            f"{row['warp_ssim']:.4f} | {row['gain_ssim']:+.4f} | {row['gain_ms_ssim']:+.4f} | "
+            f"[{ci_ms[0]:+.4f}, {ci_ms[1]:+.4f}] |"
         )
     lines.append("")
     return "\n".join(lines)

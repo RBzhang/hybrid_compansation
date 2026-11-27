@@ -1,0 +1,141 @@
+{
+  "condition": "-70dB",
+  "protocol": "Warp retrained on the corrected manifest of each GOP; N0 evaluated on the same No-Key test frames; full frame 320x180; corrected manifest",
+  "rows": [
+    {
+      "gop": 5,
+      "n0_dir": "runs\\n0_neg70_gop5fix",
+      "warp_run": "runs\\warp_gop5fix_neg70_v1",
+      "paired": "runs\\paired_significance_gop5fix_neg70.json",
+      "frames": 2160,
+      "n0_psnr": 23.055171482209808,
+      "n0_ssim": 0.6593477880789174,
+      "n0_ms_ssim": 0.8795973486922405,
+      "warp_psnr": 24.730243979560004,
+      "warp_ssim": 0.7444791030414678,
+      "warp_ms_ssim": 0.9203906611987838,
+      "gain_psnr": 1.6750724973501967,
+      "gain_ssim": 0.08513131496255044,
+      "gain_ms_ssim": 0.04079331250654328,
+      "paired_psnr_mean": 1.6750725507736206,
+      "paired_psnr_median": 1.231684684753418,
+      "paired_psnr_ci95": [
+        1.5983271598815918,
+        1.7532670497894287
+      ],
+      "paired_psnr_win_rate": 0.862037037037037,
+      "paired_ssim_mean": 0.08513130992650986,
+      "paired_ssim_median": 0.06482002139091492,
+      "paired_ssim_ci95": [
+        0.0819445550441742,
+        0.08847947418689728
+      ],
+      "paired_ssim_win_rate": 0.9337962962962963,
+      "paired_ms_ssim_mean": 0.06625377386808395,
+      "paired_ms_ssim_median": 0.052366048097610474,
+      "paired_ms_ssim_ci95": [
+        0.06364361941814423,
+        0.06890136748552322
+      ],
+      "paired_ms_ssim_win_rate": 0.9166666666666666,
+      "paired_ms_ssim_std_mean": 0.04079331457614899,
+      "paired_ms_ssim_std_median": 0.031866759061813354,
+      "paired_ms_ssim_std_ci95": [
+        0.039037227630615234,
+        0.042677637189626694
+      ],
+      "paired_ms_ssim_std_win_rate": 0.8976851851851851,
+      "paired_frames": 2160
+    },
+    {
+      "gop": 10,
+      "n0_dir": "runs\\n0_neg70_gop10fix",
+      "warp_run": "runs\\warp_gop10fix_neg70_v1",
+      "paired": "runs\\paired_significance_gop10fix_neg70.json",
+      "frames": 2430,
+      "n0_psnr": 23.05103828445874,
+      "n0_ssim": 0.6590209126472473,
+      "n0_ms_ssim": 0.8792988706272816,
+      "warp_psnr": 24.02005948470944,
+      "warp_ssim": 0.7137865313654573,
+      "warp_ms_ssim": 0.9067719585856292,
+      "gain_psnr": 0.9690212002506975,
+      "gain_ssim": 0.05476561871821006,
+      "gain_ms_ssim": 0.027473087958347575,
+      "paired_psnr_mean": 0.9690212607383728,
+      "paired_psnr_median": 0.6074848175048828,
+      "paired_psnr_ci95": [
+        0.9219714999198914,
+        1.0181602239608765
+      ],
+      "paired_psnr_win_rate": 0.8674897119341564,
+      "paired_ssim_mean": 0.05476561561226845,
+      "paired_ssim_median": 0.034982383251190186,
+      "paired_ssim_ci95": [
+        0.0525701530277729,
+        0.05704528093338013
+      ],
+      "paired_ssim_win_rate": 0.9551440329218107,
+      "paired_ms_ssim_mean": 0.04382361099123955,
+      "paired_ms_ssim_median": 0.027909398078918457,
+      "paired_ms_ssim_ci95": [
+        0.041936445981264114,
+        0.04578756168484688
+      ],
+      "paired_ms_ssim_win_rate": 0.9403292181069959,
+      "paired_ms_ssim_std_mean": 0.027473084628582,
+      "paired_ms_ssim_std_median": 0.016910642385482788,
+      "paired_ms_ssim_std_ci95": [
+        0.026201285421848297,
+        0.028835464268922806
+      ],
+      "paired_ms_ssim_std_win_rate": 0.9271604938271605,
+      "paired_frames": 2430
+    },
+    {
+      "gop": 20,
+      "n0_dir": "runs\\n0_neg70_gop20fix",
+      "warp_run": "runs\\warp_gop20fix_neg70_v1",
+      "paired": "runs\\paired_significance_gop20fix_neg70.json",
+      "frames": 2565,
+      "n0_psnr": 23.0546601921959,
+      "n0_ssim": 0.6591006125623022,
+      "n0_ms_ssim": 0.8793266749056692,
+      "warp_psnr": 23.257397309985542,
+      "warp_ssim": 0.6685193316048813,
+      "warp_ms_ssim": 0.8860257502420139,
+      "gain_psnr": 0.20273711778964199,
+      "gain_ssim": 0.009418719042579071,
+      "gain_ms_ssim": 0.006699075336344729,
+      "paired_psnr_mean": 0.20273710787296295,
+      "paired_psnr_median": 0.07476425170898438,
+      "paired_psnr_ci95": [
+        0.16819536685943604,
+        0.23650424182415009
+      ],
+      "paired_psnr_win_rate": 0.5742690058479533,
+      "paired_ssim_mean": 0.009418719448149204,
+      "paired_ssim_median": 0.004381299018859863,
+      "paired_ssim_ci95": [
+        0.008489628322422504,
+        0.010353161953389645
+      ],
+      "paired_ssim_win_rate": 0.6916179337231969,
+      "paired_ms_ssim_mean": 0.00973232090473175,
+      "paired_ms_ssim_median": 0.003515303134918213,
+      "paired_ms_ssim_ci95": [
+        0.008676114492118359,
+        0.010817024856805801
+      ],
+      "paired_ms_ssim_win_rate": 0.6549707602339181,
+      "paired_ms_ssim_std_mean": 0.00669907545670867,
+      "paired_ms_ssim_std_median": 0.0017421841621398926,
+      "paired_ms_ssim_std_ci95": [
+        0.005882300902158022,
+        0.007608025334775448
+      ],
+      "paired_ms_ssim_std_win_rate": 0.6042884990253411,
+      "paired_frames": 2565
+    }
+  ]
+}

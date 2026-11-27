@@ -26,6 +26,8 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 | `summarize_eval_matrix.py` | 把批量评测输出聚合成条件×模型对比表 |
 | `run_eval_matrix.ps1` | 在修正 manifest 上批量评测全部主结果 checkpoint（128 裁剪 + 全帧） |
 | `run_seed_variance.ps1` | 补跑随机种子方差（两阶段 10k→20k 协议，可断点续跑） |
+| `run_gop_fix_training.ps1` | GOP=5/10/20 在修正 manifest 上重训 Warp（10k 步、全量验证）+ 逐 GOP 的 N0/Warp 全帧评测 + 配对检验 + 汇总，可断点续跑 |
+| `summarize_gop_fix.py` | 把逐 GOP 的评测与配对 JSON 聚合成 `runs/gop_fix_comparison_neg70.{json,md}` |
 | `dryrun_memory.py` | 在不进入正式训练的情况下做显存和 forward/backward 检查 |
 | `window_data.py` / `window_models.py` / `window_models_v2.py` / `train_window.py` / `evaluate_window.py` | 多帧窗口原型（5 帧滑窗 + 共享 flow 对齐 + 逐像素置信门控；v2 增加修复邻居、可标定证据门控与 1/2 尺度融合）的数据、模型、训练与全帧评测 |
 | `run_window_conditions.ps1` / `summarize_window_results.py` | 多条件批处理与结果汇总 |
@@ -73,6 +75,7 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 | `docs/WINDOW_PROTOTYPE_2026-11-25.md` | 多帧窗口原型 v1 的实现、−70/−60 dB 实测、失败原因与下一步 |
 | `docs/WINDOW_PROTOTYPE_V2_2026-11-26.md` | 多帧原型 v2：修复邻居 + 可标定门控 + 1/2 融合，−70 dB 结果与门控行为证据 |
 | `docs/QUALITY_ROUTING_2026-11-27.md` | 质量路由实测：5 条件 +0.49 dB vs NAFNet、等价逐条件最优、阈值扫描与无参考估计器诊断 |
+| `docs/GOP_RETRAIN_2026-11-27.md` | GOP=5/10/20 在修正 manifest 上的干净重训：+1.675/+0.969/+0.203 dB、与旧混合口径的 A/B |
 | `docs/HEADROOM_2026-11-25.md` | 可提升空间实测：参考密度上限、集成/TTA、SSIM 损失、可达性判定与路线图 |
 | `docs/FIDELITY_REPORT_2026-11-25.md` | 修复帧 vs 原始帧的保真度差距、三套验收口径与判定结论 |
 | `docs/NAFNET_BASELINE.md` | NAFNet baseline 的结构、训练配置、测试结果和与 N0/Warp 的公平比较 |

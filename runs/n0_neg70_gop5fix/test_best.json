@@ -1,0 +1,35 @@
+{
+  "model": "b0",
+  "split": "test",
+  "checkpoint": "runs/n0_neg70_nonkey_v1/best.pt",
+  "crop_size": 0,
+  "full_frame": true,
+  "metadata_dir": "data/gop_metadata/gop5_fix/metadata",
+  "key_source": "noisy",
+  "non_key_only": true,
+  "groups": {
+    "-70dB/non_key": {
+      "count": 2160,
+      "psnr_mean": 23.055171482209808,
+      "mae_mean": 0.05114987858277918,
+      "ssim_mean": 0.6593477880789174,
+      "ms_ssim_mean": 0.7772768783900473,
+      "ms_ssim_std_mean": 0.8795973486922405,
+      "input_psnr_mean": 14.925619934223317,
+      "input_mae_mean": 0.14316853808790997,
+      "input_ssim_mean": 0.19335636152816868,
+      "input_ms_ssim_mean": 0.5068695049043055,
+      "input_ms_ssim_std_mean": 0.7158976944922297
+    }
+  },
+  "conditions": [
+    "0dB",
+    "-10dB",
+    "-20dB",
+    "-40dB",
+    "-50dB",
+    "-60dB",
+    "-70dB",
+    "wireless"
+  ]
+}

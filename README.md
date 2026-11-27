@@ -546,6 +546,11 @@ runs\key_pixel_robustness_wireless_v1.json
 
 ## 不同 GOP 的性能
 
+> **2026-11-27 已改为干净口径**：三个 GOP 各自在修正 manifest 上重训（10k 步、全量
+> 验证、全帧），增益为 **+1.675 / +0.969 / +0.203 dB**（GOP 5/10/20）。下面两张表是
+> 旧混合口径（旧 manifest 训练、128 裁剪），只作历史对照；详见
+> `docs/GOP_RETRAIN_2026-11-27.md`。
+
 为评估 Key 间隔影响，工程生成了 GOP=5 和 GOP=20 的 metadata 视图，图像和
 memmap 数据保持不变。Warp 在 -70dB 条件下分别独立训练 10,000 steps；N0
 使用同一个已训练 checkpoint，但在每个 GOP 对应的 No-Key 测试子集上重新评估，

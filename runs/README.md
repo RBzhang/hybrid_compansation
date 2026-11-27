@@ -12,6 +12,8 @@ warp_<condition>_cleankey_v<version>  # Clean-Key ReferenceWarpNet
 warp_gop<G>_<condition>_v<version>     # 指定 GOP 的 Warp
 window_<condition>_v<version>          # 多帧窗口原型（v2 为当前主模型）
 window_<condition>_w<N>                # 窗口大小消融（w2 = t±1、w6 = t±2 邻居）
+warp_gop<G>fix_neg70_v1                # 在 GOP=G 的修正 manifest 上重训的 Warp（干净口径）
+n0_neg70_gop<G>fix                     # 同一 N0 checkpoint 在 GOP=G 的 No-Key 子集上的评测
 ```
 
 ## 目录约定
@@ -20,6 +22,7 @@ window_<condition>_w<N>                # 窗口大小消融（w2 = t±1、w6 = t
 |---|---|
 | `audit_protocol_fix/` | 旧/新 manifest 的 A/B 评测、逐帧影响 JSON |
 | `reaudit_2026_11_25/` | 修正 manifest 上的全量重评：`crop128/`、`full/`、`gop_fixed/`、`paired/`、`analysis/` |
+| `reaudit_2026_11_27/` | 旧 GOP checkpoint 的全帧同口径评测（用于隔离训练/评测协议差异） |
 | `seed_variance_2026_11_25/` | 随机种子方差训练输出（`warp_gop10_<cond>_seed<S>_v{1,2}_20k`） |
 | `cross_condition_transfer_neg70/` | -70 dB 权重的跨条件/跨 GOP 直接迁移结果 |
 | `fidelity_2026_11_25/` | 保真度评测：`runs.json` 运行清单、`fidelity_full_frame.json` 结果、`samples_full/` 逐帧指标 |

@@ -1,0 +1,91 @@
+{
+  "condition": "-70dB",
+  "split": "test",
+  "count": 2430,
+  "n0_checkpoint": "runs/n0_neg70_nonkey_v1/best.pt",
+  "warp_checkpoint": "runs/warp_gop10fix_neg70_v1/best.pt",
+  "protocol": "paired per-frame comparison on identical No-Key test samples",
+  "bootstrap_draws": 5000,
+  "metrics": {
+    "psnr_db": {
+      "n": 2430,
+      "n0_mean": 23.05103874206543,
+      "warp_mean": 24.020057678222656,
+      "delta": {
+        "mean": 0.9690212607383728,
+        "median": 0.6074848175048828,
+        "std": 1.1843258142471313,
+        "bootstrap_ci95_low": 0.9219714999198914,
+        "bootstrap_ci95_high": 1.0181602239608765,
+        "win_rate": 0.8674897119341564,
+        "nonnegative_rate": 0.8674897119341564
+      }
+    },
+    "ssim": {
+      "n": 2430,
+      "n0_mean": 0.6590209007263184,
+      "warp_mean": 0.7137864828109741,
+      "delta": {
+        "mean": 0.05476561561226845,
+        "median": 0.034982383251190186,
+        "std": 0.05690617859363556,
+        "bootstrap_ci95_low": 0.0525701530277729,
+        "bootstrap_ci95_high": 0.05704528093338013,
+        "win_rate": 0.9551440329218107,
+        "nonnegative_rate": 0.9551440329218107
+      }
+    },
+    "ms_ssim": {
+      "n": 2430,
+      "n0_mean": 0.7769228219985962,
+      "warp_mean": 0.8207464218139648,
+      "delta": {
+        "mean": 0.04382361099123955,
+        "median": 0.027909398078918457,
+        "std": 0.04767448455095291,
+        "bootstrap_ci95_low": 0.041936445981264114,
+        "bootstrap_ci95_high": 0.04578756168484688,
+        "win_rate": 0.9403292181069959,
+        "nonnegative_rate": 0.9403292181069959
+      }
+    },
+    "ms_ssim_std": {
+      "n": 2430,
+      "n0_mean": 0.8792988657951355,
+      "warp_mean": 0.9067720174789429,
+      "delta": {
+        "mean": 0.027473084628582,
+        "median": 0.016910642385482788,
+        "std": 0.03316144645214081,
+        "bootstrap_ci95_low": 0.026201285421848297,
+        "bootstrap_ci95_high": 0.028835464268922806,
+        "win_rate": 0.9271604938271605,
+        "nonnegative_rate": 0.9271604938271605
+      }
+    },
+    "mae": {
+      "n": 2430,
+      "n0_mean": 0.05120186507701874,
+      "warp_mean": 0.043049536645412445,
+      "delta": {
+        "mean": -0.008152329362928867,
+        "median": -0.005428440868854523,
+        "std": 0.009595034644007683,
+        "bootstrap_ci95_low": -0.008529622107744217,
+        "bootstrap_ci95_high": -0.007776603102684021,
+        "win_rate": 0.0823045267489712,
+        "nonnegative_rate": 0.0823045267489712
+      }
+    }
+  },
+  "conditions": [
+    "0dB",
+    "-10dB",
+    "-20dB",
+    "-40dB",
+    "-50dB",
+    "-60dB",
+    "-70dB",
+    "wireless"
+  ]
+}

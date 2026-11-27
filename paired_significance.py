@@ -9,7 +9,7 @@ import torch
 from torch.utils.data import DataLoader
 
 from data import CONDITION_ORDER, MetaIoTFrameDataset, add_batch_key_diffs, collate_records
-from losses import ms_ssim_per_sample, ssim_per_sample
+from losses import ms_ssim_per_sample, ms_ssim_std_per_sample, ssim_per_sample
 from models import build_model
 
 
@@ -43,11 +43,16 @@ def metric_batch(restored: torch.Tensor, clean: torch.Tensor) -> dict[str, np.nd
     mae = error.abs().flatten(1).mean(dim=1)
     ssim = ssim_per_sample(restored, clean)
     ms_ssim = ms_ssim_per_sample(restored, clean)
+    # Standard 5-scale MS-SSIM, the same metric evaluate.py reports as
+    # ``ms_ssim_std_mean``. ``ms_ssim`` above is the legacy 3-scale arithmetic
+    # average, kept so old JSONs stay comparable.
+    ms_ssim_std = ms_ssim_std_per_sample(restored.float(), clean.float())
     return {
         "psnr_db": psnr.detach().cpu().numpy(),
         "mae": mae.detach().cpu().numpy(),
         "ssim": ssim.detach().cpu().numpy(),
         "ms_ssim": ms_ssim.detach().cpu().numpy(),
+        "ms_ssim_std": ms_ssim_std.detach().cpu().numpy(),
     }
 
 
@@ -63,7 +68,7 @@ def run_model(
     model.load_state_dict(checkpoint["model"])
     model.eval()
     collected: dict[str, list[np.ndarray]] = {
-        "psnr_db": [], "mae": [], "ssim": [], "ms_ssim": []
+        "psnr_db": [], "mae": [], "ssim": [], "ms_ssim": [], "ms_ssim_std": []
     }
     with torch.no_grad():
         for batch in loader:
@@ -147,7 +152,7 @@ def main() -> None:
     warp = run_model(args.warp_model, args.warp_checkpoint, loader, device, base=args.base)
     rng = np.random.default_rng(args.seed)
     metrics = {}
-    for key in ("psnr_db", "ssim", "ms_ssim", "mae"):
+    for key in ("psnr_db", "ssim", "ms_ssim", "ms_ssim_std", "mae"):
         delta = warp[key] - n0[key]
         metrics[key] = {
             "n": int(delta.size),
