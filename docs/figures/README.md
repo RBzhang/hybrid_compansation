@@ -28,9 +28,12 @@ $py = 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe'
 `architecture_overview.png` 和 `architecture_overview.svg` 是由
 `generate_architecture_figure.py` 生成的论文风格结构示意图，包含：
 
-1. 当前主模型 ReferenceWarpNet 的 No-Key 分支、双向 Clean-Key 分支、多尺度
+1. 当时的主模型 ReferenceWarpNet 的 No-Key 分支、双向 Clean-Key 分支、多尺度
    flow/offset 对齐、metadata gate、Key memory 和残差解码；
 2. NAFNet 单帧 baseline 的三层编码器、middle blocks、跳连解码器和全局残差输出。
+
+注意：当前主模型多帧 `window` v2 的结构图尚未生成（`generate_architecture_figure.py`
+目前只画 ReferenceWarpNet 与 NAFNet），是待补的图件。
 
 重新生成：
 

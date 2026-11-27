@@ -7,8 +7,11 @@
 
 ```text
 n0_<condition>_nonkey_v<version>       # 单帧 No-Key 基线
+nafnet_<condition>_v<version>          # NAFNet 单帧去噪基线
 warp_<condition>_cleankey_v<version>  # Clean-Key ReferenceWarpNet
 warp_gop<G>_<condition>_v<version>     # 指定 GOP 的 Warp
+window_<condition>_v<version>          # 多帧窗口原型（v2 为当前主模型）
+window_<condition>_w<N>                # 窗口大小消融（w2 = t±1、w6 = t±2 邻居）
 ```
 
 ## 目录约定
@@ -16,9 +19,12 @@ warp_gop<G>_<condition>_v<version>     # 指定 GOP 的 Warp
 | 目录 | 内容 |
 |---|---|
 | `audit_protocol_fix/` | 旧/新 manifest 的 A/B 评测、逐帧影响 JSON |
-| `reaudit_2026_11_25/` | 修正 manifest 上的全量重评：`crop128/`、`full/`、`gop_fixed/`、`analysis/` |
+| `reaudit_2026_11_25/` | 修正 manifest 上的全量重评：`crop128/`、`full/`、`gop_fixed/`、`paired/`、`analysis/` |
 | `seed_variance_2026_11_25/` | 随机种子方差训练输出（`warp_gop10_<cond>_seed<S>_v{1,2}_20k`） |
 | `cross_condition_transfer_neg70/` | -70 dB 权重的跨条件/跨 GOP 直接迁移结果 |
+| `fidelity_2026_11_25/` | 保真度评测：`runs.json` 运行清单、`fidelity_full_frame.json` 结果、`samples_full/` 逐帧指标 |
+| `window_2026_11_25/` | 多帧窗口模型汇总（`summary.json` 给出各条件 best/last 的 PSNR/SSIM/Tier 通过率与相对 N0/Warp 差值） |
+| `ssim_tuning_neg60_v1/` | SSIM 损失微调（已证伪，保留用于复现） |
 
 `reaudit_2026_11_25/crop128|full/` 下每次评测都有三份文件：
 
@@ -36,6 +42,8 @@ warp_gop<G>_<condition>_v<version>     # 指定 GOP 的 Warp
 |---|---|
 | `config.json` | 训练使用的数据根目录、模型、步数、batch、GOP/Key 协议等 |
 | `test_metrics.json` | 测试集平均 PSNR、SSIM、MS-SSIM、MAE 和输入指标 |
+| `test_best.json` / `test_last.json` | 全帧测试评测（均值/中位数/P5、Tier A/B/C 通过率与输入指标）；多帧窗口由 `evaluate_window.py` 产生 |
+| `*.samples.jsonl` | 逐帧指标，供分桶/配对分析重算（不进 Git，可由 `--per-sample-out` / `--samples-out` 重新生成） |
 | `paired_significance_*.json` | 同一帧上的 N0/Warp 配对差异和 bootstrap 区间 |
 | `gop_comparison_neg70.json` | GOP=5/10/20 的统一对比 |
 | `key_pixel_robustness_*.json` | Key 像素错误比例下的推理鲁棒性 |

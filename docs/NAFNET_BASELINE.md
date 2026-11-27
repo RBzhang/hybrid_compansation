@@ -53,7 +53,8 @@ NAFNet 不读取 `prev_key`、`next_key` 或 Key 元数据。它和已有 N0 (`b
 
 ## 网络结构示意图
 
-下图采用论文双面板布局：左侧是当前主模型 ReferenceWarpNet，右侧是只使用
+下图采用论文双面板布局：左侧是当时的主模型 ReferenceWarpNet（2026-11-26 起主模型
+改为多帧 `window` v2），右侧是只使用
 当前 No-Key 帧的 NAFNet baseline。颜色分别表示输入、无损 Key、特征变换、
 对齐/NAF blocks、融合和恢复输出；箭头中的多尺度标注对应实际实现中的
 `1×/2×/4×` 特征层级。

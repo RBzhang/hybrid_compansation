@@ -18,6 +18,7 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 | `evaluate_key_pixel_robustness.py` | 推理时向 Key 注入稀疏像素错误，评估参考分支鲁棒性 |
 | `generate_visual_examples.py` | 生成原始帧、No-Key 恢复、Clean-Key 恢复和局部细节放大图 |
 | `build_array_cache.py` | 将图像转换为 NumPy memmap，减少训练期间的文件解码开销 |
+| `build_restored_cache.py` | 两遍推理的第一遍：用已训好的单帧模型（warp 或 NAFNet）预生成全量修复邻居缓存 `restored.npy`（Key 帧保持 clean 原图） |
 | `validate_manifest.py` | 检查 manifest 文件、路径、序列划分、Key 索引一致性，以及尾部 Key 泄漏 |
 | `analyze_condition_reference.py` | 分析不同退化条件的输入质量和 clean Key 时序可匹配性（旧版，使用旧 manifest） |
 | `analyze_reference_gain.py` | Key 参考天花板、按参考质量/运动量/未来 Key 是否存在的分桶收益分析 |
@@ -26,8 +27,9 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 | `run_eval_matrix.ps1` | 在修正 manifest 上批量评测全部主结果 checkpoint（128 裁剪 + 全帧） |
 | `run_seed_variance.ps1` | 补跑随机种子方差（两阶段 10k→20k 协议，可断点续跑） |
 | `dryrun_memory.py` | 在不进入正式训练的情况下做显存和 forward/backward 检查 |
-| `window_data.py` / `window_models.py` / `window_models_v2.py` / `train_window.py` / `evaluate_window.py` | 多帧窗口原型（5 帧滑窗 + 共享 flow 对齐 + 逐像素置信门控；v2 增加修复邻居与可标定门控）的数据、模型、训练与全帧评测 |
+| `window_data.py` / `window_models.py` / `window_models_v2.py` / `train_window.py` / `evaluate_window.py` | 多帧窗口原型（5 帧滑窗 + 共享 flow 对齐 + 逐像素置信门控；v2 增加修复邻居、可标定证据门控与 1/2 尺度融合）的数据、模型、训练与全帧评测 |
 | `run_window_conditions.ps1` / `summarize_window_results.py` | 多条件批处理与结果汇总 |
+| `run_mild_conditions.ps1` | −50 / −40 dB 全流水线：N0 → NAFNet → 修复缓存 → window v2 → 全帧评测（预算对齐，可断点续跑） |
 | `experiment_reference_density.py` | 固定 checkpoint 只换参考帧，测参考密度/质量的收益上限 |
 | `experiment_ensemble_tta.py` | 双 seed 集成与水平翻转 TTA 的免费增益 |
 | `experiment_sharpening.py` | 输出锐化强度扫描（过平滑是否可后处理补救） |
