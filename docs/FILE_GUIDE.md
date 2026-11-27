@@ -35,6 +35,7 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 | `experiment_sharpening.py` | 输出锐化强度扫描（过平滑是否可后处理补救） |
 | `analyze_damage_structure.py` | 损伤空间结构分析（均匀噪声 vs 局部成片损坏），判断参考帧的可利用空间 |
 | `experiment_ensemble_window.py` | 多帧窗口模型与单帧去噪器的跨架构集成 |
+| `experiment_quality_routing.py` | 按估计观测质量在 NAFNet 与 `window` v2 之间路由：读已有逐帧 dump + val 校准的无参考噪声估计，无需训练或推理 |
 | `analyze_temporal_headroom.py` | Clean 帧时序参考质量曲线与经典平滑基线 |
 | `evaluate_fidelity_report.py` | 逐帧测量修复帧与原始帧的保真度差距（PSNR/RMSE/SSIM/MS-SSIM/梯度/高频/残差分解）并按三套口径判定可接受性 |
 | `plot_fidelity_report.py` | 生成保真度报告的三张图 |
@@ -71,6 +72,7 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 | `docs/SEED_VARIANCE_2026-11-25.md` | −70 dB 的随机种子方差结果与待跑的 −60 dB 种子说明 |
 | `docs/WINDOW_PROTOTYPE_2026-11-25.md` | 多帧窗口原型 v1 的实现、−70/−60 dB 实测、失败原因与下一步 |
 | `docs/WINDOW_PROTOTYPE_V2_2026-11-26.md` | 多帧原型 v2：修复邻居 + 可标定门控 + 1/2 融合，−70 dB 结果与门控行为证据 |
+| `docs/QUALITY_ROUTING_2026-11-27.md` | 质量路由实测：5 条件 +0.49 dB vs NAFNet、等价逐条件最优、阈值扫描与无参考估计器诊断 |
 | `docs/HEADROOM_2026-11-25.md` | 可提升空间实测：参考密度上限、集成/TTA、SSIM 损失、可达性判定与路线图 |
 | `docs/FIDELITY_REPORT_2026-11-25.md` | 修复帧 vs 原始帧的保真度差距、三套验收口径与判定结论 |
 | `docs/NAFNET_BASELINE.md` | NAFNet baseline 的结构、训练配置、测试结果和与 N0/Warp 的公平比较 |

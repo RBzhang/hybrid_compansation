@@ -527,7 +527,9 @@ Clean Key 直接作为恢复结果时，其 PSNR 与条件无关，恒为 **17.4
 
 由此得到本阶段最重要的可计算判据：**参考融合只在观测 PSNR 低于约 21 dB 时净赚**
 （crossover 落在 20–23 dB 之间），可落地形态是按估计观测质量路由（>22 dB 用 NAFNet，
-<21 dB 用 `window` v2）。递归（三遍缓存）会让邻居更好但同模型输出变差 −0.14 dB
+<21 dB 用 `window` v2）。该路由已离线实测：5 条件平均 28.027 → **28.521 dB**
+（+0.49 vs NAFNet、+0.20 vs window，Tier C 36.5% → 40.2%），等于逐条件最优，
+且不用 metadata 的帧级噪声估计也达到 28.520（`docs/QUALITY_ROUTING_2026-11-27.md`）。递归（三遍缓存）会让邻居更好但同模型输出变差 −0.14 dB
 （教师强制分布漂移），窗口在 ±2 邻居即饱和，SSIM 损失 / TTA / 锐化 / 集成均已证伪或
 只值 ≤0.14 dB。最终瓶颈仍是 SSIM：即使给完美参考，−70 dB 也只能到 0.87。
 详见 `docs/WINDOW_PROTOTYPE_V2_2026-11-26.md` 与 `docs/NETWORK_AND_RESULTS_SUMMARY.md`。
@@ -557,8 +559,10 @@ Clean Key 直接作为恢复结果时，其 PSNR 与条件无关，恒为 **17.4
 ## 8. 已知限制和下一步
 
 - **下一步优先级**：① 用 `gop5_fix` / `gop20_fix` 重训 GOP=5/20 的正式结论；
-  ② 补 −60 dB 种子方差；③ 实现"按估计观测质量路由"（>22 dB 走 NAFNet、<21 dB 走
-  `window` v2）并做端到端评估；④ 要把 SSIM 推到 0.90，只能走遮挡/运动建模或生成先验。
+  ② 补 −60 dB 种子方差；③ 质量路由已离线实测（+0.49 dB vs NAFNet，见
+  `docs/QUALITY_ROUTING_2026-11-27.md`），下一步是端到端实现，并把"每条件两个
+  checkpoint"的模型动物园收敛成带质量条件化的单模型；④ 要把 SSIM 推到 0.90，
+  只能走遮挡/运动建模或生成先验。
 - GOP=5/20 的 Warp checkpoint 是用旧 manifest 训练、在新 manifest 上评测的混合
   口径；正式结果需要用 `data/gop_metadata/gop5_fix`、`gop20_fix` 重新训练；
 - 尾部帧（GOP=10 时占非 Key 帧 10%，GOP=20 时占 20%）没有未来 Key，协议文档中

@@ -61,8 +61,9 @@ Tier C = PSNR≥25 & SSIM≥0.90（逐帧判定）。−70 dB 的 Window 用 6 �
 1. **参考增益存在 crossover**：Window 相对 NAFNet 的差值随损伤变轻而下降
    （−70 +1.69 → wireless +0.51 → −60 +0.28 → −50 −0.23 → −40 −0.75 dB）。
    融合必付"运动税"，只有观测 PSNR 低于约 21 dB 时才净赚。
-2. **可落地形态是按观测质量路由**：估计输入 >22 dB 走 NAFNet 单帧，<21 dB 走
-   Window v2；这比任何单一模型都更接近"全条件最优"。
+2. **按观测质量路由已实测**：5 条件平均 28.027（全 NAFNet）→ **28.521**（路由，
+   +0.49 dB），Tier C 36.5% → 40.2%，等于逐条件最优；只用退化帧的无参考噪声估计
+   也能达到 28.520，见 `docs/QUALITY_ROUTING_2026-11-27.md`。
 3. **SSIM 0.90 是硬瓶颈**：即使把目标帧本身当参考，−70 dB 也只能到 0.87；
    Tier B（人眼无损）只在 −40 dB（NAFNet 37.3%，Window 9.1%）与 0 dB（N1 23.8%）
    出现，−70 / −60 基本为 0。
@@ -86,6 +87,7 @@ docs/FIDELITY_REPORT_2026-11-25.md  # 修复帧 vs 原始帧的保真度差距�
 docs/HEADROOM_2026-11-25.md         # 还能提升多少：各杠杆实测与可达性判定
 docs/WINDOW_PROTOTYPE_2026-11-25.md  # 多帧窗口原型 v1 的实测结果（−70/−60 dB）
 docs/WINDOW_PROTOTYPE_V2_2026-11-26.md # 多帧原型 v2：修复邻居 + 可标定门控（wireless +1.14 dB vs N0、+0.51 dB vs NAFNet，Tier C 30.3%）
+docs/QUALITY_ROUTING_2026-11-27.md   # 按观测质量路由的实测：+0.49 dB vs NAFNet、等价逐条件最优
 ```
 
 修正后的主结果（测试集 No-Key，2,430 帧/条件，**128×128 中心裁剪**）：

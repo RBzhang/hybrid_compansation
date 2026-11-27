@@ -24,6 +24,7 @@ window_<condition>_w<N>                # 窗口大小消融（w2 = t±1、w6 = t
 | `cross_condition_transfer_neg70/` | -70 dB 权重的跨条件/跨 GOP 直接迁移结果 |
 | `fidelity_2026_11_25/` | 保真度评测：`runs.json` 运行清单、`fidelity_full_frame.json` 结果、`samples_full/` 逐帧指标 |
 | `window_2026_11_25/` | 多帧窗口模型汇总（`summary.json` 给出各条件 best/last 的 PSNR/SSIM/Tier 通过率与相对 N0/Warp 差值） |
+| `routing_2026_11_27/` | 质量路由实验：`quality_routing.json`（各策略聚合/逐条件/阈值扫描/val 校准） |
 | `ssim_tuning_neg60_v1/` | SSIM 损失微调（已证伪，保留用于复现） |
 
 `reaudit_2026_11_25/crop128|full/` 下每次评测都有三份文件：

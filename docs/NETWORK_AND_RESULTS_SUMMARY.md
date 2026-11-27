@@ -93,6 +93,7 @@ d1 = up1(d2) + f1 ;  X̂ = clamp(Y_t + head(d1))
 | 集成 / TTA / 锐化 | +0.14 / +0.03 / ≈0 dB，均非达标手段 |
 | SSIM 损失 | +0.002 SSIM / −0.135 dB（并踩到 AMP 静默跳步 bug，已修） |
 | GOP 消融（修正口径） | 5/10/20 → +1.770 / +0.852 / +0.517 dB，单调 |
+| 质量路由（实测） | NAFNet ↔ window v2 按估计质量切换：5 条件平均 **+0.49 dB vs NAFNet**、+0.20 vs window，Tier C 36.5%→40.2%，等于逐条件最优 |
 
 ## 6. 关键发现（比数字更重要）
 
@@ -125,8 +126,10 @@ d1 = up1(d2) + f1 ;  X̂ = clamp(Y_t + head(d1))
   门控显著优于强单帧去噪（+0.28 / +1.69 / +0.51 dB），wireless 上可接受帧从 0.3%
   提升到 **30.3%**，且这些结论通过配对检验、种子复现与机理实验三重验证。
 - **不能主张的**：轻中损伤（−40/−50）参考无用；任何条件都还达不到"人眼无损"（Tier B）。
-- **推荐落地形态**：按估计观测质量路由——`>22 dB` 用 NAFNet 单帧，`<21 dB` 用
-  window v2；这比任何单一模型都更接近"全条件最优"。
+- **推荐落地形态（已实测）**：按估计观测质量路由——`>22 dB` 用 NAFNet 单帧，`<21 dB`
+  用 window v2。5 条件平均 28.027 → **28.521 dB**（+0.49 vs NAFNet、+0.20 vs window，
+  Tier C 36.5% → 40.2%），与逐条件最优相同；不用 metadata、只用退化帧噪声估计的
+  帧级版本也达到 28.520。见 `docs/QUALITY_ROUTING_2026-11-27.md`。
 
 ## 9. 文件索引
 
@@ -138,6 +141,7 @@ docs/FIDELITY_REPORT_2026-11-25.md          # 修复帧 vs 原始帧的保真度
 docs/HEADROOM_2026-11-25.md                 # 可提升空间实测与死支路诊断
 docs/WINDOW_PROTOTYPE_2026-11-25.md         # 多帧原型 v1（负结果与原因）
 docs/WINDOW_PROTOTYPE_V2_2026-11-26.md      # 多帧原型 v2：机制、−70/−60/wireless/−50/−40
+docs/QUALITY_ROUTING_2026-11-27.md          # 质量路由实测与估计器诊断
 docs/SEED_VARIANCE_2026-11-25.md            # 种子方差
 runs/window_2026_11_25/summary.json          # 参考模型结果汇总
 runs/reaudit_2026_11_25/*                    # 修正 manifest 上的全量重评

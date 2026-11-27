@@ -32,6 +32,11 @@ $py = 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe'
    flow/offset 对齐、metadata gate、Key memory 和残差解码；
 2. NAFNet 单帧 baseline 的三层编码器、middle blocks、跳连解码器和全局残差输出。
 
+`routing_threshold_sweep.png` 由 `experiment_quality_routing.py --figure` 生成：
+横轴是"低于该估计输入 PSNR 就改用 window v2"的阈值，纵轴是 5 条件聚合 PSNR，
+含条件级路由、两种帧级路由以及单模型/逐帧 oracle 的水平线（见
+`docs/QUALITY_ROUTING_2026-11-27.md`）。
+
 注意：当前主模型多帧 `window` v2 的结构图尚未生成（`generate_architecture_figure.py`
 目前只画 ReferenceWarpNet 与 NAFNet），是待补的图件。
 
