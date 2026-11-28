@@ -27,6 +27,9 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
+# tolerate both `-Conditions -50dB,0dB` and `-Conditions '-50dB','0dB'`
+$Conditions = $Conditions | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ }
+
 $spec = @{
     '-50dB' = @{ safe = 'neg50'; cache = 'array_cache_severe'; restored = 'array_cache_restored_neg50'; teacherModel = 'nafnet'; teacherCkpt = 'runs/nafnet_neg50_v1/best.pt' }
     '-40dB' = @{ safe = 'neg40'; cache = 'array_cache_mild'; restored = 'array_cache_restored_neg40'; teacherModel = 'nafnet'; teacherCkpt = 'runs/nafnet_neg40_v1/best.pt' }
