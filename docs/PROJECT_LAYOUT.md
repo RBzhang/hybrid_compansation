@@ -18,7 +18,8 @@ kfm_restore_baseline/
 │  ├─ array_cache_mild/           # -40 dB 训练 memmap
 │  ├─ array_cache_severe/         # -50/-70 dB、wireless 训练 memmap
 │  ├─ array_cache_neg60_transfer/ # -60 dB 训练 memmap
-│  ├─ array_cache_restored_<cond>/ # 两遍推理的修复邻居缓存（-40/-50/-60/-70/wireless）
+│  ├─ array_cache_restored_<cond>/ # 两遍推理的修复邻居缓存（0/-40/-50/-60/-70/wireless）
+│  ├─ array_cache_warped_<cond>/   # 预对齐参考缓存（v3，Farneback warp，每条件约 8.7 GiB）
 │  └─ gop_metadata/               # gop5/gop20（旧）与 gop5_fix/gop20_fix（修正）
 ├─ docs/                          # 项目总结、实验说明和论文图
 ├─ runs/                          # 训练配置、指标和本地 checkpoint

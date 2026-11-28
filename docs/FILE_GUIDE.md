@@ -30,8 +30,12 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 | `summarize_gop_fix.py` | 把逐 GOP 的评测与配对 JSON 聚合成 `runs/gop_fix_comparison_neg70.{json,md}` |
 | `dryrun_memory.py` | 在不进入正式训练的情况下做显存和 forward/backward 检查 |
 | `window_data.py` / `window_models.py` / `window_models_v2.py` / `train_window.py` / `evaluate_window.py` | 多帧窗口原型（5 帧滑窗 + 共享 flow 对齐 + 逐像素置信门控；v2 增加修复邻居、可标定证据门控与 1/2 尺度融合）的数据、模型、训练与全帧评测 |
+| `warped_data.py` / `window_models_v3.py` | window v3：读取预对齐参考缓存 + 单帧修复先验的数据集，以及 1/4+1/2+1/1 融合、光度置信门控的模型 |
+| `build_warped_reference_cache.py` | 用"修复目标 → 参考"的 Farneback 光流为全部 27,000 帧预生成对齐后的参考（uint8 memmap，约 8.7 GiB） |
+| `diagnose_window_headroom.py` / `diagnose_v3_ablation.py` | 参考分支 headroom 诊断（normal/perfect_adj/self/prewarped…）与 v3 输入消融（full/refs_off/prior_off/both_off） |
 | `run_window_conditions.ps1` / `summarize_window_results.py` | 多条件批处理与结果汇总 |
 | `run_mild_conditions.ps1` | −50 / −40 dB 全流水线：N0 → NAFNet → 修复缓存 → window v2 → 全帧评测（预算对齐，可断点续跑） |
+| `run_v3_conditions.ps1` | 其余条件的 window v3 全流水线：恢复缓存 → 预对齐参考缓存 → 训练 → 全帧评测（可断点续跑） |
 | `experiment_reference_density.py` | 固定 checkpoint 只换参考帧，测参考密度/质量的收益上限 |
 | `experiment_ensemble_tta.py` | 双 seed 集成与水平翻转 TTA 的免费增益 |
 | `experiment_sharpening.py` | 输出锐化强度扫描（过平滑是否可后处理补救） |
@@ -76,6 +80,7 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 | `docs/WINDOW_PROTOTYPE_V2_2026-11-26.md` | 多帧原型 v2：修复邻居 + 可标定门控 + 1/2 融合，−70 dB 结果与门控行为证据 |
 | `docs/QUALITY_ROUTING_2026-11-27.md` | 质量路由实测：5 条件 +0.49 dB vs NAFNet、等价逐条件最优、阈值扫描与无参考估计器诊断 |
 | `docs/GOP_RETRAIN_2026-11-27.md` | GOP=5/10/20 在修正 manifest 上的干净重训：+1.675/+0.969/+0.203 dB、与旧混合口径的 A/B |
+| `docs/WINDOW_V3_PREALIGNED_2026-11-28.md` | window v3：预对齐参考 + 全分辨率融合，wireless/−50/−40/0 dB 的 +1.3～+1.8 dB 增益与 Tier C/Tier B 提升 |
 | `docs/HEADROOM_2026-11-25.md` | 可提升空间实测：参考密度上限、集成/TTA、SSIM 损失、可达性判定与路线图 |
 | `docs/FIDELITY_REPORT_2026-11-25.md` | 修复帧 vs 原始帧的保真度差距、三套验收口径与判定结论 |
 | `docs/NAFNET_BASELINE.md` | NAFNet baseline 的结构、训练配置、测试结果和与 N0/Warp 的公平比较 |
