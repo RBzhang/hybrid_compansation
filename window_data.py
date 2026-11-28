@@ -135,6 +135,8 @@ def window_collate(batch: list[dict]) -> dict:
         result["keys"] = torch.stack([item["keys"] for item in batch])
     else:
         result["keys"] = None
+    if all("restored" in item for item in batch):
+        result["restored"] = torch.stack([item["restored"] for item in batch])
     for key in ("sequence_id", "frame", "condition"):
         result[key] = [item[key] for item in batch]
     return result
@@ -163,7 +165,7 @@ def shared_window_crop(batch: dict, crop_size: int, train: bool) -> dict:
             cropped = torch.flip(cropped, dims=[3])
         return cropped.reshape(*shape[:-2], crop_size, crop_size)
 
-    for key in ("noisy", "clean", "neighbors", "keys"):
+    for key in ("noisy", "clean", "neighbors", "keys", "restored"):
         if key in batch and batch[key] is not None:
             batch[key] = apply(batch[key])
     return batch

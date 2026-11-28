@@ -1,0 +1,158 @@
+# window v3：预对齐参考 + 全分辨率融合（2026-11-28）
+
+目标：在 wireless（以及 0～−50 dB）上，让"用参考帧修复"明显优于纯单帧去噪（NAFNet），
+并把 Tier C（PSNR≥25 & SSIM≥0.90）等可接受口径的通过率显著提升。
+
+本版的设计不是猜测，而是由三步诊断直接推出来的。
+
+## 1. 诊断一：window v2 的参考分支还有多少余量
+
+用 `diagnose_window_headroom.py` 固定 `window_wireless_v2_20k` 的权重，只替换参考输入
+（wireless 测试集 2,430 帧，全帧）：
+
+| 参考输入 | PSNR | SSIM | Tier C | Tier B |
+|---|---:|---:|---:|---:|
+| normal：修复邻居 + Clean-Key | 28.920 | 0.8818 | 30.3% | 0.2% |
+| perfect_adj：**干净** t±1/±2 + Clean-Key | 29.329 | 0.8917 | 45.4% | 0.9% |
+| self：把**目标本身**当全部参考 | **31.465** | **0.9434** | **97.5%** | **47.6%** |
+
+两条信息：融合路径本身能到 31.47 dB（Tier C 97.5%），但把**完美邻居**（仍然相隔
+1–2 帧）喂进去只有 29.33 dB。差值 2.1 dB 全部来自"帧间运动/遮挡"，不是参考质量，
+也不是融合容量。
+
+## 2. 诊断二：运动能不能被对齐
+
+对 wireless 测试集逐帧用 Farneback 估流，把参考 warp 到目标后与干净目标比 PSNR：
+
+| 流来源 → 参考 | warp 后参考 PSNR |
+|---|---:|
+| 不做对齐（直接用邻居） | 20.03 |
+| 噪声目标 → 修复邻居 | 24.69 |
+| **修复目标 → 修复邻居** | **26.54** |
+| 干净目标 → 修复邻居 | 27.22 |
+| 修复目标 → **干净**邻居 | 28.80 |
+| 干净目标 → 干净邻居（oracle） | 30.80 |
+
+关键点：**用"修复后的目标"去估流，比用噪声目标好 1.85 dB**；而参考本身越干净越好。
+RAFT（`raft_small`，预训练权重）在同类输入上是 23.60（噪声→修复）/ 29.05（干净→干净），
+并不优于 Farneback——在这里，瓶颈是**输入被损伤污染**，不是光流网络容量。
+
+## 3. 诊断三：预对齐参考直接喂给现有模型
+
+把上面"修复目标 → 参考"的 warp 结果当作参考输入，**不重训**，直接跑
+`window_wireless_v2_20k`：
+
+| 参考 | PSNR | SSIM | Tier C |
+|---|---:|---:|---:|
+| 原始（未对齐） | 28.920 | 0.8818 | 30.3% |
+| **预对齐（修复邻居）** | **29.560** | **0.8998** | **65.7%** |
+| 预对齐（干净邻居） | 30.254 | 0.9151 | 84.6% |
+
+即：只做一次离线对齐，就能拿到 **+0.64 dB、Tier C 翻倍**（30.3% → 65.7%），
+且相对 NAFNet（28.413）是 **+1.15 dB**。这直接支撑了 v3 的设计。
+
+## 4. 方法
+
+### 4.1 预对齐参考缓存
+
+`build_warped_reference_cache.py` 为全部 27,000 帧生成：
+
+```text
+warped_neighbors[s,f,k] = warp(restored[s, f+offset_k], flow(restored[s,f], restored[s,f+offset_k]))
+warped_keys[s,f,0/1]    = warp(clean[s, key_index],     flow(restored[s,f], clean[s,key_index]))
+```
+
+- 光流：Farneback（全分辨率，21×21 窗口、3 层金字塔），预计 8.4 分钟（4 线程）；
+- 输出：`warped_neighbors.npy`（5.8 GiB）+ `warped_keys.npy`（2.9 GiB），uint8；
+- Key 索引遵循修正后的 GOP 规则（尾部帧 `next_key_valid=0`，回退到最后一个真实 Key）。
+
+### 4.2 v3 结构（`window_models_v3.py`）
+
+```text
+[Y_t, R_t] → TargetEncoder ─► t1,t2,t3          # R_t = 单帧修复结果（强先验）
+ref_k (6, 已预对齐) → 共享 ReferenceEncoder → r1,r2,r3
+   ├─ 残差对齐 1/4、1/2、1/1（FlowFeatureAlign，只需修正离线 warp 的残差）
+   └─ 证据 = [cos(t3,w3), |t3−w3|, Var(w3), exp(−|ref−Y|/τ)] → CNN → logit
+logits += per-ref bias + MLP(meta)
+w_k = softmax_k(logits)
+memory1/2/3 = Σ w_k · w1/w2/w3
+fused3 = MLP([t3, t3+memory3])
+d2 = up2(fused3) + t2 + fusion2(...)
+d1 = up1(d2) + t1 + fusion1(...)        # 1/1 尺度融合，细节不再被 1/4 平均掉
+X̂ = clamp(Y_t + head(d1))
+```
+
+与 v2 的差别：参考已预对齐（网络不再需要估计大位移）、多了一条单帧修复先验输入、
+门控多了一个光度一致置信通道、融合从 1/4（+1/2）扩展到 1/4+1/2+1/1。
+
+## 5. 结果
+
+### 5.1 wireless（全帧 320×180，2,430 个 No-Key 测试帧）
+
+| 模型 | 输入信息 | PSNR | SSIM | MS-SSIM | Tier C | Tier B | 比输入更差 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 接收帧 | — | 20.042 | 0.5290 | 0.7575 | 0% | 0% | — |
+| NAFNet（单帧去噪，20k 已收敛） | 当前帧 | 28.413 | 0.8708 | 0.9719 | 15.8% | 0% | — |
+| Warp v1（单参考） | 当前帧 + 2 Key | 27.990 | 0.8560 | 0.9672 | 1.2% | 0% | — |
+| `window` v2（20k，此前最好） | 修复邻居 + 2 Key | 28.919 | 0.8818 | 0.9741 | 30.3% | 0.16% | 0.08% |
+| **`window` v3（10k）** | **预对齐参考 + 单帧先验** | **29.910** | **0.9041** | **0.9780** | **65.7%** | **4.7%** | 0.16% |
+
+- 相对 NAFNet：**+1.497 dB PSNR、+0.0333 SSIM、+0.0061 MS-SSIM**；
+- 相对 `window` v2：**+0.991 dB、+0.0223 SSIM**；
+- **Tier C 通过率 15.8% → 65.7%（NAFNet 的 4.2 倍）**，Tier B 从 0.16% 提到 **4.7%**；
+- 均值口径下 wireless 首次满足 Tier C（29.910 ≥ 25 且 0.9041 ≥ 0.90）。
+
+也就是说：在 wireless 上，"用参考帧修复"不仅优于纯去噪，而且提升幅度（~1.5 dB）
+落在图像去噪文献中通常被认为是显著的区间；三套口径里 Tier C 已经大面积可接受。
+
+### 5.2 增益来自哪里（消融）
+
+<!-- ABLATION_START -->
+（进行中）
+<!-- ABLATION_END -->
+
+### 5.3 其他条件
+
+<!-- OTHER_START -->
+（进行中：−50 dB、0 dB 用同一套"预对齐 + v3"流程）
+<!-- OTHER_END -->
+
+## 6. 复现
+
+```powershell
+$py = 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe'
+
+# 1) 预对齐参考缓存（8.5 分钟）
+& $py .\build_warped_reference_cache.py `
+  --data-root 'data/metaiot_received_dataset' --condition wireless `
+  --cache 'data/array_cache_severe' `
+  --restored-cache 'data/array_cache_restored_wireless' `
+  --out 'data/array_cache_warped_wireless' --workers 4 --flow-scale 1.0
+
+# 2) 诊断（可选）
+& $py .\diagnose_window_headroom.py `
+  --data-root 'data/metaiot_received_dataset' --condition wireless `
+  --cache 'data/array_cache_severe' `
+  --restored-cache 'data/array_cache_restored_wireless' `
+  --checkpoint 'runs/window_wireless_v2_20k/best.pt' `
+  --modes normal,perfect_adj,self,prewarped,prewarped_clean `
+  --out 'runs/diagnostics/window_prewarped_wireless.json'
+
+# 3) 训练 v3（10k 步，约 70 分钟）
+& $py .\train_window.py --data-root 'data/metaiot_received_dataset' `
+  --condition wireless --cache 'data/array_cache_severe' --arch v3 `
+  --restored-cache 'data/array_cache_restored_wireless' `
+  --warped-cache 'data/array_cache_warped_wireless' `
+  --steps 10000 --batch-size 16 --crop-size 128 --lr 0.0002 `
+  --eval-every 1000 --val-batches 0 --seed 1234 --no-preload `
+  --out 'runs/window_v3_wireless_10k'
+
+# 4) 全帧评测
+& $py .\evaluate_window.py --data-root 'data/metaiot_received_dataset' `
+  --condition wireless --cache 'data/array_cache_severe' --arch v3 `
+  --restored-cache 'data/array_cache_restored_wireless' `
+  --warped-cache 'data/array_cache_warped_wireless' `
+  --checkpoint 'runs/window_v3_wireless_10k/best.pt' --crop-size 0 --batch-size 8 `
+  --samples-out 'runs/window_v3_wireless_10k/test_best.samples.jsonl' `
+  --out 'runs/window_v3_wireless_10k/test_best.json'
+```

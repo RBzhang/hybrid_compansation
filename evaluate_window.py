@@ -22,9 +22,11 @@ from torch.nn import functional as F
 from torch.utils.data import DataLoader
 
 from losses import ms_ssim_std_per_sample, ssim_per_sample
+from warped_data import WarpedWindowDataset
 from window_data import WindowDataset, shared_window_crop, window_collate
 from window_models import build_window_model
 from window_models_v2 import build_window_model_v2
+from window_models_v3 import build_window_model_v3
 
 
 def parse_args() -> argparse.Namespace:
@@ -40,9 +42,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--base", type=int, default=32)
     parser.add_argument("--neighbors", default="-2,-1,1,2")
     parser.add_argument("--no-clean-keys", action="store_true")
-    parser.add_argument("--arch", default="v1", choices=("v1", "v2"))
+    parser.add_argument("--arch", default="v1", choices=("v1", "v2", "v3"))
     parser.add_argument("--neighbor-source", default="noisy", choices=("noisy", "restored"))
     parser.add_argument("--restored-cache", default=None)
+    parser.add_argument("--warped-cache", default=None, help="pre-aligned reference cache (arch v3)")
     parser.add_argument("--samples-out", default=None)
     parser.add_argument("--out", required=True)
     return parser.parse_args()
@@ -73,24 +76,40 @@ def main() -> None:
     args = parse_args()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     offsets = [int(part) for part in args.neighbors.split(",") if part.strip()]
-    dataset = WindowDataset(
-        data_root=args.data_root,
-        split=args.split,
-        condition=args.condition,
-        cache=args.cache,
-        metadata_dir=args.metadata_dir,
-        neighbor_offsets=offsets,
-        use_clean_keys=not args.no_clean_keys,
-        crop_size=args.crop_size,
-        train=False,
-        neighbor_source=args.neighbor_source,
-        restored_cache=args.restored_cache,
-    )
+    if args.arch == "v3":
+        if not args.warped_cache or not args.restored_cache:
+            raise SystemExit("arch v3 needs --warped-cache and --restored-cache")
+        dataset = WarpedWindowDataset(
+            data_root=args.data_root,
+            split=args.split,
+            condition=args.condition,
+            cache=args.cache,
+            warped_cache=args.warped_cache,
+            restored_cache=args.restored_cache,
+            metadata_dir=args.metadata_dir,
+            neighbor_offsets=offsets,
+            crop_size=args.crop_size,
+            train=False,
+        )
+    else:
+        dataset = WindowDataset(
+            data_root=args.data_root,
+            split=args.split,
+            condition=args.condition,
+            cache=args.cache,
+            metadata_dir=args.metadata_dir,
+            neighbor_offsets=offsets,
+            use_clean_keys=not args.no_clean_keys,
+            crop_size=args.crop_size,
+            train=False,
+            neighbor_source=args.neighbor_source,
+            restored_cache=args.restored_cache,
+        )
     loader = DataLoader(dataset, batch_size=args.batch_size, shuffle=False, num_workers=0,
                         pin_memory=True, collate_fn=window_collate)
-    builder = build_window_model_v2 if args.arch == "v2" else build_window_model
-    model = builder(base=args.base, num_neighbors=len(offsets),
-                    num_keys=0 if args.no_clean_keys else 2).to(device)
+    builders = {"v1": build_window_model, "v2": build_window_model_v2, "v3": build_window_model_v3}
+    model = builders[args.arch](base=args.base, num_neighbors=len(offsets),
+                                num_keys=0 if args.no_clean_keys else 2).to(device)
     checkpoint = torch.load(args.checkpoint, map_location=device, weights_only=False)
     model.load_state_dict(checkpoint["model"])
     model.eval()
@@ -108,8 +127,11 @@ def main() -> None:
             meta = batch["meta"].to(device)
             noisy = noisy.float().div_(255.0)
             clean = clean.float().div_(255.0)
+            restored_prior = (
+                batch["restored"].to(device).float().div_(255.0) if batch.get("restored") is not None else None
+            )
             with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=device.type == "cuda"):
-                output = model(noisy, neighbors, keys, meta)
+                output = model(noisy, neighbors, keys, meta, restored=restored_prior)
             restored = output["restored"].float().clamp(0.0, 1.0)
             error = restored - clean
             mse = error.pow(2).flatten(1).mean(dim=1).clamp_min(1e-10)

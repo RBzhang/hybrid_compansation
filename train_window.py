@@ -22,9 +22,11 @@ import torch
 from torch.utils.data import DataLoader
 
 from losses import ms_ssim_std_per_sample, restoration_loss, ssim_per_sample
+from warped_data import WarpedWindowDataset
 from window_data import WindowDataset, shared_window_crop, window_collate
 from window_models import build_window_model
 from window_models_v2 import build_window_model_v2
+from window_models_v3 import build_window_model_v3
 
 
 def parse_args() -> argparse.Namespace:
@@ -39,9 +41,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--base", type=int, default=32)
     parser.add_argument("--neighbors", default="-2,-1,1,2")
     parser.add_argument("--no-clean-keys", action="store_true")
-    parser.add_argument("--arch", default="v1", choices=("v1", "v2"))
+    parser.add_argument("--arch", default="v1", choices=("v1", "v2", "v3"))
     parser.add_argument("--neighbor-source", default="noisy", choices=("noisy", "restored"))
     parser.add_argument("--restored-cache", default=None)
+    parser.add_argument("--warped-cache", default=None, help="pre-aligned reference cache (arch v3)")
     parser.add_argument("--lr", type=float, default=2e-4)
     parser.add_argument("--weight-decay", type=float, default=1e-4)
     parser.add_argument("--eval-every", type=int, default=1000)
@@ -71,8 +74,10 @@ def move(batch: dict, device: torch.device) -> dict:
     }
     keys = batch.get("keys")
     moved["keys"] = keys.to(device, non_blocking=True) if keys is not None else None
-    for key in ("noisy", "clean", "neighbors", "keys"):
-        value = moved[key]
+    if batch.get("restored") is not None:
+        moved["restored"] = batch["restored"].to(device, non_blocking=True)
+    for key in ("noisy", "clean", "neighbors", "keys", "restored"):
+        value = moved.get(key)
         if value is not None:
             moved[key] = value.float().div_(255.0)
     return moved
@@ -91,7 +96,10 @@ def evaluate(model, loader, device, max_batches: int) -> dict[str, float]:
             break
         batch = move(batch, device)
         with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=device.type == "cuda"):
-            output = model(batch["noisy"], batch["neighbors"], batch["keys"], batch["meta"])
+            output = model(
+                batch["noisy"], batch["neighbors"], batch["keys"], batch["meta"],
+                restored=batch.get("restored"),
+            )
             losses = restoration_loss(output, batch["clean"], use_uncertainty="uncertainty" in output)
         restored = output["restored"].float()
         mse = (restored - batch["clean"]).pow(2).flatten(1).mean(dim=1).clamp_min(1e-10)
@@ -109,20 +117,37 @@ def main() -> None:
     seed_everything(args.seed)
     device = torch.device(args.device if args.device != "cuda" or torch.cuda.is_available() else "cpu")
     offsets = [int(part) for part in args.neighbors.split(",") if part.strip()]
-    common = dict(
-        data_root=args.data_root,
-        condition=args.condition,
-        cache=args.cache,
-        metadata_dir=args.metadata_dir,
-        neighbor_offsets=offsets,
-        use_clean_keys=not args.no_clean_keys,
-        crop_size=args.crop_size,
-        preload=not args.no_preload,
-        neighbor_source=args.neighbor_source,
-        restored_cache=args.restored_cache,
-    )
-    train_set = WindowDataset(split="train", train=True, **common)
-    val_set = WindowDataset(split="val", train=False, **common)
+    if args.arch == "v3":
+        if not args.warped_cache or not args.restored_cache:
+            raise SystemExit("arch v3 needs --warped-cache and --restored-cache")
+        warped_common = dict(
+            data_root=args.data_root,
+            condition=args.condition,
+            cache=args.cache,
+            warped_cache=args.warped_cache,
+            restored_cache=args.restored_cache,
+            metadata_dir=args.metadata_dir,
+            neighbor_offsets=offsets,
+            crop_size=args.crop_size,
+            preload=not args.no_preload,
+        )
+        train_set = WarpedWindowDataset(split="train", train=True, **warped_common)
+        val_set = WarpedWindowDataset(split="val", train=False, **warped_common)
+    else:
+        common = dict(
+            data_root=args.data_root,
+            condition=args.condition,
+            cache=args.cache,
+            metadata_dir=args.metadata_dir,
+            neighbor_offsets=offsets,
+            use_clean_keys=not args.no_clean_keys,
+            crop_size=args.crop_size,
+            preload=not args.no_preload,
+            neighbor_source=args.neighbor_source,
+            restored_cache=args.restored_cache,
+        )
+        train_set = WindowDataset(split="train", train=True, **common)
+        val_set = WindowDataset(split="val", train=False, **common)
     train_loader = DataLoader(
         train_set, batch_size=args.batch_size, shuffle=True, drop_last=True,
         num_workers=0, pin_memory=device.type == "cuda", collate_fn=window_collate,
@@ -131,8 +156,8 @@ def main() -> None:
         val_set, batch_size=args.batch_size, shuffle=False,
         num_workers=0, pin_memory=device.type == "cuda", collate_fn=window_collate,
     )
-    builder = build_window_model_v2 if args.arch == "v2" else build_window_model
-    model = builder(
+    builders = {"v1": build_window_model, "v2": build_window_model_v2, "v3": build_window_model_v3}
+    model = builders[args.arch](
         base=args.base,
         num_neighbors=len(offsets),
         num_keys=0 if args.no_clean_keys else 2,
@@ -168,7 +193,10 @@ def main() -> None:
         batch = move(batch, device)
         optimizer.zero_grad(set_to_none=True)
         with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=device.type == "cuda"):
-            output = model(batch["noisy"], batch["neighbors"], batch["keys"], batch["meta"])
+            output = model(
+                batch["noisy"], batch["neighbors"], batch["keys"], batch["meta"],
+                restored=batch.get("restored"),
+            )
             losses = restoration_loss(output, batch["clean"], use_uncertainty="uncertainty" in output)
         scaler.scale(losses["loss"]).backward()
         scaler.step(optimizer)

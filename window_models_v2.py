@@ -71,7 +71,11 @@ class WindowWarpNetV2(nn.Module):
         neighbors: torch.Tensor,
         keys: torch.Tensor | None,
         meta: torch.Tensor,
+        restored: torch.Tensor | None = None,
     ) -> dict[str, torch.Tensor]:
+        # ``restored`` is accepted for signature compatibility with window v3; v2
+        # does not use the single-frame restoration as an input.
+        del restored
         t1, t2, t3 = self.target_encoder(noisy)
         references: list[torch.Tensor] = [neighbors[:, index] for index in range(neighbors.shape[1])]
         if keys is not None and keys.shape[1] > 0:
