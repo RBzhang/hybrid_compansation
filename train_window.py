@@ -47,6 +47,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--warped-cache", default=None, help="pre-aligned reference cache (arch v3)")
     parser.add_argument("--lr", type=float, default=2e-4)
     parser.add_argument("--weight-decay", type=float, default=1e-4)
+    parser.add_argument("--ssim-weight", type=float, default=0.0, help="optional (1-SSIM) loss weight")
     parser.add_argument("--eval-every", type=int, default=1000)
     parser.add_argument("--val-batches", type=int, default=0, help="0 = the whole validation split")
     parser.add_argument("--device", default="cuda")
@@ -198,6 +199,15 @@ def main() -> None:
                 restored=batch.get("restored"),
             )
             losses = restoration_loss(output, batch["clean"], use_uncertainty="uncertainty" in output)
+        if args.ssim_weight:
+            # keep the SSIM term fully in float32: under autocast the 11x11
+            # window convolutions overflow and the GradScaler then skips every
+            # optimizer step (silently, with a finite loss).
+            from losses import ssim_loss
+
+            ssim_term = ssim_loss(output["restored"].float(), batch["clean"].float())
+            losses["ssim_term"] = ssim_term.detach()
+            losses["loss"] = losses["loss"] + args.ssim_weight * ssim_term
         scaler.scale(losses["loss"]).backward()
         scaler.step(optimizer)
         scaler.update()
@@ -217,6 +227,8 @@ def main() -> None:
             }
             if "uncertainty" in losses:
                 record["uncertainty"] = float(losses["uncertainty"].detach().cpu())
+            if "ssim_term" in losses:
+                record["ssim_term"] = float(losses["ssim_term"].detach().cpu())
             if "reference_weights" in output:
                 record["reference_weights"] = [round(float(w), 3) for w in output["reference_weights"].mean(dim=0).cpu()]
             if step % args.eval_every == 0 or step == args.steps:
