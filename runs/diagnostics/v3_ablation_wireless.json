@@ -1,0 +1,39 @@
+{
+  "condition": "wireless",
+  "checkpoint": "runs/window_v3_wireless_10k/best.pt",
+  "modes": {
+    "full": {
+      "count": 2430,
+      "psnr": 29.917566299438477,
+      "ssim": 0.9041637778282166,
+      "ms_ssim_std": 0.9780321717262268,
+      "tier_c": 0.657201646090535,
+      "tier_b": 0.047736625514403296
+    },
+    "refs_off": {
+      "count": 2430,
+      "psnr": 21.378671646118164,
+      "ssim": 0.5687122344970703,
+      "ms_ssim_std": 0.9142648577690125,
+      "tier_c": 0.0,
+      "tier_b": 0.0
+    },
+    "prior_off": {
+      "count": 2430,
+      "psnr": 26.061861038208008,
+      "ssim": 0.7957736253738403,
+      "ms_ssim_std": 0.951990008354187,
+      "tier_c": 0.0,
+      "tier_b": 0.0
+    },
+    "both_off": {
+      "count": 2430,
+      "psnr": 19.547622680664062,
+      "ssim": 0.4632897973060608,
+      "ms_ssim_std": 0.8774390816688538,
+      "tier_c": 0.0,
+      "tier_b": 0.0
+    }
+  },
+  "note": "refs_off replaces all references with the noisy target; prior_off replaces the single-frame restoration with the noisy target"
+}
