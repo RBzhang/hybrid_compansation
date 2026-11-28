@@ -58,10 +58,11 @@ Tier C = PSNR≥25 & SSIM≥0.90（逐帧判定）。−70 dB 的 Window 用 6 �
 
 **`window` v3（预对齐参考，2026-11-28 起的新主模型）**：把参考帧先用
 "修复目标 → 参考"的光流离线 warp 对齐，再输入网络（`build_warped_reference_cache.py`
-+ `window_models_v3.py`）。wireless 上全帧结果为
-**30.144 dB / 0.9095 SSIM / Tier C 73.1%**，相对 NAFNet **+1.73 dB**、相对 window v2
-**+1.23 dB**，Tier B 6.6%；均值口径首次满足 Tier C。方法与诊断见
-`docs/WINDOW_V3_PREALIGNED_2026-11-28.md`，其余条件仍在补。
++ `window_models_v3.py`）。全帧结果：wireless **30.144 dB / 0.9095 SSIM / Tier C 73.1%**
+（相对 NAFNet **+1.73 dB**、相对 window v2 **+1.23 dB**），−50 dB
+**31.642 dB / 0.9351 SSIM / Tier C 94.0% / Tier B 33.1%**（相对 NAFNet **+1.80 dB**）。
+两者均值口径都满足 Tier C。方法与诊断见 `docs/WINDOW_V3_PREALIGNED_2026-11-28.md`，
+0 dB 仍在补。
 
 四条必须一起读的结论：
 
