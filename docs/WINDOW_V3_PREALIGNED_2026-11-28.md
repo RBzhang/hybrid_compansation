@@ -144,7 +144,7 @@ Tier B（人眼无损口径，PSNR≥30 & SSIM≥0.95）的通过率：0 dB 46.6
    目标后模型不是退化成约 28.4（先验水平），而是掉到 21.4——门控没有识别出"参考
    整体不可信"，反而因为参考与目标同分布而给了它们高权重，残差随即把输出带偏。
    这是当前模型的一个**真实脆弱点**（例如场景切换、Key 错序时风险很高），已在
-   §7 记为下一步要修的鲁棒性问题（训练时做参考 dropout / 错配增强、门控加一致性校验）。
+   §5.6 记为下一步要修的鲁棒性问题（训练时做参考 dropout / 错配增强、门控加一致性校验）。
 
 ### 5.3 其他条件
 
@@ -211,6 +211,40 @@ Tier B（人眼无损口径，PSNR≥30 & SSIM≥0.95）的通过率：0 dB 46.6
    0.0746，成功帧 0.0620，差异不大，说明不是单纯的运动问题）。下一步应针对 SSIM：
    在 v3 上试小权重 SSIM 损失（fp32）、更强的高频恢复，而不是继续堆 PSNR。
 
+### 5.5 三套验收口径的完整通过率（v3，逐帧）
+
+口径定义见 `docs/FIDELITY_REPORT_2026-11-25.md`：
+Tier A 近无损 `PSNR≥35 & SSIM≥0.98`、Tier B 良好/主机视觉 `≥30 & ≥0.95`、
+Tier C 可接受 `≥25 & ≥0.90`、下游结构 `SSIM≥0.90 & MS-SSIM≥0.95 & 梯度相关≥0.90`。
+
+| 条件 | Tier A | Tier B（主机视觉） | Tier C | 下游结构 |
+|---|---:|---:|---:|---:|
+| 0 dB | 0% | **46.6%** | **97.4%** | 97.4% |
+| −40 dB | 0.2% | **72.3%** | **97.0%** | 97.0% |
+| −50 dB | 0% | **33.1%** | **94.0%** | 94.0% |
+| wireless | 0% | **6.6%** | **73.1%** | 73.1% |
+
+- **Tier C 与下游结构完全重合**：v3 的 MS-SSIM（0.977–0.990）与梯度相关（0.96–0.97）
+  都远高于门槛，一旦 SSIM≥0.90，下游结构口径自然通过——也就是说 v3 的瓶颈只剩
+  SSIM 本身（见 §5.4）。
+- **Tier B 已经"部分可接受"**：0 dB 46.6%、−40 dB 72.3%、−50 dB 33.1%，wireless 6.6%。
+  作为对照，改版前的 NAFNet 分别是 —（0 dB 未训）、37.3%、0.16%、0%。
+- **Tier A 仍为 0**：35 dB & 0.98 的近无损门槛在当前信噪比下不可达，这一点没有变化。
+
+### 5.6 局限
+
+1. **参考错配的鲁棒性未解决**：消融里把参考整体换成噪声目标会让输出崩到 21.4 dB
+   （见 §5.2），说明门控不具备"整体拒识"能力。真实系统里若出现场景切换、Key 错序、
+   参考缺失，需要先在训练中加参考 dropout / 错配增强，或加一个独立的参考一致性校验头。
+2. **对齐仍是离线 Farneback**：单帧修复目标提供了干净的匹配源，但遮挡/大位移区域
+   仍会错；RAFT 在这类输入上并不更好（§2），因此下一步应训练一个"以修复目标为输入、
+   干净帧为光度监督"的小光流网络，而不是换更大的通用光流模型。
+3. **每个条件一套缓存 + 一个模型**：预对齐缓存每条件约 8.7 GiB、训练约 70 分钟；
+   工程上可接受，但仍不是单模型多条件方案。
+4. **单 seed**：v3 只训了一个种子。−70 dB 上 Warp 的种子极差约 0.01 dB，但 v3 的
+   1.3–1.8 dB 仍需一个种子复核（建议至少补 wireless 的 seed 2024）。
+5. **SSIM 是唯一剩余的验收瓶颈**：§5.4 显示 653 个 Tier C 失败帧全部是 SSIM<0.90。
+
 ## 6. 复现
 
 ```powershell
@@ -249,4 +283,19 @@ $py = 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe'
   --checkpoint 'runs/window_v3_wireless_10k/best.pt' --crop-size 0 --batch-size 8 `
   --samples-out 'runs/window_v3_wireless_10k/test_best.samples.jsonl' `
   --out 'runs/window_v3_wireless_10k/test_best.json'
+
+# 5) 20k 续训（从 10k 的 best 继续，lr 1e-4）
+& $py .\train_window.py --data-root 'data/metaiot_received_dataset' `
+  --condition wireless --cache 'data/array_cache_severe' --arch v3 `
+  --restored-cache 'data/array_cache_restored_wireless' `
+  --warped-cache 'data/array_cache_warped_wireless' `
+  --steps 20000 --batch-size 16 --crop-size 128 --lr 0.0001 `
+  --eval-every 1000 --val-batches 0 --seed 1234 --no-preload `
+  --resume 'runs/window_v3_wireless_10k/best.pt' --out 'runs/window_v3_wireless_20k'
+
+# 6) 其余条件（−40 / −50 / 0 dB）：建缓存 + 训练 + 评测，可断点续跑
+.\run_v3_conditions.ps1 -Conditions '-40dB,-50dB,0dB'
 ```
+
+`run_v3_conditions.ps1` 会为每个条件自动选择单帧老师（−40/−50 用 `nafnet_*`，
+0 dB 用 `n0_0dB_nonkey_v2`），并复用已有的 `array_cache_restored_*` 缓存。
