@@ -1,0 +1,19 @@
+{
+  "data_root": "data/metaiot_received_dataset",
+  "condition": "wireless",
+  "cache": "data/array_cache_severe",
+  "restored_cache": "data/array_cache_restored_wireless",
+  "metadata_dir": null,
+  "neighbors": "-2,-1,1,2",
+  "steps": 12000,
+  "batch_size": 32,
+  "crop_size": 128,
+  "lr": 0.0003,
+  "weight_decay": 0.0001,
+  "smooth_weight": 0.01,
+  "eval_every": 1000,
+  "val_frames": 270,
+  "seed": 1234,
+  "device": "cuda",
+  "out": "runs/flow_wireless_v1"
+}
