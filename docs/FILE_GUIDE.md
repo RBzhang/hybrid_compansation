@@ -33,6 +33,7 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 | `warped_data.py` / `window_models_v3.py` | window v3：读取预对齐参考缓存 + 单帧修复先验的数据集，以及 1/4+1/2+1/1 融合、光度置信门控的模型 |
 | `build_warped_reference_cache.py` | 用"修复目标 → 参考"的 Farneback 光流为全部 27,000 帧预生成对齐后的参考（uint8 memmap，约 8.7 GiB） |
 | `diagnose_window_headroom.py` / `diagnose_v3_ablation.py` | 参考分支 headroom 诊断（normal/perfect_adj/self/prewarped…）与 v3 输入消融（full/refs_off/prior_off/both_off） |
+| `flow_models.py` / `train_flow.py` | 小型 coarse-to-fine 光流网络与"干净光度监督"训练脚本（v3 的可选对齐方案；实测与 Farneback 等价，见 v3 文档 §5.9） |
 | `run_window_conditions.ps1` / `summarize_window_results.py` | 多条件批处理与结果汇总 |
 | `run_mild_conditions.ps1` | −50 / −40 dB 全流水线：N0 → NAFNet → 修复缓存 → window v2 → 全帧评测（预算对齐，可断点续跑） |
 | `run_v3_conditions.ps1` | 其余条件的 window v3 全流水线：恢复缓存 → 预对齐参考缓存 → 训练 → 全帧评测（可断点续跑） |
