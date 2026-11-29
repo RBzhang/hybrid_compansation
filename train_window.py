@@ -48,6 +48,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--lr", type=float, default=2e-4)
     parser.add_argument("--weight-decay", type=float, default=1e-4)
     parser.add_argument("--ssim-weight", type=float, default=0.0, help="optional (1-SSIM) loss weight")
+    parser.add_argument("--ref-dropout", type=float, default=0.0, help="probability of replacing all references with the noisy target")
+    parser.add_argument("--key-shuffle-prob", type=float, default=0.0, help="probability of shuffling the Key references across the batch")
+    parser.add_argument("--prior-dropout", type=float, default=0.0, help="probability of replacing the single-frame prior with the noisy target")
     parser.add_argument("--eval-every", type=int, default=1000)
     parser.add_argument("--val-batches", type=int, default=0, help="0 = the whole validation split")
     parser.add_argument("--device", default="cuda")
@@ -111,6 +114,38 @@ def evaluate(model, loader, device, max_batches: int) -> dict[str, float]:
         frames += restored.shape[0]
     model.train()
     return {key: value / max(frames, 1) for key, value in totals.items()}
+
+
+def apply_reference_augmentation(batch: dict, args: argparse.Namespace, device: torch.device) -> dict:
+    """Simulate missing / wrong references so the gate learns to reject them.
+
+    ``ref_dropout`` replaces every reference of a sample with its noisy target,
+    ``key_shuffle_prob`` swaps the Key references across the batch (wrong Key
+    order), and ``prior_dropout`` replaces the single-frame prior with the noisy
+    target. Without this, a wholly useless reference set drives the model to
+    21.4 dB instead of falling back to the single-frame path (see
+    ``diagnose_v3_ablation.py``).
+    """
+    size = batch["noisy"].shape[0]
+    noisy = batch["noisy"]
+    if args.ref_dropout > 0:
+        mask = torch.rand(size, device=device) < args.ref_dropout
+        if mask.any():
+            expansion = noisy[mask].unsqueeze(1)
+            batch["neighbors"][mask] = expansion.expand(-1, batch["neighbors"].shape[1], -1, -1, -1)
+            if batch["keys"] is not None:
+                batch["keys"][mask] = expansion.expand(-1, batch["keys"].shape[1], -1, -1, -1)
+    if args.key_shuffle_prob > 0 and batch["keys"] is not None:
+        mask = torch.rand(size, device=device) < args.key_shuffle_prob
+        if mask.any():
+            permutation = torch.randperm(size, device=device)
+            shuffled = batch["keys"][permutation]
+            batch["keys"][mask] = shuffled[mask]
+    if args.prior_dropout > 0 and batch.get("restored") is not None:
+        mask = torch.rand(size, device=device) < args.prior_dropout
+        if mask.any():
+            batch["restored"][mask] = noisy[mask]
+    return batch
 
 
 def main() -> None:
@@ -192,6 +227,7 @@ def main() -> None:
             batch = next(iterator)
         batch = shared_window_crop(batch, args.crop_size, train=True)
         batch = move(batch, device)
+        batch = apply_reference_augmentation(batch, args, device)
         optimizer.zero_grad(set_to_none=True)
         with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=device.type == "cuda"):
             output = model(
