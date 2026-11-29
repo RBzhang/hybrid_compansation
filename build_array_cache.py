@@ -15,7 +15,14 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--data-root", required=True)
     parser.add_argument("--cache-root", required=True)
     parser.add_argument("--conditions", nargs="+", default=["0dB"])
-    return parser.parse_args()
+    args = parser.parse_args()
+    # tolerate comma lists and negative-dB names passed as one token, e.g.
+    # --conditions=-10dB,-20dB
+    exploded: list[str] = []
+    for item in args.conditions:
+        exploded.extend(part.strip() for part in item.split(",") if part.strip())
+    args.conditions = exploded
+    return args
 
 
 def read_uint8(path: Path) -> np.ndarray:

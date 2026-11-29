@@ -55,7 +55,59 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--offsets", default="-2,-1,1,2")
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--flow-scale", type=float, default=0.5, help="flow is estimated at this scale")
+    parser.add_argument("--flow-model", default=None, help="learned FlowNet checkpoint; replaces Farneback")
     return parser.parse_args()
+
+
+def build_with_flow_model(args: argparse.Namespace, out: Path, offsets: tuple[int, ...]) -> dict:
+    """Use the learned FlowNet (GPU) instead of Farneback."""
+    import torch
+
+    from flow_models import FlowNet, upsample_flow, warp_with_flow
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    model = FlowNet().to(device)
+    checkpoint = torch.load(args.flow_model, map_location=device, weights_only=False)
+    model.load_state_dict(checkpoint["model"])
+    model.eval()
+
+    clean = np.load(Path(args.cache) / "clean.npy", mmap_mode="r")
+    restored = np.load(Path(args.restored_cache) / "restored.npy", mmap_mode="r")
+    sequences, frames, height, width = clean.shape
+    last_key = ((frames - 1) // args.gop) * args.gop
+    neighbors = np.lib.format.open_memmap(
+        out / "warped_neighbors.npy",
+        mode="w+", dtype=np.uint8, shape=(sequences, frames, len(offsets), height, width),
+    )
+    keys = np.lib.format.open_memmap(
+        out / "warped_keys.npy", mode="w+", dtype=np.uint8, shape=(sequences, frames, 2, height, width)
+    )
+    started = time.perf_counter()
+    with torch.no_grad():
+        for sequence in range(sequences):
+            for frame in range(frames):
+                target = np.asarray(restored[sequence, frame])
+                positions = [int(min(max(frame + offset, 0), frames - 1)) for offset in offsets]
+                prev_key = (frame // args.gop) * args.gop
+                next_key = min(((frame + args.gop - 1) // args.gop) * args.gop, last_key)
+                references = [np.asarray(restored[sequence, position]) for position in positions]
+                references += [np.asarray(clean[sequence, prev_key]), np.asarray(clean[sequence, next_key])]
+                target_tensor = torch.from_numpy(np.stack([target] * len(references))).float().div_(255.0).unsqueeze(1).to(device)
+                reference_tensor = torch.from_numpy(np.stack(references)).float().div_(255.0).unsqueeze(1).to(device)
+                flow = upsample_flow(model(target_tensor, reference_tensor)["flow2"].float(), (height, width))
+                warped = warp_with_flow(reference_tensor, flow)
+                frames_uint8 = (warped.clamp(0.0, 1.0) * 255.0).round().to(torch.uint8).cpu().numpy()[:, 0]
+                neighbors[sequence, frame] = frames_uint8[: len(offsets)]
+                keys[sequence, frame] = frames_uint8[len(offsets):]
+            if (sequence + 1) % 10 == 0 or sequence + 1 == sequences:
+                print(f"{sequence + 1}/{sequences} sequences  {time.perf_counter() - started:.1f}s", flush=True)
+    neighbors.flush()
+    keys.flush()
+    return {
+        "flow_model": str(args.flow_model),
+        "seconds": round(time.perf_counter() - started, 1),
+        "note": "flow predicted by the learned FlowNet from (restored target, reference)",
+    }
 
 
 def farneback(source: np.ndarray, reference: np.ndarray) -> np.ndarray:
@@ -121,30 +173,34 @@ def main() -> None:
     clean = builder.clean
     sequences, frames, height, width = clean.shape
     offsets = builder.offsets
-    builder.neighbors = np.lib.format.open_memmap(
-        out / "warped_neighbors.npy",
-        mode="w+",
-        dtype=np.uint8,
-        shape=(sequences, frames, len(offsets), height, width),
-    )
-    builder.keys = np.lib.format.open_memmap(
-        out / "warped_keys.npy", mode="w+", dtype=np.uint8, shape=(sequences, frames, 2, height, width)
-    )
+    extra: dict = {}
+    if args.flow_model:
+        extra = build_with_flow_model(args, out, offsets)
+    else:
+        builder.neighbors = np.lib.format.open_memmap(
+            out / "warped_neighbors.npy",
+            mode="w+",
+            dtype=np.uint8,
+            shape=(sequences, frames, len(offsets), height, width),
+        )
+        builder.keys = np.lib.format.open_memmap(
+            out / "warped_keys.npy", mode="w+", dtype=np.uint8, shape=(sequences, frames, 2, height, width)
+        )
 
-    started = time.perf_counter()
-    with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = [pool.submit(builder.process_sequence, sequence) for sequence in range(sequences)]
-        done = 0
-        for future in futures:
-            future.result()
-            done += 1
-            if done % 10 == 0 or done == sequences:
-                elapsed = time.perf_counter() - started
-                rate = done / max(elapsed, 1e-6)
-                print(f"{done}/{sequences} sequences  {elapsed:.1f}s  ({rate:.1f} seq/s)", flush=True)
+        started = time.perf_counter()
+        with ThreadPoolExecutor(max_workers=args.workers) as pool:
+            futures = [pool.submit(builder.process_sequence, sequence) for sequence in range(sequences)]
+            done = 0
+            for future in futures:
+                future.result()
+                done += 1
+                if done % 10 == 0 or done == sequences:
+                    elapsed = time.perf_counter() - started
+                    rate = done / max(elapsed, 1e-6)
+                    print(f"{done}/{sequences} sequences  {elapsed:.1f}s  ({rate:.1f} seq/s)", flush=True)
 
-    builder.neighbors.flush()
-    builder.keys.flush()
+        builder.neighbors.flush()
+        builder.keys.flush()
     summary = {
         "condition": args.condition,
         "cache": str(args.cache),
@@ -153,12 +209,15 @@ def main() -> None:
         "offsets": list(offsets),
         "offset_order": "warps the reference at frame+offset onto the target frame",
         "key_order": ["prev_key", "next_key"],
-        "shape_neighbors": list(builder.neighbors.shape),
-        "shape_keys": list(builder.keys.shape),
+        "shape_neighbors": [sequences, frames, len(offsets), height, width],
+        "shape_keys": [sequences, frames, 2, height, width],
         "dtype": "uint8",
-        "flow": f"Farneback at scale {args.flow_scale}, upscaled before the full-resolution warp",
+        "flow": (
+            f"learned FlowNet {args.flow_model}" if args.flow_model
+            else f"Farneback at scale {args.flow_scale}, upscaled before the full-resolution warp"
+        ),
         "note": "flow estimated from the single-frame restored target; Key references are clean frames",
-        "seconds": round(time.perf_counter() - started, 1),
+        **extra,
     }
     (out / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(summary, indent=2, ensure_ascii=False))
