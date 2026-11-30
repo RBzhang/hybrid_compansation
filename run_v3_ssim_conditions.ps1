@@ -36,7 +36,7 @@ foreach ($condition in $Conditions) {
 
     if (-not (Test-Path "$runDir/best.pt")) {
         $total = 10000 + $Steps
-        & $Python .\train_window.py --data-root $DataRoot --condition $condition `
+        & $Python .\train_window.py --data-root $DataRoot --condition=$condition `
             --cache "data/$($item.cache)" --arch v3 `
             --restored-cache "data/$($item.restored)" --warped-cache "data/$($item.warped)" `
             --steps $total --batch-size 16 --crop-size 128 --lr $Lr --ssim-weight $SsimWeight `
@@ -47,7 +47,7 @@ foreach ($condition in $Conditions) {
         if ($LASTEXITCODE -ne 0) { throw "fine-tune failed for $condition" }
     }
 
-    & $Python .\evaluate_window.py --data-root $DataRoot --condition $condition `
+    & $Python .\evaluate_window.py --data-root $DataRoot --condition=$condition `
         --cache "data/$($item.cache)" --arch v3 `
         --restored-cache "data/$($item.restored)" --warped-cache "data/$($item.warped)" `
         --checkpoint "$runDir/best.pt" --crop-size 0 --batch-size 8 `
@@ -57,3 +57,4 @@ foreach ($condition in $Conditions) {
     Write-Host "==== $condition done"
 }
 Write-Host "all SSIM fine-tunes complete"
+
