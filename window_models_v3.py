@@ -89,6 +89,7 @@ class WindowWarpNetV3(nn.Module):
         keys: torch.Tensor | None,
         meta: torch.Tensor,
         restored: torch.Tensor | None = None,
+        return_flows: bool = False,
     ) -> dict[str, torch.Tensor]:
         if restored is None:
             restored = noisy

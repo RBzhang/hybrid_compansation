@@ -72,6 +72,7 @@ class WindowWarpNetV2(nn.Module):
         keys: torch.Tensor | None,
         meta: torch.Tensor,
         restored: torch.Tensor | None = None,
+        return_flows: bool = False,
     ) -> dict[str, torch.Tensor]:
         # ``restored`` is accepted for signature compatibility with window v3; v2
         # does not use the single-frame restoration as an input.
