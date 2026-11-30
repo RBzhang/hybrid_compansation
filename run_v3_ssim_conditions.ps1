@@ -26,6 +26,8 @@ $spec = @{
     '-20dB' = @{ safe = 'neg20'; cache = 'array_cache_mid'; restored = 'array_cache_restored_neg20'; warped = 'array_cache_warped_neg20'; base = 'runs/window_v3_neg20_v1' }
     '-10dB' = @{ safe = 'neg10'; cache = 'array_cache_mid'; restored = 'array_cache_restored_neg10'; warped = 'array_cache_warped_neg10'; base = 'runs/window_v3_neg10_v1' }
     '0dB'   = @{ safe = '0dB'; cache = 'array_cache_0dB'; restored = 'array_cache_restored_0dB'; warped = 'array_cache_warped_0dB'; base = 'runs/window_v3_0dB_v1' }
+    '-60dB' = @{ safe = 'neg60'; cache = 'array_cache_neg60_transfer'; restored = 'array_cache_restored_neg60'; warped = 'array_cache_warped_neg60'; base = 'runs/window_v3_neg60_v1' }
+    '-70dB' = @{ safe = 'neg70'; cache = 'array_cache_severe'; restored = 'array_cache_restored_neg70'; warped = 'array_cache_warped_neg70'; base = 'runs/window_v3_neg70_v1' }
 }
 
 foreach ($condition in $Conditions) {
@@ -57,4 +59,5 @@ foreach ($condition in $Conditions) {
     Write-Host "==== $condition done"
 }
 Write-Host "all SSIM fine-tunes complete"
+
 

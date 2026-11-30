@@ -1,0 +1,81 @@
+{
+  "condition": "-70dB",
+  "baseline": "runs\\nafnet_neg70_nonkey_v1\\test_best.samples.jsonl",
+  "model": "runs\\window_v3_neg70_ssim_v1\\test_best.samples.jsonl",
+  "baseline_name": "teacher",
+  "model_name": "window v3",
+  "frames": 2430,
+  "bootstrap_draws": 5000,
+  "metrics": {
+    "psnr": {
+      "baseline_mean": 23.131843183854972,
+      "model_mean": 25.524244033750684,
+      "delta": {
+        "mean": 2.3924008498957128,
+        "median": 2.0991764068603516,
+        "std": 2.0508319559695707,
+        "ci95": [
+          2.313540328186726,
+          2.4747348436700953
+        ],
+        "win_rate": 0.925514403292181,
+        "nonnegative_rate": 0.925514403292181
+      }
+    },
+    "ssim": {
+      "baseline_mean": 0.6585546761015315,
+      "model_mean": 0.7883761532144782,
+      "delta": {
+        "mean": 0.1298214771129467,
+        "median": 0.11559680104255676,
+        "std": 0.07940403246916078,
+        "ci95": [
+          0.12673710126721072,
+          0.13298220140851819
+        ],
+        "win_rate": 0.9806584362139917,
+        "nonnegative_rate": 0.9806584362139917
+      }
+    },
+    "ms_ssim_std": {
+      "baseline_mean": 0.8802433169427722,
+      "model_mean": 0.9345442324263569,
+      "delta": {
+        "mean": 0.05430091548358462,
+        "median": 0.04784440994262695,
+        "std": 0.03940634936246221,
+        "ci95": [
+          0.05275783242144212,
+          0.05586877010425423
+        ],
+        "win_rate": 0.9666666666666667,
+        "nonnegative_rate": 0.9666666666666667
+      }
+    },
+    "mae": {
+      "baseline_mean": 0.04967729607482015,
+      "model_mean": 8.92472696932255,
+      "delta": {
+        "mean": 8.87504967324773,
+        "median": 8.459891585633159,
+        "std": 2.8766413387379113,
+        "ci95": [
+          8.758738865477948,
+          8.99008122343524
+        ],
+        "win_rate": 1.0,
+        "nonnegative_rate": 1.0
+      }
+    }
+  },
+  "tiers": {
+    "baseline": {
+      "tier_c": 0.0,
+      "tier_b": 0.0
+    },
+    "model": {
+      "tier_c": 0.06255144032921811,
+      "tier_b": 0.002880658436213992
+    }
+  }
+}
