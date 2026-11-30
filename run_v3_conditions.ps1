@@ -41,6 +41,8 @@ $spec = @{
     '-20dB' = @{ safe = 'neg20'; cache = 'array_cache_mid'; restored = 'array_cache_restored_neg20'; teacherModel = 'b0'; teacherCkpt = 'runs/n0_neg20_nonkey_v1/best.pt' }
     '-10dB' = @{ safe = 'neg10'; cache = 'array_cache_mid'; restored = 'array_cache_restored_neg10'; teacherModel = 'b0'; teacherCkpt = 'runs/n0_neg10_nonkey_v1/best.pt' }
     '0dB'   = @{ safe = '0dB'; cache = 'array_cache_0dB'; restored = 'array_cache_restored_0dB'; teacherModel = 'b0'; teacherCkpt = 'runs/n0_0dB_nonkey_v2/best.pt' }
+    '-60dB' = @{ safe = 'neg60'; cache = 'array_cache_neg60_transfer'; restored = 'array_cache_restored_neg60'; teacherModel = 'nafnet'; teacherCkpt = 'runs/nafnet_neg60_nonkey_v1/best.pt' }
+    '-70dB' = @{ safe = 'neg70'; cache = 'array_cache_severe'; restored = 'array_cache_restored_neg70'; teacherModel = 'nafnet'; teacherCkpt = 'runs/nafnet_neg70_nonkey_v1/best.pt' }
 }
 
 foreach ($condition in $Conditions) {

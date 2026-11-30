@@ -22,11 +22,13 @@ import torch
 from torch.utils.data import DataLoader
 
 from losses import ms_ssim_std_per_sample, restoration_loss, ssim_per_sample
+from flow_models import upsample_flow, warp_with_flow
 from warped_data import WarpedWindowDataset
 from window_data import WindowDataset, shared_window_crop, window_collate
 from window_models import build_window_model
 from window_models_v2 import build_window_model_v2
 from window_models_v3 import build_window_model_v3
+from window_models_v3j import build_window_model_v3j
 
 
 def parse_args() -> argparse.Namespace:
@@ -41,10 +43,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--base", type=int, default=32)
     parser.add_argument("--neighbors", default="-2,-1,1,2")
     parser.add_argument("--no-clean-keys", action="store_true")
-    parser.add_argument("--arch", default="v1", choices=("v1", "v2", "v3"))
+    parser.add_argument("--arch", default="v1", choices=("v1", "v2", "v3", "v3j"))
     parser.add_argument("--neighbor-source", default="noisy", choices=("noisy", "restored"))
     parser.add_argument("--restored-cache", default=None)
     parser.add_argument("--warped-cache", default=None, help="pre-aligned reference cache (arch v3)")
+    parser.add_argument("--flow-init", default=None, help="FlowNet checkpoint for arch v3j")
+    parser.add_argument("--photo-weight", type=float, default=0.5, help="photometric loss weight (arch v3j)")
+    parser.add_argument("--flow-smooth-weight", type=float, default=0.01, help="TV(flow) weight (arch v3j)")
     parser.add_argument("--lr", type=float, default=2e-4)
     parser.add_argument("--weight-decay", type=float, default=1e-4)
     parser.add_argument("--ssim-weight", type=float, default=0.0, help="optional (1-SSIM) loss weight")
@@ -80,7 +85,10 @@ def move(batch: dict, device: torch.device) -> dict:
     moved["keys"] = keys.to(device, non_blocking=True) if keys is not None else None
     if batch.get("restored") is not None:
         moved["restored"] = batch["restored"].to(device, non_blocking=True)
-    for key in ("noisy", "clean", "neighbors", "keys", "restored"):
+    for extra in ("clean_neighbors", "clean_keys"):
+        if batch.get(extra) is not None:
+            moved[extra] = batch[extra].to(device, non_blocking=True)
+    for key in ("noisy", "clean", "neighbors", "keys", "restored", "clean_neighbors", "clean_keys"):
         value = moved.get(key)
         if value is not None:
             moved[key] = value.float().div_(255.0)
@@ -148,14 +156,22 @@ def apply_reference_augmentation(batch: dict, args: argparse.Namespace, device: 
     return batch
 
 
+def total_variation(flow: torch.Tensor) -> torch.Tensor:
+    return (flow[..., :, 1:] - flow[..., :, :-1]).abs().mean() + (
+        flow[..., 1:, :] - flow[..., :-1, :]
+    ).abs().mean()
+
+
 def main() -> None:
     args = parse_args()
     seed_everything(args.seed)
     device = torch.device(args.device if args.device != "cuda" or torch.cuda.is_available() else "cpu")
     offsets = [int(part) for part in args.neighbors.split(",") if part.strip()]
-    if args.arch == "v3":
-        if not args.warped_cache or not args.restored_cache:
-            raise SystemExit("arch v3 needs --warped-cache and --restored-cache")
+    if args.arch in ("v3", "v3j"):
+        if not args.restored_cache:
+            raise SystemExit(f"arch {args.arch} needs --restored-cache")
+        if args.arch == "v3" and not args.warped_cache:
+            raise SystemExit("arch v3 needs --warped-cache")
         warped_common = dict(
             data_root=args.data_root,
             condition=args.condition,
@@ -166,6 +182,7 @@ def main() -> None:
             neighbor_offsets=offsets,
             crop_size=args.crop_size,
             preload=not args.no_preload,
+            prealigned=args.arch == "v3",
         )
         train_set = WarpedWindowDataset(split="train", train=True, **warped_common)
         val_set = WarpedWindowDataset(split="val", train=False, **warped_common)
@@ -192,12 +209,20 @@ def main() -> None:
         val_set, batch_size=args.batch_size, shuffle=False,
         num_workers=0, pin_memory=device.type == "cuda", collate_fn=window_collate,
     )
-    builders = {"v1": build_window_model, "v2": build_window_model_v2, "v3": build_window_model_v3}
+    builders = {
+        "v1": build_window_model,
+        "v2": build_window_model_v2,
+        "v3": build_window_model_v3,
+        "v3j": build_window_model_v3j,
+    }
     model = builders[args.arch](
         base=args.base,
         num_neighbors=len(offsets),
         num_keys=0 if args.no_clean_keys else 2,
     ).to(device)
+    if args.arch == "v3j" and args.flow_init:
+        model.load_flow_checkpoint(args.flow_init)
+        print(f"initialised the flow network from {args.flow_init}", flush=True)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
     scaler = torch.amp.GradScaler("cuda", enabled=device.type == "cuda")
     start_step = 0
@@ -233,8 +258,26 @@ def main() -> None:
             output = model(
                 batch["noisy"], batch["neighbors"], batch["keys"], batch["meta"],
                 restored=batch.get("restored"),
+                return_flows=args.arch == "v3j",
             )
             losses = restoration_loss(output, batch["clean"], use_uncertainty="uncertainty" in output)
+        if args.arch == "v3j":
+            # joint alignment supervision: warp the *clean* references with the
+            # predicted flow and compare against the clean target
+            clean_references = [batch["clean_neighbors"][:, index] for index in range(batch["clean_neighbors"].shape[1])]
+            if batch.get("clean_keys") is not None:
+                clean_references += [batch["clean_keys"][:, index] for index in range(batch["clean_keys"].shape[1])]
+            photometric = losses["loss"].new_zeros(())
+            smooth = losses["loss"].new_zeros(())
+            for flow2, reference in zip(output["flows"], clean_references):
+                flow_full = upsample_flow(flow2.float(), batch["clean"].shape[-2:])
+                warped = warp_with_flow(reference, flow_full)
+                photometric = photometric + torch.sqrt((warped - batch["clean"]).pow(2) + 1e-6).mean()
+                smooth = smooth + total_variation(flow2.float())
+            photometric = photometric / max(len(clean_references), 1)
+            smooth = smooth / max(len(clean_references), 1)
+            losses["photometric"] = photometric.detach()
+            losses["loss"] = losses["loss"] + args.photo_weight * photometric + args.flow_smooth_weight * smooth
         if args.ssim_weight:
             # keep the SSIM term fully in float32: under autocast the 11x11
             # window convolutions overflow and the GradScaler then skips every
@@ -265,6 +308,8 @@ def main() -> None:
                 record["uncertainty"] = float(losses["uncertainty"].detach().cpu())
             if "ssim_term" in losses:
                 record["ssim_term"] = float(losses["ssim_term"].detach().cpu())
+            if "photometric" in losses:
+                record["photometric"] = float(losses["photometric"].detach().cpu())
             if "reference_weights" in output:
                 record["reference_weights"] = [round(float(w), 3) for w in output["reference_weights"].mean(dim=0).cpu()]
             if step % args.eval_every == 0 or step == args.steps:

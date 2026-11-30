@@ -27,6 +27,7 @@ from window_data import WindowDataset, shared_window_crop, window_collate
 from window_models import build_window_model
 from window_models_v2 import build_window_model_v2
 from window_models_v3 import build_window_model_v3
+from window_models_v3j import build_window_model_v3j
 
 
 def parse_args() -> argparse.Namespace:
@@ -42,7 +43,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--base", type=int, default=32)
     parser.add_argument("--neighbors", default="-2,-1,1,2")
     parser.add_argument("--no-clean-keys", action="store_true")
-    parser.add_argument("--arch", default="v1", choices=("v1", "v2", "v3"))
+    parser.add_argument("--arch", default="v1", choices=("v1", "v2", "v3", "v3j"))
     parser.add_argument("--neighbor-source", default="noisy", choices=("noisy", "restored"))
     parser.add_argument("--restored-cache", default=None)
     parser.add_argument("--warped-cache", default=None, help="pre-aligned reference cache (arch v3)")
@@ -76,9 +77,11 @@ def main() -> None:
     args = parse_args()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     offsets = [int(part) for part in args.neighbors.split(",") if part.strip()]
-    if args.arch == "v3":
-        if not args.warped_cache or not args.restored_cache:
-            raise SystemExit("arch v3 needs --warped-cache and --restored-cache")
+    if args.arch in ("v3", "v3j"):
+        if not args.restored_cache:
+            raise SystemExit(f"arch {args.arch} needs --restored-cache")
+        if args.arch == "v3" and not args.warped_cache:
+            raise SystemExit("arch v3 needs --warped-cache")
         dataset = WarpedWindowDataset(
             data_root=args.data_root,
             split=args.split,
@@ -90,6 +93,7 @@ def main() -> None:
             neighbor_offsets=offsets,
             crop_size=args.crop_size,
             train=False,
+            prealigned=args.arch == "v3",
         )
     else:
         dataset = WindowDataset(
@@ -107,7 +111,12 @@ def main() -> None:
         )
     loader = DataLoader(dataset, batch_size=args.batch_size, shuffle=False, num_workers=0,
                         pin_memory=True, collate_fn=window_collate)
-    builders = {"v1": build_window_model, "v2": build_window_model_v2, "v3": build_window_model_v3}
+    builders = {
+        "v1": build_window_model,
+        "v2": build_window_model_v2,
+        "v3": build_window_model_v3,
+        "v3j": build_window_model_v3j,
+    }
     model = builders[args.arch](base=args.base, num_neighbors=len(offsets),
                                 num_keys=0 if args.no_clean_keys else 2).to(device)
     checkpoint = torch.load(args.checkpoint, map_location=device, weights_only=False)

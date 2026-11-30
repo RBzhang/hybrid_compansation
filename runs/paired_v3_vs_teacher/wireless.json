@@ -1,0 +1,66 @@
+{
+  "condition": "wireless",
+  "baseline": "runs\\nafnet_wireless_v2_20k\\test_best.samples.jsonl",
+  "model": "runs\\window_v3_wireless_ssim_30k\\test_best.samples.jsonl",
+  "baseline_name": "teacher",
+  "model_name": "window v3",
+  "frames": 2430,
+  "bootstrap_draws": 5000,
+  "metrics": {
+    "psnr": {
+      "baseline_mean": 28.413311224807927,
+      "model_mean": 30.310580189237868,
+      "delta": {
+        "mean": 1.8972689644299416,
+        "median": 1.740966796875,
+        "std": 1.4641437908923625,
+        "ci95": [
+          1.8401522800755599,
+          1.954100156163973
+        ],
+        "win_rate": 0.9378600823045268,
+        "nonnegative_rate": 0.9378600823045268
+      }
+    },
+    "ssim": {
+      "baseline_mean": 0.8708092258545597,
+      "model_mean": 0.9140837435001209,
+      "delta": {
+        "mean": 0.04327451764556116,
+        "median": 0.0403885543346405,
+        "std": 0.0268394795411004,
+        "ci95": [
+          0.04220113571779228,
+          0.04435802832675078
+        ],
+        "win_rate": 0.9617283950617284,
+        "nonnegative_rate": 0.9617283950617284
+      }
+    },
+    "ms_ssim_std": {
+      "baseline_mean": 0.9718585233138912,
+      "model_mean": 0.9805809614099102,
+      "delta": {
+        "mean": 0.008722438096018977,
+        "median": 0.008460938930511475,
+        "std": 0.007495266585070846,
+        "ci95": [
+          0.00843342726858555,
+          0.009020004935347985
+        ],
+        "win_rate": 0.9251028806584363,
+        "nonnegative_rate": 0.9251028806584363
+      }
+    }
+  },
+  "tiers": {
+    "baseline": {
+      "tier_c": 0.15843621399176955,
+      "tier_b": 0.0
+    },
+    "model": {
+      "tier_c": 0.779835390946502,
+      "tier_b": 0.097119341563786
+    }
+  }
+}
