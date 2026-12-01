@@ -56,6 +56,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--ref-dropout", type=float, default=0.0, help="probability of replacing all references with the noisy target")
     parser.add_argument("--key-shuffle-prob", type=float, default=0.0, help="probability of shuffling the Key references across the batch")
     parser.add_argument("--prior-dropout", type=float, default=0.0, help="probability of replacing the single-frame prior with the noisy target")
+    parser.add_argument("--ref-mismatch", type=float, default=0.0, help="probability of replacing all references with another sample's references (sequence-level mismatch)")
     parser.add_argument("--eval-every", type=int, default=1000)
     parser.add_argument("--val-batches", type=int, default=0, help="0 = the whole validation split")
     parser.add_argument("--device", default="cuda")
@@ -153,6 +154,16 @@ def apply_reference_augmentation(batch: dict, args: argparse.Namespace, device: 
         mask = torch.rand(size, device=device) < args.prior_dropout
         if mask.any():
             batch["restored"][mask] = noisy[mask]
+    if getattr(args, "ref_mismatch", 0.0) > 0:
+        # sequence-level mismatch: every reference comes from another sample in
+        # the batch (a different frame/sequence). The gate must learn to reject a
+        # globally inconsistent reference set and fall back to the prior.
+        mask = torch.rand(size, device=device) < args.ref_mismatch
+        if mask.any():
+            permutation = torch.randperm(size, device=device)
+            batch["neighbors"][mask] = batch["neighbors"][permutation][mask]
+            if batch["keys"] is not None:
+                batch["keys"][mask] = batch["keys"][permutation][mask]
     return batch
 
 

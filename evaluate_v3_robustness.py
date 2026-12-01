@@ -33,7 +33,7 @@ from warped_data import WarpedWindowDataset
 from window_data import window_collate
 from window_models_v3 import build_window_model_v3
 
-MODES = ("clean", "key-wrong", "neighbour-wrong", "key-shifted", "neighbour-shift", "half-wrong")
+MODES = ("clean", "key-wrong", "neighbour-wrong", "key-shifted", "neighbour-shift", "half-wrong", "sequence-wrong")
 
 
 def parse_args() -> argparse.Namespace:
@@ -83,6 +83,15 @@ def corrupt(batch: dict, mode: str, generator: torch.Generator) -> dict:
         neighbors[:, 0] = other(neighbors, 0)
         neighbors[:, 3] = other(neighbors, 3)
         keys[:, 0] = other(keys, 0)
+    elif mode == "sequence-wrong":
+        # every reference comes from another sample (a different frame/sequence):
+        # this simulates a whole-sequence mismatch / Key mix-up
+        neighbors = neighbors.clone()
+        keys = keys.clone()
+        for index in range(neighbors.shape[1]):
+            neighbors[:, index] = other(neighbors, index)
+        for index in range(keys.shape[1]):
+            keys[:, index] = other(keys, index)
     else:
         raise ValueError(mode)
     return {**batch, "neighbors": neighbors, "keys": keys}
