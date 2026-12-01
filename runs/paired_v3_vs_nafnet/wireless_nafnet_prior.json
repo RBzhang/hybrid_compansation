@@ -1,0 +1,81 @@
+{
+  "condition": "wireless",
+  "baseline": "runs\\nafnet_wireless_v2_20k\\test_best.samples.jsonl",
+  "model": "runs\\window_v3_nafnet_wireless_ssim_v1\\test_best.samples.jsonl",
+  "baseline_name": "teacher",
+  "model_name": "window v3",
+  "frames": 2430,
+  "bootstrap_draws": 5000,
+  "metrics": {
+    "psnr": {
+      "baseline_mean": 28.413311224807927,
+      "model_mean": 30.410449358072793,
+      "delta": {
+        "mean": 1.9971381332648634,
+        "median": 1.826807975769043,
+        "std": 1.1489705094288762,
+        "ci95": [
+          1.9508584391433026,
+          2.04205342898153
+        ],
+        "win_rate": 0.9843621399176955,
+        "nonnegative_rate": 0.9843621399176955
+      }
+    },
+    "ssim": {
+      "baseline_mean": 0.8708092258545597,
+      "model_mean": 0.915835864283911,
+      "delta": {
+        "mean": 0.045026638429351305,
+        "median": 0.042022913694381714,
+        "std": 0.023938687595128495,
+        "ci95": [
+          0.04405728854147004,
+          0.04599545674620832
+        ],
+        "win_rate": 0.9806584362139917,
+        "nonnegative_rate": 0.9806584362139917
+      }
+    },
+    "ms_ssim_std": {
+      "baseline_mean": 0.9718585233138912,
+      "model_mean": 0.9815047845428373,
+      "delta": {
+        "mean": 0.009646261228946011,
+        "median": 0.009348750114440918,
+        "std": 0.0054126725146439085,
+        "ci95": [
+          0.009430146071400662,
+          0.009861506410096407
+        ],
+        "win_rate": 0.9707818930041152,
+        "nonnegative_rate": 0.9707818930041152
+      }
+    },
+    "mae": {
+      "baseline_mean": 0.026992370345756227,
+      "model_mean": 5.280347356776642,
+      "delta": {
+        "mean": 5.253354986430885,
+        "median": 4.852237614803016,
+        "std": 2.5573905177032583,
+        "ci95": [
+          5.155445976806738,
+          5.3577313248512395
+        ],
+        "win_rate": 1.0,
+        "nonnegative_rate": 1.0
+      }
+    }
+  },
+  "tiers": {
+    "baseline": {
+      "tier_c": 0.15843621399176955,
+      "tier_b": 0.0
+    },
+    "model": {
+      "tier_c": 0.7975308641975308,
+      "tier_b": 0.11851851851851852
+    }
+  }
+}
