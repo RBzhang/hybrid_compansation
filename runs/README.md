@@ -21,6 +21,7 @@ window_v3_nafnet_<cond>_ssim_heavy_v1  # NAFNet 先验 + SSIM 两轮的最终模
 window_v3_nafnet_wireless_ssim_20k     # wireless 最终单模型（20k）
 window_v3_nafnet_wireless_seed2024_ssim_v1  # wireless 第二 seed（同配方 14k）
 window_v3_nafnet_wireless_ensemble     # 20k + 第二 seed 的输出平均
+window_v3_<cond>_seed2024_*           # seed 2024 复跑（base / ssim / ssim_heavy / mismatch）
 ```
 
 ## 目录约定
@@ -38,6 +39,8 @@ window_v3_nafnet_wireless_ensemble     # 20k + 第二 seed 的输出平均
 | `ssim_tuning_neg60_v1/` | SSIM 损失微调（已证伪，保留用于复现） |
 | `paired_v3_final_vs_teacher/` | 最终权重对 NAFNet 老师的八条件配对 bootstrap（`paired_from_samples.py` 生成，纯 CPU） |
 | `diagnostics/v3_robustness_final_*.json` | 最终权重的序列级错配矩阵（clean / key-wrong / neighbour-shift / sequence-wrong…） |
+| `diagnostics/*_spatial.json` | 含 `key-spatial-shift`（单个 Key 平移 4 px）的错配矩阵 |
+| `diagnostics/temporal_*.json` | 无参考时序一致性（warp error / flicker），由 `evaluate_temporal_consistency.py` 生成 |
 
 `reaudit_2026_11_25/crop128|full/` 下每次评测都有三份文件：
 

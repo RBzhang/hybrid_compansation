@@ -1,0 +1,10 @@
+{
+  "condition": "0dB",
+  "checkpoint": "runs/window_v3_nafnet_0dB_ssim_heavy_v1/best.pt",
+  "pairs": 2160,
+  "warp_error_restored": 22.68604933012415,
+  "warp_error_clean": 22.841075921279412,
+  "warp_error_ratio": 0.9932128157320805,
+  "flicker_restored_vs_clean": 4.5630049258470535,
+  "note": "Farneback flow on each sequence itself; LPIPS unavailable offline"
+}

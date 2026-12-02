@@ -51,6 +51,8 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 | `paired_from_samples.py` | 纯 CPU 的配对 bootstrap：join 两份逐帧 dump，输出 ΔPSNR/ΔSSIM 的 CI 与胜率（MAE 会先统一到 0–255 尺度） |
 | `evaluate_v3_robustness.py` | 最终权重的序列级/部分参考错配矩阵（clean、key-wrong、neighbour-shift、sequence-wrong…） |
 | `evaluate_ensemble.py` | 平均两个 v3 checkpoint 的输出并评测（双 seed 集成） |
+| `evaluate_temporal_consistency.py` | 无参考时序一致性：clean 流补偿的 warp error 与 flicker（LPIPS 权重离线不可得） |
+| `mix_spec.py` / `warped_data.MixedWarpedWindowDataset` | 单模型多条件原型：每条件一套 mmap，`train_window.py --condition all` 混合训练 |
 
 ## 收尾与复现脚本（2026-12-02）
 
@@ -62,6 +64,7 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 | `run_final_robustness.ps1` | 最终 checkpoint 的错配复测；`-Only '-60dB,-70dB'` 可只跑指定条件 |
 | `run_final_paired.ps1` | 最终 checkpoint 对 NAFNet 老师的八条件配对 bootstrap |
 | `run_queue_all.ps1` | A/B/C 三阶段总队列（错配 → wireless → SSIM-heavy），可断点续跑 |
+| `run_seed_replication.ps1` | 用 seed 2024 复跑最终配方（可只跑指定条件），用于种子方差复核 |
 
 ## 配置和运行辅助文件
 

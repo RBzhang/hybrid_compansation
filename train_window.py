@@ -195,8 +195,21 @@ def main() -> None:
             preload=not args.no_preload,
             prealigned=args.arch == "v3",
         )
-        train_set = WarpedWindowDataset(split="train", train=True, **warped_common)
-        val_set = WarpedWindowDataset(split="val", train=False, **warped_common)
+        if args.condition == "all":
+            # One model, all conditions: ``meta`` already carries the condition id
+            # and the SNR, so the architecture is unchanged. Preloading is off in
+            # mixed mode (eight warped caches do not fit in RAM).
+            from mix_spec import MIX_SPECS
+            from warped_data import MixedWarpedWindowDataset
+
+            specs = [{**spec, "data_root": args.data_root} for spec in MIX_SPECS]
+            train_set = MixedWarpedWindowDataset(
+                specs, "train", offsets, args.crop_size, True, args.metadata_dir)
+            val_set = MixedWarpedWindowDataset(
+                specs, "val", offsets, args.crop_size, False, args.metadata_dir)
+        else:
+            train_set = WarpedWindowDataset(split="train", train=True, **warped_common)
+            val_set = WarpedWindowDataset(split="val", train=False, **warped_common)
     else:
         common = dict(
             data_root=args.data_root,
@@ -212,10 +225,18 @@ def main() -> None:
         )
         train_set = WindowDataset(split="train", train=True, **common)
         val_set = WindowDataset(split="val", train=False, **common)
-    train_loader = DataLoader(
-        train_set, batch_size=args.batch_size, shuffle=True, drop_last=True,
-        num_workers=0, pin_memory=device.type == "cuda", collate_fn=window_collate,
-    )
+    if args.condition == "all":
+        from warped_data import MixedBatchSampler
+
+        train_loader = DataLoader(
+            train_set, batch_sampler=MixedBatchSampler(train_set.groups, args.batch_size, args.seed),
+            num_workers=0, pin_memory=device.type == "cuda", collate_fn=window_collate,
+        )
+    else:
+        train_loader = DataLoader(
+            train_set, batch_size=args.batch_size, shuffle=True, drop_last=True,
+            num_workers=0, pin_memory=device.type == "cuda", collate_fn=window_collate,
+        )
     val_loader = DataLoader(
         val_set, batch_size=args.batch_size, shuffle=False,
         num_workers=0, pin_memory=device.type == "cuda", collate_fn=window_collate,

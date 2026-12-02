@@ -8,6 +8,7 @@ failures:
   key-wrong        the next Key reference is replaced by another sample's Key
   neighbour-wrong  the t+1 reference is replaced by another sample's t+1
   key-shifted      the next Key is replaced by the previous Key
+  key-spatial-shift the next Key is shifted by (4, 4) px in the image plane
   neighbour-shift  t+1 is replaced by t+2 (one-frame temporal misalignment)
   half-wrong       t-2, t+2 and the previous Key are replaced by other samples' refs
 
@@ -33,7 +34,8 @@ from warped_data import WarpedWindowDataset
 from window_data import window_collate
 from window_models_v3 import build_window_model_v3
 
-MODES = ("clean", "key-wrong", "neighbour-wrong", "key-shifted", "neighbour-shift", "half-wrong", "sequence-wrong")
+MODES = ("clean", "key-wrong", "neighbour-wrong", "key-shifted", "neighbour-shift",
+         "key-spatial-shift", "half-wrong", "sequence-wrong")
 
 
 def parse_args() -> argparse.Namespace:
@@ -74,6 +76,11 @@ def corrupt(batch: dict, mode: str, generator: torch.Generator) -> dict:
     elif mode == "key-shifted":
         keys = keys.clone()
         keys[:, 1] = keys[:, 0]
+    elif mode == "key-spatial-shift":
+        # the right Key is spatially misaligned by 4 px in both axes: this is the
+        # "one wrong Key" case that does not come from a different sample
+        keys = keys.clone()
+        keys[:, 1] = torch.roll(keys[:, 1], shifts=(4, 4), dims=(2, 3))
     elif mode == "neighbour-shift":
         neighbors = neighbors.clone()
         neighbors[:, 2] = neighbors[:, 3]  # t+1 <- t+2

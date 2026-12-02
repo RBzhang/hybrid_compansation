@@ -1,0 +1,10 @@
+{
+  "condition": "wireless",
+  "checkpoint": "runs/window_v3_nafnet_wireless_ssim_20k/best.pt",
+  "pairs": 2160,
+  "warp_error_restored": 22.307717361494348,
+  "warp_error_clean": 22.841075921279412,
+  "warp_error_ratio": 0.9766491490320659,
+  "flicker_restored_vs_clean": 6.796894869429094,
+  "note": "Farneback flow on each sequence itself; LPIPS unavailable offline"
+}
