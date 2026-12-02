@@ -34,6 +34,19 @@ docs/PROJECT_LAYOUT.md
 data/metaiot_received_dataset
 ```
 
+## 真实模拟接收数据（receivedImage）适配
+
+2026-12-03 新增：同一套 `window` 网络被适配到 `C:\baidunetdiskdownload\receivedImage`
+的**实测模拟接收帧**（270 场景 × 100 帧 × 320×240、5 档像素速率、
+GOP=5 理想 GT Key）。协议、网络改动与完整结果见
+`docs/ANALOG_ADAPTATION.md`；新增入口为 `analog_data.py`、`analog_models.py`、
+`build_analog_*.py`、`train_analog.py`、`evaluate_analog.py`、`paired_analog.py`
+和 `run_analog.ps1`（全部模型从零训练，无预训练权重）。
+
+摘要（27 个留出测试场景，全帧，10,800 帧）：输入 21.07 → 单帧先验 24.08 →
+**v3 融合 28.15 dB**（对先验 **+4.07**、对输入 **+7.08**）；逐帧配对胜率
+99.9%。5 档速率由一个模型覆盖，不再需要每条件一个模型。
+
 ## 最新主结果（2026-12-02，全帧 320×180，当前口径）
 
 本节是当前唯一权威口径：**全帧 320×180、修正后 manifest、测试集 2,430 个 No-Key 帧/条件**。

@@ -52,6 +52,23 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 | `evaluate_v3_robustness.py` | 最终权重的序列级/部分参考错配矩阵（clean、key-wrong、neighbour-shift、sequence-wrong…） |
 | `evaluate_ensemble.py` | 平均两个 v3 checkpoint 的输出并评测（双 seed 集成） |
 
+## 真实模拟接收数据（receivedImage）适配（2026-12-03）
+
+| 文件 | 用途 |
+|---|---|
+| `analog_data.py` | 实测模拟数据的 No-Key 数据集：270 场景 × 100 帧 × 320×240、5 档像素速率、GOP 边界 clean Key、预对齐参考缓存 |
+| `analog_models.py` | `AnalogNAFNet`（速率/版式条件化的单帧先验）与 `AnalogWindowV3`（源类型感知门控 + 三级对齐/融合） |
+| `build_analog_cache.py` | GT/接收 BMP → uint8 memmap（约 12.4 GB） |
+| `build_analog_restored_cache.py` | 全量单帧先验缓存（Key 帧保留 GT） |
+| `build_analog_warped_cache.py` | 离线 Farneback 预对齐参考缓存（邻居 + Key） |
+| `train_analog.py` | 两阶段训练入口（`--arch nafnet` / `v3`），支持参考 dropout/打乱/错配增强与按速率验证 |
+| `evaluate_analog.py` | 全帧分档评测、Tier 通过率、Key 距离分桶与参考消融（`--ref-mode`） |
+| `paired_analog.py` | 两份逐帧 dump 的配对 bootstrap |
+| `summarize_analog.py` | 汇总 `test_best.json` 为对比表 |
+| `run_analog.ps1` | 数据缓存 → 先验训练 → 先验/对齐缓存 → 融合训练 → 评测的一键流水线 |
+| `docs/ANALOG_ADAPTATION.md` | 数据特性、协议设计、网络改动、结果与边界 |
+
+
 ## 收尾与复现脚本（2026-12-02）
 
 | 文件 | 用途 |
