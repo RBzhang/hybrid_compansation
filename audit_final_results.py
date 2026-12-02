@@ -15,11 +15,11 @@ import re
 from pathlib import Path
 
 CONDITIONS = {
-    "0 dB": dict(run="runs/window_v3_nafnet_0dB_ssim_v1", teacher="runs/nafnet_0dB_v1"),
-    "-10 dB": dict(run="runs/window_v3_nafnet_neg10_ssim_v1", teacher="runs/nafnet_neg10_v1"),
-    "-20 dB": dict(run="runs/window_v3_nafnet_neg20_ssim_v1", teacher="runs/nafnet_neg20_v1"),
+    "0 dB": dict(run="runs/window_v3_nafnet_0dB_ssim_heavy_v1", teacher="runs/nafnet_0dB_v1"),
+    "-10 dB": dict(run="runs/window_v3_nafnet_neg10_ssim_heavy_v1", teacher="runs/nafnet_neg10_v1"),
+    "-20 dB": dict(run="runs/window_v3_nafnet_neg20_ssim_heavy_v1", teacher="runs/nafnet_neg20_v1"),
     "-40 dB": dict(run="runs/window_v3_neg40_mismatch_v1", teacher="runs/nafnet_neg40_v1"),
-    "-50 dB": dict(run="runs/window_v3_neg50_mismatch_v1", teacher="runs/nafnet_neg50_v1"),
+    "-50 dB": dict(run="runs/window_v3_neg50_ssim_heavy_v1", teacher="runs/nafnet_neg50_v1"),
     "-60 dB": dict(run="runs/window_v3_neg60_mismatch_v1", teacher="runs/nafnet_neg60_nonkey_v1"),
     "-70 dB": dict(run="runs/window_v3_neg70_mismatch_v1", teacher="runs/nafnet_neg70_nonkey_v1"),
     "wireless": dict(run="runs/window_v3_nafnet_wireless_ssim_20k", teacher="runs/nafnet_wireless_v2_20k"),
