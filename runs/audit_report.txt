@@ -6,7 +6,7 @@
 -50 dB    n= 2430 step= 18000 seed=1234 v3=31.776/0.9376 teacher=29.845 gain=+1.932 TierC=95.1% TierB=38.9% ssim_w=0.15 mismatch=0.15
 -60 dB    n= 2430 step= 18000 seed=1234 v3=29.569/0.8959 teacher=27.213 gain=+2.356 TierC=54.3% TierB=3.7% ssim_w=0.15 mismatch=0.15
 -70 dB    n= 2430 step= 18000 seed=1234 v3=25.514/0.7896 teacher=23.132 gain=+2.382 TierC=6.3% TierB=0.3% ssim_w=0.15 mismatch=0.15
-wireless  n= 2430 step= 14000 seed=1234 v3=30.410/0.9158 teacher=28.413 gain=+1.997 TierC=79.8% TierB=11.9% ssim_w=0.15 mismatch=0.15
+wireless  n= 2430 step= 20000 seed=1234 v3=30.466/0.9167 teacher=28.413 gain=+2.053 TierC=80.5% TierB=12.6% ssim_w=0.15 mismatch=0.15
 
 === robustness artefacts ===
 v3_robustness_0dB_nafnet.json    clean=33.230 sequence-wrong=32.253  loss=-0.977
