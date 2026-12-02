@@ -1,0 +1,85 @@
+{
+  "condition": "-40dB",
+  "baseline": "runs/nafnet_neg40_v1/test_best.samples.jsonl",
+  "model": "runs/window_v3_neg40_mismatch_v1/test_best.samples.jsonl",
+  "baseline_name": "teacher",
+  "model_name": "window v3",
+  "frames": 2430,
+  "bootstrap_draws": 5000,
+  "metrics": {
+    "psnr": {
+      "baseline_mean": 31.532225044077805,
+      "model_mean": 33.02142641907366,
+      "delta": {
+        "mean": 1.4892013749958557,
+        "median": 1.3896427154541016,
+        "std": 0.6789253694330536,
+        "ci95": [
+          1.4623382480056197,
+          1.516695924256564
+        ],
+        "win_rate": 0.994238683127572,
+        "nonnegative_rate": 0.994238683127572
+      }
+    },
+    "ssim": {
+      "baseline_mean": 0.937313025515266,
+      "model_mean": 0.9527362455801709,
+      "delta": {
+        "mean": 0.015423220064904954,
+        "median": 0.014369100332260132,
+        "std": 0.007861029677662187,
+        "ci95": [
+          0.015113402620693784,
+          0.01574498994268262
+        ],
+        "win_rate": 0.9864197530864197,
+        "nonnegative_rate": 0.9864197530864197
+      }
+    },
+    "ms_ssim_std": {
+      "baseline_mean": 0.9872803699087214,
+      "model_mean": 0.9904262670028356,
+      "delta": {
+        "mean": 0.003145897094114327,
+        "median": 0.002980440855026245,
+        "std": 0.001500491858250264,
+        "ci95": [
+          0.003086326515355718,
+          0.0032067835833800673
+        ],
+        "win_rate": 0.9893004115226337,
+        "nonnegative_rate": 0.9893004115226337
+      }
+    },
+    "mae": {
+      "baseline_mean": 4.395421055461751,
+      "model_mean": 3.7107776574146603,
+      "delta": {
+        "mean": -0.6846433980470914,
+        "median": -0.6345357233658433,
+        "std": 0.3276792935654696,
+        "ci95": [
+          -0.697556319554871,
+          -0.6718033965556487
+        ],
+        "win_rate": 0.00411522633744856,
+        "nonnegative_rate": 0.00411522633744856
+      }
+    }
+  },
+  "mae_scale": {
+    "baseline_multiplier": 255.0,
+    "model_multiplier": 1.0
+  },
+  "tiers": {
+    "baseline": {
+      "tier_c": 0.9604938271604938,
+      "tier_b": 0.3728395061728395
+    },
+    "model": {
+      "tier_c": 0.9736625514403292,
+      "tier_b": 0.7962962962962963
+    }
+  }
+}

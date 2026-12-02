@@ -47,6 +47,21 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 | `evaluate_fidelity_report.py` | 逐帧测量修复帧与原始帧的保真度差距（PSNR/RMSE/SSIM/MS-SSIM/梯度/高频/残差分解）并按三套口径判定可接受性 |
 | `plot_fidelity_report.py` | 生成保真度报告的三张图 |
 | `selftest.py` | 快速自检：裁剪/全帧、SSIM 与 MS-SSIM 数值性质、模型前向形状、manifest 泄漏与 Key 网格、数据集样本形状 |
+| `audit_final_results.py` | 从 run JSON 重建最终真值，校验四份文档的最终表（PSNR/SSIM/Tier A/B/C）、正文 headline、配对与鲁棒性产物；`--write-acceptance` 可刷新 `runs/acceptance_v3_final.json` |
+| `paired_from_samples.py` | 纯 CPU 的配对 bootstrap：join 两份逐帧 dump，输出 ΔPSNR/ΔSSIM 的 CI 与胜率（MAE 会先统一到 0–255 尺度） |
+| `evaluate_v3_robustness.py` | 最终权重的序列级/部分参考错配矩阵（clean、key-wrong、neighbour-shift、sequence-wrong…） |
+| `evaluate_ensemble.py` | 平均两个 v3 checkpoint 的输出并评测（双 seed 集成） |
+
+## 收尾与复现脚本（2026-12-02）
+
+| 文件 | 用途 |
+|---|---|
+| `run_v3_ssim_heavy.ps1` | 第二轮 SSIM 微调（w 0.3、4k 步）；已覆盖 0/−10/−20/−50/−60/−70，可断点续跑 |
+| `run_v3_mismatch_finetune.ps1` | 把序列级错配增强补到 −40/−50/−60/−70（4k 步） |
+| `run_v3_wireless_push.ps1` | wireless 延到 20k、第二 seed（10k+4k）与双模型集成 |
+| `run_final_robustness.ps1` | 最终 checkpoint 的错配复测；`-Only '-60dB,-70dB'` 可只跑指定条件 |
+| `run_final_paired.ps1` | 最终 checkpoint 对 NAFNet 老师的八条件配对 bootstrap |
+| `run_queue_all.ps1` | A/B/C 三阶段总队列（错配 → wireless → SSIM-heavy），可断点续跑 |
 
 ## 配置和运行辅助文件
 

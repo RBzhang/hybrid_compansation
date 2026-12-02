@@ -176,8 +176,9 @@ def main() -> None:
         "metrics": {name: summarize(values) for name, values in per_frame.items() if name != "input_psnr"},
         "input_psnr": summarize(per_frame["input_psnr"]),
         "acceptance": {
-            "tier_c_pass_rate": float(((psnr >= 25) & (ssim >= 0.90)).mean()),
+            "tier_a_pass_rate": float(((psnr >= 35) & (ssim >= 0.98)).mean()),
             "tier_b_pass_rate": float(((psnr >= 30) & (ssim >= 0.95)).mean()),
+            "tier_c_pass_rate": float(((psnr >= 25) & (ssim >= 0.90)).mean()),
             "worse_than_input_rate": float((psnr < per_frame["input_psnr"]).mean()),
         },
     }

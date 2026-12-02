@@ -53,6 +53,20 @@ def load(path: str) -> dict[tuple[int, int], dict]:
     return rows
 
 
+def mae_scale(rows: dict[tuple[int, int], dict]) -> float:
+    """Return 255.0 if the dump stores MAE as a [0,1] fraction, else 1.0.
+
+    ``evaluate.py`` and ``evaluate_window.py`` historically wrote MAE on
+    different scales (fraction vs 0..255). Comparing them directly produced a
+    meaningless ``+4.0`` MAE delta, so scale each dump by its median before
+    pairing.
+    """
+    values = [row["mae"] for row in rows.values() if "mae" in row]
+    if not values:
+        return 1.0
+    return 255.0 if float(np.median(values)) < 1.0 else 1.0
+
+
 def summarize_delta(delta: np.ndarray, rng: np.random.Generator, draws: int) -> dict:
     indices = rng.integers(0, len(delta), size=(draws, len(delta)))
     means = delta[indices].mean(axis=1)
@@ -74,6 +88,10 @@ def main() -> None:
     if not keys:
         raise SystemExit("the two dumps share no frames")
     rng = np.random.default_rng(args.seed)
+    # MAE is stored on different scales by different evaluators; normalise both
+    # dumps to the 0..255 scale before pairing.
+    scale_baseline = mae_scale(baseline)
+    scale_model = mae_scale(model)
     result = {
         "condition": args.condition,
         "baseline": args.baseline,
@@ -89,6 +107,11 @@ def main() -> None:
             continue
         base_values = np.array([baseline[key][field] for key in keys], dtype=np.float64)
         model_values = np.array([model[key][field] for key in keys], dtype=np.float64)
+        if field == "mae":
+            base_values = base_values * scale_baseline
+            model_values = model_values * scale_model
+            result["mae_scale"] = {"baseline_multiplier": scale_baseline,
+                                   "model_multiplier": scale_model}
         delta = model_values - base_values
         result["metrics"][field] = {
             "baseline_mean": float(base_values.mean()),

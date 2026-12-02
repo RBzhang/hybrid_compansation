@@ -26,6 +26,8 @@ $spec = @{
     '-10dB' = @{ safe = 'nafnet_neg10'; cache = 'array_cache_mid'; restored = 'array_cache_restored_nafnet_neg10'; warped = 'array_cache_warped_nafnet_neg10'; base = 'runs/window_v3_nafnet_neg10_ssim_v1'; steps = 14000 }
     '-20dB' = @{ safe = 'nafnet_neg20'; cache = 'array_cache_mid'; restored = 'array_cache_restored_nafnet_neg20'; warped = 'array_cache_warped_nafnet_neg20'; base = 'runs/window_v3_nafnet_neg20_ssim_v1'; steps = 14000 }
     '-50dB' = @{ safe = 'neg50'; cache = 'array_cache_severe'; restored = 'array_cache_restored_neg50'; warped = 'array_cache_warped_neg50'; base = 'runs/window_v3_neg50_ssim_v1'; steps = 14000 }
+    '-60dB' = @{ safe = 'neg60'; cache = 'array_cache_neg60_transfer'; restored = 'array_cache_restored_neg60'; warped = 'array_cache_warped_neg60'; base = 'runs/window_v3_neg60_mismatch_v1'; steps = 18000 }
+    '-70dB' = @{ safe = 'neg70'; cache = 'array_cache_severe'; restored = 'array_cache_restored_neg70'; warped = 'array_cache_warped_neg70'; base = 'runs/window_v3_neg70_mismatch_v1'; steps = 18000 }
 }
 
 foreach ($condition in $Conditions) {

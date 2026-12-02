@@ -73,8 +73,9 @@
     "max": 22.33487319946289
   },
   "acceptance": {
-    "tier_c_pass_rate": 0.8049382716049382,
+    "tier_a_pass_rate": 0.0,
     "tier_b_pass_rate": 0.1259259259259259,
+    "tier_c_pass_rate": 0.8049382716049382,
     "worse_than_input_rate": 0.00205761316872428
   }
 }

@@ -1,0 +1,31 @@
+{
+  "condition": "wireless",
+  "split": "test",
+  "checkpoints": [
+    "runs/window_v3_nafnet_wireless_ssim_20k/best.pt",
+    "runs/window_v3_nafnet_wireless_seed2024_ssim_v1/best.pt"
+  ],
+  "weights": [
+    0.5,
+    0.5
+  ],
+  "count": 2430,
+  "metrics": {
+    "psnr": {
+      "mean": 30.65068244934082,
+      "p5": 26.76552391052246
+    },
+    "ssim": {
+      "mean": 0.9204258322715759,
+      "p5": 0.865140974521637
+    },
+    "ms_ssim_std": {
+      "mean": 0.9827678799629211
+    }
+  },
+  "acceptance": {
+    "tier_a_pass_rate": 0.0,
+    "tier_b_pass_rate": 0.16049382716049382,
+    "tier_c_pass_rate": 0.8390946502057613
+  }
+}
