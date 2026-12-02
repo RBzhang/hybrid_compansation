@@ -1,0 +1,46 @@
+=== ground truth from run JSONs ===
+0 dB      n= 2430 step= 14000 seed=1234 v3=33.227/0.9581 teacher=31.895 gain=+1.332 TierC=98.0% TierB=88.8% ssim_w=0.15 mismatch=0.15
+-10 dB    n= 2430 step= 14000 seed=1234 v3=33.135/0.9556 teacher=31.829 gain=+1.307 TierC=97.1% TierB=86.0% ssim_w=0.15 mismatch=0.15
+-20 dB    n= 2430 step= 14000 seed=1234 v3=33.235/0.9574 teacher=31.868 gain=+1.367 TierC=97.5% TierB=86.1% ssim_w=0.15 mismatch=0.15
+-40 dB    n= 2430 step= 14000 seed=1234 v3=33.008/0.9523 teacher=31.532 gain=+1.476 TierC=97.3% TierB=78.4% ssim_w=0.15 mismatch=None
+-50 dB    n= 2430 step= 14000 seed=1234 v3=31.682/0.9367 teacher=29.845 gain=+1.837 TierC=94.5% TierB=37.0% ssim_w=0.15 mismatch=None
+-60 dB    n= 2430 step= 14000 seed=1234 v3=29.526/0.8940 teacher=27.213 gain=+2.313 TierC=51.6% TierB=3.5% ssim_w=0.15 mismatch=None
+-70 dB    n= 2430 step= 14000 seed=1234 v3=25.524/0.7884 teacher=23.132 gain=+2.392 TierC=6.3% TierB=0.3% ssim_w=0.15 mismatch=None
+wireless  n= 2430 step= 14000 seed=1234 v3=30.410/0.9158 teacher=28.413 gain=+1.997 TierC=79.8% TierB=11.9% ssim_w=0.15 mismatch=0.15
+
+=== robustness artefacts ===
+v3_robustness_0dB_nafnet.json    clean=33.230 sequence-wrong=32.253  loss=-0.977
+v3_robustness_neg10_nafnet.json  clean=33.138 sequence-wrong=32.175  loss=-0.963
+v3_robustness_neg20_nafnet.json  clean=33.240 sequence-wrong=32.287  loss=-0.953
+v3_robustness_wireless.json      clean=30.322
+v3_robustness_wireless_nafnet.json clean=30.413 sequence-wrong=28.712  loss=-1.702
+v3_robustness_wireless_seq.json  clean=30.322 sequence-wrong=26.765  loss=-3.557
+
+=== paired tests ===
+paired_v3_vs_teacher/0dB.json                   dPSNR=+1.268 CI[+1.241,+1.295] win=97.4%
+paired_v3_vs_teacher/neg10.json                 dPSNR=+1.305 CI[+1.279,+1.332] win=97.7%
+paired_v3_vs_teacher/neg20.json                 dPSNR=+1.388 CI[+1.361,+1.415] win=99.4%
+paired_v3_vs_teacher/neg40.json                 dPSNR=+1.269 CI[+1.239,+1.300] win=95.6%
+paired_v3_vs_teacher/neg50.json                 dPSNR=+1.797 CI[+1.760,+1.835] win=98.8%
+paired_v3_vs_teacher/neg60.json                 dPSNR=+2.313 CI[+2.264,+2.362] win=98.1%
+paired_v3_vs_teacher/neg70.json                 dPSNR=+2.392 CI[+2.314,+2.475] win=92.6%
+paired_v3_vs_teacher/wireless.json              dPSNR=+1.897 CI[+1.840,+1.954] win=93.8%
+paired_v3_vs_nafnet/0dB.json                   dPSNR=+0.385 CI[+0.344,+0.427] win=69.8%
+paired_v3_vs_nafnet/0dB_nafnet_prior.json      dPSNR=+1.332 CI[+1.306,+1.356] win=98.0%
+paired_v3_vs_nafnet/neg10.json                 dPSNR=+0.286 CI[+0.247,+0.327] win=62.8%
+paired_v3_vs_nafnet/neg20.json                 dPSNR=+0.124 CI[+0.078,+0.171] win=58.6%
+paired_v3_vs_nafnet/neg20_nafnet_prior.json    dPSNR=+1.367 CI[+1.340,+1.396] win=98.5%
+paired_v3_vs_nafnet/wireless_nafnet_prior.json dPSNR=+1.997 CI[+1.951,+2.042] win=98.4%
+
+=== document consistency ===
+README.md                                        final table rows: 8 (ssim column: True)
+README.md                                        rows checked: 8
+docs/NETWORK_AND_RESULTS_SUMMARY.md              final table rows: 8 (ssim column: True)
+docs/NETWORK_AND_RESULTS_SUMMARY.md              rows checked: 8
+docs/PROJECT_SUMMARY.md                          final table rows: 8 (ssim column: False)
+docs/PROJECT_SUMMARY.md                          rows checked: 8
+docs/WINDOW_V3_PREALIGNED_2026-11-28.md          final table rows: 8 (ssim column: True)
+docs/WINDOW_V3_PREALIGNED_2026-11-28.md          rows checked: 8
+
+=== summary ===
+all checks passed
