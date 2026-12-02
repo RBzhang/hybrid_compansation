@@ -65,6 +65,7 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 | `run_final_paired.ps1` | 最终 checkpoint 对 NAFNet 老师的八条件配对 bootstrap |
 | `run_queue_all.ps1` | A/B/C 三阶段总队列（错配 → wireless → SSIM-heavy），可断点续跑 |
 | `run_seed_replication.ps1` | 用 seed 2024 复跑最终配方（可只跑指定条件），用于种子方差复核 |
+| `run_nightly_queue.ps1` | 无人值守队列：先跑剩余条件的 seed 2024 复跑，再跑混合条件 v3（10k）；每阶段可断点续跑 |
 
 ## 配置和运行辅助文件
 
