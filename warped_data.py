@@ -155,8 +155,14 @@ class WarpedWindowDataset(Dataset):
             self.neighbors = self.restored
             self.keys = self.clean
         if preload:
-            for name in ("clean", "noisy", "restored"):
-                setattr(self, name, np.asarray(getattr(self, name)))
+            # The warped neighbours/keys are the read-heavy arrays (about 8.7 GiB
+            # per condition). Loading them alone fits in RAM and removes most of
+            # the per-step random reads; the small clean/noisy/restored arrays
+            # stay on the memmap (13 GiB resident does not fit on this machine).
+            names = ("neighbors", "keys") if prealigned else ("clean", "noisy", "restored")
+            for name in names:
+                array = np.array(getattr(self, name), copy=True)
+                setattr(self, name, array)
 
     def __len__(self) -> int:
         return len(self.records)
