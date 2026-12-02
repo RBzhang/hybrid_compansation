@@ -340,16 +340,21 @@ def main() -> None:
             with metrics_path.open("a", encoding="utf-8") as handle:
                 handle.write(json.dumps(record, ensure_ascii=False) + "\n")
             print(json.dumps(record, ensure_ascii=False), flush=True)
-    torch.save(
-        {
-            "model": model.state_dict(),
-            "optimizer": optimizer.state_dict(),
-            "args": vars(args),
-            "best_val_psnr": best_psnr,
-            "step": args.steps,
-        },
-        out_dir / "last.pt",
-    )
+    payload = {
+        "model": model.state_dict(),
+        "optimizer": optimizer.state_dict(),
+        "args": vars(args),
+        "best_val_psnr": best_psnr,
+        "step": args.steps,
+    }
+    torch.save(payload, out_dir / "last.pt")
+    # A continuation run can finish without ever beating the resumed best (common
+    # for short robustness fine-tunes, where the augmentation trades a little
+    # clean PSNR for robustness). Keep a best.pt in that case so downstream
+    # evaluation always has a checkpoint; it is the final model.
+    if not (out_dir / "best.pt").exists():
+        torch.save(payload, out_dir / "best.pt")
+        print("no validation improvement over the resumed best; best.pt = final model", flush=True)
 
 
 if __name__ == "__main__":

@@ -2,16 +2,20 @@
 0 dB      n= 2430 step= 14000 seed=1234 v3=33.227/0.9581 teacher=31.895 gain=+1.332 TierC=98.0% TierB=88.8% ssim_w=0.15 mismatch=0.15
 -10 dB    n= 2430 step= 14000 seed=1234 v3=33.135/0.9556 teacher=31.829 gain=+1.307 TierC=97.1% TierB=86.0% ssim_w=0.15 mismatch=0.15
 -20 dB    n= 2430 step= 14000 seed=1234 v3=33.235/0.9574 teacher=31.868 gain=+1.367 TierC=97.5% TierB=86.1% ssim_w=0.15 mismatch=0.15
--40 dB    n= 2430 step= 14000 seed=1234 v3=33.008/0.9523 teacher=31.532 gain=+1.476 TierC=97.3% TierB=78.4% ssim_w=0.15 mismatch=None
--50 dB    n= 2430 step= 14000 seed=1234 v3=31.682/0.9367 teacher=29.845 gain=+1.837 TierC=94.5% TierB=37.0% ssim_w=0.15 mismatch=None
--60 dB    n= 2430 step= 14000 seed=1234 v3=29.526/0.8940 teacher=27.213 gain=+2.313 TierC=51.6% TierB=3.5% ssim_w=0.15 mismatch=None
--70 dB    n= 2430 step= 14000 seed=1234 v3=25.524/0.7884 teacher=23.132 gain=+2.392 TierC=6.3% TierB=0.3% ssim_w=0.15 mismatch=None
+-40 dB    n= 2430 step= 18000 seed=1234 v3=33.021/0.9527 teacher=31.532 gain=+1.489 TierC=97.4% TierB=79.6% ssim_w=0.15 mismatch=0.15
+-50 dB    n= 2430 step= 18000 seed=1234 v3=31.776/0.9376 teacher=29.845 gain=+1.932 TierC=95.1% TierB=38.9% ssim_w=0.15 mismatch=0.15
+-60 dB    n= 2430 step= 18000 seed=1234 v3=29.569/0.8959 teacher=27.213 gain=+2.356 TierC=54.3% TierB=3.7% ssim_w=0.15 mismatch=0.15
+-70 dB    n= 2430 step= 18000 seed=1234 v3=25.514/0.7896 teacher=23.132 gain=+2.382 TierC=6.3% TierB=0.3% ssim_w=0.15 mismatch=0.15
 wireless  n= 2430 step= 14000 seed=1234 v3=30.410/0.9158 teacher=28.413 gain=+1.997 TierC=79.8% TierB=11.9% ssim_w=0.15 mismatch=0.15
 
 === robustness artefacts ===
 v3_robustness_0dB_nafnet.json    clean=33.230 sequence-wrong=32.253  loss=-0.977
 v3_robustness_neg10_nafnet.json  clean=33.138 sequence-wrong=32.175  loss=-0.963
 v3_robustness_neg20_nafnet.json  clean=33.240 sequence-wrong=32.287  loss=-0.953
+v3_robustness_neg40_mismatch.json clean=33.028 sequence-wrong=31.759  loss=-1.269
+v3_robustness_neg50_mismatch.json clean=31.785 sequence-wrong=30.183  loss=-1.602
+v3_robustness_neg60_mismatch.json clean=29.574 sequence-wrong=27.496  loss=-2.078
+v3_robustness_neg70_mismatch.json clean=25.516 sequence-wrong=24.230  loss=-1.286
 v3_robustness_wireless.json      clean=30.322
 v3_robustness_wireless_nafnet.json clean=30.413 sequence-wrong=28.712  loss=-1.702
 v3_robustness_wireless_seq.json  clean=30.322 sequence-wrong=26.765  loss=-3.557
