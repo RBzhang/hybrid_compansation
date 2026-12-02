@@ -10,6 +10,11 @@ wireless  n= 2430 step= 20000 seed=1234 v3=30.466/0.9167 teacher=28.413 gain=+2.
 
 === robustness artefacts ===
 v3_robustness_0dB_nafnet.json    clean=33.230 sequence-wrong=32.253  loss=-0.977
+v3_robustness_final_0dB_heavy.json clean=33.403 sequence-wrong=32.315  loss=-1.089
+v3_robustness_final_neg10_heavy.json clean=33.275 sequence-wrong=32.226  loss=-1.048
+v3_robustness_final_neg20_heavy.json clean=33.394 sequence-wrong=32.352  loss=-1.042
+v3_robustness_final_neg50_heavy.json clean=31.802 sequence-wrong=30.193  loss=-1.609
+v3_robustness_final_wireless_20k.json clean=30.470 sequence-wrong=28.719  loss=-1.751
 v3_robustness_neg10_nafnet.json  clean=33.138 sequence-wrong=32.175  loss=-0.963
 v3_robustness_neg20_nafnet.json  clean=33.240 sequence-wrong=32.287  loss=-0.953
 v3_robustness_neg40_mismatch.json clean=33.028 sequence-wrong=31.759  loss=-1.269
