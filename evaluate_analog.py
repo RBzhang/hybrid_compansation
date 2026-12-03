@@ -40,7 +40,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--neighbors", default="-1,1")
     parser.add_argument("--base", type=int, default=32)
     parser.add_argument("--batch-size", type=int, default=4)
-    parser.add_argument("--ref-mode", default="normal", choices=("normal", "off", "keys-off", "neighbors-off"),
+    parser.add_argument("--ref-mode", default="normal", choices=("normal", "off", "keys-off", "neighbors-off", "self"),
                         help="ablation: replace references to test fallback / attribution")
     parser.add_argument("--samples-out", default=None)
     parser.add_argument("--out", required=True)
@@ -130,6 +130,12 @@ def main() -> None:
                     if need_refs and batch["keys"] is not None
                     else None
                 )
+                if args.ref_mode == "self":
+                    oracle = clean.unsqueeze(1)
+                    if neighbors is not None:
+                        neighbors = oracle.expand(-1, neighbors.shape[1], -1, -1, -1)
+                    if keys is not None:
+                        keys = oracle.expand(-1, keys.shape[1], -1, -1, -1)
                 if args.ref_mode in ("off", "keys-off") and keys is not None:
                     keys = noisy.unsqueeze(1).expand(-1, keys.shape[1], -1, -1, -1)
                 if args.ref_mode in ("off", "neighbors-off") and neighbors is not None:
@@ -205,5 +211,6 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 
 
