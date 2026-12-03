@@ -265,6 +265,51 @@ class AnalogWindowV3(nn.Module):
         return output
 
 
+class VanillaNAFNet(NAFNetBaseline):
+    """Control: the original NAFNet, no rate/layout conditioning.
+
+    Isolates how much of the prior's gain comes from the five conditioning
+    planes and the FiLM modulation rather than from the NAFNet backbone.
+    """
+
+    def __init__(self, width: int = 32):
+        super().__init__(width=width, in_channels=1)
+
+    def forward(
+        self,
+        noisy: torch.Tensor,
+        neighbors: torch.Tensor | None = None,
+        keys: torch.Tensor | None = None,
+        meta: torch.Tensor | None = None,
+        prior: torch.Tensor | None = None,
+    ) -> dict[str, torch.Tensor]:
+        return NAFNetBaseline.forward(self, noisy)
+
+
+class AnalogPyramidBaseline(nn.Module):
+    """Control: the B0-style single-frame pyramid encoder/decoder (1.24 M).
+
+    This is the analog of the synthetic-data N0/B0 baseline used to check
+    whether the stronger single-frame model (NAFNet) is what matters.
+    """
+
+    def __init__(self, base: int = 32):
+        super().__init__()
+        self.encoder = PyramidEncoder(1, base)
+        self.decoder = PyramidDecoder(base)
+
+    def forward(
+        self,
+        noisy: torch.Tensor,
+        neighbors: torch.Tensor | None = None,
+        keys: torch.Tensor | None = None,
+        meta: torch.Tensor | None = None,
+        prior: torch.Tensor | None = None,
+    ) -> dict[str, torch.Tensor]:
+        f1, f2, f3 = self.encoder(noisy)
+        return {"restored": self.decoder(f3, f2, f1, noisy)}
+
+
 def build_analog_model(
     name: str,
     base: int = 32,
@@ -274,6 +319,10 @@ def build_analog_model(
     name = name.lower()
     if name == "nafnet":
         return AnalogNAFNet(width=base)
+    if name in {"vanilla", "nafnet_vanilla"}:
+        return VanillaNAFNet(width=base)
+    if name in {"b0", "pyramid"}:
+        return AnalogPyramidBaseline(base=base)
     if name in {"v3", "window_v3", "analog_v3"}:
         return AnalogWindowV3(
             base=base,

@@ -29,7 +29,7 @@ from losses import ms_ssim_std_per_sample, restoration_loss, ssim_per_sample
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--arch", default="nafnet", choices=("nafnet", "v3"))
+    parser.add_argument("--arch", default="nafnet", choices=("nafnet", "vanilla", "b0", "v3"))
     parser.add_argument("--cache-root", default="data/analog_cache")
     parser.add_argument("--restored-root", default="data/analog_restored")
     parser.add_argument("--warped-root", default="data/analog_warped")
@@ -196,9 +196,7 @@ def main() -> None:
         num_workers=0, pin_memory=device.type == "cuda", collate_fn=analog_collate,
     )
 
-    model = build_analog_model(
-        args.arch, base=args.base, num_neighbors=len(offsets), num_keys=2 if need_refs else 0
-    ).to(device)
+    model = build_analog_model(args.arch, base=args.base).to(device)
     print(f"{args.arch}: {count_parameters(model)/1e6:.2f} M parameters", flush=True)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
     scaler = torch.amp.GradScaler("cuda", enabled=device.type == "cuda")
@@ -311,4 +309,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 

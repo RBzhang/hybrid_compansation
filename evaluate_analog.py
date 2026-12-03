@@ -76,9 +76,7 @@ def main() -> None:
     arch = args.arch or checkpoint.get("args", {}).get("arch", "nafnet")
     need_refs = arch == "v3"
     offsets = tuple(int(part) for part in args.neighbors.split(",") if part.strip()) if need_refs else ()
-    model = build_analog_model(
-        arch, base=args.base, num_neighbors=len(offsets), num_keys=2 if need_refs else 0
-    ).to(device)
+    model = build_analog_model(arch, base=args.base).to(device)
     model.load_state_dict(checkpoint["model"])
     model.eval()
 
@@ -207,4 +205,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 
