@@ -40,6 +40,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--scenes", type=int, default=270, help="smoke test: only the first N scenes")
     parser.add_argument("--device", default="cuda")
+    parser.add_argument("--patch-keys", action="store_true",
+                        help="recompute only the previously-clean Key frames (one cache for any GOP)")
     return parser.parse_args()
 
 
@@ -79,15 +81,22 @@ def main() -> None:
 
     for rate in rates:
         noisy = np.load(cache_root / f"noisy_{rate}.npy", mmap_mode="r")
-        restored = np.lib.format.open_memmap(
-            out / f"restored_{rate}.npy",
-            mode="w+",
-            dtype=np.uint8,
-            shape=(clean.shape[0], FRAMES, HEIGHT, WIDTH),
-        )
-        for scene in range(scenes):
+        if args.patch_keys:
+            # Recompute only the frames a previous run kept clean, so one
+            # restored cache can serve any GOP (the dataset itself substitutes
+            # clean Keys for the current GOP).
+            restored = np.lib.format.open_memmap(out / f"restored_{rate}.npy", mode="r+")
+            frames = np.asarray([frame for frame in range(FRAMES) if frame % args.gop == 0])
+        else:
+            restored = np.lib.format.open_memmap(
+                out / f"restored_{rate}.npy",
+                mode="w+",
+                dtype=np.uint8,
+                shape=(clean.shape[0], FRAMES, HEIGHT, WIDTH),
+            )
             frames = np.arange(FRAMES)
-            for start in range(0, FRAMES, args.batch_size):
+        for scene in range(scenes):
+            for start in range(0, len(frames), args.batch_size):
                 chunk = frames[start : start + args.batch_size]
                 noisy_batch = torch.from_numpy(
                     np.ascontiguousarray(noisy[scene, chunk])
@@ -106,10 +115,13 @@ def main() -> None:
                 )
                 for offset, frame in enumerate(chunk):
                     frame = int(frame)
-                    # Key frames are perfect references by construction.
-                    restored[scene, frame] = (
-                        clean[scene, frame] if frame % args.gop == 0 else prediction[offset]
-                    )
+                    if args.patch_keys:
+                        restored[scene, frame] = prediction[offset]
+                    else:
+                        # Key frames are perfect references by construction.
+                        restored[scene, frame] = (
+                            clean[scene, frame] if frame % args.gop == 0 else prediction[offset]
+                        )
             if (scene + 1) % 30 == 0 or scene + 1 == scenes:
                 elapsed = time.perf_counter() - started
                 print(f"{rate} kSPS  {scene+1}/{scenes} scenes  {elapsed:.1f}s", flush=True)
@@ -124,7 +136,12 @@ def main() -> None:
         "scenes": scenes,
         "shape": [clean.shape[0], FRAMES, HEIGHT, WIDTH],
         "params_m": round(count_parameters(model) / 1e6, 3),
-        "note": "Key frames keep the clean ground-truth frame",
+        "patch_keys": bool(args.patch_keys),
+        "note": (
+            "patched previously-clean Key frames with the teacher output"
+            if args.patch_keys
+            else "Key frames keep the clean ground-truth frame"
+        ),
         "seconds": round(time.perf_counter() - started, 1),
     }
     (out / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -133,3 +150,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

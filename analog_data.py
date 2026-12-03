@@ -118,12 +118,21 @@ class AnalogWindowDataset(Dataset):
         self._warped_keys: dict[int, np.ndarray] = {}
         if prealigned:
             for rate in self.rates:
-                self._warped_neighbors[rate] = self._load(
-                    self.warped_root / f"warped_neighbors_{rate}.npy", False
-                )
-                self._warped_keys[rate] = self._load(
-                    self.warped_root / f"warped_keys_{rate}.npy", False
-                )
+                neighbor_path = self.warped_root / f"warped_neighbors_{rate}_{len(self.offsets)}ref.npy"
+                if not neighbor_path.exists() and len(self.offsets) == 2:
+                    neighbor_path = self.warped_root / f"warped_neighbors_{rate}_2ref.npy"
+                if not neighbor_path.exists():
+                    raise FileNotFoundError(f"missing neighbour cache {neighbor_path}")
+                self._warped_neighbors[rate] = self._load(neighbor_path, False)
+                key_path = self.warped_root / f"warped_keys_{rate}_gop{gop}.npy"
+                if not key_path.exists():
+                    if gop != 5:
+                        raise FileNotFoundError(
+                            f"missing GOP-specific Key cache {key_path}; build it with "
+                            "build_analog_warped_cache.py --keys-only"
+                        )
+                    key_path = self.warped_root / f"warped_keys_{rate}.npy"
+                self._warped_keys[rate] = self._load(key_path, False)
 
         if shared_arrays is not None:
             # The train and val datasets share the resident clean/noisy arrays so
@@ -191,6 +200,20 @@ class AnalogWindowDataset(Dataset):
             neighbors = torch.from_numpy(np.array(neighbors)).unsqueeze(1)
             keys = self._warped_keys[rate][scene, frame]
             keys = torch.from_numpy(np.array(keys)).unsqueeze(1)
+            if neighbors.shape[0] != len(self.offsets):
+                raise ValueError(
+                    f"neighbour cache has {neighbors.shape[0]} refs but offsets={self.offsets}"
+                )
+            # A neighbour position that is a Key under the *current* GOP must use
+            # the clean Key, not the teacher's restoration of the received Key.
+            # The neighbour cache is teacher-only, so substitute the (already
+            # warped) Key reference into those slots.
+            prev_key, next_key, _ = key_indices(frame, self.gop)
+            key_slots = {prev_key: 0, next_key: 1}
+            for index, offset in enumerate(self.offsets):
+                position = int(min(max(frame + offset, 0), FRAMES - 1))
+                if position in key_slots:
+                    neighbors[index] = keys[key_slots[position]]
         elif self.offsets:
             restored = self._restored[rate]
             neighbors = torch.stack(
@@ -281,4 +304,6 @@ def split_counts(gop: int = GOP_DEFAULT) -> dict:
         split: len(scenes) * (FRAMES - keys_per_scene)
         for split, scenes in SPLITS.items()
     }
+
+
 

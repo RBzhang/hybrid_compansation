@@ -44,6 +44,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--weight-decay", type=float, default=1e-4)
     parser.add_argument("--ssim-weight", type=float, default=0.0)
     parser.add_argument("--hf-weight", type=float, default=0.1)
+    parser.add_argument("--fft-weight", type=float, default=0.0, help="spectral-amplitude L1 weight (frequency-domain / deconvolution prior)")
     parser.add_argument("--ref-dropout", type=float, default=0.0)
     parser.add_argument("--key-shuffle-prob", type=float, default=0.0)
     parser.add_argument("--prior-dropout", type=float, default=0.0)
@@ -93,6 +94,13 @@ def highfreq_loss(prediction: torch.Tensor, target: torch.Tensor) -> torch.Tenso
     pred_hf = prediction - torch.nn.functional.avg_pool2d(prediction, 5, 1, 2)
     target_hf = target - torch.nn.functional.avg_pool2d(target, 5, 1, 2)
     return (pred_hf - target_hf).abs().mean()
+
+
+def spectral_loss(prediction: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
+    """Spectral amplitude L1: restores the frequency balance the link removes."""
+    pred = torch.fft.rfft2(prediction.float(), norm="ortho")
+    tgt = torch.fft.rfft2(target.float(), norm="ortho")
+    return (pred.abs() - tgt.abs()).abs().mean()
 
 
 def augment_references(batch: dict, args: argparse.Namespace, device: torch.device) -> None:
@@ -196,7 +204,12 @@ def main() -> None:
         num_workers=0, pin_memory=device.type == "cuda", collate_fn=analog_collate,
     )
 
-    model = build_analog_model(args.arch, base=args.base).to(device)
+    if need_refs:
+        model = build_analog_model(
+            args.arch, base=args.base, num_neighbors=len(offsets), num_keys=2
+        ).to(device)
+    else:
+        model = build_analog_model(args.arch, base=args.base).to(device)
     print(f"{args.arch}: {count_parameters(model)/1e6:.2f} M parameters", flush=True)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
     scaler = torch.amp.GradScaler("cuda", enabled=device.type == "cuda")
@@ -245,6 +258,10 @@ def main() -> None:
             hf_term = highfreq_loss(output["restored"].float(), moved["clean"].float())
             losses["hf"] = hf_term.detach()
             losses["loss"] = losses["loss"] + args.hf_weight * hf_term
+        if args.fft_weight:
+            fft_term = spectral_loss(output["restored"], moved["clean"])
+            losses["fft"] = fft_term.detach()
+            losses["loss"] = losses["loss"] + args.fft_weight * fft_term
         if args.ssim_weight:
             from losses import ssim_loss
 
@@ -309,5 +326,7 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
 
 

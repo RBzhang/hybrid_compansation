@@ -42,6 +42,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--gop", type=int, default=5)
     parser.add_argument("--flow-scale", type=float, default=0.5)
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--keys-only", action="store_true", help="only build the GOP-specific Key cache")
     parser.add_argument("--scenes", type=int, default=270, help="smoke test: only the first N scenes")
     return parser.parse_args()
 
@@ -85,14 +86,16 @@ def main() -> None:
 
     for rate in rates:
         restored = np.load(restored_root / f"restored_{rate}.npy", mmap_mode="r")
-        neighbors = np.lib.format.open_memmap(
-            out / f"warped_neighbors_{rate}.npy",
-            mode="w+",
-            dtype=np.uint8,
-            shape=(clean.shape[0], FRAMES, len(offsets), HEIGHT, WIDTH),
-        )
+        neighbors = None
+        if not args.keys_only:
+            neighbors = np.lib.format.open_memmap(
+                out / f"warped_neighbors_{rate}_{len(offsets)}ref.npy",
+                mode="w+",
+                dtype=np.uint8,
+                shape=(clean.shape[0], FRAMES, len(offsets), HEIGHT, WIDTH),
+            )
         keys = np.lib.format.open_memmap(
-            out / f"warped_keys_{rate}.npy",
+            out / f"warped_keys_{rate}_gop{args.gop}.npy",
             mode="w+",
             dtype=np.uint8,
             shape=(clean.shape[0], FRAMES, 2, HEIGHT, WIDTH),
@@ -101,11 +104,12 @@ def main() -> None:
         def process(scene: int) -> None:
             for frame in range(FRAMES):
                 target = np.asarray(restored[scene, frame], dtype=np.float32)
-                for index, offset in enumerate(offsets):
-                    position = int(min(max(frame + offset, 0), FRAMES - 1))
-                    reference = np.asarray(restored[scene, position], dtype=np.float32)
-                    flow = farneback(target, reference, args.flow_scale)
-                    neighbors[scene, frame, index] = warp_image(reference, flow)
+                if neighbors is not None:
+                    for index, offset in enumerate(offsets):
+                        position = int(min(max(frame + offset, 0), FRAMES - 1))
+                        reference = np.asarray(restored[scene, position], dtype=np.float32)
+                        flow = farneback(target, reference, args.flow_scale)
+                        neighbors[scene, frame, index] = warp_image(reference, flow)
                 prev_key, next_key, _ = key_indices(frame, args.gop)
                 for index, key_index in enumerate((prev_key, next_key)):
                     reference = np.asarray(clean[scene, key_index], dtype=np.float32)
@@ -124,9 +128,12 @@ def main() -> None:
                         f"{rate} kSPS  {done}/{scenes} scenes  {elapsed:.1f}s",
                         flush=True,
                     )
-        neighbors.flush()
+        if neighbors is not None:
+            neighbors.flush()
         keys.flush()
-        del neighbors, keys
+        del keys
+        if neighbors is not None:
+            del neighbors
 
     summary = {
         "cache_root": str(cache_root),
@@ -138,6 +145,7 @@ def main() -> None:
         "shape_neighbors": [clean.shape[0], FRAMES, len(offsets), HEIGHT, WIDTH],
         "shape_keys": [clean.shape[0], FRAMES, 2, HEIGHT, WIDTH],
         "note": "Key references are clean GT frames warped with the same flow",
+        "keys_only": bool(args.keys_only),
         "seconds": round(time.perf_counter() - started, 1),
     }
     (out / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -146,3 +154,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
