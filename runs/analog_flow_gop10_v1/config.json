@@ -1,0 +1,17 @@
+{
+  "cache_root": "data\\analog_cache",
+  "restored_root": "data\\analog_restored",
+  "rates": "100,200,300,400,500",
+  "gop": 10,
+  "steps": 12000,
+  "batch_size": 16,
+  "crop_size": 128,
+  "base": 24,
+  "lr": 0.0002,
+  "tv_weight": 0.01,
+  "eval_every": 2000,
+  "val_batches": 0,
+  "seed": 1234,
+  "device": "cuda",
+  "out": "runs\\analog_flow_gop10_v1"
+}

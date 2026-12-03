@@ -74,6 +74,8 @@ class AnalogWindowDataset(Dataset):
         use_clean_keys: bool = True,
         neighbor_offsets: Iterable[int] = NEIGHBOR_OFFSETS,
         prealigned: bool = True,
+        use_masks: bool = False,
+        key_variant: str = "",
         include_keys: bool = False,
         preload: bool = True,
         preload_restored: bool = False,
@@ -94,6 +96,9 @@ class AnalogWindowDataset(Dataset):
         self.use_clean_keys = bool(use_clean_keys)
         self.offsets = tuple(int(offset) for offset in neighbor_offsets)
         self.prealigned = bool(prealigned)
+        self.use_masks = bool(use_masks)
+        self.key_variant = str(key_variant)
+        suffix = f"_{self.key_variant}" if self.key_variant else ""
 
         scenes = SPLITS[split]
         self.records = [
@@ -116,6 +121,8 @@ class AnalogWindowDataset(Dataset):
 
         self._warped_neighbors: dict[int, np.ndarray] = {}
         self._warped_keys: dict[int, np.ndarray] = {}
+        self._neighbor_masks: dict[int, np.ndarray] = {}
+        self._key_masks: dict[int, np.ndarray] = {}
         if prealigned:
             for rate in self.rates:
                 neighbor_path = self.warped_root / f"warped_neighbors_{rate}_{len(self.offsets)}ref.npy"
@@ -124,15 +131,22 @@ class AnalogWindowDataset(Dataset):
                 if not neighbor_path.exists():
                     raise FileNotFoundError(f"missing neighbour cache {neighbor_path}")
                 self._warped_neighbors[rate] = self._load(neighbor_path, False)
-                key_path = self.warped_root / f"warped_keys_{rate}_gop{gop}.npy"
+                key_path = self.warped_root / f"warped_keys_{rate}_gop{gop}{suffix}.npy"
                 if not key_path.exists():
-                    if gop != 5:
+                    if gop != 5 or self.key_variant:
                         raise FileNotFoundError(
                             f"missing GOP-specific Key cache {key_path}; build it with "
                             "build_analog_warped_cache.py --keys-only"
                         )
                     key_path = self.warped_root / f"warped_keys_{rate}.npy"
                 self._warped_keys[rate] = self._load(key_path, False)
+                if self.use_masks:
+                    mask_path = self.warped_root / f"warped_neighbors_mask_{rate}_{len(self.offsets)}ref.npy"
+                    key_mask_path = self.warped_root / f"warped_keys_mask_{rate}_gop{gop}{suffix}.npy"
+                    if not mask_path.exists() or not key_mask_path.exists():
+                        raise FileNotFoundError(f"missing occlusion mask caches for rate {rate}, gop {gop}")
+                    self._neighbor_masks[rate] = self._load(mask_path, False)
+                    self._key_masks[rate] = self._load(key_mask_path, False)
 
         if shared_arrays is not None:
             # The train and val datasets share the resident clean/noisy arrays so
@@ -214,6 +228,17 @@ class AnalogWindowDataset(Dataset):
                 position = int(min(max(frame + offset, 0), FRAMES - 1))
                 if position in key_slots:
                     neighbors[index] = keys[key_slots[position]]
+            ref_masks = None
+            if self.use_masks:
+                neighbor_masks = self._neighbor_masks[rate][scene, frame]
+                neighbor_masks = torch.from_numpy(np.array(neighbor_masks)).unsqueeze(1)
+                key_masks = self._key_masks[rate][scene, frame]
+                key_masks = torch.from_numpy(np.array(key_masks)).unsqueeze(1)
+                for index, offset in enumerate(self.offsets):
+                    position = int(min(max(frame + offset, 0), FRAMES - 1))
+                    if position in key_slots:
+                        neighbor_masks[index] = key_masks[key_slots[position]]
+                ref_masks = torch.cat([neighbor_masks, key_masks], dim=0)
         elif self.offsets:
             restored = self._restored[rate]
             neighbors = torch.stack(
@@ -229,6 +254,7 @@ class AnalogWindowDataset(Dataset):
         else:
             neighbors = torch.zeros(0, 1, *noisy.shape[-2:], dtype=torch.uint8)
             keys = torch.zeros(0, 1, *noisy.shape[-2:], dtype=torch.uint8)
+            ref_masks = None
 
         if self._restored:
             prior = self._frame(self._restored[rate], scene, frame)
@@ -244,6 +270,7 @@ class AnalogWindowDataset(Dataset):
             "prior": prior,
             "neighbors": neighbors,
             "keys": keys,
+            "ref_masks": ref_masks,
             "meta": self._metadata(rate, frame, self.gop),
             "scene": scene_name,
             "sequence_id": scene,
@@ -276,7 +303,17 @@ def shared_analog_crop(item: dict, crop_size: int, train: bool) -> dict:
         return cropped.reshape(*shape[:-2], crop_size, crop_size)
 
     for key in ("noisy", "clean", "prior", "neighbors", "keys"):
-        item[key] = apply(item[key])
+        if item.get(key) is not None:
+            item[key] = apply(item[key])
+    if item.get("ref_masks") is not None:
+        masks = item["ref_masks"]
+        shape = masks.shape
+        flat = masks.reshape(-1, 1, shape[-2], shape[-1])
+        small = max(crop_size // 4, 1)
+        cropped = flat[..., top // 4 : top // 4 + small, left // 4 : left // 4 + small]
+        if flip:
+            cropped = torch.flip(cropped, dims=[3])
+        item["ref_masks"] = cropped.reshape(*shape[:-2], small, small)
     return item
 
 
@@ -292,6 +329,10 @@ def analog_collate(batch: list[dict]) -> dict:
         result["keys"] = torch.stack([item["keys"] for item in batch])
     else:
         result["keys"] = None
+    if all(item.get("ref_masks") is not None for item in batch):
+        result["ref_masks"] = torch.stack([item["ref_masks"] for item in batch])
+    else:
+        result["ref_masks"] = None
     for key in ("scene", "sequence_id", "frame", "rate", "condition"):
         result[key] = [item[key] for item in batch]
     return result
@@ -304,6 +345,11 @@ def split_counts(gop: int = GOP_DEFAULT) -> dict:
         split: len(scenes) * (FRAMES - keys_per_scene)
         for split, scenes in SPLITS.items()
     }
+
+
+
+
+
 
 
 

@@ -125,9 +125,11 @@ class AnalogWindowV3(nn.Module):
         num_keys: int = 2,
         with_heads: bool = True,
         confidence_tau: float = 0.08,
+        use_occlusion: bool = False,
     ):
         super().__init__()
         self.num_references = num_neighbors + num_keys
+        self.use_occlusion = bool(use_occlusion)
         self.confidence_tau = confidence_tau
         c1, c2, c3 = base, base * 2, base * 4
         # target sees [noisy, prior, rate, y, x, group, parity]
@@ -138,8 +140,9 @@ class AnalogWindowV3(nn.Module):
         self.align1 = FlowFeatureAlign(c1)
         # evidence: similarity, disagreement, variance, photometric confidence,
         # source one-hot (Key vs neighbour)
+        gate_channels = 7 if self.use_occlusion else 6
         self.gate = nn.Sequential(
-            nn.Conv2d(6, 16, 3, padding=1),
+            nn.Conv2d(gate_channels, 16, 3, padding=1),
             nn.GELU(),
             nn.Conv2d(16, 1, 3, padding=1),
         )
@@ -181,6 +184,7 @@ class AnalogWindowV3(nn.Module):
         keys: torch.Tensor | None,
         meta: torch.Tensor,
         prior: torch.Tensor | None = None,
+        ref_masks: torch.Tensor | None = None,
         return_flows: bool = False,
     ) -> dict[str, torch.Tensor]:
         if prior is None:
@@ -225,11 +229,14 @@ class AnalogWindowV3(nn.Module):
                 -F.avg_pool2d((reference - anchor).abs(), 4) / self.confidence_tau
             )
             source = similarity.new_full(similarity.shape, 1.0 if is_key else 0.0)
-            logits.append(
-                self.gate(
-                    torch.cat([similarity, disagreement, variance, confidence, source, 1.0 - source], dim=1)
-                )
-            )
+            evidence = [similarity, disagreement, variance, confidence, source, 1.0 - source]
+            if self.use_occlusion:
+                if ref_masks is not None:
+                    occlusion = ref_masks[:, index].to(torch.float32) / 255.0
+                else:
+                    occlusion = torch.ones_like(similarity)
+                evidence.append(occlusion)
+            logits.append(self.gate(torch.cat(evidence, dim=1)))
 
         stacked = torch.cat(logits, dim=1)
         stacked = stacked + self.reference_bias.view(1, -1, 1, 1)
@@ -315,6 +322,7 @@ def build_analog_model(
     base: int = 32,
     num_neighbors: int = 2,
     num_keys: int = 2,
+    use_occlusion: bool = False,
 ) -> nn.Module:
     name = name.lower()
     if name == "nafnet":
@@ -329,9 +337,12 @@ def build_analog_model(
             num_neighbors=num_neighbors,
             num_keys=num_keys,
             with_heads=True,
+            use_occlusion=use_occlusion,
         )
     raise ValueError(f"unknown analog model {name!r}")
 
 
 def count_parameters(model: nn.Module) -> int:
     return sum(parameter.numel() for parameter in model.parameters() if parameter.requires_grad)
+
+

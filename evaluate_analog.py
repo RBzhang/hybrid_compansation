@@ -40,6 +40,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--neighbors", default="-1,1")
     parser.add_argument("--base", type=int, default=32)
     parser.add_argument("--batch-size", type=int, default=4)
+    parser.add_argument("--occlusion", action="store_true", help="feed occlusion masks to the gate")
+    parser.add_argument("--key-variant", default="", help="Key cache suffix, e.g. flow")
     parser.add_argument("--ref-mode", default="normal", choices=("normal", "off", "keys-off", "neighbors-off", "self"),
                         help="ablation: replace references to test fallback / attribution")
     parser.add_argument("--samples-out", default=None)
@@ -78,7 +80,8 @@ def main() -> None:
     offsets = tuple(int(part) for part in args.neighbors.split(",") if part.strip()) if need_refs else ()
     if need_refs:
         model = build_analog_model(
-            arch, base=args.base, num_neighbors=len(offsets), num_keys=2
+            arch, base=args.base, num_neighbors=len(offsets), num_keys=2,
+            use_occlusion=bool(args.occlusion),
         ).to(device)
     else:
         model = build_analog_model(arch, base=args.base).to(device)
@@ -109,6 +112,8 @@ def main() -> None:
             use_clean_keys=need_refs,
             neighbor_offsets=offsets,
             prealigned=need_refs,
+            use_masks=bool(args.occlusion),
+            key_variant=args.key_variant,
             preload=False,
         )
         loader = DataLoader(
@@ -124,6 +129,9 @@ def main() -> None:
                 noisy = batch["noisy"].to(device).float().div_(255.0)
                 clean = batch["clean"].to(device).float().div_(255.0)
                 meta = batch["meta"].to(device)
+                ref_masks = (
+                    batch["ref_masks"].to(device) if batch.get("ref_masks") is not None else None
+                )
                 prior = (
                     batch["prior"].to(device).float().div_(255.0) if need_refs else None
                 )
@@ -146,7 +154,7 @@ def main() -> None:
                 if args.ref_mode in ("off", "neighbors-off") and neighbors is not None:
                     neighbors = noisy.unsqueeze(1).expand(-1, neighbors.shape[1], -1, -1, -1)
                 with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=device.type == "cuda"):
-                    output = model(noisy, neighbors, keys, meta, prior=prior)
+                    output = model(noisy, neighbors, keys, meta, prior=prior, ref_masks=ref_masks)
                 restored = output["restored"].float().clamp(0.0, 1.0)
                 error = restored - clean
                 mse = error.pow(2).flatten(1).mean(dim=1).clamp_min(1e-10)
@@ -216,6 +224,8 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
 
 
 

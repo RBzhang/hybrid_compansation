@@ -49,6 +49,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--key-shuffle-prob", type=float, default=0.0)
     parser.add_argument("--prior-dropout", type=float, default=0.0)
     parser.add_argument("--ref-mismatch", type=float, default=0.0)
+    parser.add_argument("--occlusion", action="store_true", help="feed forward-backward consistency masks to the gate")
+    parser.add_argument("--key-variant", default="", help="Key cache suffix, e.g. flow for the learned-flow cache")
     parser.add_argument("--eval-every", type=int, default=2000)
     parser.add_argument("--val-batches", type=int, default=0, help="0 = the whole validation split")
     parser.add_argument("--val-crop-size", type=int, default=0, help="0 = full frame validation; 128 keeps checkpoint selection cheap")
@@ -74,6 +76,8 @@ def move(batch: dict, device: torch.device, need_refs: bool) -> dict:
         "clean": batch["clean"].to(device, non_blocking=True).float().div_(255.0),
         "meta": batch["meta"].to(device, non_blocking=True),
     }
+    if batch.get("ref_masks") is not None:
+        moved["ref_masks"] = batch["ref_masks"].to(device, non_blocking=True)
     if need_refs:
         moved["prior"] = batch["prior"].to(device, non_blocking=True).float().div_(255.0)
         moved["neighbors"] = batch["neighbors"].to(device, non_blocking=True).float().div_(255.0)
@@ -113,6 +117,8 @@ def augment_references(batch: dict, args: argparse.Namespace, device: torch.devi
             batch["neighbors"][mask] = expansion.expand(-1, batch["neighbors"].shape[1], -1, -1, -1)
             if batch["keys"] is not None:
                 batch["keys"][mask] = expansion.expand(-1, batch["keys"].shape[1], -1, -1, -1)
+            if batch.get("ref_masks") is not None:
+                batch["ref_masks"][mask] = 0
     if args.key_shuffle_prob > 0 and batch["keys"] is not None:
         mask = torch.rand(size, device=device) < args.key_shuffle_prob
         if mask.any():
@@ -131,6 +137,8 @@ def augment_references(batch: dict, args: argparse.Namespace, device: torch.devi
             batch["neighbors"][mask] = batch["neighbors"][permutation][mask]
             if batch["keys"] is not None:
                 batch["keys"][mask] = batch["keys"][permutation][mask]
+            if batch.get("ref_masks") is not None:
+                batch["ref_masks"][mask] = batch["ref_masks"][permutation][mask]
 
 
 @torch.no_grad()
@@ -146,7 +154,7 @@ def evaluate(model, loader, device, need_refs: bool, max_batches: int) -> dict:
         with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=device.type == "cuda"):
             output = model(
                 moved["noisy"], moved["neighbors"], moved["keys"], moved["meta"],
-                prior=moved["prior"],
+                prior=moved["prior"], ref_masks=moved.get("ref_masks"),
             )
             losses = restoration_loss(output, moved["clean"], use_uncertainty="uncertainty" in output)
         restored = output["restored"].float()
@@ -183,6 +191,8 @@ def main() -> None:
         use_clean_keys=need_refs,
         neighbor_offsets=offsets,
         prealigned=need_refs,
+        use_masks=bool(args.occlusion),
+        key_variant=args.key_variant,
     )
     train_set = AnalogWindowDataset(
         split="train", train=True, crop_size=args.crop_size,
@@ -206,7 +216,8 @@ def main() -> None:
 
     if need_refs:
         model = build_analog_model(
-            args.arch, base=args.base, num_neighbors=len(offsets), num_keys=2
+            args.arch, base=args.base, num_neighbors=len(offsets), num_keys=2,
+            use_occlusion=bool(args.occlusion),
         ).to(device)
     else:
         model = build_analog_model(args.arch, base=args.base).to(device)
@@ -249,7 +260,7 @@ def main() -> None:
         with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=device.type == "cuda"):
             output = model(
                 moved["noisy"], moved["neighbors"], moved["keys"], moved["meta"],
-                prior=moved["prior"],
+                prior=moved["prior"], ref_masks=moved.get("ref_masks"),
             )
             losses = restoration_loss(
                 output, moved["clean"], use_uncertainty="uncertainty" in output
@@ -326,6 +337,9 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+
 
 
 
