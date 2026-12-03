@@ -105,6 +105,7 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 | `docs/FIDELITY_REPORT_2026-11-25.md` | 修复帧 vs 原始帧的保真度差距、三套验收口径与判定结论 |
 | `docs/NAFNET_BASELINE.md` | NAFNet baseline 的结构、训练配置、测试结果和与 N0/Warp 的公平比较 |
 | `docs/FILE_GUIDE.md` | 本文件，解释仓库内文件职责和 Git 边界 |
+| `docs/CLEANUP_2026-12-03.md` | 2026-12-03 磁盘清理：删除的缓存/checkpoint/项目外备份及保留清单 |
 | `docs/figures/` | 论文/报告可直接引用的定性恢复示例、网络结构图及生成说明 |
 
 ## 不进入 Git 的内容
