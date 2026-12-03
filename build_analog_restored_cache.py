@@ -40,6 +40,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--scenes", type=int, default=270, help="smoke test: only the first N scenes")
     parser.add_argument("--device", default="cuda")
+    parser.add_argument("--keep-teacher", action="store_true",
+                        help="never substitute clean Keys; the dataset applies the GOP at load time")
     parser.add_argument("--patch-keys", action="store_true",
                         help="recompute only the previously-clean Key frames (one cache for any GOP)")
     return parser.parse_args()
@@ -115,7 +117,7 @@ def main() -> None:
                 )
                 for offset, frame in enumerate(chunk):
                     frame = int(frame)
-                    if args.patch_keys:
+                    if args.patch_keys or args.keep_teacher:
                         restored[scene, frame] = prediction[offset]
                     else:
                         # Key frames are perfect references by construction.
@@ -137,6 +139,7 @@ def main() -> None:
         "shape": [clean.shape[0], FRAMES, HEIGHT, WIDTH],
         "params_m": round(count_parameters(model) / 1e6, 3),
         "patch_keys": bool(args.patch_keys),
+        "keep_teacher": bool(args.keep_teacher),
         "note": (
             "patched previously-clean Key frames with the teacher output"
             if args.patch_keys
@@ -150,4 +153,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 
