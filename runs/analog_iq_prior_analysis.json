@@ -1,0 +1,77 @@
+{
+  "frames": 10800,
+  "json_parsed": 13500,
+  "scenes": "243-269",
+  "rates": [
+    100,
+    200,
+    300,
+    400,
+    500
+  ],
+  "correlations_within_rate": [
+    {
+      "feature": "pilot_mean",
+      "r_gain": -0.0029582571179656574,
+      "r_input": -0.2998502930395664,
+      "r_teacher": -0.27083879056883836
+    },
+    {
+      "feature": "pilot_min",
+      "r_gain": -0.0556036098118163,
+      "r_input": -0.17968856098400615,
+      "r_teacher": -0.1843367207967146
+    },
+    {
+      "feature": "calibration_linear_rmse",
+      "r_gain": -0.0775937389691682,
+      "r_input": -0.08591955407677662,
+      "r_teacher": -0.10981037548394704
+    },
+    {
+      "feature": "sample_step_dev",
+      "r_gain": 0.05235669831542492,
+      "r_input": 0.07477032429557337,
+      "r_teacher": 0.08996570807527407
+    },
+    {
+      "feature": "pilot_offset_absmax",
+      "r_gain": 0.04635736846440894,
+      "r_input": 0.03085563491298411,
+      "r_teacher": 0.04705560785361552
+    },
+    {
+      "feature": "pilot_std",
+      "r_gain": 0.08802639542993809,
+      "r_input": 0.01389943138343763,
+      "r_teacher": 0.04801232328231007
+    },
+    {
+      "feature": "calibration_span",
+      "r_gain": -0.029804881035642772,
+      "r_input": 0.012963468693285064,
+      "r_teacher": 0.00034683604352592033
+    },
+    {
+      "feature": "pilot_offset_std",
+      "r_gain": 0.048109934479574325,
+      "r_input": 0.002662946172099131,
+      "r_teacher": 0.022350530317135475
+    },
+    {
+      "feature": "freq_fit_residual",
+      "r_gain": -0.010397477889950428,
+      "r_input": -0.0004939118562047345,
+      "r_teacher": -0.004585679350941232
+    },
+    {
+      "feature": "freq_offset_abs",
+      "r_gain": 0.010418487985865034,
+      "r_input": 4.602473821904028e-05,
+      "r_teacher": 0.0041979744064166
+    }
+  ],
+  "r2_gain_from_iq_features": 0.018656744780823686,
+  "r2_input_psnr_from_iq_features": 0.10913119299586749,
+  "note": "All correlations are computed after z-scoring each quantity inside its pixel rate; the gain is teacher PSNR minus input PSNR on the same frame."
+}

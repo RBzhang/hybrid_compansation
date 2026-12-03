@@ -66,6 +66,7 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 | `paired_analog.py` | 两份逐帧 dump 的配对 bootstrap |
 | `summarize_analog.py` | 汇总 `test_best.json` 为对比表 |
 | `run_analog.ps1` | 数据缓存 → 先验训练 → 先验/对齐缓存 → 融合训练 → 评测的一键流水线 |
+| `analyze_analog_iq_prior.py` | 逐帧解码 JSON 的 IQ 统计（校准曲线/pilot/时钟/频偏）与恢复增益的相关性分析，判断 IQ 先验是否值得 |
 | `docs/ANALOG_ADAPTATION.md` | 数据特性、协议设计、网络改动、结果与边界 |
 
 
