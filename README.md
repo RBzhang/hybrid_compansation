@@ -1,8 +1,8 @@
 # KFM-Restore 本地基线工程
 
 这是针对本地统一 MetaIoT 数据集的基线工程。它把 NAFNet、B0、B1、B2、B3、
-B4、ReferenceWarpNet 和多帧 `window` v2 统一到一个可复现实验入口中。
-当前主模型是多帧 `window` v2，当前权威口径见下节"最新主结果"。
+B4、ReferenceWarpNet 和多帧 `window` v1/v2/v3 统一到一个可复现实验入口中。
+当前主模型是多帧 `window` v3（预对齐参考 + 单帧修复先验），当前权威口径见下节"最新主结果"。
 
 工程根目录：
 
@@ -208,7 +208,8 @@ runs/seed_variance_2026_11_25/seed_variance_summary.json
 | `b4` | B3 + 1/2、1/4 尺度残差特征对齐（= N1 / `ref`，已停止使用） |
 | `warp` | ReferenceWarpNet：1/2、1/4 尺度 flow/offset warp + 门控记忆融合（早期主模型） |
 | `window` v1 | 4 个接收邻居 + 2 个 Clean-Key = 6 参考；共享参考编码器 + 逐像素 softmax 门控（已被 v2 取代） |
-| `window` v2 | v1 + 修复邻居（两遍推理）+ 可标定证据门控（相似度/分歧/方差）+ 1/2 尺度融合（**当前主模型**，2.80 M） |
+| `window` v2 | v1 + 修复邻居（两遍推理）+ 可标定证据门控（相似度/分歧/方差）+ 1/2 尺度融合（历史，被 v3 取代，2.80 M） |
+| `window` v3 | 预对齐参考（离线 Farneback）+ 单帧修复先验 + 1/4、1/2、1/1 残差对齐与融合 + 光度置信门控（**当前主模型**） |
 
 ## 先做数据校验
 
@@ -280,12 +281,15 @@ runs/cross_condition_transfer_neg70/summary.json
 
 - Key 选择仍是固定 GOP 规则（`is_key = frame % gop == 0`），没有做自适应 Key 选择；
 - 主协议只用 `clean/` 中的无损 Key 作为参考，同条件的接收帧不当参考；
-- `window` v2 的邻居来自"两遍推理"：先用已训好的单帧模型（warp 或 NAFNet）跑一遍
-  `build_restored_cache.py` 生成修复缓存，Key 帧保持 clean 原图；
+- `window` v2/v3 的邻居都来自"两遍推理"：先用已训好的单帧模型（warp 或 NAFNet）跑一遍
+  `build_restored_cache.py` 生成修复缓存（Key 帧保持 clean 原图）；v3 另外用
+  `build_warped_reference_cache.py` 把参考预对齐到目标坐标，再训练融合网络；
 - 主指标只统计 `is_key=false`，采用全帧 320×180；128×128 中心裁剪只作历史对照；
-- 0 dB 没有 Window v2 训练结果，−10 / −20 dB 完全未训练；
-- GOP=5/20 的旧 checkpoint 是"旧 manifest 训练 + 新 manifest 评测"的混合口径，
-  要写成正式结论需用 `data/gop_metadata/gop5_fix`、`gop20_fix` 重训 10k 步。
+- 0 dB、−10 dB、−20 dB 的正式结果只来自 v3（NAFNet 先验）；v2 时代这三个条件没有
+  训练结果，历史 v2 表在此为空；
+- GOP=5/20 的 Warp 旧 checkpoint 仍是"旧 manifest 训练 + 新 manifest 评测"的混合口径；
+  干净口径的 Warp 重训已完成（+1.675 / +0.969 / +0.203 dB，见
+  `docs/GOP_RETRAIN_2026-11-27.md`），但 v3 尚未在 GOP=5/20 上重训。
 
 ## 已完成的工程验证
 
@@ -299,7 +303,7 @@ runs/cross_condition_transfer_neg70/summary.json
 - 参数量：B0 1.24 M、B2 3.46 M、B4 3.46 M、NAFNet 1.67 M、Warp 3.10 M、
   `window` v1 2.64 M、`window` v2 2.80 M；
 - 已完成正式训练：B0/B2/B4（0 dB）、N0（0/−40/−50/−60/−70/wireless）、N1（0 dB）、
-  NAFNet（−40/−50/−60/−70/wireless）、Warp v1/v2、`window` v1/v2；
+  NAFNet（0/−10/−20/−40/−50/−60/−70/wireless）、Warp v1/v2、`window` v1/v2/v3；
 - `evaluate.py` / `evaluate_window.py` 支持全帧（`--crop-size 0`）、逐帧样本导出与
   Tier A/B/C 通过率；`paired_significance.py` 提供配对 bootstrap 与逐帧胜率。
 

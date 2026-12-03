@@ -37,8 +37,8 @@ $py = 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe'
 含条件级路由、两种帧级路由以及单模型/逐帧 oracle 的水平线（见
 `docs/QUALITY_ROUTING_2026-11-27.md`）。
 
-注意：当前主模型多帧 `window` v2 的结构图尚未生成（`generate_architecture_figure.py`
-目前只画 ReferenceWarpNet 与 NAFNet），是待补的图件。
+注意：当前主模型多帧 `window` v3 的结构图尚未生成（`generate_architecture_figure.py`
+目前只画 ReferenceWarpNet 与 NAFNet；`window` v2 的图件同样没有），是待补的图件。
 
 重新生成：
 

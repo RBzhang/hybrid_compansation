@@ -10,7 +10,7 @@ n0_<condition>_nonkey_v<version>       # 单帧 No-Key 基线
 nafnet_<condition>_v<version>          # NAFNet 单帧去噪基线
 warp_<condition>_cleankey_v<version>  # Clean-Key ReferenceWarpNet
 warp_gop<G>_<condition>_v<version>     # 指定 GOP 的 Warp
-window_<condition>_v<version>          # 多帧窗口原型（v2 为当前主模型）
+window_<condition>_v<version>          # 多帧窗口原型 v1/v2（历史，已被 v3 取代）
 window_<condition>_w<N>                # 窗口大小消融（w2 = t±1、w6 = t±2 邻居）
 warp_gop<G>fix_neg70_v1                # 在 GOP=G 的修正 manifest 上重训的 Warp（干净口径）
 n0_neg70_gop<G>fix                     # 同一 N0 checkpoint 在 GOP=G 的 No-Key 子集上的评测
