@@ -41,6 +41,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--crop-size", type=int, default=128)
     parser.add_argument("--base", type=int, default=32)
+    parser.add_argument("--film", action="store_true", help="condition FiLM modulation from meta (arch v3)")
     parser.add_argument("--neighbors", default="-2,-1,1,2")
     parser.add_argument("--no-clean-keys", action="store_true")
     parser.add_argument("--arch", default="v1", choices=("v1", "v2", "v3", "v3j"))
@@ -57,6 +58,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--key-shuffle-prob", type=float, default=0.0, help="probability of shuffling the Key references across the batch")
     parser.add_argument("--prior-dropout", type=float, default=0.0, help="probability of replacing the single-frame prior with the noisy target")
     parser.add_argument("--ref-mismatch", type=float, default=0.0, help="probability of replacing all references with another sample's references (sequence-level mismatch)")
+    parser.add_argument("--distill-weight", type=float, default=0.0, help="weight of the specialist-teacher distillation loss (condition=='all' only)")
+    parser.add_argument("--distill-teachers", default=None, help="JSON mapping condition -> teacher checkpoint (default: distill_spec.py)")
     parser.add_argument("--eval-every", type=int, default=1000)
     parser.add_argument("--val-batches", type=int, default=0, help="0 = the whole validation split")
     parser.add_argument("--device", default="cuda")
@@ -89,6 +92,9 @@ def move(batch: dict, device: torch.device) -> dict:
     for extra in ("clean_neighbors", "clean_keys"):
         if batch.get(extra) is not None:
             moved[extra] = batch[extra].to(device, non_blocking=True)
+    for key in ("condition", "sequence_id", "frame"):
+        if batch.get(key) is not None:
+            moved[key] = batch[key]
     for key in ("noisy", "clean", "neighbors", "keys", "restored", "clean_neighbors", "clean_keys"):
         value = moved.get(key)
         if value is not None:
@@ -247,11 +253,41 @@ def main() -> None:
         "v3": build_window_model_v3,
         "v3j": build_window_model_v3j,
     }
-    model = builders[args.arch](
+    builder_kwargs = dict(
         base=args.base,
         num_neighbors=len(offsets),
         num_keys=0 if args.no_clean_keys else 2,
-    ).to(device)
+    )
+    if args.arch == 'v3':
+        builder_kwargs['use_film'] = args.film
+    model = builders[args.arch](**builder_kwargs).to(device)
+    teachers: dict[str, torch.nn.Module] = {}
+    teacher_paths: dict[str, str] = {}
+    if args.distill_weight > 0:
+        if args.condition != "all":
+            raise SystemExit("--distill-weight requires --condition all")
+        if args.distill_teachers:
+            teacher_paths = json.loads(Path(args.distill_teachers).read_text(encoding="utf-8"))
+        else:
+            from distill_spec import DISTILL_TEACHERS
+            teacher_paths = DISTILL_TEACHERS
+        print(f"distillation enabled (weight {args.distill_weight}, {len(teacher_paths)} teachers)", flush=True)
+
+    def get_teacher(condition: str) -> torch.nn.Module:
+        if condition not in teachers:
+            path = teacher_paths.get(condition)
+            if path is None:
+                raise SystemExit(f"no distillation teacher for {condition}")
+            teacher = builders["v3"](
+                base=args.base, num_neighbors=len(offsets),
+                num_keys=0 if args.no_clean_keys else 2,
+            ).to(device)
+            teacher.load_state_dict(torch.load(path, map_location=device, weights_only=False)["model"])
+            teacher.eval()
+            for parameter in teacher.parameters():
+                parameter.requires_grad_(False)
+            teachers[condition] = teacher
+        return teachers[condition]
     if args.arch == "v3j" and args.flow_init:
         model.load_flow_checkpoint(args.flow_init)
         print(f"initialised the flow network from {args.flow_init}", flush=True)
@@ -261,9 +297,13 @@ def main() -> None:
     best_psnr = float("-inf")
     if args.resume:
         checkpoint = torch.load(args.resume, map_location=device, weights_only=False)
-        model.load_state_dict(checkpoint["model"])
-        if "optimizer" in checkpoint:
+        model.load_state_dict(checkpoint["model"], strict=not (args.arch == "v3" and args.film))
+        if "optimizer" in checkpoint and not (args.arch == "v3" and args.film):
             optimizer.load_state_dict(checkpoint["optimizer"])
+            for group in optimizer.param_groups:
+                group["lr"] = args.lr
+        elif "optimizer" in checkpoint:
+            print("skipping the optimizer state: FiLM adds new parameters", flush=True)
             for group in optimizer.param_groups:
                 group["lr"] = args.lr
         start_step = int(checkpoint.get("step", 0))
@@ -319,6 +359,23 @@ def main() -> None:
             ssim_term = ssim_loss(output["restored"].float(), batch["clean"].float())
             losses["ssim_term"] = ssim_term.detach()
             losses["loss"] = losses["loss"] + args.ssim_weight * ssim_term
+        if args.distill_weight > 0:
+            conditions = batch.get("condition") or []
+            if not conditions or len(set(conditions)) != 1:
+                raise SystemExit("distillation expects single-condition batches")
+            teacher = get_teacher(conditions[0])
+            with torch.no_grad(), torch.autocast(
+                device_type=device.type, dtype=torch.float16, enabled=device.type == "cuda"
+            ):
+                teacher_output = teacher(
+                    batch["noisy"], batch["neighbors"], batch["keys"], batch["meta"],
+                    restored=batch.get("restored"),
+                )["restored"].float()
+            distill = torch.sqrt(
+                (output["restored"].float() - teacher_output).pow(2) + 1e-6
+            ).mean()
+            losses["distill"] = distill.detach()
+            losses["loss"] = losses["loss"] + args.distill_weight * distill
         scaler.scale(losses["loss"]).backward()
         scaler.step(optimizer)
         scaler.update()
@@ -340,6 +397,8 @@ def main() -> None:
                 record["uncertainty"] = float(losses["uncertainty"].detach().cpu())
             if "ssim_term" in losses:
                 record["ssim_term"] = float(losses["ssim_term"].detach().cpu())
+            if "distill" in losses:
+                record["distill"] = float(losses["distill"].detach().cpu())
             if "photometric" in losses:
                 record["photometric"] = float(losses["photometric"].detach().cpu())
             if "reference_weights" in output:

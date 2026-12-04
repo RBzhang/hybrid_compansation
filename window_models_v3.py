@@ -40,10 +40,12 @@ class WindowWarpNetV3(nn.Module):
         num_keys: int = 2,
         with_heads: bool = True,
         confidence_tau: float = 0.08,
+        use_film: bool = False,
     ):
         super().__init__()
         self.num_references = num_neighbors + num_keys
         self.confidence_tau = confidence_tau
+        self.use_film = use_film
         c1, c2, c3 = base, base * 2, base * 4
         # the target encoder sees the noisy frame and its single-frame restoration
         self.target_encoder = PyramidEncoder(2, base)
@@ -81,6 +83,15 @@ class WindowWarpNetV3(nn.Module):
         self.decoder = PyramidDecoder(base)
         if with_heads:
             self.uncertainty_head = nn.Conv2d(c1, 1, 3, padding=1)
+        if use_film:
+            # condition modulation: meta -> per-scale (gamma, beta), identity at init
+            self.film_trunk = nn.Sequential(nn.Linear(meta_dim, 64), nn.GELU())
+            self.film1 = nn.Linear(64, 2 * c1)
+            self.film2 = nn.Linear(64, 2 * c2)
+            self.film3 = nn.Linear(64, 2 * c3)
+            for layer in (self.film1, self.film2, self.film3):
+                nn.init.zeros_(layer.weight)
+                nn.init.zeros_(layer.bias)
 
     def forward(
         self,
@@ -94,6 +105,14 @@ class WindowWarpNetV3(nn.Module):
         if restored is None:
             restored = noisy
         t1, t2, t3 = self.target_encoder(torch.cat([noisy, restored], dim=1))
+        if self.use_film:
+            h = self.film_trunk(meta)
+            gamma1, beta1 = self.film1(h).chunk(2, dim=1)
+            gamma2, beta2 = self.film2(h).chunk(2, dim=1)
+            gamma3, beta3 = self.film3(h).chunk(2, dim=1)
+            t1 = t1 * (1.0 + gamma1[:, :, None, None]) + beta1[:, :, None, None]
+            t2 = t2 * (1.0 + gamma2[:, :, None, None]) + beta2[:, :, None, None]
+            t3 = t3 * (1.0 + gamma3[:, :, None, None]) + beta3[:, :, None, None]
         references: list[torch.Tensor] = [neighbors[:, index] for index in range(neighbors.shape[1])]
         if keys is not None and keys.shape[1] > 0:
             references.extend(keys[:, index] for index in range(keys.shape[1]))
@@ -159,10 +178,12 @@ def build_window_model_v3(
     num_neighbors: int = 4,
     num_keys: int = 2,
     with_heads: bool = True,
+    use_film: bool = False,
 ) -> WindowWarpNetV3:
     return WindowWarpNetV3(
         base=base,
         num_neighbors=num_neighbors,
         num_keys=num_keys,
         with_heads=with_heads,
+        use_film=use_film,
     )

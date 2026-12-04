@@ -48,6 +48,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--restored-cache", default=None)
     parser.add_argument("--warped-cache", default=None, help="pre-aligned reference cache (arch v3)")
     parser.add_argument("--samples-out", default=None)
+    parser.add_argument("--ablate-meta", default="none",
+                        choices=("none", "condition", "snr", "all"),
+                        help="diagnostic: zero the condition id / SNR slots of meta")
+    parser.add_argument("--film", action="store_true", help="checkpoint uses condition FiLM (arch v3)")
     parser.add_argument("--out", required=True)
     return parser.parse_args()
 
@@ -118,7 +122,8 @@ def main() -> None:
         "v3j": build_window_model_v3j,
     }
     model = builders[args.arch](base=args.base, num_neighbors=len(offsets),
-                                num_keys=0 if args.no_clean_keys else 2).to(device)
+                                num_keys=0 if args.no_clean_keys else 2,
+                                **({"use_film": args.film} if args.arch == "v3" else {})).to(device)
     checkpoint = torch.load(args.checkpoint, map_location=device, weights_only=False)
     model.load_state_dict(checkpoint["model"])
     model.eval()
@@ -134,6 +139,12 @@ def main() -> None:
             neighbors = batch["neighbors"].to(device).float().div_(255.0)
             keys = batch["keys"].to(device).float().div_(255.0) if batch["keys"] is not None else None
             meta = batch["meta"].to(device)
+            if args.ablate_meta != "none":
+                meta = meta.clone()
+                if args.ablate_meta in ("condition", "all"):
+                    meta[:, 6] = 0.0  # condition id
+                if args.ablate_meta in ("snr", "all"):
+                    meta[:, 4] = 0.0  # snr_db / 70
             noisy = noisy.float().div_(255.0)
             clean = clean.float().div_(255.0)
             restored_prior = (

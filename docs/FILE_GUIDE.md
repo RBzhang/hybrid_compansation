@@ -53,6 +53,8 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 | `evaluate_ensemble.py` | 平均两个 v3 checkpoint 的输出并评测（双 seed 集成） |
 | `evaluate_temporal_consistency.py` | 无参考时序一致性：clean 流补偿的 warp error 与 flicker（LPIPS 权重离线不可得） |
 | `mix_spec.py` / `warped_data.MixedWarpedWindowDataset` | 单模型多条件原型：每条件一套 mmap，`train_window.py --condition all` 混合训练 |
+| `distill_spec.py` | 单模型多条件的蒸馏教师表（8 个专用 checkpoint）；配合 `train_window.py --distill-weight` / `--film` |
+| `evaluate_window.py --ablate-meta` | 诊断用：置零 meta 的 condition id / SNR，检验模型是否使用条件信息 |
 
 ## 收尾与复现脚本（2026-12-02）
 
