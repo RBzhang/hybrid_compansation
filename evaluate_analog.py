@@ -76,12 +76,13 @@ def main() -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     checkpoint = torch.load(args.checkpoint, map_location=device, weights_only=False)
     arch = args.arch or checkpoint.get("args", {}).get("arch", "nafnet")
-    need_refs = arch == "v3"
+    need_refs = arch in ("v3", "v3j")
     offsets = tuple(int(part) for part in args.neighbors.split(",") if part.strip()) if need_refs else ()
     if need_refs:
         model = build_analog_model(
             arch, base=args.base, num_neighbors=len(offsets), num_keys=2,
             use_occlusion=bool(args.occlusion),
+            joint_flow=arch == "v3j",
         ).to(device)
     else:
         model = build_analog_model(arch, base=args.base).to(device)
@@ -224,6 +225,7 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 
 
 

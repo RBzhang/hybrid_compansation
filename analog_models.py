@@ -26,6 +26,7 @@ from torch import nn
 from torch.nn import functional as F
 
 from analog_data import META_DIM
+from flow_models import warp_with_flow
 from models import FlowFeatureAlign, PyramidDecoder, PyramidEncoder, ResidualBlock
 from nafnet import NAFNetBaseline
 
@@ -126,10 +127,13 @@ class AnalogWindowV3(nn.Module):
         with_heads: bool = True,
         confidence_tau: float = 0.08,
         use_occlusion: bool = False,
+        joint_flow: bool = False,
     ):
         super().__init__()
         self.num_references = num_neighbors + num_keys
         self.use_occlusion = bool(use_occlusion)
+        self.joint_flow = bool(joint_flow)
+        self.max_flow = 6.0
         self.confidence_tau = confidence_tau
         c1, c2, c3 = base, base * 2, base * 4
         # target sees [noisy, prior, rate, y, x, group, parity]
@@ -146,6 +150,14 @@ class AnalogWindowV3(nn.Module):
             nn.GELU(),
             nn.Conv2d(16, 1, 3, padding=1),
         )
+        if self.joint_flow:
+            self.flow_head = nn.Sequential(
+                nn.Conv2d(2, 16, 3, padding=1),
+                nn.GELU(),
+                nn.Conv2d(16, 2, 3, padding=1),
+            )
+            nn.init.zeros_(self.flow_head[-1].weight)
+            nn.init.zeros_(self.flow_head[-1].bias)
         self.reference_bias = nn.Parameter(torch.zeros(self.num_references))
         self.meta_gate = nn.Sequential(
             nn.Linear(meta_dim, 64),
@@ -206,9 +218,17 @@ class AnalogWindowV3(nn.Module):
         aligned2: list[torch.Tensor] = []
         aligned3: list[torch.Tensor] = []
         logits: list[torch.Tensor] = []
+        flows: list[torch.Tensor] = []
+        warped_references: list[torch.Tensor] = []
         for index, reference in enumerate(references):
             is_key = index >= num_neighbors
-            r1, r2, r3 = self.reference_encoder(reference)
+            aligned_reference = reference
+            if self.joint_flow:
+                flow = torch.tanh(self.flow_head(torch.cat([prior, reference], dim=1))) * self.max_flow
+                aligned_reference = warp_with_flow(reference, flow)
+                flows.append(flow)
+                warped_references.append(aligned_reference)
+            r1, r2, r3 = self.reference_encoder(aligned_reference)
             r1 = _film(r1, self.film[0], meta)
             r2 = _film(r2, self.film[1], meta)
             r3 = _film(r3, self.film[2], meta)
@@ -226,7 +246,7 @@ class AnalogWindowV3(nn.Module):
             # neighbour is compared with the observation.
             anchor = prior if is_key else noisy
             confidence = torch.exp(
-                -F.avg_pool2d((reference - anchor).abs(), 4) / self.confidence_tau
+                -F.avg_pool2d((aligned_reference - anchor).abs(), 4) / self.confidence_tau
             )
             source = similarity.new_full(similarity.shape, 1.0 if is_key else 0.0)
             evidence = [similarity, disagreement, variance, confidence, source, 1.0 - source]
@@ -264,9 +284,13 @@ class AnalogWindowV3(nn.Module):
         out = torch.clamp(noisy + self.decoder.head(d1), 0.0, 1.0)
         output = {
             "restored": out,
+            "reference_logits": torch.cat(logits, dim=1),
             "reference_weights": weights.mean(dim=(2, 3)),
             "reliability": weights.max(dim=1, keepdim=True).values.mean(),
         }
+        if self.joint_flow:
+            output["flows"] = flows
+            output["warped_references"] = torch.stack(warped_references, dim=1)
         if hasattr(self, "uncertainty_head"):
             output["uncertainty"] = F.softplus(self.uncertainty_head(d1))
         return output
@@ -323,6 +347,7 @@ def build_analog_model(
     num_neighbors: int = 2,
     num_keys: int = 2,
     use_occlusion: bool = False,
+    joint_flow: bool = False,
 ) -> nn.Module:
     name = name.lower()
     if name == "nafnet":
@@ -331,18 +356,22 @@ def build_analog_model(
         return VanillaNAFNet(width=base)
     if name in {"b0", "pyramid"}:
         return AnalogPyramidBaseline(base=base)
-    if name in {"v3", "window_v3", "analog_v3"}:
+    if name in {"v3", "window_v3", "analog_v3", "v3j"}:
         return AnalogWindowV3(
             base=base,
             num_neighbors=num_neighbors,
             num_keys=num_keys,
             with_heads=True,
             use_occlusion=use_occlusion,
+            joint_flow=joint_flow,
         )
     raise ValueError(f"unknown analog model {name!r}")
 
 
 def count_parameters(model: nn.Module) -> int:
     return sum(parameter.numel() for parameter in model.parameters() if parameter.requires_grad)
+
+
+
 
 

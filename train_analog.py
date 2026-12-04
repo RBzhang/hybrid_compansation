@@ -20,6 +20,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
+from torch.nn import functional as F
 from torch.utils.data import DataLoader
 
 from analog_data import AnalogWindowDataset, META_DIM, analog_collate, split_counts
@@ -29,7 +30,7 @@ from losses import ms_ssim_std_per_sample, restoration_loss, ssim_per_sample
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--arch", default="nafnet", choices=("nafnet", "vanilla", "b0", "v3"))
+    parser.add_argument("--arch", default="nafnet", choices=("nafnet", "vanilla", "b0", "v3", "v3j"))
     parser.add_argument("--cache-root", default="data/analog_cache")
     parser.add_argument("--restored-root", default="data/analog_restored")
     parser.add_argument("--warped-root", default="data/analog_warped")
@@ -51,6 +52,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--ref-mismatch", type=float, default=0.0)
     parser.add_argument("--occlusion", action="store_true", help="feed forward-backward consistency masks to the gate")
     parser.add_argument("--key-variant", default="", help="Key cache suffix, e.g. flow for the learned-flow cache")
+    parser.add_argument("--photo-weight", type=float, default=0.5, help="photometric weight for the joint flow (arch v3j)")
+    parser.add_argument("--flow-tv-weight", type=float, default=0.01, help="TV(flow) weight for arch v3j")
+    parser.add_argument("--rel-weight", type=float, default=0.0, help="BCE weight supervising the per-reference gate with photometric reliability")
+    parser.add_argument("--rel-tau", type=float, default=0.08, help="scale of exp(-|warped_ref-clean|/tau)")
     parser.add_argument("--eval-every", type=int, default=2000)
     parser.add_argument("--val-batches", type=int, default=0, help="0 = the whole validation split")
     parser.add_argument("--val-crop-size", type=int, default=0, help="0 = full frame validation; 128 keeps checkpoint selection cheap")
@@ -93,10 +98,16 @@ def move(batch: dict, device: torch.device, need_refs: bool) -> dict:
     return moved
 
 
+def total_variation(flow: torch.Tensor) -> torch.Tensor:
+    return (flow[..., :, 1:] - flow[..., :, :-1]).abs().mean() + (
+        flow[..., 1:, :] - flow[..., :-1, :]
+    ).abs().mean()
+
+
 def highfreq_loss(prediction: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
     """L1 on the 5x5 high-pass residual: the measured link mostly loses HF."""
-    pred_hf = prediction - torch.nn.functional.avg_pool2d(prediction, 5, 1, 2)
-    target_hf = target - torch.nn.functional.avg_pool2d(target, 5, 1, 2)
+    pred_hf = prediction - F.avg_pool2d(prediction, 5, 1, 2)
+    target_hf = target - F.avg_pool2d(target, 5, 1, 2)
     return (pred_hf - target_hf).abs().mean()
 
 
@@ -179,7 +190,7 @@ def main() -> None:
     seed_everything(args.seed)
     device = torch.device(args.device if args.device != "cuda" or torch.cuda.is_available() else "cpu")
     rates = tuple(int(part) for part in args.rates.split(",") if part.strip())
-    need_refs = args.arch == "v3"
+    need_refs = args.arch in ("v3", "v3j")
     offsets = tuple(int(part) for part in args.neighbors.split(",") if part.strip()) if need_refs else ()
 
     common = dict(
@@ -218,6 +229,7 @@ def main() -> None:
         model = build_analog_model(
             args.arch, base=args.base, num_neighbors=len(offsets), num_keys=2,
             use_occlusion=bool(args.occlusion),
+            joint_flow=args.arch == "v3j",
         ).to(device)
     else:
         model = build_analog_model(args.arch, base=args.base).to(device)
@@ -269,6 +281,31 @@ def main() -> None:
             hf_term = highfreq_loss(output["restored"].float(), moved["clean"].float())
             losses["hf"] = hf_term.detach()
             losses["loss"] = losses["loss"] + args.hf_weight * hf_term
+        if args.arch == "v3j" and "warped_references" in output:
+            warped_refs = output["warped_references"]
+            photo_term = (warped_refs - moved["clean"].unsqueeze(1)).abs().mean()
+            flow_tv = sum(total_variation(flow) for flow in output["flows"]) / max(len(output["flows"]), 1)
+            losses["photo"] = photo_term.detach()
+            losses["flow_tv"] = flow_tv.detach()
+            losses["loss"] = losses["loss"] + args.photo_weight * photo_term + args.flow_tv_weight * flow_tv
+        if args.rel_weight and "reference_logits" in output:
+            references = output.get("warped_references")
+            if references is None:
+                references = moved["neighbors"]
+                if moved["keys"] is not None:
+                    references = torch.cat([references, moved["keys"]], dim=1)
+            batch_size, num_refs = references.shape[0], references.shape[1]
+            height, width = references.shape[-2], references.shape[-1]
+            ref_small = F.avg_pool2d(
+                references.reshape(-1, 1, height, width), 4
+            ).reshape(batch_size, num_refs, 1, height // 4, width // 4)
+            clean_small = F.avg_pool2d(moved["clean"], 4).unsqueeze(1)
+            target_rel = torch.exp(-(ref_small - clean_small).abs() / args.rel_tau).squeeze(2)
+            rel_term = F.binary_cross_entropy_with_logits(
+                output["reference_logits"].float(), target_rel.clamp(0.0, 1.0)
+            )
+            losses["reliability"] = rel_term.detach()
+            losses["loss"] = losses["loss"] + args.rel_weight * rel_term
         if args.fft_weight:
             fft_term = spectral_loss(output["restored"], moved["clean"])
             losses["fft"] = fft_term.detach()
@@ -301,6 +338,9 @@ def main() -> None:
                 record["hf"] = float(losses["hf"].cpu())
             if "ssim_term" in losses:
                 record["ssim_term"] = float(losses["ssim_term"].cpu())
+            for extra in ("photo", "flow_tv", "reliability"):
+                if extra in losses:
+                    record[extra] = float(losses[extra].cpu())
             if "reference_weights" in output:
                 record["reference_weights"] = [
                     round(float(w), 3) for w in output["reference_weights"].mean(dim=0).cpu()
@@ -337,6 +377,12 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+
+
+
+
 
 
 
