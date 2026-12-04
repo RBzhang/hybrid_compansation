@@ -54,7 +54,8 @@ GOP**（不缩小 GOP）的对照见文档 §6.11：同一权重下 GOP=5/10/20 
 先验高 **+2.40 dB**（逐帧胜率 99.8%）。多帧早融合（burstk，§6.14）在 GOP=5/10/20 上
 进一步到 **28.87 / 27.82 / 26.87 dB**；再把邻居扩到 6 路（t±3）后，GOP=10 达到
 **28.10 dB（100 kSPS 30.72）**，比 4 邻居高 +0.28、比门控 v3 高 +0.50；
-burstk6 在 GOP=5 上达 **29.19 dB（100 kSPS 31.68，Tier C 88%）**，是目前最好结果。
+把 burstk6 扩到 base48/30k 后，GOP=5/10/20 达 **30.34 / 29.05 / 27.84 dB**；
+GOP=5 的 **30.34 dB（100 kSPS 33.17、SSIM 0.949、Tier C 97.5%）** 是目前最好结果。
 
 ## 最新主结果（2026-12-02，全帧 320×180，当前口径）
 
@@ -678,6 +679,7 @@ runs\warp_neg60_cleankey_v2_20k
 runs\neg60_three_model_comparison_v2.json
 runs\paired_significance_neg60_v2.json
 ```
+
 
 
 

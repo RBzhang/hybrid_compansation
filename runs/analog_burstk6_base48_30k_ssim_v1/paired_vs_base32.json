@@ -1,0 +1,84 @@
+{
+  "a": "runs\\analog_burstk6_gop10_ssim_v1\\test_best.samples.jsonl",
+  "b": "runs\\analog_burstk6_base48_30k_ssim_v1\\test_best.samples.jsonl",
+  "label_a": "base32",
+  "label_b": "base48",
+  "frames": 12150,
+  "rates": {
+    "100": {
+      "n": 2430,
+      "delta_psnr": 1.2356758863347057,
+      "psnr_ci95": [
+        1.2190604950469217,
+        1.2527008433597078
+      ],
+      "psnr_win_rate": 0.9991769547325103,
+      "median_delta_psnr": 1.2130355834960938,
+      "delta_ssim": 0.01989262594607632,
+      "ssim_win_rate": 1.0,
+      "delta_psnr_p5": 0.6015074729919434,
+      "delta_psnr_p95": 1.9879878997802731
+    },
+    "200": {
+      "n": 2430,
+      "delta_psnr": 1.008483732874992,
+      "psnr_ci95": [
+        0.9946472206037231,
+        1.0229477890234424
+      ],
+      "psnr_win_rate": 1.0,
+      "median_delta_psnr": 0.9866170883178711,
+      "delta_ssim": 0.023246563314900968,
+      "ssim_win_rate": 1.0,
+      "delta_psnr_p5": 0.4769128799438477,
+      "delta_psnr_p95": 1.626363182067871
+    },
+    "300": {
+      "n": 2430,
+      "delta_psnr": 0.8995403705801003,
+      "psnr_ci95": [
+        0.8859538684264132,
+        0.913571917785048
+      ],
+      "psnr_win_rate": 1.0,
+      "median_delta_psnr": 0.8760356903076172,
+      "delta_ssim": 0.02505190443600156,
+      "ssim_win_rate": 1.0,
+      "delta_psnr_p5": 0.37990503311157225,
+      "delta_psnr_p95": 1.504161262512207
+    },
+    "400": {
+      "n": 2430,
+      "delta_psnr": 0.8165633503792217,
+      "psnr_ci95": [
+        0.8032892146718846,
+        0.8302667578159536
+      ],
+      "psnr_win_rate": 0.9995884773662551,
+      "median_delta_psnr": 0.7840061187744141,
+      "delta_ssim": 0.026439303650286954,
+      "ssim_win_rate": 1.0,
+      "delta_psnr_p5": 0.31838254928588866,
+      "delta_psnr_p95": 1.431178665161132
+    },
+    "500": {
+      "n": 2430,
+      "delta_psnr": 0.7862293486732514,
+      "psnr_ci95": [
+        0.7724681039111604,
+        0.7998343293460799
+      ],
+      "psnr_win_rate": 0.9995884773662551,
+      "median_delta_psnr": 0.7595911026000977,
+      "delta_ssim": 0.028322643998228474,
+      "ssim_win_rate": 1.0,
+      "delta_psnr_p5": 0.2881746292114258,
+      "delta_psnr_p95": 1.4247872352600097
+    }
+  },
+  "overall": {
+    "n": 12150,
+    "delta_psnr": 0.9492985377684542,
+    "psnr_win_rate": 0.9996707818930041
+  }
+}
