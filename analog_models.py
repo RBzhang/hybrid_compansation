@@ -89,6 +89,7 @@ class AnalogNAFNet(NAFNetBaseline):
         keys: torch.Tensor | None = None,
         meta: torch.Tensor | None = None,
         prior: torch.Tensor | None = None,
+        ref_masks: torch.Tensor | None = None,
     ) -> dict[str, torch.Tensor]:
         if meta is None:
             meta = torch.zeros(noisy.shape[0], self.meta_dim, device=noisy.device)
@@ -296,6 +297,56 @@ class AnalogWindowV3(nn.Module):
         return output
 
 
+class BurstNAFNet(NAFNetBaseline):
+    """Multi-frame burst deblurrer: noisy + prior + the aligned analog neighbours.
+
+    No Keys and no gating: the network sees all neighbour pixels early and must
+    learn the multi-frame deconvolution itself, which is the direct test of whether
+    the blurred neighbours carry recoverable high frequency.
+    """
+
+    def __init__(self, width: int = 32, num_neighbors: int = 4, num_keys: int = 0, meta_dim: int = META_DIM):
+        super().__init__(width=width, in_channels=2 + num_neighbors + num_keys + POSITION_CHANNELS)
+        self.num_neighbors = num_neighbors
+        self.num_keys = num_keys
+
+    def forward(
+        self,
+        noisy: torch.Tensor,
+        neighbors: torch.Tensor | None = None,
+        keys: torch.Tensor | None = None,
+        meta: torch.Tensor | None = None,
+        prior: torch.Tensor | None = None,
+        ref_masks: torch.Tensor | None = None,
+    ) -> dict[str, torch.Tensor]:
+        if prior is None:
+            prior = noisy
+        if meta is None:
+            meta = torch.zeros(noisy.shape[0], META_DIM, device=noisy.device)
+        position = position_channels(noisy.shape[-2], noisy.shape[-1], meta, noisy.device, noisy.dtype)
+        references = neighbors.reshape(neighbors.shape[0], -1, neighbors.shape[-2], neighbors.shape[-1])
+        if self.num_keys and keys is not None and keys.shape[1] > 0:
+            references = torch.cat(
+                [references, keys.reshape(keys.shape[0], -1, keys.shape[-2], keys.shape[-1])], dim=1
+            )
+        x = self.intro(torch.cat([noisy, prior, references, position], dim=1))
+        enc1 = self.encoders[0](x)
+        x = self.downs[0](enc1)
+        enc2 = self.encoders[1](x)
+        x = self.downs[1](enc2)
+        x = self.encoders[2](x)
+        x = self.middle(x)
+        x = self.ups[0](x)
+        x = x + enc2
+        x = self.decoders[0](x)
+        x = self.ups[1](x)
+        x = x + enc1
+        x = self.decoders[1](x)
+        x = self.decoders[2](x)
+        restored = torch.clamp(noisy + self.ending(x), 0.0, 1.0)
+        return {"restored": restored}
+
+
 class VanillaNAFNet(NAFNetBaseline):
     """Control: the original NAFNet, no rate/layout conditioning.
 
@@ -313,6 +364,7 @@ class VanillaNAFNet(NAFNetBaseline):
         keys: torch.Tensor | None = None,
         meta: torch.Tensor | None = None,
         prior: torch.Tensor | None = None,
+        ref_masks: torch.Tensor | None = None,
     ) -> dict[str, torch.Tensor]:
         return NAFNetBaseline.forward(self, noisy)
 
@@ -336,6 +388,7 @@ class AnalogPyramidBaseline(nn.Module):
         keys: torch.Tensor | None = None,
         meta: torch.Tensor | None = None,
         prior: torch.Tensor | None = None,
+        ref_masks: torch.Tensor | None = None,
     ) -> dict[str, torch.Tensor]:
         f1, f2, f3 = self.encoder(noisy)
         return {"restored": self.decoder(f3, f2, f1, noisy)}
@@ -354,6 +407,10 @@ def build_analog_model(
         return AnalogNAFNet(width=base)
     if name in {"vanilla", "nafnet_vanilla"}:
         return VanillaNAFNet(width=base)
+    if name in {"burst", "burst_nafnet"}:
+        return BurstNAFNet(width=base, num_neighbors=num_neighbors, num_keys=0)
+    if name in {"burstk", "burst_keys"}:
+        return BurstNAFNet(width=base, num_neighbors=num_neighbors, num_keys=num_keys)
     if name in {"b0", "pyramid"}:
         return AnalogPyramidBaseline(base=base)
     if name in {"v3", "window_v3", "analog_v3", "v3j"}:
@@ -370,6 +427,9 @@ def build_analog_model(
 
 def count_parameters(model: nn.Module) -> int:
     return sum(parameter.numel() for parameter in model.parameters() if parameter.requires_grad)
+
+
+
 
 
 

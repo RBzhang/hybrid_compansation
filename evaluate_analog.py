@@ -76,9 +76,15 @@ def main() -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     checkpoint = torch.load(args.checkpoint, map_location=device, weights_only=False)
     arch = args.arch or checkpoint.get("args", {}).get("arch", "nafnet")
-    need_refs = arch in ("v3", "v3j")
+    need_refs = arch in ("v3", "v3j", "burst", "burstk")
+    use_keys = arch != "burst"
     offsets = tuple(int(part) for part in args.neighbors.split(",") if part.strip()) if need_refs else ()
-    if need_refs:
+    if arch in ("burst", "burstk"):
+        model = build_analog_model(
+            arch, base=args.base, num_neighbors=len(offsets),
+            num_keys=2 if arch == "burstk" else 0,
+        ).to(device)
+    elif need_refs:
         model = build_analog_model(
             arch, base=args.base, num_neighbors=len(offsets), num_keys=2,
             use_occlusion=bool(args.occlusion),
@@ -110,7 +116,7 @@ def main() -> None:
             cache_root=args.cache_root,
             restored_root=args.restored_root if need_refs else None,
             warped_root=args.warped_root if need_refs else None,
-            use_clean_keys=need_refs,
+            use_clean_keys=use_keys,
             neighbor_offsets=offsets,
             prealigned=need_refs,
             use_masks=bool(args.occlusion),
@@ -225,6 +231,8 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
 
 
 

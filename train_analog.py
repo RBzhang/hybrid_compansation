@@ -30,7 +30,7 @@ from losses import ms_ssim_std_per_sample, restoration_loss, ssim_per_sample
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--arch", default="nafnet", choices=("nafnet", "vanilla", "b0", "v3", "v3j"))
+    parser.add_argument("--arch", default="nafnet", choices=("nafnet", "vanilla", "b0", "v3", "v3j", "burst", "burstk"))
     parser.add_argument("--cache-root", default="data/analog_cache")
     parser.add_argument("--restored-root", default="data/analog_restored")
     parser.add_argument("--warped-root", default="data/analog_warped")
@@ -190,7 +190,8 @@ def main() -> None:
     seed_everything(args.seed)
     device = torch.device(args.device if args.device != "cuda" or torch.cuda.is_available() else "cpu")
     rates = tuple(int(part) for part in args.rates.split(",") if part.strip())
-    need_refs = args.arch in ("v3", "v3j")
+    need_refs = args.arch in ("v3", "v3j", "burst", "burstk")
+    use_keys = args.arch != "burst"
     offsets = tuple(int(part) for part in args.neighbors.split(",") if part.strip()) if need_refs else ()
 
     common = dict(
@@ -199,7 +200,7 @@ def main() -> None:
         cache_root=args.cache_root,
         restored_root=args.restored_root if need_refs else None,
         warped_root=args.warped_root if need_refs else None,
-        use_clean_keys=need_refs,
+        use_clean_keys=use_keys,
         neighbor_offsets=offsets,
         prealigned=need_refs,
         use_masks=bool(args.occlusion),
@@ -225,7 +226,12 @@ def main() -> None:
         num_workers=0, pin_memory=device.type == "cuda", collate_fn=analog_collate,
     )
 
-    if need_refs:
+    if args.arch in ("burst", "burstk"):
+        model = build_analog_model(
+            args.arch, base=args.base, num_neighbors=len(offsets),
+            num_keys=2 if args.arch == "burstk" else 0,
+        ).to(device)
+    elif need_refs:
         model = build_analog_model(
             args.arch, base=args.base, num_neighbors=len(offsets), num_keys=2,
             use_occlusion=bool(args.occlusion),
@@ -377,6 +383,8 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
 
 
 
