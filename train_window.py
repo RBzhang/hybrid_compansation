@@ -60,6 +60,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--ref-mismatch", type=float, default=0.0, help="probability of replacing all references with another sample's references (sequence-level mismatch)")
     parser.add_argument("--distill-weight", type=float, default=0.0, help="weight of the specialist-teacher distillation loss (condition=='all' only)")
     parser.add_argument("--distill-teachers", default=None, help="JSON mapping condition -> teacher checkpoint (default: distill_spec.py)")
+    parser.add_argument("--mix-conditions", default=None, help="comma-separated subset for --condition all (e.g. -50dB,-60dB,-70dB)")
     parser.add_argument("--eval-every", type=int, default=1000)
     parser.add_argument("--val-batches", type=int, default=0, help="0 = the whole validation split")
     parser.add_argument("--device", default="cuda")
@@ -209,6 +210,12 @@ def main() -> None:
             from warped_data import MixedWarpedWindowDataset
 
             specs = [{**spec, "data_root": args.data_root} for spec in MIX_SPECS]
+            if args.mix_conditions:
+                wanted = {part.strip() for part in args.mix_conditions.split(",") if part.strip()}
+                specs = [spec for spec in specs if spec["condition"] in wanted]
+                if not specs:
+                    raise SystemExit("--mix-conditions selected no condition")
+                print(f"mixed conditions: {[spec['condition'] for spec in specs]}", flush=True)
             train_set = MixedWarpedWindowDataset(
                 specs, "train", offsets, args.crop_size, True, args.metadata_dir)
             val_set = MixedWarpedWindowDataset(
