@@ -1,0 +1,51 @@
+{
+  "condition": "0dB",
+  "frames": 2430,
+  "fb_threshold_px": 1.0,
+  "occlusion_fraction": {
+    "mean": 0.093513996579009,
+    "median": 0.07717559905862216,
+    "p75": 0.13882732268934533,
+    "p90": 0.20650439933675646
+  },
+  "tier_c_failures": 48,
+  "tier_c_fail_rate": 0.019753086419753086,
+  "failure_share_in_high_occlusion": 0.2708333333333333,
+  "high_occlusion_share_of_frames": 0.25020576131687244,
+  "fail_rate_high_occlusion": 0.02138157894736842,
+  "fail_rate_low_occlusion": 0.019209659714599342,
+  "mean_occlusion_fail": 0.10691583426936242,
+  "mean_occlusion_pass": 0.09324393435854847,
+  "point_biserial_occlusion_fail": 0.024253209726455578,
+  "spearman_occlusion_ssim": -0.3258988360530995,
+  "quartiles": [
+    {
+      "label": "Q1",
+      "frames": 608,
+      "fail_rate": 0.01644736842105263,
+      "mean_psnr": 33.69815582350681,
+      "mean_ssim": 0.9645375466758483
+    },
+    {
+      "label": "Q2",
+      "frames": 607,
+      "fail_rate": 0.0214168039538715,
+      "mean_psnr": 33.580718582505256,
+      "mean_ssim": 0.9600345287134463
+    },
+    {
+      "label": "Q3",
+      "frames": 607,
+      "fail_rate": 0.019769357495881382,
+      "mean_psnr": 33.35300691909413,
+      "mean_ssim": 0.9588020474847891
+    },
+    {
+      "label": "Q4",
+      "frames": 608,
+      "fail_rate": 0.02138157894736842,
+      "mean_psnr": 33.06776674170243,
+      "mean_ssim": 0.955996426067462
+    }
+  ]
+}
