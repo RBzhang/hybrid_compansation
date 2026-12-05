@@ -56,6 +56,8 @@ def parse_args() -> argparse.Namespace:
                         help="diagnostic: override the condition id (0..7) in meta")
     parser.add_argument("--meta-snr", type=float, default=None,
                         help="diagnostic: override snr_db in meta (dB, clamped to +-70)")
+    parser.add_argument("--online-align", action="store_true",
+                        help="compute the reference warps at inference (no warped cache)")
     parser.add_argument("--out", required=True)
     return parser.parse_args()
 
@@ -88,8 +90,8 @@ def main() -> None:
     if args.arch in ("v3", "v3j"):
         if not args.restored_cache:
             raise SystemExit(f"arch {args.arch} needs --restored-cache")
-        if args.arch == "v3" and not args.warped_cache:
-            raise SystemExit("arch v3 needs --warped-cache")
+        if args.arch == "v3" and not args.warped_cache and not args.online_align:
+            raise SystemExit("arch v3 needs --warped-cache (unless --online-align)")
         dataset = WarpedWindowDataset(
             data_root=args.data_root,
             split=args.split,
@@ -101,7 +103,7 @@ def main() -> None:
             neighbor_offsets=offsets,
             crop_size=args.crop_size,
             train=False,
-            prealigned=args.arch == "v3",
+            prealigned=args.arch == "v3" and not args.online_align,
         )
     else:
         dataset = WindowDataset(
@@ -138,6 +140,21 @@ def main() -> None:
     with torch.no_grad():
         for batch in loader:
             batch = shared_window_crop(batch, args.crop_size, train=False)
+            if args.online_align:
+                from build_warped_reference_cache import aligned_warp
+
+                target = batch["restored"].numpy()
+                refs = batch["neighbors"].numpy()
+                batch["neighbors"] = torch.from_numpy(np.stack([
+                    [aligned_warp(target[i, 0], refs[i, j, 0], 1.0) for j in range(refs.shape[1])]
+                    for i in range(refs.shape[0])
+                ]))[:, :, None]
+                if batch.get("keys") is not None:
+                    key_refs = batch["keys"].numpy()
+                    batch["keys"] = torch.from_numpy(np.stack([
+                        [aligned_warp(target[i, 0], key_refs[i, j, 0], 1.0) for j in range(key_refs.shape[1])]
+                        for i in range(key_refs.shape[0])
+                    ]))[:, :, None]
             noisy = batch["noisy"].to(device)
             clean = batch["clean"].to(device)
             neighbors = batch["neighbors"].to(device).float().div_(255.0)
