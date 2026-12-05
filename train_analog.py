@@ -13,6 +13,7 @@ was an explicit open problem of the synthetic-data baseline.
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import random
 import time
@@ -56,6 +57,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--flow-tv-weight", type=float, default=0.01, help="TV(flow) weight for arch v3j")
     parser.add_argument("--rel-weight", type=float, default=0.0, help="BCE weight supervising the per-reference gate with photometric reliability")
     parser.add_argument("--rel-tau", type=float, default=0.08, help="scale of exp(-|warped_ref-clean|/tau)")
+    parser.add_argument("--ema-decay", type=float, default=0.0, help="EMA decay; 0 disables (e.g. 0.999)")
+    parser.add_argument("--ema-start", type=int, default=1000, help="first step that updates the EMA weights")
     parser.add_argument("--eval-every", type=int, default=2000)
     parser.add_argument("--val-batches", type=int, default=0, help="0 = the whole validation split")
     parser.add_argument("--val-crop-size", type=int, default=0, help="0 = full frame validation; 128 keeps checkpoint selection cheap")
@@ -154,6 +157,7 @@ def augment_references(batch: dict, args: argparse.Namespace, device: torch.devi
 
 @torch.no_grad()
 def evaluate(model, loader, device, need_refs: bool, max_batches: int) -> dict:
+    was_training = model.training
     model.eval()
     totals = {"loss": 0.0, "psnr": 0.0, "ssim": 0.0, "ms_ssim_std": 0.0}
     per_rate: dict[int, list[float]] = {}
@@ -178,7 +182,7 @@ def evaluate(model, loader, device, need_refs: bool, max_batches: int) -> dict:
         for value, rate in zip(psnr.cpu().tolist(), batch["rate"]):
             per_rate.setdefault(int(rate), []).append(float(value))
         frames += restored.shape[0]
-    model.train()
+    model.train(was_training)
     result = {key: value / max(frames, 1) for key, value in totals.items()}
     result["per_rate_psnr"] = {str(rate): float(np.mean(values)) for rate, values in sorted(per_rate.items())}
     result["frames"] = frames
@@ -241,10 +245,16 @@ def main() -> None:
         model = build_analog_model(args.arch, base=args.base).to(device)
     print(f"{args.arch}: {count_parameters(model)/1e6:.2f} M parameters", flush=True)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
+    ema_model = None
+    if args.ema_decay > 0:
+        ema_model = copy.deepcopy(model).eval()
+        for parameter in ema_model.parameters():
+            parameter.requires_grad_(False)
     scaler = torch.amp.GradScaler("cuda", enabled=device.type == "cuda")
 
     start_step = 0
     best_psnr = float("-inf")
+    best_ema_psnr = float("-inf")
     if args.resume:
         checkpoint = torch.load(args.resume, map_location=device, weights_only=False)
         model.load_state_dict(checkpoint["model"])
@@ -325,6 +335,11 @@ def main() -> None:
         scaler.scale(losses["loss"]).backward()
         scaler.step(optimizer)
         scaler.update()
+        if ema_model is not None and step >= args.ema_start:
+            decay = args.ema_decay
+            with torch.no_grad():
+                for ema_parameter, parameter in zip(ema_model.parameters(), model.parameters()):
+                    ema_parameter.mul_(decay).add_(parameter.detach(), alpha=1.0 - decay)
 
         if step == 1 or step % 50 == 0 or step == args.steps:
             now = time.perf_counter()
@@ -365,6 +380,20 @@ def main() -> None:
                         },
                         out_dir / "best.pt",
                     )
+                if ema_model is not None:
+                    record["val_ema"] = evaluate(ema_model, val_loader, device, need_refs, args.val_batches)
+                    if record["val_ema"]["psnr"] > best_ema_psnr:
+                        best_ema_psnr = record["val_ema"]["psnr"]
+                        torch.save(
+                            {
+                                "model": ema_model.state_dict(),
+                                "args": vars(args),
+                                "best_val_psnr": best_ema_psnr,
+                                "step": step,
+                                "ema": True,
+                            },
+                            out_dir / "best_ema.pt",
+                        )
             with metrics_path.open("a", encoding="utf-8") as handle:
                 handle.write(json.dumps(record, ensure_ascii=False) + "\n")
             print(json.dumps(record, ensure_ascii=False), flush=True)
@@ -383,6 +412,8 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
 
 
 
