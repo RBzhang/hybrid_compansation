@@ -52,6 +52,10 @@ def parse_args() -> argparse.Namespace:
                         choices=("none", "condition", "snr", "all"),
                         help="diagnostic: zero the condition id / SNR slots of meta")
     parser.add_argument("--film", action="store_true", help="checkpoint uses condition FiLM (arch v3)")
+    parser.add_argument("--meta-condition-id", type=int, default=None,
+                        help="diagnostic: override the condition id (0..7) in meta")
+    parser.add_argument("--meta-snr", type=float, default=None,
+                        help="diagnostic: override snr_db in meta (dB, clamped to +-70)")
     parser.add_argument("--out", required=True)
     return parser.parse_args()
 
@@ -139,12 +143,17 @@ def main() -> None:
             neighbors = batch["neighbors"].to(device).float().div_(255.0)
             keys = batch["keys"].to(device).float().div_(255.0) if batch["keys"] is not None else None
             meta = batch["meta"].to(device)
-            if args.ablate_meta != "none":
+            if args.ablate_meta != "none" or args.meta_condition_id is not None or args.meta_snr is not None:
                 meta = meta.clone()
+            if args.ablate_meta != "none":
                 if args.ablate_meta in ("condition", "all"):
                     meta[:, 6] = 0.0  # condition id
                 if args.ablate_meta in ("snr", "all"):
                     meta[:, 4] = 0.0  # snr_db / 70
+            if args.meta_condition_id is not None:
+                meta[:, 6] = args.meta_condition_id / 7.0
+            if args.meta_snr is not None:
+                meta[:, 4] = max(min(args.meta_snr, 70.0), -70.0) / 70.0
             noisy = noisy.float().div_(255.0)
             clean = clean.float().div_(255.0)
             restored_prior = (
