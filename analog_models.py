@@ -394,6 +394,61 @@ class AnalogPyramidBaseline(nn.Module):
         return {"restored": self.decoder(f3, f2, f1, noisy)}
 
 
+class RefineNAFNet(NAFNetBaseline):
+    """Second stage: refine the burst output using the GOP Keys and their agreement.
+
+    Inputs: the stage-1 restoration, the noisy frame, the prior, the two Keys and
+    their absolute differences to the stage-1 output (an explicit reliability cue),
+    plus position planes. The output is a residual added to the stage-1 image.
+    """
+
+    def __init__(self, width: int = 32, num_keys: int = 2, meta_dim: int = META_DIM):
+        super().__init__(
+            width=width,
+            in_channels=3 + 2 * num_keys + POSITION_CHANNELS,
+        )
+        self.num_keys = num_keys
+        for module in self.ending.modules():
+            if isinstance(module, nn.Conv2d):
+                nn.init.zeros_(module.weight)
+                nn.init.zeros_(module.bias)
+
+    def forward(
+        self,
+        stage1: torch.Tensor,
+        noisy: torch.Tensor,
+        keys: torch.Tensor,
+        meta: torch.Tensor | None = None,
+        prior: torch.Tensor | None = None,
+        ref_masks: torch.Tensor | None = None,
+    ) -> dict[str, torch.Tensor]:
+        if prior is None:
+            prior = noisy
+        if meta is None:
+            meta = torch.zeros(noisy.shape[0], META_DIM, device=noisy.device)
+        batch = noisy.shape[0]
+        key_images = keys.reshape(batch, -1, 1, keys.shape[-2], keys.shape[-1])
+        differences = (key_images - stage1.unsqueeze(1)).abs().reshape(batch, -1, keys.shape[-2], keys.shape[-1])
+        position = position_channels(noisy.shape[-2], noisy.shape[-1], meta, noisy.device, noisy.dtype)
+        key_flat = key_images.reshape(batch, -1, keys.shape[-2], keys.shape[-1])
+        x = self.intro(torch.cat([stage1, noisy, prior, key_flat, differences, position], dim=1))
+        enc1 = self.encoders[0](x)
+        x = self.downs[0](enc1)
+        enc2 = self.encoders[1](x)
+        x = self.downs[1](enc2)
+        x = self.encoders[2](x)
+        x = self.middle(x)
+        x = self.ups[0](x)
+        x = x + enc2
+        x = self.decoders[0](x)
+        x = self.ups[1](x)
+        x = x + enc1
+        x = self.decoders[1](x)
+        x = self.decoders[2](x)
+        restored = torch.clamp(stage1 + self.ending(x), 0.0, 1.0)
+        return {"restored": restored, "residual": restored - stage1}
+
+
 def build_analog_model(
     name: str,
     base: int = 32,
@@ -407,6 +462,8 @@ def build_analog_model(
         return AnalogNAFNet(width=base)
     if name in {"vanilla", "nafnet_vanilla"}:
         return VanillaNAFNet(width=base)
+    if name in {"refine", "stage2"}:
+        return RefineNAFNet(width=base, num_keys=num_keys or 2)
     if name in {"burst", "burst_nafnet"}:
         return BurstNAFNet(width=base, num_neighbors=num_neighbors, num_keys=0)
     if name in {"burstk", "burst_keys"}:
@@ -427,6 +484,8 @@ def build_analog_model(
 
 def count_parameters(model: nn.Module) -> int:
     return sum(parameter.numel() for parameter in model.parameters() if parameter.requires_grad)
+
+
 
 
 
