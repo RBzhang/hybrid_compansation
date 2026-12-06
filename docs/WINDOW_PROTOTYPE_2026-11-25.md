@@ -103,7 +103,7 @@ fused = MLP([f3, f3+memory]) → PyramidDecoder → X̂ = clamp(Y_t + Δ, 0, 1)
 ## 7. 复现
 
 ```powershell
-$py = 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe'
+$py = 'C:\Users\ZY\.conda\envs\kun\python.exe'
 
 # 训练（-70 dB 为例；batch 16 / crop 128 / 10k 步）
 & $py .\train_window.py --data-root 'data/metaiot_received_dataset' --condition=-70dB `

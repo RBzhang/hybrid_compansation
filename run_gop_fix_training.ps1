@@ -18,7 +18,7 @@
 # evaluation, ~3 min per paired bootstrap.
 
 param(
-    [string]$Python = 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe',
+    [string]$Python = 'C:\Users\ZY\.conda\envs\kun\python.exe',
     [string]$DataRoot = 'data/metaiot_received_dataset',
     [int[]]$Gops = @(5, 10, 20),
     [string]$Condition = '-70dB',

@@ -63,6 +63,8 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 | `build_analog_warped_cache.py` | 离线 Farneback 预对齐参考缓存（邻居 + Key） |
 | `train_analog.py` | 两阶段训练入口（`--arch nafnet` / `v3`），支持参考 dropout/打乱/错配增强与按速率验证 |
 | `evaluate_analog.py` | 全帧分档评测、Tier 通过率、Key 距离分桶与参考消融（`--ref-mode`） |
+| `evaluate_analog_key_robustness.py` | Key 退化扫描：测试时对 clean Key 加噪/量化/块丢失/平移/旋转/遮挡，不重训，测恢复质量随 Key 质量的变化（§6.21） |
+| `plot_key_robustness.py` | 把上述扫描结果画成"Key PSNR → 恢复 PSNR"曲线（`docs/figures/key_robustness.png`） |
 | `paired_analog.py` | 两份逐帧 dump 的配对 bootstrap |
 | `summarize_analog.py` | 汇总 `test_best.json` 为对比表 |
 | `run_analog.ps1` | 数据缓存 → 先验训练 → 先验/对齐缓存 → 融合训练 → 评测的一键流水线 |
@@ -121,6 +123,7 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 | `docs/HEADROOM_2026-11-25.md` | 可提升空间实测：参考密度上限、集成/TTA、SSIM 损失、可达性判定与路线图 |
 | `docs/FIDELITY_REPORT_2026-11-25.md` | 修复帧 vs 原始帧的保真度差距、三套验收口径与判定结论 |
 | `docs/NAFNET_BASELINE.md` | NAFNet baseline 的结构、训练配置、测试结果和与 N0/Warp 的公平比较 |
+| `docs/CLEANUP_2026-12-06.md` | 存储清理记录：已放弃路线的中间缓存/权重删除清单、保留项、校验结果与重建方法 |
 | `docs/FILE_GUIDE.md` | 本文件，解释仓库内文件职责和 Git 边界 |
 | `docs/figures/` | 论文/报告可直接引用的定性恢复示例、网络结构图及生成说明 |
 
@@ -129,18 +132,40 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 以下内容保留在本地运行环境，但通过 `.gitignore` 排除：
 
 ```text
-data/array_cache_*/              # 数 GB 级 NumPy memmap
-data/gop_metadata/**/metadata/*.jsonl
-runs/**/*.pt                # 模型 checkpoint
-runs/**/metrics.jsonl       # 高频训练日志
+data/                      # 全部数据缓存（analog_cache / analog_restored / analog_warped，约 137 GB）
+runs/**/*.pt               # 模型 checkpoint
+runs/**/metrics.jsonl      # 高频训练日志
+runs/**/*.samples.jsonl    # 逐帧指标 dump
+array_cache_*/
 __pycache__/
+.sandbox_acl_recovery/     # 本机沙箱权限修复记录（2026-12-06）
 ```
 
-数据根目录默认位于：
+数据根目录（2026-12-06 起）：
 
 ```text
-data/metaiot_received_dataset
+data/analog_cache        # ✓ 存在，11.6 GB
+data/analog_restored     # ✓ 存在，9.7 GB
+data/analog_warped       # ✓ 存在，115.9 GB
+data/metaiot_received_dataset   # ✗ 已不存在（旧线，仅代码与结论保留）
 ```
 
 Git 仓库只保存代码、配置、实验摘要和可复现的 metadata 说明，不保存原始数据
-或模型二进制文件。
+或模型二进制文件。旧线的数据完整性校验（243,006 个文件、13,738,646,892 字节、
+216,000 条 manifest、缺失 0）见 `docs/PROJECT_SUMMARY.md` §2。
+
+## 文档状态（2026-12-06）
+
+| 文档 | 口径 |
+|---|---|
+| `docs/ANALOG_ADAPTATION.md` | **当前主线权威文档**（模拟数据 + burstk6） |
+| `docs/CLEANUP_2026-12-06.md` | 当前磁盘内容、删除清单与重建方法 |
+| `docs/PROJECT_LAYOUT.md` | 当前目录布局 |
+| `docs/PROJECT_SUMMARY.md`、`docs/NETWORK_AND_RESULTS_SUMMARY.md` | 旧线（MetaIoT/window v3）研究总结，保留作历史 |
+| 2026-11-25～11-28 的各专题文档 | 旧线专题归档，命令中的旧数据路径已不可用 |
+
+所有文档中的 Python 解释器路径已于 2026-12-06 统一为当前环境：
+
+```text
+C:\Users\ZY\.conda\envs\kun\python.exe
+```

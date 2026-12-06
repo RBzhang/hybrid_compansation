@@ -11,7 +11,7 @@
 #   .\run_v3_mismatch_finetune.ps1 -Conditions '-70dB'
 
 param(
-    [string]$Python = 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe',
+    [string]$Python = 'C:\Users\ZY\.conda\envs\kun\python.exe',
     [string]$DataRoot = 'data/metaiot_received_dataset',
     [string[]]$Conditions = @('-40dB', '-50dB', '-60dB', '-70dB'),
     [int]$ExtraSteps = 4000,

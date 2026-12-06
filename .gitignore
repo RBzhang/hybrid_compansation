@@ -25,3 +25,6 @@ runs/**/samples_*/
 # Temporary outputs
 tmp/
 outputs_tmp/
+
+# Local sandbox ACL repair records (see docs/PROJECT_LAYOUT.md)
+.sandbox_acl_recovery/

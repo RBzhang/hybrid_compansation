@@ -101,7 +101,7 @@ GOP=20 69.2% / 60.4%。
 ## 8. 复现
 
 ```powershell
-$py = 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe'
+$py = 'C:\Users\ZY\.conda\envs\kun\python.exe'
 
 # 训练 + N0/Warp 全帧评测 + 配对检验 + 汇总（可断点续跑）
 .\run_gop_fix_training.ps1

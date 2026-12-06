@@ -9,7 +9,7 @@
 #   .\run_eval_matrix.ps1 -CropSizes 0
 
 param(
-    [string]$Python = 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe',
+    [string]$Python = 'C:\Users\ZY\.conda\envs\kun\python.exe',
     [string]$DataRoot = 'data/metaiot_received_dataset',
     [string]$OutRoot = 'runs/reaudit_2026_11_25',
     [int[]]$CropSizes = @(128, 0),

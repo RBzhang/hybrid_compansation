@@ -568,7 +568,7 @@ NAFNet（28.413）的水平——即“参考不可用时回到单帧”这个�
 ## 6. 复现
 
 ```powershell
-$py = 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe'
+$py = 'C:\Users\ZY\.conda\envs\kun\python.exe'
 
 # 1) 预对齐参考缓存（8.5 分钟）
 & $py .\build_warped_reference_cache.py `

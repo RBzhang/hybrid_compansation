@@ -3,7 +3,33 @@
 本目录保存轻量级的实验配置和结果摘要。模型二进制 `*.pt` 与高频训练日志
 `metrics.jsonl` 被 `.gitignore` 排除。
 
-## 命名规则
+> **2026-12-06 状态**：当前主线是 `receivedImage` 模拟数据（`analog_*` 目录与
+> `key_robustness_*`/`analog_ensemble_*` JSON）；下面第 1 节的命名规则属于旧
+> MetaIoT 线，保留作历史。当前磁盘保留清单见 `docs/CLEANUP_2026-12-06.md` §3。
+
+## 当前主线（analog）命名规则
+
+```text
+analog_nafnet_<tag>_v1              # 模拟数据单帧先验/老师（24k_fft 为主老师）
+analog_nafnet_vanilla_v1            # vanilla NAFNet 单帧对照
+analog_b0_v1                        # B0 式金字塔单帧对照
+analog_v3_<tag>_v1                  # 门控融合 v3（已放弃，仅留指标）
+analog_burstk_gop<G>_v1             # 多帧早融合（4 邻居）
+analog_burstk6_<base><tag>_v1       # 6 邻居主模型（base64_48k：6.59 M + 48k + EMA）
+analog_burstk6_base64_48k_seed2024_ssim_v1  # 同配置第二 seed（集成分支）
+analog_burstk10_gop10_v1            # 10 邻居对照（+0.05 dB，已否定）
+analog_twostage_gop10_v1            # 两段式精修（±0.00 dB，已否定）
+```
+
+关键汇总 JSON：
+
+```text
+runs/key_robustness_gop{5,10}.json      # Key 退化扫描（§6.21）
+runs/analog_ensemble_seeds_gop{5,10}.json   # 双 seed 同配置集成
+runs/analog_ensemble4_gop{5,10}.json        # 容量异构集成（负结果）
+```
+
+## 历史主线（MetaIoT）命名规则
 
 ```text
 n0_<condition>_nonkey_v<version>       # 单帧 No-Key 基线
@@ -61,7 +87,8 @@ window_v3_nafnet_wireless_ensemble     # 20k + 第二 seed 的输出平均
 | `paired_v3_final_vs_teacher/*.json` | 最终权重对 NAFNet 老师的配对差异（`run_final_paired.ps1` 可复跑） |
 | `acceptance_v3_final.json` | 八条件的 Tier A/B/C + 下游结构通过率，由 `audit_final_results.py --write-acceptance` 从逐帧 dump 重建 |
 | `gop_comparison_neg70.json` | GOP=5/10/20 的统一对比 |
-| `key_pixel_robustness_*.json` | Key 像素错误比例下的推理鲁棒性 |
+| `key_pixel_robustness_*.json` | Key 像素错误比例下的推理鲁棒性（旧线） |
+| `key_robustness_gop{5,10}.json` | Key 退化扫描：噪声/量化/块丢失/平移/旋转/遮挡下的恢复 PSNR 与 Key PSNR（当前主线，`evaluate_analog_key_robustness.py` 生成） |
 | `condition_reference_analysis_test.json` | 各损伤条件和参考帧时序难度分析（旧版，使用旧 manifest；新版见 `reaudit_2026_11_25/analysis/key_ceiling_all_conditions.json`） |
 | `gpu_summary.json` | 运行吞吐和 GPU 资源摘要（吞吐数字来自旧日志公式，`reaudit` 之后以 `metrics.jsonl` 的 `sec_per_step` 为准） |
 

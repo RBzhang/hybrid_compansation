@@ -1,5 +1,10 @@
 # 可视化示例说明
 
+> **2026-12-06 状态**：§"可视化示例"与 §"网络结构图"属于旧线（MetaIoT）。
+> `key_robustness.png` 属于当前主线，见文末。
+
+## 可视化示例（旧线）
+
 这些 PNG 是由 `generate_visual_examples.py` 从 -70dB 测试集生成的定性结果。
 每张图包含：
 
@@ -13,7 +18,7 @@
 和细节框坐标。重新生成时使用：
 
 ```powershell
-$py = 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe'
+$py = 'C:\Users\ZY\.conda\envs\kun\python.exe'
 & $py generate_visual_examples.py `
   --data-root 'data/metaiot_received_dataset' `
   --n0-checkpoint '.\runs\n0_neg70_nonkey_v1\best.pt' `
@@ -43,6 +48,23 @@ $py = 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe'
 重新生成：
 
 ```powershell
-$py = 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe'
+$py = 'C:\Users\ZY\.conda\envs\kun\python.exe'
 & $py '.\docs\figures\generate_architecture_figure.py'
+```
+
+## Key 退化敏感度曲线（当前主线）
+
+`key_robustness.png` 由 `plot_key_robustness.py` 生成，输入是
+`evaluate_analog_key_robustness.py` 的扫描结果（`runs/key_robustness_gop{5,10}.json`）。
+横轴是 Key PSNR（相对 clean Key），纵轴是恢复 PSNR（五档速率平均）；每条曲线是
+一类退化（高斯噪声、量化、块丢失、遮挡、平移、旋转），另画 clean Key 与
+"Key=prior（≈无 Key）"两条水平线。对应 `docs/ANALOG_ADAPTATION.md` §6.21。
+
+重新生成：
+
+```powershell
+$py = 'C:\Users\ZY\.conda\envs\kun\python.exe'
+& $py plot_key_robustness.py `
+  --inputs "GOP10=runs\key_robustness_gop10.json" "GOP5=runs\key_robustness_gop5.json" `
+  --out 'docs\figures\key_robustness.png'
 ```

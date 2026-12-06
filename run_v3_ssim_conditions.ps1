@@ -8,7 +8,7 @@
 #   .\run_v3_ssim_conditions.ps1 -Conditions '-50dB,-20dB'
 
 param(
-    [string]$Python = 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe',
+    [string]$Python = 'C:\Users\ZY\.conda\envs\kun\python.exe',
     [string]$DataRoot = 'data/metaiot_received_dataset',
     [string[]]$Conditions = @('-50dB', '-20dB', '-40dB', '-10dB', '0dB'),
     [int]$Steps = 4000,

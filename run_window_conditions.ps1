@@ -13,7 +13,7 @@
 #   condition costs roughly 60-90 minutes.
 
 param(
-    [string]$Python = 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe',
+    [string]$Python = 'C:\Users\ZY\.conda\envs\kun\python.exe',
     [string]$DataRoot = 'data/metaiot_received_dataset',
     [string]$OutRoot = 'runs/window_2026_11_25',
     [string[]]$Conditions = @('-70dB', '-60dB', '-50dB', 'wireless'),

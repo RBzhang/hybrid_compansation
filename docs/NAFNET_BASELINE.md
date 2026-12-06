@@ -82,7 +82,7 @@ runs/nafnet_neg70_nonkey_v1
 测试命令：
 
 ```powershell
-& 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe' `
+& 'C:\Users\ZY\.conda\envs\kun\python.exe' `
   '.\evaluate.py' `
   --data-root 'data/metaiot_received_dataset' `
   --checkpoint '.\runs\nafnet_neg70_nonkey_v1\best.pt' `

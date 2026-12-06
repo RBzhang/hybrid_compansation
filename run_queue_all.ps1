@@ -9,7 +9,7 @@
 #   .\run_queue_all.ps1
 
 param(
-    [string]$Python = 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe'
+    [string]$Python = 'C:\Users\ZY\.conda\envs\kun\python.exe'
 )
 
 $ErrorActionPreference = 'Stop'

@@ -112,7 +112,7 @@ Tier C 从 36.5% / 37.7% 提到 **40.2%**，Tier B 保持 7.5%（因为 −40/�
 ## 7. 复现
 
 ```powershell
-$py = 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe'
+$py = 'C:\Users\ZY\.conda\envs\kun\python.exe'
 
 & $py .\experiment_quality_routing.py `
   --data-root 'data/metaiot_received_dataset' `

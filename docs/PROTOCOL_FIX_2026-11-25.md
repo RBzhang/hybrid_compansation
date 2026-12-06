@@ -139,7 +139,7 @@ GOP=5/20 的两个旧 checkpoint 在对应的修正 GOP 视图上重评，N0 完
 ## 6. 复现方式
 
 ```powershell
-$py = 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe'
+$py = 'C:\Users\ZY\.conda\envs\kun\python.exe'
 
 # 修正后的 manifest 已是默认：data/metaiot_received_dataset/metadata
 & $py .\validate_manifest.py --data-root 'data/metaiot_received_dataset'

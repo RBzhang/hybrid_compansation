@@ -20,7 +20,7 @@
 # ~4 min cache, ~2 min evaluation.
 
 param(
-    [string]$Python = 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe',
+    [string]$Python = 'C:\Users\ZY\.conda\envs\kun\python.exe',
     [string]$DataRoot = 'data/metaiot_received_dataset',
     [string[]]$Conditions = @('-50dB', '-40dB'),
     [int]$Steps = 10000,

@@ -259,7 +259,7 @@ Clean-Key 保留 22%（比 −70 dB 的 1.8% 多，因为该条件下 Key 仍有
 ## 7. 复现
 
 ```powershell
-$py = 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe'
+$py = 'C:\Users\ZY\.conda\envs\kun\python.exe'
 
 # 1) 预生成修复邻居（3.3 分钟）
 & $py .\build_restored_cache.py --data-root 'data/metaiot_received_dataset' --condition=-70dB `

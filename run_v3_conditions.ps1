@@ -18,7 +18,7 @@
 # Every step is resumable; existing caches/checkpoints are skipped.
 
 param(
-    [string]$Python = 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe',
+    [string]$Python = 'C:\Users\ZY\.conda\envs\kun\python.exe',
     [string]$DataRoot = 'data/metaiot_received_dataset',
     [string[]]$Conditions = @('-50dB', '0dB'),
     [int]$Steps = 10000,

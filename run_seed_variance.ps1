@@ -14,7 +14,7 @@
 #   comparable to the re-evaluated headline numbers in runs/reaudit_2026_11_25.
 
 param(
-    [string]$Python = 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe',
+    [string]$Python = 'C:\Users\ZY\.conda\envs\kun\python.exe',
     [string]$DataRoot = 'data/metaiot_received_dataset',
     [string]$OutRoot = 'runs/seed_variance_2026_11_25',
     [string[]]$Conditions = @('-70dB', '-60dB'),

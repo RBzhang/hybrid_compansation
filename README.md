@@ -1,8 +1,8 @@
-# KFM-Restore 本地基线工程
+# KFM-Restore
 
-这是针对本地统一 MetaIoT 数据集的基线工程。它把 NAFNet、B0、B1、B2、B3、
-B4、ReferenceWarpNet 和多帧 `window` v1/v2/v3 统一到一个可复现实验入口中。
-当前主模型是多帧 `window` v3（预对齐参考 + 单帧修复先验），当前权威口径见下节"最新主结果"。
+从周期性干净 Key 帧恢复劣化 No-Key 帧的工程：把 NAFNet、B0/B1/B2/B4、
+ReferenceWarpNet、多帧 `window` v1/v2/v3 和 `burst`/`burstk` 系列统一到一个
+可复现实验入口中。
 
 工程根目录：
 
@@ -10,65 +10,63 @@ B4、ReferenceWarpNet 和多帧 `window` v1/v2/v3 统一到一个可复现实验
 C:\baidunetdiskdownload\kfm_restore_baseline
 ```
 
-当前阶段的完整研究总结见：
+## 先读哪里（2026-12-06 更新）
+
+**当前主线是 `receivedImage` 实测模拟接收数据 + `burstk6` 多帧早融合，
+不是下面第二节的 MetaIoT/window v3。** 旧线代码与结论完整保留，但其本地数据
+（`data/metaiot_received_dataset`）已不存在，相关命令无法直接复跑。
+
+| 你想了解 | 读 |
+|---|---|
+| 当前模型、协议、全部结果与负结果 | [`docs/ANALOG_ADAPTATION.md`](docs/ANALOG_ADAPTATION.md) |
+| 当前磁盘上有什么、已删除什么、如何重建 | [`docs/CLEANUP_2026-12-06.md`](docs/CLEANUP_2026-12-06.md) |
+| 文件职责与 Git 边界 | [`docs/FILE_GUIDE.md`](docs/FILE_GUIDE.md) |
+| 当前目录布局 | [`docs/PROJECT_LAYOUT.md`](docs/PROJECT_LAYOUT.md) |
+| 旧线（MetaIoT/window v3）研究总结 | [`docs/PROJECT_SUMMARY.md`](docs/PROJECT_SUMMARY.md)、[`docs/NETWORK_AND_RESULTS_SUMMARY.md`](docs/NETWORK_AND_RESULTS_SUMMARY.md) |
+
+运行环境（旧文档里的 `C:\Users\ZY\Documents\Codex\...\python.exe` 已失效）：
 
 ```text
-docs/PROJECT_SUMMARY.md
+C:\Users\ZY\.conda\envs\kun\python.exe    # Python 3.12.13 / torch 2.11.0+cu128
 ```
 
-仓库文件职责和 Git 纳入边界见：
+## 当前主线详情：实测模拟接收数据（receivedImage）
 
-```text
-docs/FILE_GUIDE.md
-```
+`C:\baidunetdiskdownload\receivedImage` 是**实测模拟接收帧**（270 场景 × 100 帧 ×
+320×240、5 档像素速率 100–500 kSPS、GOP 边界理想 GT Key）。协议、网络改动与完整
+结果见 `docs/ANALOG_ADAPTATION.md`；入口为 `analog_data.py`、`analog_models.py`、
+`build_analog_*.py`、`train_analog.py`、`evaluate_analog.py`、
+`evaluate_analog_key_robustness.py`、`paired_analog.py` 和 `run_analog.ps1`
+（全部模型从零训练，无预训练权重）。
 
-工程统一目录布局和数据完整性记录见：
+**当前最好结果**：`burstk6` 多帧早融合（6 路预对齐邻居 + 2 个 clean Key，
+base64 / 6.59 M，48k 步 + EMA + 4k SSIM 微调），seed 1234+2024 同配置集成：
 
-```text
-docs/PROJECT_LAYOUT.md
-```
+| GOP | 五档平均 PSNR | 100 kSPS | 500 kSPS |
+|---:|---:|---:|---:|
+| 5 | **30.83 dB**（单模型 30.65） | 33.74 dB / SSIM 0.955 / Tier C 98.8% | 28.49 dB / SSIM 0.884 / Tier C 45.0% |
+| 10 | **29.49 dB**（单模型 29.34） | 32.50 dB | 27.25 dB |
 
-数据目录：
+关键结论（细节见 `docs/ANALOG_ADAPTATION.md` §6）：五档速率由**一个模型**覆盖
+（速率/版式条件化本身无收益，§6.2 负结果）；**多帧早融合**比门控融合 v3 高
++0.5～1.4 dB（§6.14）；GOP 每翻倍平均掉约 0.9 dB（§6.11）；邻居扩到 t±4/±5
+只再 +0.05 dB，6 路已够用（§6.18）；容量是真实瓶颈（base32→48 +0.95 dB，
+48→64 递减到 +0.29 dB，§6.16–6.17）；门控/对齐这条线已榨干（遮挡掩码 +0.03、
+学习式流 −0.8、监督门控 −0.02、联合 flow −0.27 dB，§6.12–6.13）。
 
-```text
-data/metaiot_received_dataset
-```
+**Key 退化扫描（§6.21，当前最大软肋）**：测试时把 clean Key 依次加噪、量化、
+块丢失、平移、旋转、遮挡（不重训）。GOP=10 平均 PSNR 从 29.02 掉到：35 dB 噪声
+−0.66、30 dB 噪声 −1.58、1 px 平移 −0.75、块丢失 30% −2.45、遮挡 40% −1.87；
+Key 质量 20 dB 时（24.04）已不如直接回退单帧先验。**系统门槛：Key 信道 ≥35 dB、
+≥6 bit、块丢失 ≤5%、对齐 ≤1 px、遮挡 ≤10%**。下一步是 Key 退化感知训练。
 
-## 真实模拟接收数据（receivedImage）适配
+## 历史主线：MetaIoT 数据（window v3，2026-12-02 口径）
 
-2026-12-03 新增：同一套 `window` 网络被适配到 `C:\baidunetdiskdownload\receivedImage`
-的**实测模拟接收帧**（270 场景 × 100 帧 × 320×240、5 档像素速率、
-GOP=5 理想 GT Key）。协议、网络改动与完整结果见
-`docs/ANALOG_ADAPTATION.md`；新增入口为 `analog_data.py`、`analog_models.py`、
-`build_analog_*.py`、`train_analog.py`、`evaluate_analog.py`、`paired_analog.py`
-和 `run_analog.ps1`（全部模型从零训练，无预训练权重）。
+> **本节及以下内容为旧线记录**，用于论文/汇报引用与复现历史结论。本地数据目录
+> `data/metaiot_received_dataset` 已不存在；数字仍是当时在全帧 320×180、修正后
+> manifest、2,430 个 No-Key 帧/条件上的正式结果。
 
-摘要（27 个留出测试场景，全帧，10,800 帧）：输入 21.07 → 单帧先验 24.08 →
-**v3 融合 28.15 dB**（对先验 **+4.07**、对输入 **+7.08**）；逐帧配对胜率
-99.9%。5 档速率由一个模型覆盖，不再需要每条件一个模型（单帧对照 b0 / vanilla
-NAFNet 显示速率条件化本身没有收益，见文档 §6.2）。
-
-后续增强配方（先验 24k + 频域损失、6 路参考、SSIM 微调、逐率专家）与**更大
-GOP**（不缩小 GOP）的对照见文档 §6.11：同一权重下 GOP=5/10/20 的平均 PSNR 为
-**28.57 / 27.56 / 26.58 dB**，GOP 每翻倍约降 0.9 dB；GOP=20 仍比 24k 单帧
-先验高 **+2.40 dB**（逐帧胜率 99.8%）。多帧早融合（burstk，§6.14）在 GOP=5/10/20 上
-进一步到 **28.87 / 27.82 / 26.87 dB**；再把邻居扩到 6 路（t±3）后，GOP=10 达到
-**28.10 dB（100 kSPS 30.72）**，比 4 邻居高 +0.28、比门控 v3 高 +0.50；
-继续扩到 base64/48k + EMA 后，GOP=5/10 达 **30.65 / 29.34 dB**；
-GOP=5 的 **30.65 dB（100 kSPS 33.54）**；再用两个独立 seed 做同配置集成后，
-GOP=5/10 达到 **30.83 / 29.49 dB**（100 kSPS 33.74、SSIM 0.955、Tier C 98.8%），是目前最好结果。
-
-Key 退化扫描（§6.21）：Key 35 dB 噪声掉 0.7～1.0 dB、30 dB 掉 1.6～2.2 dB，
-Key 20 dB 时已不如回退单帧；系统建议 Key 信道 ≥35 dB、≥6 bit、对齐误差 ≤1 px。
-邻居扩到 10 路（t±5）只再 +0.05 dB（§6.18），6 路已够用。
-
-## 最新主结果（2026-12-02，全帧 320×180，当前口径）
-
-本节是当前唯一权威口径：**全帧 320×180、修正后 manifest、测试集 2,430 个 No-Key 帧/条件**。
-完整网络、训练协议与机理见 `docs/NETWORK_AND_RESULTS_SUMMARY.md`，机理与消融见
-`docs/WINDOW_V3_PREALIGNED_2026-11-28.md`。
-
-当前主模型是 **`window` v3**（预对齐参考 + 单帧修复先验 + 1/4+1/2+1/1 融合），
+旧线主模型是 **`window` v3**（预对齐参考 + 单帧修复先验 + 1/4+1/2+1/1 融合），
 单帧基线为 **NAFNet**（1.67 M）；`window` v2 与 ReferenceWarpNet（warp v1/v2）为历史模型。
 
 ### 最终结果（八个条件，老师全部为 NAFNet）
@@ -223,7 +221,7 @@ runs/seed_variance_2026_11_25/seed_variance_summary.json
 ## 先做数据校验
 
 ```powershell
-& 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe' `
+& 'C:\Users\ZY\.conda\envs\kun\python.exe' `
   '.\validate_manifest.py' `
   --data-root 'data/metaiot_received_dataset'
 ```
@@ -233,7 +231,7 @@ runs/seed_variance_2026_11_25/seed_variance_summary.json
 该命令执行一个 batch 的 forward/backward，不进入训练循环，也不保存 checkpoint：
 
 ```powershell
-& 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe' `
+& 'C:\Users\ZY\.conda\envs\kun\python.exe' `
   '.\dryrun_memory.py' `
   --data-root 'data/metaiot_received_dataset' `
   --model b2 `
@@ -247,7 +245,7 @@ runs/seed_variance_2026_11_25/seed_variance_summary.json
 只有 dry-run 和数据检查通过后再运行：
 
 ```powershell
-& 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe' `
+& 'C:\Users\ZY\.conda\envs\kun\python.exe' `
   '.\train.py' `
   --data-root 'data/metaiot_received_dataset' `
   --model b0 `
@@ -263,7 +261,7 @@ runs/seed_variance_2026_11_25/seed_variance_summary.json
 ## 评估入口
 
 ```powershell
-& 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe' `
+& 'C:\Users\ZY\.conda\envs\kun\python.exe' `
   '.\evaluate.py' `
   --data-root 'data/metaiot_received_dataset' `
   --checkpoint '.\runs\b0_0dB\last.pt' `
@@ -326,7 +324,7 @@ runs/cross_condition_transfer_neg70/summary.json
 生成 0dB 数组缓存：
 
 ```powershell
-& 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe' `
+& 'C:\Users\ZY\.conda\envs\kun\python.exe' `
   '.\build_array_cache.py' `
   --data-root 'data/metaiot_received_dataset' `
   --cache-root './data/array_cache_0dB' `

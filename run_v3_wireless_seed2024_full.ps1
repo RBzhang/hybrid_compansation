@@ -10,7 +10,7 @@
 #   .\run_v3_wireless_seed2024_full.ps1
 
 param(
-    [string]$Python = 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe',
+    [string]$Python = 'C:\Users\ZY\.conda\envs\kun\python.exe',
     [string]$DataRoot = 'data/metaiot_received_dataset',
     [int]$Seed = 2024
 )

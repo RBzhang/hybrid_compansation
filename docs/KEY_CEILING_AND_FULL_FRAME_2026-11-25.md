@@ -148,7 +148,7 @@ peak=1。
 ## 5. 复现
 
 ```powershell
-$py = 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe'
+$py = 'C:\Users\ZY\.conda\envs\kun\python.exe'
 
 # 天花板（全部 8 个条件，全帧）
 & $py .\analyze_reference_gain.py --data-root 'data/metaiot_received_dataset' `

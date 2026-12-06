@@ -14,7 +14,7 @@
 #   .\run_v3_nafnet_prior.ps1 -Conditions '0dB'
 
 param(
-    [string]$Python = 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe',
+    [string]$Python = 'C:\Users\ZY\.conda\envs\kun\python.exe',
     [string]$DataRoot = 'data/metaiot_received_dataset',
     [string[]]$Conditions = @('0dB', '-10dB', '-20dB', 'wireless'),
     [int]$Steps = 10000,

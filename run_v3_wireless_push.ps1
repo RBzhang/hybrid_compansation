@@ -11,7 +11,7 @@
 #   .\run_v3_wireless_push.ps1
 
 param(
-    [string]$Python = 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe',
+    [string]$Python = 'C:\Users\ZY\.conda\envs\kun\python.exe',
     [string]$DataRoot = 'data/metaiot_received_dataset',
     [string]$Cache = 'data/array_cache_severe',
     [string]$Restored = 'data/array_cache_restored_nafnet_wireless',

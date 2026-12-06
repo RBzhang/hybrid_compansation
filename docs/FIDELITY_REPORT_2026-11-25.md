@@ -135,7 +135,7 @@ PSNR 低于 25 dB、86% 的帧 SSIM 低于 0.80，属于"明显改善但远未�
 ## 7. 复现
 
 ```powershell
-$py = 'C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe'
+$py = 'C:\Users\ZY\.conda\envs\kun\python.exe'
 
 & $py .\evaluate_fidelity_report.py `
   --data-root 'data/metaiot_received_dataset' `
