@@ -24,7 +24,11 @@ analog_twostage_gop10_v1            # 两段式精修（±0.00 dB，已否定）
 关键汇总 JSON：
 
 ```text
-runs/key_robustness_gop{5,10}.json      # Key 退化扫描（§6.21）
+runs/key_robustness_gop{5,10}.json          # Key 退化扫描，原始 2026-12-06 版（§6.21）
+runs/key_robustness_gop{5,10}_base.json     # 同一扫描的 clean-Key 基线（固定种子，§6.22）
+runs/key_robustness_gop{5,10}_deg.json      # Key 退化感知模型（固定种子，§6.22）
+runs/key_robustness_gop{5,10}_compare.json  # 上面两者的并排对比
+runs/analog_burstk6_deg_compare.json        # 退化感知 vs 基线 的全帧测试对比
 runs/analog_ensemble_seeds_gop{5,10}.json   # 双 seed 同配置集成
 runs/analog_ensemble4_gop{5,10}.json        # 容量异构集成（负结果）
 ```
@@ -89,6 +93,8 @@ window_v3_nafnet_wireless_ensemble     # 20k + 第二 seed 的输出平均
 | `gop_comparison_neg70.json` | GOP=5/10/20 的统一对比 |
 | `key_pixel_robustness_*.json` | Key 像素错误比例下的推理鲁棒性（旧线） |
 | `key_robustness_gop{5,10}.json` | Key 退化扫描：噪声/量化/块丢失/平移/旋转/遮挡下的恢复 PSNR 与 Key PSNR（当前主线，`evaluate_analog_key_robustness.py` 生成） |
+| `key_robustness_gop{5,10}_{base,deg}.json` | 同一扫描的 clean-Key 基线 / 退化感知模型（固定种子、可配对，§6.22） |
+| `analog_burstk6_deg_compare.json` | 退化感知 vs 基线（clean Key）的全帧测试对比 |
 | `condition_reference_analysis_test.json` | 各损伤条件和参考帧时序难度分析（旧版，使用旧 manifest；新版见 `reaudit_2026_11_25/analysis/key_ceiling_all_conditions.json`） |
 | `gpu_summary.json` | 运行吞吐和 GPU 资源摘要（吞吐数字来自旧日志公式，`reaudit` 之后以 `metrics.jsonl` 的 `sec_per_step` 为准） |
 

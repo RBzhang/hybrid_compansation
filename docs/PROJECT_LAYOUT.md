@@ -72,11 +72,12 @@ C:\baidunetdiskdownload\hybrid_receive         # 数据特性分析报告与原�
 | 类别 | 目录/文件 |
 |---|---|
 | 主模型权重 | `analog_burstk6_base64_48k{,_ssim}_v1`、`..._seed2024{,_ssim}_v1` |
+| Key 退化感知（§6.22） | `analog_burstk6_base64_48k_deg_v1`、`analog_burstk6_base64_48k_deg_ssim_v1` |
 | 主模型对照 | `analog_burstk6_base48_30k{,_ssim}_v1`、`analog_burstk6_gop10{,_ssim}_v1` |
 | 单帧基线 | `analog_nafnet_24k_fft_v1`（老师）、`analog_nafnet_v1`、`analog_nafnet_vanilla_v1`、`analog_b0_v1` |
 | 已放弃路线 | 35 个实验目录**只删了 `.pt`**，`config.json`、`metrics.jsonl`、`test_best.json`、逐帧 dump 与配对 JSON 全部保留 |
 | 旧 MetaIoT 线 | `b0_*`/`n0_*`/`warp_*`/`window_*` 等目录的配置与指标保留 |
-| 汇总 JSON | `runs/key_robustness_gop{5,10}.json`、`runs/analog_ensemble_seeds_gop*.json` 等 |
+| 汇总 JSON | `runs/key_robustness_gop{5,10}{,_base,_deg,_compare}.json`（§6.21/§6.22）、`runs/analog_burstk6_deg_compare.json`、`runs/analog_ensemble_seeds_gop*.json` 等 |
 
 ## 4. Git 边界
 

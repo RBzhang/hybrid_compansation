@@ -58,12 +58,16 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 |---|---|
 | `analog_data.py` | 实测模拟数据的 No-Key 数据集：270 场景 × 100 帧 × 320×240、5 档像素速率、GOP 边界 clean Key、预对齐参考缓存 |
 | `analog_models.py` | `AnalogNAFNet`（速率/版式条件化的单帧先验）与 `AnalogWindowV3`（源类型感知门控 + 三级对齐/融合） |
+| `analog_key_augment.py` | Key 退化算子（噪声/量化/块丢失/平移/旋转/遮挡）：训练增强与评测扫描共用同一套实现 |
 | `build_analog_cache.py` | GT/接收 BMP → uint8 memmap（约 12.4 GB） |
 | `build_analog_restored_cache.py` | 全量单帧先验缓存（Key 帧保留 GT） |
 | `build_analog_warped_cache.py` | 离线 Farneback 预对齐参考缓存（邻居 + Key） |
 | `train_analog.py` | 两阶段训练入口（`--arch nafnet` / `v3`），支持参考 dropout/打乱/错配增强与按速率验证 |
 | `evaluate_analog.py` | 全帧分档评测、Tier 通过率、Key 距离分桶与参考消融（`--ref-mode`） |
 | `evaluate_analog_key_robustness.py` | Key 退化扫描：测试时对 clean Key 加噪/量化/块丢失/平移/旋转/遮挡，不重训，测恢复质量随 Key 质量的变化（§6.21） |
+| `compare_key_robustness.py` | 把多份 Key 退化扫描并排对比，输出相对 clean-Key 基线的逐条件增益（§6.22） |
+| `compare_analog_test.py` | 并排对比两份全帧测试结果（PSNR/SSIM/Tier A/B/C，逐速率与五档均值） |
+| `test_key_augment.py` | Key 退化算子的自检（噪声 dB 精度、量化级数、块丢失比例、几何变换性质），CPU 可跑 |
 | `plot_key_robustness.py` | 把上述扫描结果画成"Key PSNR → 恢复 PSNR"曲线（`docs/figures/key_robustness.png`） |
 | `paired_analog.py` | 两份逐帧 dump 的配对 bootstrap |
 | `summarize_analog.py` | 汇总 `test_best.json` 为对比表 |
@@ -85,6 +89,8 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 | `run_final_robustness.ps1` | 最终 checkpoint 的错配复测；`-Only '-60dB,-70dB'` 可只跑指定条件 |
 | `run_final_paired.ps1` | 最终 checkpoint 对 NAFNet 老师的八条件配对 bootstrap |
 | `run_queue_all.ps1` | A/B/C 三阶段总队列（错配 → wireless → SSIM-heavy），可断点续跑 |
+| `run_key_deg_training.ps1` | Key 退化感知训练：48k base + 4k SSIM，除 `--key-degrade` 外与 `analog_burstk6_base64_48k{,_ssim}_v1` 完全同配置（§6.22） |
+| `run_key_deg_eval.ps1` | 退化增强模型的对照评测：全帧测试 + GOP 10/5 的 Key 退化扫描 + 两张对比表（§6.22） |
 
 ## 配置和运行辅助文件
 

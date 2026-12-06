@@ -60,6 +60,12 @@ $py = 'C:\Users\ZY\.conda\envs\kun\python.exe'
 一类退化（高斯噪声、量化、块丢失、遮挡、平移、旋转），另画 clean Key 与
 "Key=prior（≈无 Key）"两条水平线。对应 `docs/ANALOG_ADAPTATION.md` §6.21。
 
+`key_robustness_degaware_gop10.png` 是 §6.22 的"训练前后"对比图：实线是 clean-Key
+基线（`runs/key_robustness_gop10_base.json`），虚线是 Key 退化感知模型
+（`runs/key_robustness_gop10_deg.json`），同一批 2,000 帧、同一组退化抽样。
+可以直观看到：clean 端两条水平线几乎重合，而 Key 变差时虚线整体抬高
+（噪声 20 dB 时从 24.04 抬到 28.04）。
+
 重新生成：
 
 ```powershell
@@ -67,4 +73,10 @@ $py = 'C:\Users\ZY\.conda\envs\kun\python.exe'
 & $py plot_key_robustness.py `
   --inputs "GOP10=runs\key_robustness_gop10.json" "GOP5=runs\key_robustness_gop5.json" `
   --out 'docs\figures\key_robustness.png'
+
+& $py plot_key_robustness.py `
+  --inputs "clean-Key baseline=runs\key_robustness_gop10_base.json" `
+           "degradation-aware=runs\key_robustness_gop10_deg.json" `
+  --title 'Key-degradation sensitivity, GOP=10 (2,000 frames)' `
+  --out 'docs\figures\key_robustness_degaware_gop10.png'
 ```

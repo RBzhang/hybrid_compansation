@@ -25,6 +25,7 @@ from torch.nn import functional as F
 from torch.utils.data import DataLoader
 
 from analog_data import AnalogWindowDataset, META_DIM, analog_collate, split_counts
+from analog_key_augment import block_drop, noise, occlude, quantize, rotate, shift
 from analog_models import build_analog_model, count_parameters
 from losses import ms_ssim_std_per_sample, restoration_loss, ssim_per_sample
 
@@ -51,6 +52,34 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--key-shuffle-prob", type=float, default=0.0)
     parser.add_argument("--prior-dropout", type=float, default=0.0)
     parser.add_argument("--ref-mismatch", type=float, default=0.0)
+    parser.add_argument("--key-degrade", action="store_true",
+                        help="degradation-aware training: corrupt the GOP Keys on the fly")
+    parser.add_argument("--key-noise-prob", type=float, default=0.5,
+                        help="probability that one sample's Keys receive Gaussian noise")
+    parser.add_argument("--key-noise-psnr", default="20,40",
+                        help="uniform range (low,high dB) the Key noise level is drawn from")
+    parser.add_argument("--key-quant-prob", type=float, default=0.3,
+                        help="probability that one sample's Keys are quantised")
+    parser.add_argument("--key-quant-bits", default="3,7",
+                        help="uniform integer range (low,high bits) for Key quantisation")
+    parser.add_argument("--key-drop-prob", type=float, default=0.3,
+                        help="probability that one sample's Keys lose 8x8 blocks")
+    parser.add_argument("--key-drop-fraction", default="0.0,0.25",
+                        help="uniform range of block-loss fraction when it fires")
+    parser.add_argument("--key-shift-prob", type=float, default=0.3,
+                        help="probability that one sample's Keys are translated by +-1 px")
+    parser.add_argument("--key-rotate-prob", type=float, default=0.2,
+                        help="probability that one sample's Keys are rotated by +-0.5 deg")
+    parser.add_argument("--key-occlude-prob", type=float, default=0.2,
+                        help="probability that one sample's Keys lose one occluding square")
+    parser.add_argument("--key-occlude-fraction", default="0.05,0.3",
+                        help="uniform range of occluded area when it fires")
+    parser.add_argument("--val-key-degrade", action="store_true",
+                        help="also validate on a fixed degraded Key draw (checkpoint selection)")
+    parser.add_argument("--val-key-psnr", type=float, default=30.0,
+                        help="Key PSNR used by --val-key-degrade (dB)")
+    parser.add_argument("--val-key-seed", type=int, default=7,
+                        help="seed of the degraded validation draw")
     parser.add_argument("--occlusion", action="store_true", help="feed forward-backward consistency masks to the gate")
     parser.add_argument("--key-variant", default="", help="Key cache suffix, e.g. flow for the learned-flow cache")
     parser.add_argument("--photo-weight", type=float, default=0.5, help="photometric weight for the joint flow (arch v3j)")
@@ -121,6 +150,65 @@ def spectral_loss(prediction: torch.Tensor, target: torch.Tensor) -> torch.Tenso
     return (pred.abs() - tgt.abs()).abs().mean()
 
 
+def _parse_range(text: str) -> tuple[float, float]:
+    low, high = (float(part) for part in text.split(","))
+    if high < low:
+        raise ValueError(f"empty range {text!r}")
+    return low, high
+
+
+def _uniform(low: float, high: float) -> float:
+    return low + (high - low) * random.random()
+
+
+def degrade_keys(batch: dict, args: argparse.Namespace, device: torch.device,
+                 ranges: dict) -> dict:
+    """Degradation-aware training: corrupt the GOP Keys like a real side channel.
+
+    Families fire independently with the configured probabilities, then each
+    affected sample draws its own severity from the configured range.  This mirrors
+    ``evaluate_analog_key_robustness.py`` exactly: the same operators, applied to
+    the same pre-aligned Key tensor the model sees at inference.
+    """
+    keys = batch.get("keys")
+    if keys is None or keys.shape[1] == 0:
+        return batch
+    size = keys.shape[0]
+    keys = keys.clone()
+    if args.key_occlude_prob > 0:
+        mask = torch.rand(size, device=device) < args.key_occlude_prob
+        for index in torch.nonzero(mask).flatten().tolist():
+            fraction = _uniform(*ranges["occlude"])
+            keys[index:index + 1] = occlude(keys[index:index + 1], fraction)
+    if args.key_drop_prob > 0:
+        mask = torch.rand(size, device=device) < args.key_drop_prob
+        for index in torch.nonzero(mask).flatten().tolist():
+            fraction = _uniform(*ranges["drop"])
+            keys[index:index + 1] = block_drop(keys[index:index + 1], fraction)
+    if args.key_noise_prob > 0:
+        mask = torch.rand(size, device=device) < args.key_noise_prob
+        for index in torch.nonzero(mask).flatten().tolist():
+            psnr = _uniform(*ranges["noise"])
+            keys[index:index + 1] = noise(keys[index:index + 1], psnr)
+    if args.key_quant_prob > 0:
+        mask = torch.rand(size, device=device) < args.key_quant_prob
+        bits = max(int(round(_uniform(*ranges["quant"]))), 2)
+        if mask.any():
+            keys[mask] = quantize(keys[mask], bits)
+    if args.key_shift_prob > 0:
+        mask = torch.rand(size, device=device) < args.key_shift_prob
+        for index in torch.nonzero(mask).flatten().tolist():
+            dy, dx = random.choice(((0, 1), (0, -1), (1, 0), (-1, 0)))
+            keys[index:index + 1] = shift(keys[index:index + 1], dy, dx)
+    if args.key_rotate_prob > 0:
+        mask = torch.rand(size, device=device) < args.key_rotate_prob
+        for index in torch.nonzero(mask).flatten().tolist():
+            degrees = _uniform(-0.5, 0.5)
+            keys[index:index + 1] = rotate(keys[index:index + 1], degrees)
+    batch["keys"] = keys
+    return batch
+
+
 def augment_references(batch: dict, args: argparse.Namespace, device: torch.device) -> None:
     size = batch["noisy"].shape[0]
     noisy = batch["noisy"]
@@ -156,36 +244,60 @@ def augment_references(batch: dict, args: argparse.Namespace, device: torch.devi
 
 
 @torch.no_grad()
-def evaluate(model, loader, device, need_refs: bool, max_batches: int) -> dict:
+def evaluate(model, loader, device, need_refs: bool, max_batches: int,
+             key_psnr: float | None = None, seed: int = 7) -> dict:
+    """Validation metrics, optionally with a fixed degraded-Key draw.
+
+    ``key_psnr`` adds a second pass over the same validation batches with Gaussian
+    Key noise at that PSNR.  The noise generator is reseeded per batch index so the
+    synthetic Key degradation is identical at every evaluation, which keeps the
+    checkpoint ranking stable.
+    """
     was_training = model.training
     model.eval()
-    totals = {"loss": 0.0, "psnr": 0.0, "ssim": 0.0, "ms_ssim_std": 0.0}
-    per_rate: dict[int, list[float]] = {}
+    totals = {"loss": 0.0, "psnr": 0.0, "ssim": 0.0, "ms_ssim_std": 0.0,
+              "degraded_loss": 0.0, "degraded_psnr": 0.0,
+              "degraded_ssim": 0.0, "degraded_ms_ssim_std": 0.0}
+    per_rate: dict[str, list[float]] = {}
     frames = 0
     for index, batch in enumerate(loader):
         if max_batches > 0 and index >= max_batches:
             break
         moved = move(batch, device, need_refs)
-        with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=device.type == "cuda"):
-            output = model(
-                moved["noisy"], moved["neighbors"], moved["keys"], moved["meta"],
-                prior=moved["prior"], ref_masks=moved.get("ref_masks"),
-            )
-            losses = restoration_loss(output, moved["clean"], use_uncertainty="uncertainty" in output)
-        restored = output["restored"].float()
-        mse = (restored - moved["clean"]).pow(2).flatten(1).mean(dim=1).clamp_min(1e-10)
-        psnr = 10.0 * torch.log10(1.0 / mse)
-        totals["loss"] += float(losses["loss"]) * restored.shape[0]
-        totals["psnr"] += float(psnr.sum())
-        totals["ssim"] += float(ssim_per_sample(restored, moved["clean"]).sum())
-        totals["ms_ssim_std"] += float(ms_ssim_std_per_sample(restored, moved["clean"]).sum())
-        for value, rate in zip(psnr.cpu().tolist(), batch["rate"]):
-            per_rate.setdefault(int(rate), []).append(float(value))
-        frames += restored.shape[0]
+        for degraded in ((False, True) if key_psnr is not None and moved["keys"] is not None else (False,)):
+            keys = moved["keys"]
+            if degraded:
+                generator = torch.Generator(device=device)
+                generator.manual_seed(seed + index)
+                keys = noise(keys, key_psnr, generator)
+            with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=device.type == "cuda"):
+                output = model(
+                    moved["noisy"], moved["neighbors"], keys, moved["meta"],
+                    prior=moved["prior"], ref_masks=moved.get("ref_masks"),
+                )
+                losses = restoration_loss(output, moved["clean"], use_uncertainty="uncertainty" in output)
+            restored = output["restored"].float()
+            mse = (restored - moved["clean"]).pow(2).flatten(1).mean(dim=1).clamp_min(1e-10)
+            psnr = 10.0 * torch.log10(1.0 / mse)
+            prefix = "degraded_" if degraded else ""
+            totals[f"{prefix}loss"] += float(losses["loss"]) * restored.shape[0]
+            totals[f"{prefix}psnr"] += float(psnr.sum())
+            totals[f"{prefix}ssim"] += float(ssim_per_sample(restored, moved["clean"]).sum())
+            totals[f"{prefix}ms_ssim_std"] += float(ms_ssim_std_per_sample(restored, moved["clean"]).sum())
+            if not degraded:
+                for value, rate in zip(psnr.cpu().tolist(), batch["rate"]):
+                    per_rate.setdefault(str(int(rate)), []).append(float(value))
+            frames += 0 if degraded else restored.shape[0]
     model.train(was_training)
-    result = {key: value / max(frames, 1) for key, value in totals.items()}
-    result["per_rate_psnr"] = {str(rate): float(np.mean(values)) for rate, values in sorted(per_rate.items())}
+    result = {"loss": totals["loss"] / max(frames, 1), "psnr": totals["psnr"] / max(frames, 1),
+              "ssim": totals["ssim"] / max(frames, 1),
+              "ms_ssim_std": totals["ms_ssim_std"] / max(frames, 1)}
+    result["per_rate_psnr"] = {rate: float(np.mean(values)) for rate, values in sorted(per_rate.items())}
     result["frames"] = frames
+    if key_psnr is not None:
+        result["psnr_key_degraded"] = totals["degraded_psnr"] / max(frames, 1)
+        result["ssim_key_degraded"] = totals["degraded_ssim"] / max(frames, 1)
+        result["val_key_psnr"] = key_psnr
     return result
 
 
@@ -197,6 +309,18 @@ def main() -> None:
     need_refs = args.arch in ("v3", "v3j", "burst", "burstk")
     use_keys = args.arch != "burst"
     offsets = tuple(int(part) for part in args.neighbors.split(",") if part.strip()) if need_refs else ()
+    if args.key_degrade:
+        # Parsed ranges stay outside vars(args) so config.json is JSON-serialisable.
+        key_ranges = {
+            "noise": _parse_range(args.key_noise_psnr),
+            "quant": _parse_range(args.key_quant_bits),
+            "drop": _parse_range(args.key_drop_fraction),
+            "occlude": _parse_range(args.key_occlude_fraction),
+        }
+        if not need_refs or not use_keys:
+            raise ValueError("--key-degrade needs an architecture that consumes Keys (v3/burstk)")
+    else:
+        key_ranges = {}
 
     common = dict(
         rates=rates,
@@ -284,6 +408,8 @@ def main() -> None:
         moved = move(batch, device, need_refs)
         if need_refs:
             augment_references(moved, args, device)
+            if args.key_degrade:
+                degrade_keys(moved, args, device, key_ranges)
         optimizer.zero_grad(set_to_none=True)
         with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=device.type == "cuda"):
             output = model(
@@ -367,7 +493,11 @@ def main() -> None:
                     round(float(w), 3) for w in output["reference_weights"].mean(dim=0).cpu()
                 ]
             if step % args.eval_every == 0 or step == args.steps:
-                record["val"] = evaluate(model, val_loader, device, need_refs, args.val_batches)
+                val_key_psnr = args.val_key_psnr if args.val_key_degrade else None
+                record["val"] = evaluate(
+                    model, val_loader, device, need_refs, args.val_batches,
+                    key_psnr=val_key_psnr, seed=args.val_key_seed,
+                )
                 if record["val"]["psnr"] > best_psnr:
                     best_psnr = record["val"]["psnr"]
                     torch.save(
@@ -381,7 +511,10 @@ def main() -> None:
                         out_dir / "best.pt",
                     )
                 if ema_model is not None:
-                    record["val_ema"] = evaluate(ema_model, val_loader, device, need_refs, args.val_batches)
+                    record["val_ema"] = evaluate(
+                        ema_model, val_loader, device, need_refs, args.val_batches,
+                        key_psnr=val_key_psnr, seed=args.val_key_seed,
+                    )
                     if record["val_ema"]["psnr"] > best_ema_psnr:
                         best_ema_psnr = record["val_ema"]["psnr"]
                         torch.save(
