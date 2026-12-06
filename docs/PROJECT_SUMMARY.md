@@ -853,6 +853,23 @@ meta 依赖**的蒸馏版本，性能预计持平、部署更简单（待验证�
 64% 的失败帧在低遮挡组，SSIM 已在 0.89–0.91 边缘。因此不建议只做遮挡训练（理论上限
 ~70% Tier C）；应"FB mask 辅助门控（攻 Q4）+ 轻量细节精修头（攻 Q1–Q3）"组合。
 
+### 6.29 预算对照与定性示例（2026-12-05）
+
+**NAFNet 已经饱和，不是预算问题**：wireless 的 NAFNet 10k 为 28.414 dB、20k 为
+28.413 dB（Δ = −0.001 dB，SSIM +0.0027）。也就是说把单帧基线预算翻倍也没有收益，
+因此最终单模型（27.5k）相对它的 +1.31～+2.34 dB 不能归因于训练步数。
+
+**定性示例**（最终单模型，四列：input / single-frame NAFNet / final / clean，
+下排是误差最大区域的放大）：
+
+![0 dB 中位增益](figures/final/0dB_median.png)
+
+![−60 dB 高分位增益](figures/final/neg60dB_high.png)
+
+![wireless 中位增益](figures/final/wireless_median.png)
+
+每个条件的中位/高分位/低分位三帧与逐帧元数据见 `docs/figures/final/README.md`。
+
 ## 7. 当前结论
 
 > 注：下面第 3 条与第 11 条是 v2 时代的结论，已被 §6.17/§6.18 推翻（crossover 不成立），

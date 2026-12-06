@@ -1,0 +1,32 @@
+[
+  {
+    "condition": "wireless",
+    "pick": "median",
+    "sequence_id": 269,
+    "frame": 13,
+    "dpsnr_vs_nafnet": 2.1160049438476562,
+    "psnr_final": 33.65503692626953,
+    "psnr_nafnet": 31.539031982421875,
+    "file": "docs\\figures\\final\\wireless_median.png"
+  },
+  {
+    "condition": "wireless",
+    "pick": "high",
+    "sequence_id": 249,
+    "frame": 29,
+    "dpsnr_vs_nafnet": 4.447919845581055,
+    "psnr_final": 34.18231201171875,
+    "psnr_nafnet": 29.734392166137695,
+    "file": "docs\\figures\\final\\wireless_high.png"
+  },
+  {
+    "condition": "wireless",
+    "pick": "low",
+    "sequence_id": 246,
+    "frame": 51,
+    "dpsnr_vs_nafnet": -0.019603729248046875,
+    "psnr_final": 27.226215362548828,
+    "psnr_nafnet": 27.245819091796875,
+    "file": "docs\\figures\\final\\wireless_low.png"
+  }
+]

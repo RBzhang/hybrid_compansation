@@ -1,0 +1,32 @@
+[
+  {
+    "condition": "0dB",
+    "pick": "median",
+    "sequence_id": 268,
+    "frame": 54,
+    "dpsnr_vs_nafnet": 1.4408340454101562,
+    "psnr_final": 34.211631774902344,
+    "psnr_nafnet": 32.77079772949219,
+    "file": "docs\\figures\\final\\0dB_median.png"
+  },
+  {
+    "condition": "0dB",
+    "pick": "high",
+    "sequence_id": 248,
+    "frame": 92,
+    "dpsnr_vs_nafnet": 2.8695030212402344,
+    "psnr_final": 34.74680709838867,
+    "psnr_nafnet": 31.877304077148438,
+    "file": "docs\\figures\\final\\0dB_high.png"
+  },
+  {
+    "condition": "0dB",
+    "pick": "low",
+    "sequence_id": 266,
+    "frame": 51,
+    "dpsnr_vs_nafnet": 0.0831146240234375,
+    "psnr_final": 24.187585830688477,
+    "psnr_nafnet": 24.10447120666504,
+    "file": "docs\\figures\\final\\0dB_low.png"
+  }
+]
