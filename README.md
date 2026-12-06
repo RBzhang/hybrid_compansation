@@ -57,6 +57,9 @@ GOP**（不缩小 GOP）的对照见文档 §6.11：同一权重下 GOP=5/10/20 
 继续扩到 base64/48k + EMA 后，GOP=5/10 达 **30.65 / 29.34 dB**；
 GOP=5 的 **30.65 dB（100 kSPS 33.54）**；再用两个独立 seed 做同配置集成后，
 GOP=5/10 达到 **30.83 / 29.49 dB**（100 kSPS 33.74、SSIM 0.955、Tier C 98.8%），是目前最好结果。
+
+Key 退化扫描（§6.21）：Key 35 dB 噪声掉 0.7～1.0 dB、30 dB 掉 1.6～2.2 dB，
+Key 20 dB 时已不如回退单帧；系统建议 Key 信道 ≥35 dB、≥6 bit、对齐误差 ≤1 px。
 邻居扩到 10 路（t±5）只再 +0.05 dB（§6.18），6 路已够用。
 
 ## 最新主结果（2026-12-02，全帧 320×180，当前口径）
@@ -681,6 +684,7 @@ runs\warp_neg60_cleankey_v2_20k
 runs\neg60_three_model_comparison_v2.json
 runs\paired_significance_neg60_v2.json
 ```
+
 
 
 
