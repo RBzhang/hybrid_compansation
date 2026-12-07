@@ -77,6 +77,15 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 | `train_analog_flow.py` / `eval_analog_flow.py` | 在“restored target → clean Key”上训练小光流网，并对比 Farneback 的 Key 对齐质量 |
 | `build_analog_keys_flow.py` | 用学习式流重建 GOP Key 缓存与对应遮挡掩码（`_flow` 后缀，不覆盖 Farneback 缓存） |
 | `docs/ANALOG_ADAPTATION.md` | 数据特性、协议设计、网络改动、结果与边界 |
+| `xiph_data.py` | **Xiph 采集**（32 个变长场景、5 档速率）的数据集：扁平缓存索引、场景内 GOP Key 与邻居、与 REDS 版相同的样本格式（§7.2） |
+| `build_xiph_cache.py` | 发送端 PNG + 接收端 BMP → 扁平 uint8 memmap（每档约 1.33 GB）+ 分层场景划分 `splits.json` |
+| `build_xiph_restored_cache.py` | Xiph 两遍推理第一遍：单帧先验全量缓存（teacher-only） |
+| `build_xiph_warped_cache.py` | Xiph 预对齐参考缓存（6 路邻居 + GOP 5/10/20 的 Key，Farneback，多进程） |
+| `analyze_xiph_dataset.py` / `analyze_xiph_scenes.py` | Xiph 数据核对：逐档接收质量、误差结构、逐场景质量与划分依据 |
+| `test_xiph_data.py` | Xiph 数据层自检（划分不相交、Key 网格、邻居不跨场景、样本形状），CPU 可跑 |
+| `run_xiph_pipeline.ps1` | Xiph 复验流水线：先验缓存 → 预对齐 → burstk6 训练 → 全帧测试（可断点续跑） |
+| `run_xiph_extra_eval.ps1` | Xiph 补测：base 12k 模型评测 + 参考消融（keys-off / neighbors-off / self） |
+| `summarize_xiph.py` | 把 Xiph 的输入/先验/融合结果汇总成一张表（`runs/xiph_transfer_summary.json`） |
 
 
 ## 收尾与复现脚本（2026-12-02）
@@ -150,9 +159,12 @@ __pycache__/
 数据根目录（2026-12-06 起）：
 
 ```text
-data/analog_cache        # ✓ 存在，11.6 GB
+data/analog_cache        # ✓ 存在，11.6 GB（REDS 采集）
 data/analog_restored     # ✓ 存在，9.7 GB
 data/analog_warped       # ✓ 存在，115.9 GB
+data/xiph_cache          # ✓ 存在，约 8 GB（Xiph 采集，§7）
+data/xiph_restored       # ✓ 存在，约 6.6 GB
+data/xiph_warped         # ✓ 存在，约 53 GB
 data/metaiot_received_dataset   # ✗ 已不存在（旧线，仅代码与结论保留）
 ```
 

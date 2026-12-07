@@ -22,15 +22,25 @@ import torch
 from torch.nn import functional as F
 from torch.utils.data import DataLoader
 
-from analog_data import AnalogWindowDataset, analog_collate, key_indices
+from analog_data import AnalogWindowDataset, analog_collate
 from analog_models import build_analog_model
 from losses import ms_ssim_std_per_sample, ssim_per_sample
+
+
+def key_distance(frame: int, gop: int, length: int) -> tuple[int, int, int]:
+    """Previous/next Key and ``next_valid`` for either dataset layout."""
+    last_key = ((length - 1) // gop) * gop
+    prev_key = (frame // gop) * gop
+    next_key = min(((frame // gop) + 1) * gop, last_key)
+    return prev_key, next_key, 1 if next_key > frame else 0
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", required=True)
     parser.add_argument("--arch", default=None, help="defaults to the checkpoint's training arch")
+    parser.add_argument("--dataset", default="analog", choices=("analog", "xiph"),
+                        help="analog = REDS-based capture; xiph = Xiph CIF/SIF capture")
     parser.add_argument("--cache-root", default="data/analog_cache")
     parser.add_argument("--restored-root", default="data/analog_restored")
     parser.add_argument("--warped-root", default="data/analog_warped")
@@ -107,28 +117,51 @@ def main() -> None:
     samples_handle = Path(args.samples_out).open("w", encoding="utf-8") if args.samples_out else None
 
     for rate in rates:
-        dataset = AnalogWindowDataset(
-            split=args.split,
-            rates=[rate],
-            gop=args.gop,
-            crop_size=0,
-            train=False,
-            cache_root=args.cache_root,
-            restored_root=args.restored_root if need_refs else None,
-            warped_root=args.warped_root if need_refs else None,
-            use_clean_keys=use_keys,
-            neighbor_offsets=offsets,
-            prealigned=need_refs,
-            use_masks=bool(args.occlusion),
-            key_variant=args.key_variant,
-            preload=False,
+        if args.dataset == "xiph":
+            from xiph_data import XiphWindowDataset, xiph_collate
+
+            dataset = XiphWindowDataset(
+                split=args.split,
+                rates=[rate],
+                gop=args.gop,
+                crop_size=0,
+                train=False,
+                cache_root=args.cache_root,
+                restored_root=args.restored_root if need_refs else None,
+                warped_root=args.warped_root if need_refs else None,
+                neighbor_offsets=offsets,
+                preload=False,
+            )
+            collate = xiph_collate
+        else:
+            dataset = AnalogWindowDataset(
+                split=args.split,
+                rates=[rate],
+                gop=args.gop,
+                crop_size=0,
+                train=False,
+                cache_root=args.cache_root,
+                restored_root=args.restored_root if need_refs else None,
+                warped_root=args.warped_root if need_refs else None,
+                use_clean_keys=use_keys,
+                neighbor_offsets=offsets,
+                prealigned=need_refs,
+                use_masks=bool(args.occlusion),
+                key_variant=args.key_variant,
+                preload=False,
+            )
+            collate = analog_collate
+        scene_lengths = (
+            {scene["name"]: scene["length"] for scene in dataset.scenes}
+            if args.dataset == "xiph" else None
         )
         loader = DataLoader(
             dataset, batch_size=args.batch_size, shuffle=False,
-            num_workers=0, pin_memory=True, collate_fn=analog_collate,
+            num_workers=0, pin_memory=True, collate_fn=collate,
         )
         collected = {name: [] for name in (
-            "psnr", "rmse_255", "mae_255", "ssim", "ms_ssim_std", "grad_corr", "hf_ratio", "input_psnr"
+            "psnr", "rmse_255", "mae_255", "ssim", "ms_ssim_std", "grad_corr", "hf_ratio",
+            "input_psnr", "input_ssim"
         )}
         locations: list[tuple] = []
         with torch.no_grad():
@@ -182,14 +215,17 @@ def main() -> None:
                 collected["grad_corr"].extend(grad_corr.cpu().tolist())
                 collected["hf_ratio"].extend((high_r / high_c.clamp_min(1e-6)).cpu().tolist())
                 collected["input_psnr"].extend((10.0 * torch.log10(1.0 / input_mse)).cpu().tolist())
-                locations.extend(zip(batch["sequence_id"], batch["frame"], batch["rate"]))
+                collected["input_ssim"].extend(ssim_per_sample(noisy, clean).cpu().tolist())
+                locations.extend(zip(batch["scene"], batch["sequence_id"], batch["frame"], batch["rate"]))
 
         per_frame = {name: np.asarray(values) for name, values in collected.items()}
         psnr, ssim = per_frame["psnr"], per_frame["ssim"]
         entry = {
             "count": int(psnr.size),
-            "metrics": {name: summarize(values) for name, values in per_frame.items() if name != "input_psnr"},
+            "metrics": {name: summarize(values) for name, values in per_frame.items()
+                        if name not in ("input_psnr", "input_ssim")},
             "input_psnr": summarize(per_frame["input_psnr"]),
+            "input_ssim": summarize(per_frame["input_ssim"]),
             "acceptance": {
                 "tier_a_pass_rate": float(((psnr >= 35) & (ssim >= 0.98)).mean()),
                 "tier_b_pass_rate": float(((psnr >= 30) & (ssim >= 0.95)).mean()),
@@ -199,8 +235,9 @@ def main() -> None:
         }
         # PSNR by distance to the previous / next digital Key.
         buckets: dict[str, list[float]] = {}
-        for (sequence_id, frame, frame_rate), value in zip(locations, per_frame["psnr"]):
-            prev_key, next_key, next_valid = key_indices(int(frame), args.gop)
+        for (scene, sequence_id, frame, frame_rate), value in zip(locations, per_frame["psnr"]):
+            length = scene_lengths[scene] if scene_lengths is not None else 100
+            prev_key, next_key, next_valid = key_distance(int(frame), args.gop, length)
             buckets.setdefault(f"prev+{int(frame) - prev_key}", []).append(float(value))
             if next_valid:
                 buckets.setdefault(f"next+{next_key - int(frame)}", []).append(float(value))
@@ -209,9 +246,10 @@ def main() -> None:
         }
         result["rates"][str(rate)] = entry
         if samples_handle is not None:
-            for (sequence_id, frame, frame_rate), index in zip(locations, range(len(psnr))):
+            for (scene, sequence_id, frame, frame_rate), index in zip(locations, range(len(psnr))):
                 samples_handle.write(json.dumps({
-                    "scene": f"{int(sequence_id):03d}",
+                    "scene": scene,
+                    "sequence_id": int(sequence_id),
                     "frame": int(frame),
                     "rate": int(frame_rate),
                     **{name: float(values[index]) for name, values in per_frame.items()},

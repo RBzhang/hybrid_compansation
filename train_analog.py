@@ -32,6 +32,8 @@ from losses import ms_ssim_std_per_sample, restoration_loss, ssim_per_sample
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dataset", default="analog", choices=("analog", "xiph"),
+                        help="analog = REDS-based capture; xiph = Xiph CIF/SIF capture")
     parser.add_argument("--arch", default="nafnet", choices=("nafnet", "vanilla", "b0", "v3", "v3j", "burst", "burstk"))
     parser.add_argument("--cache-root", default="data/analog_cache")
     parser.add_argument("--restored-root", default="data/analog_restored")
@@ -334,24 +336,49 @@ def main() -> None:
         use_masks=bool(args.occlusion),
         key_variant=args.key_variant,
     )
-    train_set = AnalogWindowDataset(
-        split="train", train=True, crop_size=args.crop_size,
-        preload=not args.no_preload, **common,
-    )
-    val_set = AnalogWindowDataset(
-        split="val", train=False, crop_size=args.val_crop_size, preload=False,
-        shared_arrays=train_set.arrays(), **common,
-    )
-    print(f"train samples {len(train_set)}  val samples {len(val_set)}  "
-          f"non-key counts {split_counts(args.gop)}", flush=True)
+    if args.dataset == "xiph":
+        # The Xiph port has a different (ragged) layout; same protocol, same losses.
+        from xiph_data import XiphWindowDataset, xiph_collate
+
+        xiph_common = dict(
+            rates=rates,
+            gop=args.gop,
+            cache_root=args.cache_root,
+            restored_root=args.restored_root if need_refs else None,
+            warped_root=args.warped_root if need_refs else None,
+            neighbor_offsets=offsets,
+        )
+        train_set = XiphWindowDataset(
+            split="train", train=True, crop_size=args.crop_size,
+            preload=not args.no_preload, **xiph_common,
+        )
+        val_set = XiphWindowDataset(
+            split="val", train=False, crop_size=args.val_crop_size,
+            preload=False, **xiph_common,
+        )
+        collate = xiph_collate
+        split_text = f"scenes train/val = {len(train_set.split_payload['split']['train'])}" \
+                     f"/{len(val_set.split_payload['split']['val'])}"
+    else:
+        train_set = AnalogWindowDataset(
+            split="train", train=True, crop_size=args.crop_size,
+            preload=not args.no_preload, **common,
+        )
+        val_set = AnalogWindowDataset(
+            split="val", train=False, crop_size=args.val_crop_size, preload=False,
+            shared_arrays=train_set.arrays(), **common,
+        )
+        collate = analog_collate
+        split_text = f"non-key counts {split_counts(args.gop)}"
+    print(f"train samples {len(train_set)}  val samples {len(val_set)}  {split_text}", flush=True)
 
     train_loader = DataLoader(
         train_set, batch_size=args.batch_size, shuffle=True, drop_last=True,
-        num_workers=0, pin_memory=device.type == "cuda", collate_fn=analog_collate,
+        num_workers=0, pin_memory=device.type == "cuda", collate_fn=collate,
     )
     val_loader = DataLoader(
         val_set, batch_size=args.val_batch_size, shuffle=False,
-        num_workers=0, pin_memory=device.type == "cuda", collate_fn=analog_collate,
+        num_workers=0, pin_memory=device.type == "cuda", collate_fn=collate,
     )
 
     if args.arch in ("burst", "burstk"):
