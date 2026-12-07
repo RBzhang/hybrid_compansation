@@ -34,6 +34,8 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", default="analog", choices=("analog", "xiph"),
                         help="analog = REDS-based capture; xiph = Xiph CIF/SIF capture")
+    parser.add_argument("--fold", type=int, default=None,
+                        help="xiph: use fold N of xiph_folds.json instead of the 18/7/7 split")
     parser.add_argument("--arch", default="nafnet", choices=("nafnet", "vanilla", "b0", "v3", "v3j", "burst", "burstk"))
     parser.add_argument("--cache-root", default="data/analog_cache")
     parser.add_argument("--restored-root", default="data/analog_restored")
@@ -347,6 +349,7 @@ def main() -> None:
             restored_root=args.restored_root if need_refs else None,
             warped_root=args.warped_root if need_refs else None,
             neighbor_offsets=offsets,
+            fold=args.fold,
         )
         train_set = XiphWindowDataset(
             split="train", train=True, crop_size=args.crop_size,

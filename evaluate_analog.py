@@ -41,6 +41,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--arch", default=None, help="defaults to the checkpoint's training arch")
     parser.add_argument("--dataset", default="analog", choices=("analog", "xiph"),
                         help="analog = REDS-based capture; xiph = Xiph CIF/SIF capture")
+    parser.add_argument("--fold", type=int, default=None,
+                        help="xiph: use fold N of xiph_folds.json instead of the 18/7/7 split")
     parser.add_argument("--cache-root", default="data/analog_cache")
     parser.add_argument("--restored-root", default="data/analog_restored")
     parser.add_argument("--warped-root", default="data/analog_warped")
@@ -131,6 +133,7 @@ def main() -> None:
                 warped_root=args.warped_root if need_refs else None,
                 neighbor_offsets=offsets,
                 preload=False,
+                fold=args.fold,
             )
             collate = xiph_collate
         else:

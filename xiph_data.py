@@ -38,8 +38,24 @@ def key_indices(length: int, frame: int, gop: int) -> tuple[int, int, int]:
     return prev_key, next_key, next_valid
 
 
-def load_split(cache_root: str | Path, split: str) -> dict:
-    payload = json.loads((Path(cache_root) / "splits.json").read_text(encoding="utf-8"))
+def load_split(cache_root: str | Path, split: str, fold: int | None = None) -> dict:
+    """Load the fixed 18/7/7 split, or one fold of the 8-fold CV split."""
+    root = Path(cache_root)
+    if fold is not None:
+        payload = json.loads((root / "xiph_folds.json").read_text(encoding="utf-8"))
+        folds = {entry["fold"]: entry for entry in payload["folds"]}
+        if fold not in folds:
+            raise ValueError(f"fold {fold} not in {sorted(folds)}")
+        entry = folds[fold]
+        payload = {
+            "scenes": json.loads((root / "splits.json").read_text(encoding="utf-8"))["scenes"],
+            "split": {"train": entry["train"], "val": entry["val"], "test": entry["test"]},
+            "fold": fold,
+        }
+        if split not in payload["split"]:
+            raise ValueError(f"split must be one of {tuple(payload['split'])}")
+        return payload
+    payload = json.loads((root / "splits.json").read_text(encoding="utf-8"))
     if split not in payload["split"]:
         raise ValueError(f"split must be one of {tuple(payload['split'])}")
     return payload
@@ -59,8 +75,10 @@ class XiphDataset(Dataset):
         neighbor_offsets: Iterable[int] = (),
         preload: bool = True,
         include_keys: bool = False,
+        fold: int | None = None,
     ):
-        payload = load_split(cache_root, split)
+        payload = load_split(cache_root, split, fold=fold)
+        self.fold = fold
         self.scenes = [dict(scene) for scene in payload["scenes"]]
         self.split_payload = payload
         self.scene_name_to_index = {scene["name"]: index for index, scene in enumerate(self.scenes)}

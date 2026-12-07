@@ -38,6 +38,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--gop", type=int, default=5)
     parser.add_argument("--base", type=int, default=32)
     parser.add_argument("--batch-size", type=int, default=8)
+    parser.add_argument("--fold", type=int, default=None,
+                        help="only used to label the summary; all scenes are always generated")
     parser.add_argument("--device", default="cuda")
     return parser.parse_args()
 
