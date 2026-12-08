@@ -86,6 +86,10 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 | `run_xiph_pipeline.ps1` | Xiph 复验流水线：先验缓存 → 预对齐 → burstk6 训练 → 全帧测试（可断点续跑） |
 | `run_xiph_extra_eval.ps1` | Xiph 补测：base 12k 模型评测 + 参考消融（keys-off / neighbors-off / self） |
 | `summarize_xiph.py` | 把 Xiph 的输入/先验/融合结果汇总成一张表（`runs/xiph_transfer_summary.json`） |
+| `make_xiph_folds.py` | Xiph 场景级 8 折划分（每折 26/2/4 场景，test 互不重叠），写入 `xiph_folds.json` |
+| `run_xiph_fold.ps1` | 单折全流程：该折先验 → 缓存 → GOP=10/GOP=5 两套 burstk6 → 评测 → 清理缓存 |
+| `run_xiph_cv.ps1` | 顺序跑 8 折并写 `runs/xiph_cv.log`（可传 `-Folds 0,1` 只跑部分） |
+| `summarize_xiph_cv.py` / `analyze_xiph_cv.py` | 8 折均值 ± 标准差（`xiph_cv_summary.json`）与逐场景配对分析（`xiph_cv_paired.json`） |
 
 
 ## 收尾与复现脚本（2026-12-02）

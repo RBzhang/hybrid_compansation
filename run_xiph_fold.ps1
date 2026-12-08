@@ -87,7 +87,7 @@ foreach ($testGop in 10, 5) {
     Write-Host "  eval GOP=$testGop (model trained on GOP=10)" -ForegroundColor Cyan
     & $Python evaluate_analog.py --dataset xiph --fold $Fold --checkpoint $final10 --arch burstk --base 32 `
         --neighbors=$offsets --cache-root $cache --restored-root $restored --warped-root $warped `
-        --gop $testGop --split test --batch-size 4 --out $out
+        --gop $testGop --split test --batch-size 4 --samples-out "$out10/test_gop$testGop.samples.jsonl" --out $out
     if ($LASTEXITCODE -ne 0) { throw "burst eval GOP=$testGop failed" }
 }
 
@@ -117,7 +117,7 @@ $out5 = Split-Path $final5 -Parent
 if (-not (Test-Path "$out5/test_gop5.json")) {
     & $Python evaluate_analog.py --dataset xiph --fold $Fold --checkpoint $final5 --arch burstk --base 32 `
         --neighbors=$offsets --cache-root $cache --restored-root $restored --warped-root $warped `
-        --gop 5 --split test --batch-size 4 --out "$out5/test_gop5.json"
+        --gop 5 --split test --batch-size 4 --samples-out "$out5/test_gop5.samples.jsonl" --out "$out5/test_gop5.json"
     if ($LASTEXITCODE -ne 0) { throw 'GOP=5 final eval failed' }
 }
 
@@ -125,7 +125,7 @@ if (-not (Test-Path "$out5/test_gop5.json")) {
 if (-not (Test-Path "$prior/test_best.json")) {
     Write-Host '[5/5] prior test evaluation' -ForegroundColor Cyan
     & $Python evaluate_analog.py --dataset xiph --fold $Fold --checkpoint "$prior/best.pt" --arch nafnet --base 32 `
-        --cache-root $cache --gop 10 --split test --batch-size 8 --out "$prior/test_best.json"
+        --cache-root $cache --gop 10 --split test --batch-size 8 --samples-out "$prior/test_samples.jsonl" --out "$prior/test_best.json"
     if ($LASTEXITCODE -ne 0) { throw 'prior eval failed' }
 }
 

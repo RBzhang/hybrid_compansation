@@ -29,7 +29,10 @@ runs/key_robustness_gop{5,10}_base.json     # 同一扫描的 clean-Key 基线�
 runs/key_robustness_gop{5,10}_deg.json      # Key 退化感知模型（固定种子，§6.22）
 runs/key_robustness_gop{5,10}_compare.json  # 上面两者的并排对比
 runs/analog_burstk6_deg_compare.json        # 退化感知 vs 基线 的全帧测试对比
-runs/xiph_transfer_summary.json             # Xiph 复验：输入/先验/融合三行表（§7）
+runs/xiph_transfer_summary.json             # Xiph 单 split：输入/先验/融合三行表（§7.3）
+runs/xiph_cv_summary.json                   # Xiph 8 折 CV 均值±sd（§7.4）
+runs/xiph_cv_paired.json                    # Xiph 逐场景配对分析（§7.4）
+runs/xiph_cv_fold*/test_gop*.json           # 每折的 GOP=10 / GOP=5 评测
 runs/xiph_burstk6_v1-ssim/ablation_*.json   # Xiph 参考消融（§7.3）
 runs/analog_ensemble_seeds_gop{5,10}.json   # 双 seed 同配置集成
 runs/analog_ensemble4_gop{5,10}.json        # 容量异构集成（负结果）

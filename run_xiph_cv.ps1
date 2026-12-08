@@ -9,7 +9,7 @@
 # aggregated by summarize_xiph_cv.py afterwards.
 
 param(
-    [int[]]$Folds = 0, 1, 2, 3, 4, 5, 6, 7,
+    [int[]]$Folds = @(0, 1, 2, 3, 4, 5, 6, 7),
     [int]$PriorSteps = 12000,
     [int]$BurstSteps = 12000,
     [int]$SsimSteps = 16000,
