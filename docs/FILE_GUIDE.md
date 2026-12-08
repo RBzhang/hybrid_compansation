@@ -90,6 +90,9 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 | `run_xiph_fold.ps1` | 单折全流程：该折先验 → 缓存 → GOP=10/GOP=5 两套 burstk6 → 评测 → 清理缓存 |
 | `run_xiph_cv.ps1` | 顺序跑 8 折并写 `runs/xiph_cv.log`（可传 `-Folds 0,1` 只跑部分） |
 | `summarize_xiph_cv.py` / `analyze_xiph_cv.py` | 8 折均值 ± 标准差（`xiph_cv_summary.json`）与逐场景配对分析（`xiph_cv_paired.json`） |
+| `run_xiph_fold_gop20.ps1` | GOP=20 轮的单折：复用该折先验重建缓存、建 GOP 20/10/5 的 Key、训练 burstk6(GOP=20)、三档密度评测 |
+| `run_xiph_cv_gop20.ps1` | GOP=20 轮 8 折顺序执行（`runs/xiph_cv_gop20.log`） |
+| `summarize_xiph_cv_density.py` / `analyze_xiph_density.py` | 训练密度×测试密度矩阵（`xiph_cv_density_summary.json`）与逐场景配对（`xiph_cv_density_paired.json`） |
 
 
 ## 收尾与复现脚本（2026-12-02）
