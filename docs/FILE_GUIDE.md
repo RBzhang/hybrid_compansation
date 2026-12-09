@@ -93,6 +93,7 @@ checkpoint 和训练过程日志不进入 Git；它们的来源和生成方法�
 | `run_xiph_fold_gop20.ps1` | GOP=20 轮的单折：复用该折先验重建缓存、建 GOP 20/10/5 的 Key、训练 burstk6(GOP=20)、三档密度评测 |
 | `run_xiph_cv_gop20.ps1` | GOP=20 轮 8 折顺序执行（`runs/xiph_cv_gop20.log`） |
 | `summarize_xiph_cv_density.py` / `analyze_xiph_density.py` | 训练密度×测试密度矩阵（`xiph_cv_density_summary.json`）与逐场景配对（`xiph_cv_density_paired.json`） |
+| `run_xiph_fold0_fill.ps1` | 补齐 fold 0 缺失的逐帧 dump（重建该折缓存 + 4 次评测，不重训），使配对分析覆盖全部 32 场景 |
 
 
 ## 收尾与复现脚本（2026-12-02）
