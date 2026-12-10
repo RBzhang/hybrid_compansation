@@ -75,11 +75,16 @@ def main() -> None:
         "--teacher-root data/paper_figures_revision_20261210/teacher "
         "--out data/paper_figures_revision_20261210/a6")
 
-    for label, path in (("sfp_checkpoint", args.sfp), ("praf_checkpoint", args.praf),
-                        ("noisy_100", "data/analog_cache/noisy_100.npy"),
-                        ("teacher_100", args.teacher)):
+    for label, path in (("sfp_checkpoint", args.sfp), ("praf_checkpoint", args.praf)):
         if Path(path).exists():
             evidence["hashes"][label] = sha256(Path(path))
+    for rate in (100, 200, 300, 400, 500):
+        for label, pattern in (
+            (f"noisy_{rate}", f"data/analog_cache/noisy_{rate}.npy"),
+            (f"teacher_{rate}", f"data/paper_figures_revision_20261210/teacher/teacher_{rate}.npy"),
+        ):
+            if Path(pattern).exists():
+                evidence["hashes"][label] = sha256(Path(pattern))
 
     # ---------------- sampling re-audit at digital reference times ----------
     model = build_analog_model("nafnet", base=32).to(device)

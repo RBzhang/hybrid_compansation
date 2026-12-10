@@ -6,8 +6,8 @@
     "docs/PAPER_FIGURE_PRESENTATION_STANDARD.md"
   ],
   "environment": {
-    "date_utc": "2026-12-10T13:16:06+00:00",
-    "commit": "b055d10552151423ded6c7c19d70fba60b944d0b",
+    "date_utc": "2026-12-10T13:16:50+00:00",
+    "commit": "83fd4c501576b9cb42f4e872315bcd6f4f99934b",
     "python": "3.12.13",
     "platform": "Windows-11-10.0.26300-SP0",
     "torch": "2.11.0+cu128",
@@ -90,8 +90,8 @@
     },
     {
       "path": "data\\a6_evidence.json",
-      "bytes": 4865,
-      "sha256": "eda8b4692ca5dcfe574c8d45d7e61b5dcfe24b7ce678506ab31e0206d5254d6f"
+      "bytes": 5561,
+      "sha256": "2350a09e15912ac42313eba7c626feded5f1d140d72fe134dc4bca3a9d4dc7bc"
     },
     {
       "path": "data\\a6_per_scene.csv",
@@ -280,8 +280,8 @@
     },
     {
       "path": "scripts\\evidence_a6.py",
-      "bytes": 9904,
-      "sha256": "91029149bd0429bb7835fb4d774480880809128f829474e4a45c8fdd6065dc9c"
+      "bytes": 10137,
+      "sha256": "0a99032c7e3fdc09ed5f128587bdcc635caa095fddbc861587feef93eaa702f2"
     },
     {
       "path": "scripts\\figstyle.py",
