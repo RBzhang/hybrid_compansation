@@ -1,0 +1,78 @@
+{
+  "baseline_normal": 30.653,
+  "variants": {
+    "a6_independent": {
+      "five_rate_mean": 25.4512,
+      "delta_vs_normal": -5.2019,
+      "ci95": [
+        -5.7672,
+        -4.6867
+      ],
+      "win_rate": 0.0,
+      "per_rate": {
+        "100": 29.146,
+        "200": 26.2564,
+        "300": 24.8347,
+        "400": 23.8585,
+        "500": 23.1603
+      },
+      "Q25": 0.0481
+    },
+    "a6_all_digital": {
+      "five_rate_mean": 25.0126,
+      "delta_vs_normal": -5.6404,
+      "ci95": [
+        -6.2193,
+        -5.108
+      ],
+      "win_rate": 0.0,
+      "per_rate": {
+        "100": 28.6338,
+        "200": 25.7426,
+        "300": 24.3902,
+        "400": 23.4685,
+        "500": 22.8281
+      },
+      "Q25": 0.0207
+    },
+    "a6_all_analog_raw": {
+      "five_rate_mean": 24.8198,
+      "delta_vs_normal": -5.8333,
+      "ci95": [
+        -6.428,
+        -5.2953
+      ],
+      "win_rate": 0.0,
+      "per_rate": {
+        "100": 28.5526,
+        "200": 25.5696,
+        "300": 24.1741,
+        "400": 23.2304,
+        "500": 22.5723
+      },
+      "Q25": 0.0186
+    }
+  },
+  "delta_convention": "variant - normal (negative = worse)",
+  "slot_counts": {
+    "a6_independent": {
+      "modified": 21600,
+      "total": 21600,
+      "fraction": 1.0
+    },
+    "a6_all_digital": {
+      "modified": 37800,
+      "total": 37800,
+      "fraction": 1.0
+    },
+    "a6_all_analog_raw": {
+      "modified": 86400,
+      "total": 86400,
+      "fraction": 1.0
+    }
+  },
+  "comparison_to_round1": {
+    "round1_all_analog_raw_mean": 24.8198,
+    "note": "round 1 changed both the reference content and the flow target; it is only comparable with a6_all_analog_raw, not with the GT-free variants above."
+  }
+}

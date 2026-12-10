@@ -1,0 +1,204 @@
+{
+  "task": "A8R",
+  "title": "源参考一致退化与公平对照",
+  "description": "扰动种子只由源身份决定；同一退化源被所有引用它的目标与槽复用。",
+  "environment": {
+    "date_utc": "2026-12-10T12:54:15+00:00",
+    "commit": "bf28de46b2650cc7cfc132f380c48f1988c3ff62",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.11.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+  },
+  "summary": {
+    "baseline_normal": 30.653,
+    "delta_convention": "variant - normal (negative = worse)",
+    "variants": {
+      "a8_noise30_clean_flow": {
+        "five_rate_mean": 29.1,
+        "delta_vs_normal": -1.5531,
+        "ci95": [
+          -1.8123,
+          -1.3112
+        ],
+        "win_rate": 0.0,
+        "per_rate": {
+          "100": 31.1079,
+          "200": 29.7911,
+          "300": 28.9448,
+          "400": 28.1705,
+          "500": 27.4856
+        },
+        "Q25": 0.1161
+      },
+      "a8_noise30_deg_flow": {
+        "five_rate_mean": 29.0943,
+        "delta_vs_normal": -1.5587,
+        "ci95": [
+          -1.8181,
+          -1.3162
+        ],
+        "win_rate": 0.0,
+        "per_rate": {
+          "100": 31.1064,
+          "200": 29.7846,
+          "300": 28.9374,
+          "400": 28.1626,
+          "500": 27.4804
+        },
+        "Q25": 0.116
+      },
+      "a8_noise20_clean_flow": {
+        "five_rate_mean": 24.999,
+        "delta_vs_normal": -5.654,
+        "ci95": [
+          -6.2592,
+          -5.0633
+        ],
+        "win_rate": 0.0,
+        "per_rate": {
+          "100": 26.5951,
+          "200": 25.2396,
+          "300": 24.6767,
+          "400": 24.3513,
+          "500": 24.1324
+        },
+        "Q25": 0.0
+      },
+      "a8_noise20_deg_flow": {
+        "five_rate_mean": 24.9993,
+        "delta_vs_normal": -5.6538,
+        "ci95": [
+          -6.2591,
+          -5.0671
+        ],
+        "win_rate": 0.0,
+        "per_rate": {
+          "100": 26.6293,
+          "200": 25.243,
+          "300": 24.6675,
+          "400": 24.3393,
+          "500": 24.1172
+        },
+        "Q25": 0.0
+      },
+      "a8_drop30_clean_flow": {
+        "five_rate_mean": 25.9859,
+        "delta_vs_normal": -4.6672,
+        "ci95": [
+          -5.105,
+          -4.2646
+        ],
+        "win_rate": 0.0,
+        "per_rate": {
+          "100": 29.3753,
+          "200": 27.0721,
+          "300": 25.6284,
+          "400": 24.3988,
+          "500": 23.4548
+        },
+        "Q25": 0.0694
+      },
+      "a8_drop30_deg_flow": {
+        "five_rate_mean": 25.0415,
+        "delta_vs_normal": -5.6116,
+        "ci95": [
+          -6.161,
+          -5.1093
+        ],
+        "win_rate": 0.0,
+        "per_rate": {
+          "100": 28.3261,
+          "200": 26.0072,
+          "300": 24.6416,
+          "400": 23.5356,
+          "500": 22.6969
+        },
+        "Q25": 0.0188
+      }
+    },
+    "scope": "only the digital-Key sources are degraded; analog neighbours keep the shipped content",
+    "flow_effect_deg_minus_clean": {
+      "noise30": -0.0056,
+      "noise20": 0.0002,
+      "drop30": -0.9444
+    }
+  },
+  "artifacts": [
+    {
+      "path": "figures\\a8r_unified.pdf",
+      "bytes": 23664,
+      "sha256": "d58df0279249a62bf1ec96893bc4e9a4e43c4c9d3a99f3190018ba03b144600d"
+    },
+    {
+      "path": "figures\\a8r_unified.png",
+      "bytes": 134411,
+      "sha256": "3e6d3eb7cdd407223f9c16a2727db434a153961f14bb9d0a964ee4183ee535d4"
+    },
+    {
+      "path": "praf_a8_drop30_clean_flow.json",
+      "bytes": 1141,
+      "sha256": "321857020260511c4b5c5b588b1aec909a93b188521aa9e61b23f7c77024ff0e"
+    },
+    {
+      "path": "praf_a8_drop30_clean_flow.samples.jsonl",
+      "bytes": 1073175,
+      "sha256": "skipped (large/binary)"
+    },
+    {
+      "path": "praf_a8_drop30_deg_flow.json",
+      "bytes": 1136,
+      "sha256": "ce6af7d0c79ea53c67f3ea7add621e318a8fb6c7e781a1652a213b8e4fd2c034"
+    },
+    {
+      "path": "praf_a8_drop30_deg_flow.samples.jsonl",
+      "bytes": 1073312,
+      "sha256": "skipped (large/binary)"
+    },
+    {
+      "path": "praf_a8_noise20_clean_flow.json",
+      "bytes": 1133,
+      "sha256": "7657b2e2555090cbb488345b80938070b45b951364b7b419c9b04b4e3cc3eb34"
+    },
+    {
+      "path": "praf_a8_noise20_clean_flow.samples.jsonl",
+      "bytes": 1073249,
+      "sha256": "skipped (large/binary)"
+    },
+    {
+      "path": "praf_a8_noise20_deg_flow.json",
+      "bytes": 1132,
+      "sha256": "378efd0c4714d5fceeb4891568ad828a1f624de9f2c284672bf6a60d75acdcb8"
+    },
+    {
+      "path": "praf_a8_noise20_deg_flow.samples.jsonl",
+      "bytes": 1073299,
+      "sha256": "skipped (large/binary)"
+    },
+    {
+      "path": "praf_a8_noise30_clean_flow.json",
+      "bytes": 1146,
+      "sha256": "076be71b117980a354f0af4bbb3142fcfde5bf51d41277ecd692a406c46eff83"
+    },
+    {
+      "path": "praf_a8_noise30_clean_flow.samples.jsonl",
+      "bytes": 1072831,
+      "sha256": "skipped (large/binary)"
+    },
+    {
+      "path": "praf_a8_noise30_deg_flow.json",
+      "bytes": 1149,
+      "sha256": "4784c7ac91b17d712b82a277e776c63cd6b0e78d0b051d9d870dc8007268770d"
+    },
+    {
+      "path": "praf_a8_noise30_deg_flow.samples.jsonl",
+      "bytes": 1072853,
+      "sha256": "skipped (large/binary)"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 2535,
+      "sha256": "2535784ffcac1bb05dbcbbb24c8fd57b26aaf06e0a58338c5860b8b90d45ea03"
+    }
+  ]
+}

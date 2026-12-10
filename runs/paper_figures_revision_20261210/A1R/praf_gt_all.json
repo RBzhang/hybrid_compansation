@@ -1,0 +1,57 @@
+{
+  "variant": "gt_all",
+  "mode": "gt",
+  "gop": 10,
+  "checkpoint": "runs/analog_burstk6_base64_48k_ssim_v1/best_ema.pt",
+  "arch": "burstk",
+  "base": 64,
+  "scope": "all eight slots, GT target flow (oracle)",
+  "rates": {
+    "100": {
+      "count": 2430,
+      "psnr_mean": 32.4669,
+      "ssim_mean": 0.9404,
+      "Q25": 0.9123,
+      "Q30": 0.4111
+    },
+    "200": {
+      "count": 2430,
+      "psnr_mean": 30.565,
+      "ssim_mean": 0.9136,
+      "Q25": 0.6947,
+      "Q30": 0.2235
+    },
+    "300": {
+      "count": 2430,
+      "psnr_mean": 29.2778,
+      "ssim_mean": 0.8926,
+      "Q25": 0.5276,
+      "Q30": 0.1193
+    },
+    "400": {
+      "count": 2430,
+      "psnr_mean": 28.0845,
+      "ssim_mean": 0.871,
+      "Q25": 0.3856,
+      "Q30": 0.0432
+    },
+    "500": {
+      "count": 2430,
+      "psnr_mean": 27.127,
+      "ssim_mean": 0.8507,
+      "Q25": 0.242,
+      "Q30": 0.0025
+    }
+  },
+  "paired_vs_shipped_sfp": {
+    "delta_mean": 0.1645,
+    "ci95": [
+      0.1233,
+      0.2064
+    ],
+    "win_rate": 0.8406,
+    "frames": 12150,
+    "scenes": 27
+  },
+  "five_rate_mean": 29.5042
+}

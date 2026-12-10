@@ -1,0 +1,82 @@
+{
+  "task": "A4R",
+  "title": "六类失真图口径核对",
+  "description": "22 个配置（20 个退化点 + clean + key=prior），绝对 DA-base 与损失口径并列。",
+  "environment": {
+    "date_utc": "2026-12-10T12:54:15+00:00",
+    "commit": "bf28de46b2650cc7cfc132f380c48f1988c3ff62",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.11.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+  },
+  "summary": {
+    "audit": {
+      "configurations": 22,
+      "degradation_points": 20,
+      "diagnostic_conditions": [
+        "clean",
+        "key=prior"
+      ],
+      "conditions": [
+        "clean",
+        "drop10pct",
+        "drop20pct",
+        "drop30pct",
+        "drop5pct",
+        "key=prior",
+        "noise20",
+        "noise25",
+        "noise30",
+        "noise35",
+        "noise40",
+        "occ10pct",
+        "occ25pct",
+        "occ40pct",
+        "quant3b",
+        "quant4b",
+        "quant6b",
+        "quant8b",
+        "rot0.5deg",
+        "rot1.0deg",
+        "shift1px",
+        "shift2px"
+      ],
+      "seeds": [
+        1234
+      ],
+      "max_frames_per_rate": [
+        400
+      ],
+      "frames_seen": [
+        400
+      ],
+      "checkpoints": {
+        "base_gop5": "runs/analog_burstk6_base64_48k_ssim_v1/best_ema.pt",
+        "base_gop10": "runs/analog_burstk6_base64_48k_ssim_v1/best_ema.pt",
+        "deg_gop5": "runs/analog_burstk6_base64_48k_deg_ssim_v1/best_ema.pt",
+        "deg_gop10": "runs/analog_burstk6_base64_48k_deg_ssim_v1/best_ema.pt"
+      },
+      "note": "Independent-slot Key perturbation only; it does not degrade every reference-derived neighbour slot (that is A8-R)."
+    },
+    "conventions": {
+      "loss_based_delta": "loss(deg) - loss(base), loss = model's own clean PSNR - degraded PSNR",
+      "absolute_delta": "deg PSNR - base PSNR (same condition/rate)",
+      "why_they_differ": "the two models have different clean-PSNR baselines (e.g. GOP 5: 30.1665 deg vs 30.4625 base)"
+    },
+    "round1_figure": "runs/paper_figures_20261210/A4/figures/key_robustness_6panel.png (accepted; this task only audits and annotates)",
+    "round1_rows": 440
+  },
+  "artifacts": [
+    {
+      "path": "data_absolute.csv",
+      "bytes": 10688,
+      "sha256": "1d1c513742b9b98f2cacd71dfb8621476cbd379d8a4b521bf19973368418dd19"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 1656,
+      "sha256": "7f614634a47ecf0b61c97537994ffbb985b274a3f54f9de16dbbe4ba3508bee8"
+    }
+  ]
+}

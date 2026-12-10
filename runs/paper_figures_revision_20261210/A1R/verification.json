@@ -1,0 +1,28 @@
+{
+  "samples": 480,
+  "by_kind": {
+    "analog_neighbour": {
+      "slots": 324,
+      "max_abs_diff": 0,
+      "min_identical_fraction": 1.0,
+      "mean_identical_fraction": 1.0
+    },
+    "digital_neighbour": {
+      "slots": 36,
+      "max_abs_diff": 0,
+      "min_identical_fraction": 1.0,
+      "mean_identical_fraction": 1.0
+    },
+    "key": {
+      "slots": 120,
+      "max_abs_diff": 0,
+      "min_identical_fraction": 1.0,
+      "mean_identical_fraction": 1.0
+    }
+  },
+  "overall": {
+    "max_abs_diff": 0,
+    "mean_identical_fraction": 1.0
+  },
+  "verdict": "rebuilt SFP cache reproduces the dataset inputs bit-for-bit"
+}

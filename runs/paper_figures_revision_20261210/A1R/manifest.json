@@ -1,0 +1,231 @@
+{
+  "task": "A1R",
+  "title": "严格保持参考源不变的估流目标消融",
+  "description": "只切换估流目标（raw / SFP / GT-oracle），参考源严格按 dataset 的源映射表（数字 Key 与命中 Key 的邻居槽都用 clean Key 源）。",
+  "environment": {
+    "date_utc": "2026-12-10T12:54:15+00:00",
+    "commit": "bf28de46b2650cc7cfc132f380c48f1988c3ff62",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.11.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+  },
+  "summary": {
+    "baseline_reproduction": {
+      "five_rate_mean": 29.3398,
+      "expected": 29.34,
+      "abs_diff": 0.0002,
+      "pass_0_02db": true
+    },
+    "reference_psnr": {
+      "sfp": {
+        "digital": {
+          "100": 22.6103,
+          "200": 22.4758,
+          "300": 22.2824,
+          "400": 22.0067,
+          "500": 21.7104
+        },
+        "analog": {
+          "100": 23.7953,
+          "200": 22.8457,
+          "300": 22.2172,
+          "400": 21.6931,
+          "500": 21.3172
+        }
+      },
+      "raw": {
+        "digital": {
+          "100": 22.3796,
+          "200": 21.9549,
+          "300": 21.6005,
+          "400": 21.2544,
+          "500": 20.9124
+        },
+        "analog": {
+          "100": 23.6658,
+          "200": 22.6411,
+          "300": 22.0025,
+          "400": 21.4723,
+          "500": 21.0774
+        }
+      },
+      "gt": {
+        "digital": {
+          "100": 22.7282,
+          "200": 22.7282,
+          "300": 22.7282,
+          "400": 22.7282,
+          "500": 22.7282
+        },
+        "analog": {
+          "100": 23.8263,
+          "200": 22.8837,
+          "300": 22.2673,
+          "400": 21.7585,
+          "500": 21.3897
+        }
+      }
+    },
+    "digital_key_by_distance": {
+      "sfp": {
+        "1": 26.9504,
+        "2": 24.4056,
+        "3": 22.779,
+        "4": 21.5681,
+        "5": 20.5792,
+        "6": 19.8108,
+        "7": 19.169,
+        "8": 18.6384,
+        "9": 18.1985
+      },
+      "raw": {
+        "1": 25.5568,
+        "2": 23.5662,
+        "3": 22.2017,
+        "4": 21.1452,
+        "5": 20.2702,
+        "6": 19.5533,
+        "7": 18.9579,
+        "8": 18.4682,
+        "9": 18.0695
+      },
+      "gt": {
+        "1": 28.1002,
+        "2": 25.0604,
+        "3": 23.2384,
+        "4": 21.9412,
+        "5": 20.8889,
+        "6": 20.0625,
+        "7": 19.3906,
+        "8": 18.8202,
+        "9": 18.38
+      }
+    },
+    "variants": {
+      "raw_independent": {
+        "five_rate_mean": 28.8958,
+        "paired": {
+          "delta_mean": -0.444,
+          "ci95": [
+            -0.6464,
+            -0.2839
+          ],
+          "win_rate": 0.1263,
+          "frames": 12150,
+          "scenes": 27
+        },
+        "modified": "slots 6-7 only"
+      },
+      "raw_digital_derived": {
+        "five_rate_mean": 28.6086,
+        "paired": {
+          "delta_mean": -0.7312,
+          "ci95": [
+            -0.9962,
+            -0.5161
+          ],
+          "win_rate": 0.1129,
+          "frames": 12150,
+          "scenes": 27
+        },
+        "modified": "slots 6-7 plus neighbour slots that land on a Key"
+      },
+      "raw_all": {
+        "five_rate_mean": 27.4291,
+        "paired": {
+          "delta_mean": -1.9107,
+          "ci95": [
+            -2.4203,
+            -1.4773
+          ],
+          "win_rate": 0.016,
+          "frames": 12150,
+          "scenes": 27
+        },
+        "modified": "all eight slots"
+      },
+      "gt_all": {
+        "five_rate_mean": 29.5042,
+        "paired": {
+          "delta_mean": 0.1645,
+          "ci95": [
+            0.1233,
+            0.2064
+          ],
+          "win_rate": 0.8406,
+          "frames": 12150,
+          "scenes": 27
+        },
+        "modified": "all eight slots, GT target flow (oracle)"
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "path": "figures\\a1r_flow_source.pdf",
+      "bytes": 26496,
+      "sha256": "4d0f742f0e89cb24d16c9a3153e0ef4d54b7160ea0b82e6e74f3bd25018222d4"
+    },
+    {
+      "path": "figures\\a1r_flow_source.png",
+      "bytes": 205833,
+      "sha256": "c2362cef4cc6865c26dddfffcbc60d685e814abba5b03677a8ccc2993f02f170"
+    },
+    {
+      "path": "praf_gt_all.json",
+      "bytes": 1166,
+      "sha256": "19b754a9098c070819811dcb9ce4ec3ae6e20b57409ef85efe2f6719e548d504"
+    },
+    {
+      "path": "praf_gt_all.samples.jsonl",
+      "bytes": 1206205,
+      "sha256": "skipped (large/binary)"
+    },
+    {
+      "path": "praf_raw_all.json",
+      "bytes": 1138,
+      "sha256": "7d60a6e82264aedf4bb44c45727c4a5f24ba8e0b8165dcd15127db3b17adc582"
+    },
+    {
+      "path": "praf_raw_all.samples.jsonl",
+      "bytes": 1206919,
+      "sha256": "skipped (large/binary)"
+    },
+    {
+      "path": "praf_raw_digital_derived.json",
+      "bytes": 1188,
+      "sha256": "abce8d1634f2c56e0bd5107c053970fd6cc4a819ec7068b6fc9ec547578c5063"
+    },
+    {
+      "path": "praf_raw_digital_derived.samples.jsonl",
+      "bytes": 1206697,
+      "sha256": "skipped (large/binary)"
+    },
+    {
+      "path": "praf_raw_independent.json",
+      "bytes": 1147,
+      "sha256": "2f236a0f53270fcca521e02fd8b629aca02fce62c1c63ea50def0d5d9813896b"
+    },
+    {
+      "path": "praf_raw_independent.samples.jsonl",
+      "bytes": 1206566,
+      "sha256": "skipped (large/binary)"
+    },
+    {
+      "path": "ref_quality.csv",
+      "bytes": 16473395,
+      "sha256": "f351c5d78ac815738110052846e7d95e41fb838e57efd4faa7d967ac38a5d3e3"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 3132,
+      "sha256": "d410012c24cfd26c889321d7f2de022462137df9eb850095e546309d9ba00579"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 663,
+      "sha256": "645ab44895c3d0af7e634fabedc995e6edd47f9831e3c61f0bc33eee2524bc86"
+    }
+  ]
+}

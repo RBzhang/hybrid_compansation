@@ -1,0 +1,102 @@
+{
+  "task": "A3R",
+  "title": "Xiph 共同目标审计与 REDS 跨间隔缓存检查",
+  "description": "逐折/速率/序列核对目标集合，显式取六格交集；区分帧/序列/折等权。",
+  "environment": {
+    "date_utc": "2026-12-10T12:54:15+00:00",
+    "commit": "bf28de46b2650cc7cfc132f380c48f1988c3ff62",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.11.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+  },
+  "summary": {
+    "reds": {
+      "frame_equal": {
+        "L5": 30.653,
+        "L10": 29.4391,
+        "L20": 28.1851
+      },
+      "sequence_equal": {
+        "L5": 30.653,
+        "L10": 29.4391,
+        "L20": 28.1851
+      },
+      "common_total": 10800
+    },
+    "xiph": {
+      "common_total": 69165,
+      "matrix": {
+        "L20@L20": {
+          "frame_equal": 30.1834,
+          "sequence_equal": 28.2373,
+          "fold_equal": 29.5133
+        },
+        "L20@L10": {
+          "frame_equal": 30.6243,
+          "sequence_equal": 28.7757,
+          "fold_equal": 29.9984
+        },
+        "L20@L5": {
+          "frame_equal": 31.0445,
+          "sequence_equal": 29.2427,
+          "fold_equal": 30.4427
+        },
+        "L10@L10": {
+          "frame_equal": 30.5202,
+          "sequence_equal": 28.6422,
+          "fold_equal": 29.8655
+        },
+        "L10@L5": {
+          "frame_equal": 30.9821,
+          "sequence_equal": 29.1597,
+          "fold_equal": 30.3507
+        },
+        "L5@L5": {
+          "frame_equal": 30.9417,
+          "sequence_equal": 29.1893,
+          "fold_equal": 30.3582
+        }
+      },
+      "l20_density": {
+        "common_frames": 69165,
+        "L5_minus_L20_mean": 1.0054,
+        "win_rate": 1.0,
+        "scenes": 32
+      }
+    },
+    "weighting_definitions": {
+      "frame_equal": "all common frames equally weighted",
+      "sequence_equal": "mean over the 32 per-sequence means",
+      "fold_equal": "mean over the 8 per-fold frame means"
+    },
+    "warning_if_any": null
+  },
+  "artifacts": [
+    {
+      "path": "audit.json",
+      "bytes": 8132,
+      "sha256": "d3a5f234e696a7b26b538d5458a79e11261281f30069efcce2bd6fac23e324d9"
+    },
+    {
+      "path": "data.csv",
+      "bytes": 2690,
+      "sha256": "d77e16003feb406dbd847081c26b444eb434e44a0c4549909d40ab18d4a724f1"
+    },
+    {
+      "path": "figures\\a3r_matrix.pdf",
+      "bytes": 25905,
+      "sha256": "dc57b9b53a45ec5c9ae1298e7e755cb6ef221366cab8b379cf445497f14515fb"
+    },
+    {
+      "path": "figures\\a3r_matrix.png",
+      "bytes": 162268,
+      "sha256": "943c726ca21abcb83ef9610786f7d09f8152fdff858dcda40ca6a8b93caa7878"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 1472,
+      "sha256": "819ed28fdef384a1f3c47452b998d8fc01691c518a140daad050bc629810efef"
+    }
+  ]
+}

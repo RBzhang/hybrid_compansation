@@ -1,0 +1,114 @@
+{
+  "baseline_normal": 30.653,
+  "delta_convention": "variant - normal (negative = worse)",
+  "variants": {
+    "a8_noise30_clean_flow": {
+      "five_rate_mean": 29.1,
+      "delta_vs_normal": -1.5531,
+      "ci95": [
+        -1.8123,
+        -1.3112
+      ],
+      "win_rate": 0.0,
+      "per_rate": {
+        "100": 31.1079,
+        "200": 29.7911,
+        "300": 28.9448,
+        "400": 28.1705,
+        "500": 27.4856
+      },
+      "Q25": 0.1161
+    },
+    "a8_noise30_deg_flow": {
+      "five_rate_mean": 29.0943,
+      "delta_vs_normal": -1.5587,
+      "ci95": [
+        -1.8181,
+        -1.3162
+      ],
+      "win_rate": 0.0,
+      "per_rate": {
+        "100": 31.1064,
+        "200": 29.7846,
+        "300": 28.9374,
+        "400": 28.1626,
+        "500": 27.4804
+      },
+      "Q25": 0.116
+    },
+    "a8_noise20_clean_flow": {
+      "five_rate_mean": 24.999,
+      "delta_vs_normal": -5.654,
+      "ci95": [
+        -6.2592,
+        -5.0633
+      ],
+      "win_rate": 0.0,
+      "per_rate": {
+        "100": 26.5951,
+        "200": 25.2396,
+        "300": 24.6767,
+        "400": 24.3513,
+        "500": 24.1324
+      },
+      "Q25": 0.0
+    },
+    "a8_noise20_deg_flow": {
+      "five_rate_mean": 24.9993,
+      "delta_vs_normal": -5.6538,
+      "ci95": [
+        -6.2591,
+        -5.0671
+      ],
+      "win_rate": 0.0,
+      "per_rate": {
+        "100": 26.6293,
+        "200": 25.243,
+        "300": 24.6675,
+        "400": 24.3393,
+        "500": 24.1172
+      },
+      "Q25": 0.0
+    },
+    "a8_drop30_clean_flow": {
+      "five_rate_mean": 25.9859,
+      "delta_vs_normal": -4.6672,
+      "ci95": [
+        -5.105,
+        -4.2646
+      ],
+      "win_rate": 0.0,
+      "per_rate": {
+        "100": 29.3753,
+        "200": 27.0721,
+        "300": 25.6284,
+        "400": 24.3988,
+        "500": 23.4548
+      },
+      "Q25": 0.0694
+    },
+    "a8_drop30_deg_flow": {
+      "five_rate_mean": 25.0415,
+      "delta_vs_normal": -5.6116,
+      "ci95": [
+        -6.161,
+        -5.1093
+      ],
+      "win_rate": 0.0,
+      "per_rate": {
+        "100": 28.3261,
+        "200": 26.0072,
+        "300": 24.6416,
+        "400": 23.5356,
+        "500": 22.6969
+      },
+      "Q25": 0.0188
+    }
+  },
+  "scope": "only the digital-Key sources are degraded; analog neighbours keep the shipped content",
+  "flow_effect_deg_minus_clean": {
+    "noise30": -0.0056,
+    "noise20": 0.0002,
+    "drop30": -0.9444
+  }
+}

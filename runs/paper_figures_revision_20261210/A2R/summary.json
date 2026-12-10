@@ -1,0 +1,360 @@
+{
+  "audit": {
+    "frames": 10800,
+    "per_rate": {
+      "100": 2160,
+      "200": 2160,
+      "300": 2160,
+      "400": 2160,
+      "500": 2160
+    },
+    "scenes": 27,
+    "unique_ids": 10800,
+    "target_set_hash": "893b3889c1aa835f"
+  },
+  "gates": {
+    "Q25": "PSNR>=25 & SSIM>=0.90",
+    "Q30": "PSNR>=30 & SSIM>=0.95"
+  },
+  "systems": {
+    "raw": {
+      "100": {
+        "psnr_mean": 23.7754,
+        "ssim_mean": 0.663,
+        "Q25": 0.0,
+        "Q30": 0.0,
+        "psnr_only_pass_25": 0.2157,
+        "psnr_only_pass_30": 0.0,
+        "ssim_only_pass_090": 0.0,
+        "ssim_only_pass_095": 0.0
+      },
+      "200": {
+        "psnr_mean": 21.6387,
+        "ssim_mean": 0.5453,
+        "Q25": 0.0,
+        "Q30": 0.0,
+        "psnr_only_pass_25": 0.0245,
+        "psnr_only_pass_30": 0.0,
+        "ssim_only_pass_090": 0.0,
+        "ssim_only_pass_095": 0.0
+      },
+      "300": {
+        "psnr_mean": 20.6111,
+        "ssim_mean": 0.4868,
+        "Q25": 0.0,
+        "Q30": 0.0,
+        "psnr_only_pass_25": 0.0046,
+        "psnr_only_pass_30": 0.0,
+        "ssim_only_pass_090": 0.0,
+        "ssim_only_pass_095": 0.0
+      },
+      "400": {
+        "psnr_mean": 19.909,
+        "ssim_mean": 0.4469,
+        "Q25": 0.0,
+        "Q30": 0.0,
+        "psnr_only_pass_25": 0.0,
+        "psnr_only_pass_30": 0.0,
+        "ssim_only_pass_090": 0.0,
+        "ssim_only_pass_095": 0.0
+      },
+      "500": {
+        "psnr_mean": 19.4167,
+        "ssim_mean": 0.425,
+        "Q25": 0.0,
+        "Q30": 0.0,
+        "psnr_only_pass_25": 0.0,
+        "psnr_only_pass_30": 0.0,
+        "ssim_only_pass_090": 0.0,
+        "ssim_only_pass_095": 0.0
+      },
+      "mean": 21.0702,
+      "Q25": 0.0,
+      "Q30": 0.0
+    },
+    "sfp12k": {
+      "100": {
+        "psnr_mean": 27.0291,
+        "ssim_mean": 0.827,
+        "Q25": 0.0009,
+        "Q30": 0.0,
+        "psnr_only_pass_25": 0.9167,
+        "psnr_only_pass_30": 0.0403,
+        "ssim_only_pass_090": 0.0009,
+        "ssim_only_pass_095": 0.0
+      },
+      "200": {
+        "psnr_mean": 24.7368,
+        "ssim_mean": 0.7275,
+        "Q25": 0.0,
+        "Q30": 0.0,
+        "psnr_only_pass_25": 0.4231,
+        "psnr_only_pass_30": 0.0,
+        "ssim_only_pass_090": 0.0,
+        "ssim_only_pass_095": 0.0
+      },
+      "300": {
+        "psnr_mean": 23.6052,
+        "ssim_mean": 0.6687,
+        "Q25": 0.0,
+        "Q30": 0.0,
+        "psnr_only_pass_25": 0.2421,
+        "psnr_only_pass_30": 0.0,
+        "ssim_only_pass_090": 0.0,
+        "ssim_only_pass_095": 0.0
+      },
+      "400": {
+        "psnr_mean": 22.7781,
+        "ssim_mean": 0.6247,
+        "Q25": 0.0,
+        "Q30": 0.0,
+        "psnr_only_pass_25": 0.1171,
+        "psnr_only_pass_30": 0.0,
+        "ssim_only_pass_090": 0.0,
+        "ssim_only_pass_095": 0.0
+      },
+      "500": {
+        "psnr_mean": 22.2374,
+        "ssim_mean": 0.596,
+        "Q25": 0.0,
+        "Q30": 0.0,
+        "psnr_only_pass_25": 0.0921,
+        "psnr_only_pass_30": 0.0,
+        "ssim_only_pass_090": 0.0,
+        "ssim_only_pass_095": 0.0
+      },
+      "mean": 24.0773,
+      "Q25": 0.0002,
+      "Q30": 0.0
+    },
+    "sfp24k": {
+      "100": {
+        "psnr_mean": 27.4897,
+        "ssim_mean": 0.8367,
+        "Q25": 0.0032,
+        "Q30": 0.0,
+        "psnr_only_pass_25": 0.9773,
+        "psnr_only_pass_30": 0.0912,
+        "ssim_only_pass_090": 0.0032,
+        "ssim_only_pass_095": 0.0
+      },
+      "200": {
+        "psnr_mean": 25.0038,
+        "ssim_mean": 0.7378,
+        "Q25": 0.0,
+        "Q30": 0.0,
+        "psnr_only_pass_25": 0.4634,
+        "psnr_only_pass_30": 0.0,
+        "ssim_only_pass_090": 0.0,
+        "ssim_only_pass_095": 0.0
+      },
+      "300": {
+        "psnr_mean": 23.8021,
+        "ssim_mean": 0.6777,
+        "Q25": 0.0,
+        "Q30": 0.0,
+        "psnr_only_pass_25": 0.2764,
+        "psnr_only_pass_30": 0.0,
+        "ssim_only_pass_090": 0.0,
+        "ssim_only_pass_095": 0.0
+      },
+      "400": {
+        "psnr_mean": 22.9418,
+        "ssim_mean": 0.6342,
+        "Q25": 0.0,
+        "Q30": 0.0,
+        "psnr_only_pass_25": 0.1421,
+        "psnr_only_pass_30": 0.0,
+        "ssim_only_pass_090": 0.0,
+        "ssim_only_pass_095": 0.0
+      },
+      "500": {
+        "psnr_mean": 22.3605,
+        "ssim_mean": 0.6049,
+        "Q25": 0.0,
+        "Q30": 0.0,
+        "psnr_only_pass_25": 0.1037,
+        "psnr_only_pass_30": 0.0,
+        "ssim_only_pass_090": 0.0,
+        "ssim_only_pass_095": 0.0
+      },
+      "mean": 24.3196,
+      "Q25": 0.0006,
+      "Q30": 0.0
+    },
+    "praf": {
+      "100": {
+        "psnr_mean": 33.5413,
+        "ssim_mean": 0.9535,
+        "Q25": 0.9856,
+        "Q30": 0.6352,
+        "psnr_only_pass_25": 1.0,
+        "psnr_only_pass_30": 0.9106,
+        "ssim_only_pass_090": 0.9856,
+        "ssim_only_pass_095": 0.6352
+      },
+      "200": {
+        "psnr_mean": 31.7013,
+        "ssim_mean": 0.9333,
+        "Q25": 0.8681,
+        "Q30": 0.319,
+        "psnr_only_pass_25": 0.9981,
+        "psnr_only_pass_30": 0.7167,
+        "ssim_only_pass_090": 0.8681,
+        "ssim_only_pass_095": 0.3208
+      },
+      "300": {
+        "psnr_mean": 30.4158,
+        "ssim_mean": 0.9157,
+        "Q25": 0.7366,
+        "Q30": 0.1819,
+        "psnr_only_pass_25": 0.9843,
+        "psnr_only_pass_30": 0.5921,
+        "ssim_only_pass_090": 0.7366,
+        "ssim_only_pass_095": 0.1824
+      },
+      "400": {
+        "psnr_mean": 29.2774,
+        "ssim_mean": 0.8977,
+        "Q25": 0.5704,
+        "Q30": 0.0782,
+        "psnr_only_pass_25": 0.9574,
+        "psnr_only_pass_30": 0.4338,
+        "ssim_only_pass_090": 0.5704,
+        "ssim_only_pass_095": 0.0782
+      },
+      "500": {
+        "psnr_mean": 28.3294,
+        "ssim_mean": 0.8802,
+        "Q25": 0.4074,
+        "Q30": 0.0282,
+        "psnr_only_pass_25": 0.9097,
+        "psnr_only_pass_30": 0.2653,
+        "ssim_only_pass_090": 0.4074,
+        "ssim_only_pass_095": 0.0282
+      },
+      "mean": 30.653,
+      "Q25": 0.7136,
+      "Q30": 0.2485
+    }
+  },
+  "paired": {
+    "praf_minus_sfp24k": {
+      "delta_mean": 6.3335,
+      "ci95": [
+        5.7893,
+        6.9235
+      ],
+      "win_rate": 1.0,
+      "frames": 10800,
+      "scenes": 27
+    },
+    "praf_minus_raw": {
+      "delta_mean": 9.5829,
+      "ci95": [
+        9.0231,
+        10.1521
+      ],
+      "win_rate": 1.0,
+      "frames": 10800,
+      "scenes": 27
+    },
+    "sfp12k_minus_sfp24k": {
+      "delta_mean": -0.2423,
+      "ci95": [
+        -0.2716,
+        -0.2138
+      ],
+      "win_rate": 0.0735,
+      "frames": 10800,
+      "scenes": 27
+    },
+    "raw_minus_sfp24k": {
+      "delta_mean": -3.2494,
+      "ci95": [
+        -3.475,
+        -3.0322
+      ],
+      "win_rate": 0.0,
+      "frames": 10800,
+      "scenes": 27
+    }
+  },
+  "per_rate_paired": {
+    "100": {
+      "delta_mean": 6.0516,
+      "ci95": [
+        5.4785,
+        6.6852
+      ],
+      "win_rate": 1.0,
+      "frames": 2160,
+      "scenes": 27
+    },
+    "200": {
+      "delta_mean": 6.6974,
+      "ci95": [
+        6.0906,
+        7.3629
+      ],
+      "win_rate": 1.0,
+      "frames": 2160,
+      "scenes": 27
+    },
+    "300": {
+      "delta_mean": 6.6137,
+      "ci95": [
+        6.0347,
+        7.2317
+      ],
+      "win_rate": 1.0,
+      "frames": 2160,
+      "scenes": 27
+    },
+    "400": {
+      "delta_mean": 6.3356,
+      "ci95": [
+        5.8054,
+        6.8913
+      ],
+      "win_rate": 1.0,
+      "frames": 2160,
+      "scenes": 27
+    },
+    "500": {
+      "delta_mean": 5.969,
+      "ci95": [
+        5.5067,
+        6.4487
+      ],
+      "win_rate": 1.0,
+      "frames": 2160,
+      "scenes": 27
+    }
+  },
+  "round1_check": {
+    "praf_minus_sfp24k_expected_6.3335": 6.3335,
+    "praf_minus_raw_expected_9.5829": 9.5829,
+    "ci_praf_sfp24k_expected": [
+      5.7893,
+      6.9235
+    ],
+    "ci_praf_raw_expected": [
+      9.0231,
+      10.1521
+    ]
+  },
+  "gated_fusion": {
+    "aggregate_28_5721": "runs/analog_v3_gop10_6ref_ssim_v1/cross_gop5.json",
+    "config": {
+      "arch": "v3",
+      "base": 32,
+      "gop_train": 10,
+      "neighbors": "-2,-1,1,2",
+      "ssim_weight": 0.3,
+      "steps": 16000,
+      "resume": "runs\\analog_v3_gop10_6ref_v1\\best.pt"
+    },
+    "explanation": "28.5721 dB is the 6-neighbour gated v3 trained on L=10 with SSIM fine-tuning and evaluated at L=5 (runs/analog_v3_gop10_6ref_ssim_v1/cross_gop5.json). The historical 28.151 dB is the round-1 main-table gated model (4 references, 12k prior, no SSIM fine-tune, L=5 protocol), so the two numbers are different configurations and must not overwrite each other."
+  }
+}

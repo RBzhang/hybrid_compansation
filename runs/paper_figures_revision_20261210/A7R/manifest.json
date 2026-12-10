@@ -1,0 +1,31 @@
+{
+  "task": "A7R",
+  "title": "实际权重与真实帧 profiling",
+  "description": "真实 320x240 测试帧、batch=1、FP16，SFP/估流/融合/整链分开计时。",
+  "environment": {
+    "date_utc": "2026-12-10T12:54:15+00:00",
+    "commit": "bf28de46b2650cc7cfc132f380c48f1988c3ff62",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.11.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+  },
+  "summary": {},
+  "artifacts": [
+    {
+      "path": "figures\\a7r_latency.pdf",
+      "bytes": 18978,
+      "sha256": "ae260bb7e4e3142e9646ef29cec75f8e4d98fef0afc60982a7d7401917412c45"
+    },
+    {
+      "path": "figures\\a7r_latency.png",
+      "bytes": 64903,
+      "sha256": "5c945e38c1d405a2242f66dbb0fa5e17e9f1d9abcfb5754d8495cccfffaa101d"
+    },
+    {
+      "path": "profile.json",
+      "bytes": 2764,
+      "sha256": "9247f41ceac06a29fdb0bc40f3c138a2321ee9b3bd5bebed61dae25e56ba3229"
+    }
+  ]
+}

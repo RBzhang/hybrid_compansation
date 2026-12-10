@@ -1,0 +1,57 @@
+{
+  "task": "a8",
+  "variant": "a8_drop30_clean_flow",
+  "gop": 5,
+  "checkpoint": "runs/analog_burstk6_base64_48k_ssim_v1/best_ema.pt",
+  "rates": {
+    "100": {
+      "count": 2160,
+      "psnr_mean": 29.3753,
+      "ssim_mean": 0.8891,
+      "Q25": 0.3454,
+      "Q30": 0.0
+    },
+    "200": {
+      "count": 2160,
+      "psnr_mean": 27.0721,
+      "ssim_mean": 0.8282,
+      "Q25": 0.0014,
+      "Q30": 0.0
+    },
+    "300": {
+      "count": 2160,
+      "psnr_mean": 25.6284,
+      "ssim_mean": 0.782,
+      "Q25": 0.0,
+      "Q30": 0.0
+    },
+    "400": {
+      "count": 2160,
+      "psnr_mean": 24.3988,
+      "ssim_mean": 0.7382,
+      "Q25": 0.0,
+      "Q30": 0.0
+    },
+    "500": {
+      "count": 2160,
+      "psnr_mean": 23.4548,
+      "ssim_mean": 0.7014,
+      "Q25": 0.0,
+      "Q30": 0.0
+    }
+  },
+  "modified_slots": 37800,
+  "paired_vs_normal": {
+    "delta_mean": -4.6672,
+    "ci95": [
+      -5.105,
+      -4.2646
+    ],
+    "win_rate": 0.0,
+    "frames": 10800,
+    "scenes": 27
+  },
+  "five_rate_mean": 25.9859,
+  "five_rate_Q25": 0.0694,
+  "total_slots": 86400
+}

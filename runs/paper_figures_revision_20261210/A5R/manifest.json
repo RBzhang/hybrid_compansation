@@ -1,0 +1,120 @@
+{
+  "task": "A5R",
+  "title": "匹配先验的运动分层",
+  "description": "L10/L5 各自用同帧 SFP 计算增益，不再对 L5 复用 L10 的 prior 字段。",
+  "environment": {
+    "date_utc": "2026-12-10T12:54:15+00:00",
+    "commit": "bf28de46b2650cc7cfc132f380c48f1988c3ff62",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.11.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+  },
+  "summary": {
+    "audit": {
+      "sfp_frames": 77805,
+      "praf10_frames": 77805,
+      "praf5_frames": 69165,
+      "matched_L10": 77805,
+      "matched_L5": 69165,
+      "L5_subset_of_L10": true,
+      "scenes_L10": 32,
+      "scenes_L5": 32,
+      "L20": "deferred: L20 targets include frames divisible by 10, absent from the L=10 SFP dumps; a matched L20 prior would need new inference"
+    },
+    "gain": {
+      "L10": {
+        "frames": 77805,
+        "scenes": 32,
+        "frame_equal": 3.7787,
+        "sequence_equal": 3.7787
+      },
+      "L5": {
+        "frames": 69165,
+        "scenes": 32,
+        "frame_equal": 4.3191,
+        "sequence_equal": 4.3191
+      }
+    },
+    "fold_equal": {
+      "L10": 3.7787,
+      "L5": 4.3191
+    },
+    "motion": {
+      "definition": "GT |F_t - F_{t-1}| mean over every 3rd frame, 0-255 scale",
+      "scenes": 32
+    },
+    "spearman": {
+      "L10": -0.7248,
+      "L5": -0.6764
+    },
+    "terciles": {
+      "L10": [
+        {
+          "label": "low",
+          "scenes": 11,
+          "motion_mean": 3.6304,
+          "gain_mean": 4.9757
+        },
+        {
+          "label": "mid",
+          "scenes": 11,
+          "motion_mean": 9.6452,
+          "gain_mean": 3.6456
+        },
+        {
+          "label": "high",
+          "scenes": 10,
+          "motion_mean": 29.0541,
+          "gain_mean": 2.6083
+        }
+      ],
+      "L5": [
+        {
+          "label": "low",
+          "scenes": 11,
+          "motion_mean": 3.6304,
+          "gain_mean": 5.466
+        },
+        {
+          "label": "mid",
+          "scenes": 11,
+          "motion_mean": 9.6452,
+          "gain_mean": 4.1066
+        },
+        {
+          "label": "high",
+          "scenes": 10,
+          "motion_mean": 29.0541,
+          "gain_mean": 3.2911
+        }
+      ]
+    },
+    "cross_check_round1": {
+      "gain_L10_expected": 3.7787,
+      "rho_L10_expected": -0.7248
+    }
+  },
+  "artifacts": [
+    {
+      "path": "data.csv",
+      "bytes": 1450,
+      "sha256": "7b488d7b6b3921e13f54cd0dc661791e73b21738935ff00853c0dc23051782ad"
+    },
+    {
+      "path": "figures\\a5r_motion.pdf",
+      "bytes": 22046,
+      "sha256": "e867aa650cf46dbf640c09a216c8da725480906c1ea0ab8295b0afb95011cd68"
+    },
+    {
+      "path": "figures\\a5r_motion.png",
+      "bytes": 132732,
+      "sha256": "125c967ec453f94d8ea7855052c2f0ed34096970eabb257b98eec5ce6e7934c8"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 1834,
+      "sha256": "231d0afeb1ff25affd2b1381e65ef82b2c256820b82bee361be85a379fa4826c"
+    }
+  ]
+}

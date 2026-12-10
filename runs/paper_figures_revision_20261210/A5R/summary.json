@@ -1,0 +1,85 @@
+{
+  "audit": {
+    "sfp_frames": 77805,
+    "praf10_frames": 77805,
+    "praf5_frames": 69165,
+    "matched_L10": 77805,
+    "matched_L5": 69165,
+    "L5_subset_of_L10": true,
+    "scenes_L10": 32,
+    "scenes_L5": 32,
+    "L20": "deferred: L20 targets include frames divisible by 10, absent from the L=10 SFP dumps; a matched L20 prior would need new inference"
+  },
+  "gain": {
+    "L10": {
+      "frames": 77805,
+      "scenes": 32,
+      "frame_equal": 3.7787,
+      "sequence_equal": 3.7787
+    },
+    "L5": {
+      "frames": 69165,
+      "scenes": 32,
+      "frame_equal": 4.3191,
+      "sequence_equal": 4.3191
+    }
+  },
+  "fold_equal": {
+    "L10": 3.7787,
+    "L5": 4.3191
+  },
+  "motion": {
+    "definition": "GT |F_t - F_{t-1}| mean over every 3rd frame, 0-255 scale",
+    "scenes": 32
+  },
+  "spearman": {
+    "L10": -0.7248,
+    "L5": -0.6764
+  },
+  "terciles": {
+    "L10": [
+      {
+        "label": "low",
+        "scenes": 11,
+        "motion_mean": 3.6304,
+        "gain_mean": 4.9757
+      },
+      {
+        "label": "mid",
+        "scenes": 11,
+        "motion_mean": 9.6452,
+        "gain_mean": 3.6456
+      },
+      {
+        "label": "high",
+        "scenes": 10,
+        "motion_mean": 29.0541,
+        "gain_mean": 2.6083
+      }
+    ],
+    "L5": [
+      {
+        "label": "low",
+        "scenes": 11,
+        "motion_mean": 3.6304,
+        "gain_mean": 5.466
+      },
+      {
+        "label": "mid",
+        "scenes": 11,
+        "motion_mean": 9.6452,
+        "gain_mean": 4.1066
+      },
+      {
+        "label": "high",
+        "scenes": 10,
+        "motion_mean": 29.0541,
+        "gain_mean": 3.2911
+      }
+    ]
+  },
+  "cross_check_round1": {
+    "gain_L10_expected": 3.7787,
+    "rho_L10_expected": -0.7248
+  }
+}

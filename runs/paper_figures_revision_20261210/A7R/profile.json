@@ -1,0 +1,124 @@
+{
+  "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "precision": "fp16 autocast",
+  "batch": 1,
+  "resolution": [
+    240,
+    320
+  ],
+  "torch_threads": 4,
+  "parameters": {
+    "sfp": 1678625,
+    "praf": 6586625
+  },
+  "warmup": 20,
+  "iterations": 100,
+  "scenes": [
+    243,
+    244
+  ],
+  "frames_per_rate": 100,
+  "rates": {
+    "100": {
+      "samples": 100,
+      "cache_read_h2d": {
+        "p50_ms": 0.89,
+        "p95_ms": 1.19,
+        "mean_ms": 0.98
+      },
+      "sfp_forward": {
+        "p50_ms": 23.64,
+        "p95_ms": 52.57,
+        "mean_ms": 30.12
+      },
+      "farneback_8_plus_warp_cpu": {
+        "p50_ms": 25.86,
+        "p95_ms": 27.7,
+        "mean_ms": 26.19
+      },
+      "praf_forward_cached_refs": {
+        "p50_ms": 24.98,
+        "p95_ms": 48.03,
+        "mean_ms": 37.77
+      },
+      "pipeline_offline": {
+        "p50_ms": 48.28,
+        "p95_ms": 100.58,
+        "mean_ms": 57.87
+      },
+      "pipeline_online": {
+        "p50_ms": 74.73,
+        "p95_ms": 127.31,
+        "mean_ms": 85.83
+      }
+    },
+    "300": {
+      "samples": 100,
+      "cache_read_h2d": {
+        "p50_ms": 1.3,
+        "p95_ms": 1.81,
+        "mean_ms": 1.33
+      },
+      "sfp_forward": {
+        "p50_ms": 23.64,
+        "p95_ms": 52.37,
+        "mean_ms": 29.16
+      },
+      "farneback_8_plus_warp_cpu": {
+        "p50_ms": 25.82,
+        "p95_ms": 27.53,
+        "mean_ms": 25.95
+      },
+      "praf_forward_cached_refs": {
+        "p50_ms": 24.61,
+        "p95_ms": 47.7,
+        "mean_ms": 28.81
+      },
+      "pipeline_offline": {
+        "p50_ms": 48.02,
+        "p95_ms": 100.59,
+        "mean_ms": 58.06
+      },
+      "pipeline_online": {
+        "p50_ms": 73.43,
+        "p95_ms": 126.87,
+        "mean_ms": 84.59
+      }
+    },
+    "500": {
+      "samples": 100,
+      "cache_read_h2d": {
+        "p50_ms": 1.2,
+        "p95_ms": 1.66,
+        "mean_ms": 1.21
+      },
+      "sfp_forward": {
+        "p50_ms": 23.62,
+        "p95_ms": 53.17,
+        "mean_ms": 30.47
+      },
+      "farneback_8_plus_warp_cpu": {
+        "p50_ms": 25.75,
+        "p95_ms": 26.74,
+        "mean_ms": 25.68
+      },
+      "praf_forward_cached_refs": {
+        "p50_ms": 24.35,
+        "p95_ms": 47.97,
+        "mean_ms": 29.51
+      },
+      "pipeline_offline": {
+        "p50_ms": 47.1,
+        "p95_ms": 100.32,
+        "mean_ms": 56.42
+      },
+      "pipeline_online": {
+        "p50_ms": 72.93,
+        "p95_ms": 128.01,
+        "mean_ms": 86.29
+      }
+    }
+  },
+  "note": "offline = cached references; online = 8 flows computed per frame. Neither is a radio delivery latency.",
+  "peak_vram_gib": 0.21
+}

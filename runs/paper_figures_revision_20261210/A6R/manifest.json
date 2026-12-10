@@ -1,0 +1,138 @@
+{
+  "task": "A6R",
+  "title": "无 GT 泄漏且保持估流不变的消融",
+  "description": "teacher-only 缓存经抽样重算验证；正常 / 仅独立槽 / 全部数字派生槽分开。",
+  "environment": {
+    "date_utc": "2026-12-10T12:54:15+00:00",
+    "commit": "bf28de46b2650cc7cfc132f380c48f1988c3ff62",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.11.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+  },
+  "summary": {
+    "baseline_normal": 30.653,
+    "variants": {
+      "a6_independent": {
+        "five_rate_mean": 25.4512,
+        "delta_vs_normal": -5.2019,
+        "ci95": [
+          -5.7672,
+          -4.6867
+        ],
+        "win_rate": 0.0,
+        "per_rate": {
+          "100": 29.146,
+          "200": 26.2564,
+          "300": 24.8347,
+          "400": 23.8585,
+          "500": 23.1603
+        },
+        "Q25": 0.0481
+      },
+      "a6_all_digital": {
+        "five_rate_mean": 25.0126,
+        "delta_vs_normal": -5.6404,
+        "ci95": [
+          -6.2193,
+          -5.108
+        ],
+        "win_rate": 0.0,
+        "per_rate": {
+          "100": 28.6338,
+          "200": 25.7426,
+          "300": 24.3902,
+          "400": 23.4685,
+          "500": 22.8281
+        },
+        "Q25": 0.0207
+      },
+      "a6_all_analog_raw": {
+        "five_rate_mean": 24.8198,
+        "delta_vs_normal": -5.8333,
+        "ci95": [
+          -6.428,
+          -5.2953
+        ],
+        "win_rate": 0.0,
+        "per_rate": {
+          "100": 28.5526,
+          "200": 25.5696,
+          "300": 24.1741,
+          "400": 23.2304,
+          "500": 22.5723
+        },
+        "Q25": 0.0186
+      }
+    },
+    "delta_convention": "variant - normal (negative = worse)",
+    "slot_counts": {
+      "a6_independent": {
+        "modified": 21600,
+        "total": 21600,
+        "fraction": 1.0
+      },
+      "a6_all_digital": {
+        "modified": 37800,
+        "total": 37800,
+        "fraction": 1.0
+      },
+      "a6_all_analog_raw": {
+        "modified": 86400,
+        "total": 86400,
+        "fraction": 1.0
+      }
+    },
+    "comparison_to_round1": {
+      "round1_all_analog_raw_mean": 24.8198,
+      "note": "round 1 changed both the reference content and the flow target; it is only comparable with a6_all_analog_raw, not with the GT-free variants above."
+    }
+  },
+  "artifacts": [
+    {
+      "path": "figures\\a6r_gt_free.pdf",
+      "bytes": 22402,
+      "sha256": "bd9e91567fcd4b3402e54996457fd17d2934f9eb29d617e744cf1322c4023476"
+    },
+    {
+      "path": "figures\\a6r_gt_free.png",
+      "bytes": 116941,
+      "sha256": "530c079d2912f6e882c44920925d59c75f1da7ad1ca72866912c1e0ed47a7fc4"
+    },
+    {
+      "path": "praf_a6_all_analog_raw.json",
+      "bytes": 1136,
+      "sha256": "d4024a1e65dbc831650db2851fc3ee211a50de6f0c587e10ec68f99ad8eeca63"
+    },
+    {
+      "path": "praf_a6_all_analog_raw.samples.jsonl",
+      "bytes": 1073429,
+      "sha256": "skipped (large/binary)"
+    },
+    {
+      "path": "praf_a6_all_digital.json",
+      "bytes": 1132,
+      "sha256": "3b1bc9a46c691dbde62b4c3fa56fec64d2d2fde7c1198684a0d04d1d4ab0cc80"
+    },
+    {
+      "path": "praf_a6_all_digital.samples.jsonl",
+      "bytes": 1073274,
+      "sha256": "skipped (large/binary)"
+    },
+    {
+      "path": "praf_a6_independent.json",
+      "bytes": 1133,
+      "sha256": "cf1e06e15829439424a229b242e4ce57e9bac0ee5bc79c6484f6823054bde63c"
+    },
+    {
+      "path": "praf_a6_independent.samples.jsonl",
+      "bytes": 1073139,
+      "sha256": "skipped (large/binary)"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 1793,
+      "sha256": "b4670bac2369eae8374c227906baaea1cea959a4aaaf6ae1206e38286ea9bb64"
+    }
+  ]
+}

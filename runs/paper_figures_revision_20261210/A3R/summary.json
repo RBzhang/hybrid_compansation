@@ -1,0 +1,62 @@
+{
+  "reds": {
+    "frame_equal": {
+      "L5": 30.653,
+      "L10": 29.4391,
+      "L20": 28.1851
+    },
+    "sequence_equal": {
+      "L5": 30.653,
+      "L10": 29.4391,
+      "L20": 28.1851
+    },
+    "common_total": 10800
+  },
+  "xiph": {
+    "common_total": 69165,
+    "matrix": {
+      "L20@L20": {
+        "frame_equal": 30.1834,
+        "sequence_equal": 28.2373,
+        "fold_equal": 29.5133
+      },
+      "L20@L10": {
+        "frame_equal": 30.6243,
+        "sequence_equal": 28.7757,
+        "fold_equal": 29.9984
+      },
+      "L20@L5": {
+        "frame_equal": 31.0445,
+        "sequence_equal": 29.2427,
+        "fold_equal": 30.4427
+      },
+      "L10@L10": {
+        "frame_equal": 30.5202,
+        "sequence_equal": 28.6422,
+        "fold_equal": 29.8655
+      },
+      "L10@L5": {
+        "frame_equal": 30.9821,
+        "sequence_equal": 29.1597,
+        "fold_equal": 30.3507
+      },
+      "L5@L5": {
+        "frame_equal": 30.9417,
+        "sequence_equal": 29.1893,
+        "fold_equal": 30.3582
+      }
+    },
+    "l20_density": {
+      "common_frames": 69165,
+      "L5_minus_L20_mean": 1.0054,
+      "win_rate": 1.0,
+      "scenes": 32
+    }
+  },
+  "weighting_definitions": {
+    "frame_equal": "all common frames equally weighted",
+    "sequence_equal": "mean over the 32 per-sequence means",
+    "fold_equal": "mean over the 8 per-fold frame means"
+  },
+  "warning_if_any": null
+}
