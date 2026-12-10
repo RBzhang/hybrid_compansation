@@ -1,5 +1,7 @@
 # 论文补充实验第二轮：七档受控衰减结果验收与补充
 
+> 第三轮绘图及最后验收要求：[PAPER_FIGURE_FINAL_POLISH_20261210.md](PAPER_FIGURE_FINAL_POLISH_20261210.md)；统一规范：[PAPER_FIGURE_PRESENTATION_STANDARD.md](PAPER_FIGURE_PRESENTATION_STANDARD.md)。本轮仅向本分支交付。
+
 日期：2026-12-10；适用分支 **main**；实验基线 2546ffc2b21f34e6ed284c1051e197bc60fad22b。
 第一轮产物 runs/paper_figures_wired7_20261210/。W1–W4经报告、统计JSON及关键源码核查基本通过；W5为指示性小样本计时，需完善。此计划为执行要求，不是新结果，优先于旧计划的交付条款。
 
