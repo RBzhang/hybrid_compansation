@@ -1,5 +1,7 @@
 # 论文补充实验第二轮：A1–A8 核查后的修正与验收
 
+> 第三轮绘图及最后验收要求：[PAPER_FIGURE_FINAL_POLISH_20261210.md](PAPER_FIGURE_FINAL_POLISH_20261210.md)；统一规范：[PAPER_FIGURE_PRESENTATION_STANDARD.md](PAPER_FIGURE_PRESENTATION_STANDARD.md)。本轮仅向本分支交付。
+
 日期：2026-12-10；适用分支 **feat/analog-v3**；实验基线 4dbef7cac60e285f59629383ce65fc33ad9364e1。
 前一轮产物：runs/paper_figures_20261210/。本文件是执行任务，不是新实验结果，优先于旧计划中与本轮冲突的条款。
 
