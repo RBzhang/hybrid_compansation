@@ -1,5 +1,11 @@
 # 论文补充实验第二轮：A1-R … A8-R（修正与验收）
 
+> **第三轮更正（2026-12-10）**：本文件 §3.2 的"纯 PSNR≥25"一列误填了联合 Q25（PRAF 71.4%），
+> 实际纯 PSNR≥25 为 PRAF 97.0%、SFP24k 39.3%、SFP12k 35.8%、Raw 4.9%；
+> §3.3 的 `matrix_own_set` 实为"过滤后的公共集"；§3.5 的 frame-equal 误写为序列均值。
+> 更正后的表与逐点数据见 [`runs/paper_figures_final_20261210/`](../paper_figures_final_20261210/README.md)，
+> 本文件其余内容与实验数字保持不变。
+
 对应要求：[`docs/PAPER_FIGURE_EXPERIMENT_REVISION_20261210.md`](../../docs/PAPER_FIGURE_EXPERIMENT_REVISION_20261210.md)，
 优先级高于第一轮计划。基线提交 `bf28de4`（第一轮产物在 `runs/paper_figures_20261210/`）。
 

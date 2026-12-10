@@ -1,0 +1,7 @@
+density,weighting,gain_db,frames,scenes
+L10,frame_equal,4.2876,77805,32
+L10,sequence_equal,3.7787,77805,32
+L10,fold_equal,4.1946,77805,32
+L5,frame_equal,4.7729,69165,32
+L5,sequence_equal,4.3191,69165,32
+L5,fold_equal,4.7029,69165,32

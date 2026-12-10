@@ -1,0 +1,4 @@
+scope,modified_slots,total_slots,fraction
+independent_key_slots,21600,86400,0.25
+all_digital_derived_slots,37800,86400,0.4375
+all_slots,86400,86400,1.0

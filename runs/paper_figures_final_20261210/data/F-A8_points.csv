@@ -1,0 +1,51 @@
+figure,condition,flow,rate_ksps,psnr_mean,unit,delta_mean,ci_low,ci_high,stat_unit
+F-A8a,noise30,clean_flow,100,31.1079,dB,,,,
+F-A8a,noise30,clean_flow,200,29.7911,dB,,,,
+F-A8a,noise30,clean_flow,300,28.9448,dB,,,,
+F-A8a,noise30,clean_flow,400,28.1705,dB,,,,
+F-A8a,noise30,clean_flow,500,27.4856,dB,,,,
+F-A8a,noise30,deg_flow,100,31.1064,dB,,,,
+F-A8a,noise30,deg_flow,200,29.7846,dB,,,,
+F-A8a,noise30,deg_flow,300,28.9374,dB,,,,
+F-A8a,noise30,deg_flow,400,28.1626,dB,,,,
+F-A8a,noise30,deg_flow,500,27.4804,dB,,,,
+F-A8a,noise20,clean_flow,100,26.5951,dB,,,,
+F-A8a,noise20,clean_flow,200,25.2396,dB,,,,
+F-A8a,noise20,clean_flow,300,24.6767,dB,,,,
+F-A8a,noise20,clean_flow,400,24.3513,dB,,,,
+F-A8a,noise20,clean_flow,500,24.1324,dB,,,,
+F-A8a,noise20,deg_flow,100,26.6293,dB,,,,
+F-A8a,noise20,deg_flow,200,25.243,dB,,,,
+F-A8a,noise20,deg_flow,300,24.6675,dB,,,,
+F-A8a,noise20,deg_flow,400,24.3393,dB,,,,
+F-A8a,noise20,deg_flow,500,24.1172,dB,,,,
+F-A8a,drop30,clean_flow,100,29.3753,dB,,,,
+F-A8a,drop30,clean_flow,200,27.0721,dB,,,,
+F-A8a,drop30,clean_flow,300,25.6284,dB,,,,
+F-A8a,drop30,clean_flow,400,24.3988,dB,,,,
+F-A8a,drop30,clean_flow,500,23.4548,dB,,,,
+F-A8a,drop30,deg_flow,100,28.3261,dB,,,,
+F-A8a,drop30,deg_flow,200,26.0072,dB,,,,
+F-A8a,drop30,deg_flow,300,24.6416,dB,,,,
+F-A8a,drop30,deg_flow,400,23.5356,dB,,,,
+F-A8a,drop30,deg_flow,500,22.6969,dB,,,,
+F-A8a,normal,none,100,33.5413,dB,,,,
+F-A8a,normal,none,200,31.7013,dB,,,,
+F-A8a,normal,none,300,30.4158,dB,,,,
+F-A8a,normal,none,400,29.2774,dB,,,,
+F-A8a,normal,none,500,28.3294,dB,,,,
+F-A8b,noise30,,100,,dB,-0.0015,-0.0033,0.00039999999999999996,"27 scenes, paired bootstrap"
+F-A8b,noise30,,200,,dB,-0.0066,-0.0087,-0.0043,"27 scenes, paired bootstrap"
+F-A8b,noise30,,300,,dB,-0.0074,-0.0101,-0.0047,"27 scenes, paired bootstrap"
+F-A8b,noise30,,400,,dB,-0.0078,-0.0117,-0.0043,"27 scenes, paired bootstrap"
+F-A8b,noise30,,500,,dB,-0.0052,-0.0095,-0.0013,"27 scenes, paired bootstrap"
+F-A8b,noise20,,100,,dB,0.0342,0.0181,0.0518,"27 scenes, paired bootstrap"
+F-A8b,noise20,,200,,dB,0.0034,-0.0116,0.02,"27 scenes, paired bootstrap"
+F-A8b,noise20,,300,,dB,-0.0092,-0.0221,0.0051,"27 scenes, paired bootstrap"
+F-A8b,noise20,,400,,dB,-0.012,-0.0231,0.0006999999999999992,"27 scenes, paired bootstrap"
+F-A8b,noise20,,500,,dB,-0.0152,-0.0251,-0.004100000000000001,"27 scenes, paired bootstrap"
+F-A8b,drop30,,100,,dB,-1.0492,-1.1839,-0.9293,"27 scenes, paired bootstrap"
+F-A8b,drop30,,200,,dB,-1.065,-1.1892,-0.9508,"27 scenes, paired bootstrap"
+F-A8b,drop30,,300,,dB,-0.9868,-1.1069,-0.8774,"27 scenes, paired bootstrap"
+F-A8b,drop30,,400,,dB,-0.8632,-0.9731,-0.763,"27 scenes, paired bootstrap"
+F-A8b,drop30,,500,,dB,-0.7579,-0.8476,-0.6767,"27 scenes, paired bootstrap"

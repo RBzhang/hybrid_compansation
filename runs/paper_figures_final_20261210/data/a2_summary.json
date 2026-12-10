@@ -1,0 +1,42 @@
+{
+  "definitions": {
+    "Q25": "PSNR >= 25 dB AND SSIM >= 0.90",
+    "Q30": "PSNR >= 30 dB AND SSIM >= 0.95",
+    "psnr_ge_25_pct": "pure PSNR threshold, NOT a Q-gate",
+    "correction": "round 2 quoted the joint Q25 (71.4%) in the pure-PSNR column; pure PSNR>=25 for PRAF is 97.0% and the other systems are not zero"
+  },
+  "paired": {
+    "praf_minus_sfp24k": {
+      "delta_mean": 6.3335,
+      "ci95": [
+        5.7893,
+        6.9235
+      ],
+      "win_rate": 1.0,
+      "frames": 10800,
+      "scenes": 27
+    },
+    "praf_minus_raw": {
+      "delta_mean": 9.5829,
+      "ci95": [
+        9.0231,
+        10.1521
+      ],
+      "win_rate": 1.0,
+      "frames": 10800,
+      "scenes": 27
+    },
+    "sfp12k_minus_sfp24k": {
+      "delta_mean": -0.2423,
+      "ci95": [
+        -0.2716,
+        -0.2138
+      ],
+      "win_rate": 0.0735,
+      "frames": 10800,
+      "scenes": 27
+    }
+  },
+  "ci_unit": "27 scenes, scene-cluster bootstrap 5000 resamples, seed 20261210",
+  "note": "the round-1 A2 analysis already used the scene-cluster bootstrap; the round-2 README wrongly described it as a frame-level CI"
+}

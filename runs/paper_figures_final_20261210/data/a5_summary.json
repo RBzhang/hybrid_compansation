@@ -1,0 +1,102 @@
+{
+  "matched": {
+    "L10": 77805,
+    "L5": 69165
+  },
+  "duplicates": {
+    "sfp": 0,
+    "praf10": 0,
+    "praf5": 0
+  },
+  "weightings": {
+    "L10": {
+      "frame_equal": 4.2876,
+      "sequence_equal": 3.7787,
+      "fold_equal": 4.1946,
+      "frames": 77805,
+      "scenes": 32,
+      "folds": 8
+    },
+    "L5": {
+      "frame_equal": 4.7729,
+      "sequence_equal": 4.3191,
+      "fold_equal": 4.7029,
+      "frames": 69165,
+      "scenes": 32,
+      "folds": 8
+    }
+  },
+  "per_scene": {
+    "L10": {
+      "terciles": [
+        {
+          "label": "low",
+          "scenes": 11,
+          "gain_mean": 4.9757,
+          "motion_mean": 3.6304
+        },
+        {
+          "label": "mid",
+          "scenes": 11,
+          "gain_mean": 3.6456,
+          "motion_mean": 9.6452
+        },
+        {
+          "label": "high",
+          "scenes": 10,
+          "gain_mean": 2.6083,
+          "motion_mean": 29.0541
+        }
+      ]
+    },
+    "L5": {
+      "terciles": [
+        {
+          "label": "low",
+          "scenes": 11,
+          "gain_mean": 5.466,
+          "motion_mean": 3.6304
+        },
+        {
+          "label": "mid",
+          "scenes": 11,
+          "gain_mean": 4.1066,
+          "motion_mean": 9.6452
+        },
+        {
+          "label": "high",
+          "scenes": 10,
+          "gain_mean": 3.2911,
+          "motion_mean": 29.0541
+        }
+      ]
+    }
+  },
+  "spearman": {
+    "L10": -0.7248,
+    "L5": -0.6764
+  },
+  "cross_check": {
+    "L10_expected": 3.7787,
+    "L5_expected": 4.3191,
+    "rho_L10_expected": -0.7248,
+    "rho_L5_expected": -0.6764
+  },
+  "per_rate": {
+    "L10": {
+      "100": 4.6549,
+      "200": 4.6974,
+      "300": 4.6159,
+      "400": 4.1623,
+      "500": 3.3077
+    },
+    "L5": {
+      "100": 5.2336,
+      "200": 5.2929,
+      "300": 5.1614,
+      "400": 4.6072,
+      "500": 3.5696
+    }
+  },
+  "L20": "deferred: L20 targets include frames divisible by 10, absent from the L=10 SFP dumps"
+}

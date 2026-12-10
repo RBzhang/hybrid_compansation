@@ -11,6 +11,10 @@ data/
 dataset/
 metaiot_received_dataset/
 
+# Round-3 lightweight per-figure tables live under runs/ (exception to data/ above)
+!runs/paper_figures_final_20261210/data/
+!runs/paper_figures_final_20261210/data/**
+
 # GOP metadata manifests are generated locally and are too large for Git.
 gop_metadata/**/metadata/*.jsonl
 

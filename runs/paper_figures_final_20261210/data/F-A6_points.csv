@@ -1,0 +1,24 @@
+figure,series,rate_ksps,psnr_mean,n,unit,scope,delta_mean,ci_low,ci_high,win_rate,stat_unit
+F-A6a,SFP 24k+FFT,100,27.4897,2160,dB,,,,,,
+F-A6a,SFP 24k+FFT,200,25.0038,2160,dB,,,,,,
+F-A6a,SFP 24k+FFT,300,23.8021,2160,dB,,,,,,
+F-A6a,SFP 24k+FFT,400,22.9418,2160,dB,,,,,,
+F-A6a,SFP 24k+FFT,500,22.3605,2160,dB,,,,,,
+F-A6a,PRAF (normal),100,33.5413,2160,dB,,,,,,
+F-A6a,PRAF (normal),200,31.7013,2160,dB,,,,,,
+F-A6a,PRAF (normal),300,30.4158,2160,dB,,,,,,
+F-A6a,PRAF (normal),400,29.2774,2160,dB,,,,,,
+F-A6a,PRAF (normal),500,28.3294,2160,dB,,,,,,
+F-A6a,"PRAF, independent Key off",100,29.146,2160,dB,,,,,,
+F-A6a,"PRAF, independent Key off",200,26.2564,2160,dB,,,,,,
+F-A6a,"PRAF, independent Key off",300,24.8347,2160,dB,,,,,,
+F-A6a,"PRAF, independent Key off",400,23.8585,2160,dB,,,,,,
+F-A6a,"PRAF, independent Key off",500,23.1603,2160,dB,,,,,,
+F-A6a,"PRAF, all digital-derived off",100,28.6338,2160,dB,,,,,,
+F-A6a,"PRAF, all digital-derived off",200,25.7426,2160,dB,,,,,,
+F-A6a,"PRAF, all digital-derived off",300,24.3902,2160,dB,,,,,,
+F-A6a,"PRAF, all digital-derived off",400,23.4685,2160,dB,,,,,,
+F-A6a,"PRAF, all digital-derived off",500,22.8281,2160,dB,,,,,,
+F-A6b,,,,10800,dB,a6_independent,-5.2019,-5.7672,-4.6867,0.0,"27 scenes, cluster bootstrap"
+F-A6b,,,,10800,dB,a6_all_digital,-5.6404,-6.2193,-5.108,0.0,"27 scenes, cluster bootstrap"
+F-A6b,,,,10800,dB,a6_all_analog_raw,-5.8333,-6.428,-5.2953,0.0,"27 scenes, cluster bootstrap"

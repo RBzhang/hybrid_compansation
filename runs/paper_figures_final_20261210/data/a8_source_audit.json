@@ -1,0 +1,80 @@
+{
+  "seeding": "crc32(condition|rate|scene|source_frame); no target, no slot",
+  "per_condition": {
+    "noise30@100": {
+      "unique_sources": 540,
+      "source_reuse_max": 12,
+      "sources_reused_more_than_once": 540
+    },
+    "noise30@200": {
+      "unique_sources": 540,
+      "source_reuse_max": 12,
+      "sources_reused_more_than_once": 540
+    },
+    "noise30@300": {
+      "unique_sources": 540,
+      "source_reuse_max": 12,
+      "sources_reused_more_than_once": 540
+    },
+    "noise30@400": {
+      "unique_sources": 540,
+      "source_reuse_max": 12,
+      "sources_reused_more_than_once": 540
+    },
+    "noise30@500": {
+      "unique_sources": 540,
+      "source_reuse_max": 12,
+      "sources_reused_more_than_once": 540
+    },
+    "noise20@100": {
+      "unique_sources": 540,
+      "source_reuse_max": 12,
+      "sources_reused_more_than_once": 540
+    },
+    "noise20@200": {
+      "unique_sources": 540,
+      "source_reuse_max": 12,
+      "sources_reused_more_than_once": 540
+    },
+    "noise20@300": {
+      "unique_sources": 540,
+      "source_reuse_max": 12,
+      "sources_reused_more_than_once": 540
+    },
+    "noise20@400": {
+      "unique_sources": 540,
+      "source_reuse_max": 12,
+      "sources_reused_more_than_once": 540
+    },
+    "noise20@500": {
+      "unique_sources": 540,
+      "source_reuse_max": 12,
+      "sources_reused_more_than_once": 540
+    },
+    "drop30@100": {
+      "unique_sources": 540,
+      "source_reuse_max": 12,
+      "sources_reused_more_than_once": 540
+    },
+    "drop30@200": {
+      "unique_sources": 540,
+      "source_reuse_max": 12,
+      "sources_reused_more_than_once": 540
+    },
+    "drop30@300": {
+      "unique_sources": 540,
+      "source_reuse_max": 12,
+      "sources_reused_more_than_once": 540
+    },
+    "drop30@400": {
+      "unique_sources": 540,
+      "source_reuse_max": 12,
+      "sources_reused_more_than_once": 540
+    },
+    "drop30@500": {
+      "unique_sources": 540,
+      "source_reuse_max": 12,
+      "sources_reused_more_than_once": 540
+    }
+  }
+}

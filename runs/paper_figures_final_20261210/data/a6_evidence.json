@@ -1,0 +1,136 @@
+{
+  "commands": {
+    "teacher_cache": "python runs/paper_figures_revision_20261210/scripts/build_teacher_test.py --out data/paper_figures_revision_20261210/teacher (--checkpoint runs/analog_nafnet_24k_fft_v1/best.pt --base 32 --batch-size 8)",
+    "a6_cache": "python runs/paper_figures_revision_20261210/scripts/cache_a6r.py --teacher-root data/paper_figures_revision_20261210/teacher --out data/paper_figures_revision_20261210/a6"
+  },
+  "hashes": {
+    "sfp_checkpoint": "f596d78842ece0ae1e7a312d5a692ca651caae014b2dcf0ab0338e53da11b4a7",
+    "praf_checkpoint": "47b45116dc31f13f8e7a224bf419652f07a7cf4087263b132cf75b45db01c914",
+    "noisy_100": "70b151cea4f132fa1ef82655190fd747dce0685a08e590c71d995f5c47d35c05",
+    "teacher_100": "516e1c442dcb8145ac4a055d62efa0810cf733c4ce24bdeb4bfba0833b51a545"
+  },
+  "sampling_audit": {
+    "samples": [
+      {
+        "scene": 243,
+        "frame": 0,
+        "recomputed_vs_teacher_max_abs": 1,
+        "recomputed_vs_shipped_max_abs": 1,
+        "teacher_cache_vs_shipped_max_abs": 0,
+        "shipped_vs_clean_max_abs": 103,
+        "shipped_vs_clean_identical": false,
+        "is_key_frame": true
+      },
+      {
+        "scene": 243,
+        "frame": 5,
+        "recomputed_vs_teacher_max_abs": 0,
+        "recomputed_vs_shipped_max_abs": 0,
+        "teacher_cache_vs_shipped_max_abs": 0,
+        "shipped_vs_clean_max_abs": 99,
+        "shipped_vs_clean_identical": false,
+        "is_key_frame": true
+      },
+      {
+        "scene": 243,
+        "frame": 50,
+        "recomputed_vs_teacher_max_abs": 0,
+        "recomputed_vs_shipped_max_abs": 0,
+        "teacher_cache_vs_shipped_max_abs": 0,
+        "shipped_vs_clean_max_abs": 109,
+        "shipped_vs_clean_identical": false,
+        "is_key_frame": true
+      },
+      {
+        "scene": 255,
+        "frame": 0,
+        "recomputed_vs_teacher_max_abs": 0,
+        "recomputed_vs_shipped_max_abs": 0,
+        "teacher_cache_vs_shipped_max_abs": 0,
+        "shipped_vs_clean_max_abs": 100,
+        "shipped_vs_clean_identical": false,
+        "is_key_frame": true
+      },
+      {
+        "scene": 255,
+        "frame": 5,
+        "recomputed_vs_teacher_max_abs": 1,
+        "recomputed_vs_shipped_max_abs": 1,
+        "teacher_cache_vs_shipped_max_abs": 0,
+        "shipped_vs_clean_max_abs": 112,
+        "shipped_vs_clean_identical": false,
+        "is_key_frame": true
+      },
+      {
+        "scene": 255,
+        "frame": 50,
+        "recomputed_vs_teacher_max_abs": 0,
+        "recomputed_vs_shipped_max_abs": 0,
+        "teacher_cache_vs_shipped_max_abs": 0,
+        "shipped_vs_clean_max_abs": 127,
+        "shipped_vs_clean_identical": false,
+        "is_key_frame": true
+      },
+      {
+        "scene": 269,
+        "frame": 0,
+        "recomputed_vs_teacher_max_abs": 0,
+        "recomputed_vs_shipped_max_abs": 0,
+        "teacher_cache_vs_shipped_max_abs": 0,
+        "shipped_vs_clean_max_abs": 75,
+        "shipped_vs_clean_identical": false,
+        "is_key_frame": true
+      },
+      {
+        "scene": 269,
+        "frame": 5,
+        "recomputed_vs_teacher_max_abs": 0,
+        "recomputed_vs_shipped_max_abs": 0,
+        "teacher_cache_vs_shipped_max_abs": 0,
+        "shipped_vs_clean_max_abs": 89,
+        "shipped_vs_clean_identical": false,
+        "is_key_frame": true
+      },
+      {
+        "scene": 269,
+        "frame": 50,
+        "recomputed_vs_teacher_max_abs": 0,
+        "recomputed_vs_shipped_max_abs": 0,
+        "teacher_cache_vs_shipped_max_abs": 0,
+        "shipped_vs_clean_max_abs": 99,
+        "shipped_vs_clean_identical": false,
+        "is_key_frame": true
+      }
+    ],
+    "verdict": {
+      "shipped_is_teacher_only": true,
+      "teacher_cache_matches_shipped_bitwise": true,
+      "single_frame_recompute_within_1_lsb": true,
+      "single_frame_recompute_bitwise": false
+    },
+    "note": "a single-frame fp16 recompute can differ from the batch-8 cache by at most 1 gray level (kernel selection); the cache-to-cache comparison is bit-exact. The audit targets the Digital-Reference frames (multiples of 5), the only places a GT leak could have entered."
+  },
+  "slot_counts": {
+    "independent_key_slots": {
+      "modified": 21600,
+      "total": 86400,
+      "fraction": 0.25
+    },
+    "all_digital_derived_slots": {
+      "modified": 37800,
+      "total": 86400,
+      "fraction": 0.4375
+    },
+    "all_slots": {
+      "modified": 86400,
+      "total": 86400,
+      "fraction": 1.0
+    },
+    "within_selected_slots": {
+      "independent": "21600/21600 = 100% of the two Key slots",
+      "all_digital": "37800/37800 = 100% of the Key slots plus Key-hit neighbours"
+    }
+  },
+  "target_id_hash": "893b3889c1aa835f",
+  "per_scene_mean_delta": -5.6404
+}
