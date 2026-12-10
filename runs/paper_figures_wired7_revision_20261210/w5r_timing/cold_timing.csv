@@ -1,0 +1,5 @@
+condition,mode,frames,p50_ms,p95_ms,note
+0dB,online,20,91.36,123.39,first touch; page cache not yet warm; not part of the 3-round stats
+0dB,precomputed,20,21.57,24.25,first touch; page cache not yet warm; not part of the 3-round stats
+-60dB,online,20,800.91,841.87,first touch; page cache not yet warm; not part of the 3-round stats
+-60dB,precomputed,20,240.17,250.73,first touch; page cache not yet warm; not part of the 3-round stats

@@ -1,0 +1,99 @@
+{
+  "task": "w2r",
+  "title": "Four-group qualitative acceptance and double-column layout",
+  "status": "pass",
+  "groups": [
+    {
+      "group": "0dB_median",
+      "condition": "0dB",
+      "pick": "median",
+      "nominal_quantile": 0.5,
+      "actual_rank_quantile": 0.5002,
+      "sequence_id": 268,
+      "frame": 54,
+      "psnr_praf": 34.2116,
+      "psnr_sfp": 32.7708,
+      "delta_psnr": 1.4408,
+      "ssim_praf": 0.97278,
+      "ssim_sfp": 0.96645,
+      "delta_ssim": 0.00633,
+      "file": "docs/figures/final/0dB_median.png",
+      "image_width": 1280,
+      "image_height": 536
+    },
+    {
+      "group": "-50dB_median",
+      "condition": "-50dB",
+      "pick": "median",
+      "nominal_quantile": 0.5,
+      "actual_rank_quantile": 0.5002,
+      "sequence_id": 269,
+      "frame": 84,
+      "psnr_praf": 33.0008,
+      "psnr_sfp": 31.3109,
+      "delta_psnr": 1.6898,
+      "ssim_praf": 0.94026,
+      "ssim_sfp": 0.90468,
+      "delta_ssim": 0.03558,
+      "file": "runs/paper_figures_wired7_20261210/w2_qualitative_neg50/neg50dB_median.png",
+      "image_width": 1280,
+      "image_height": 536
+    },
+    {
+      "group": "-60dB_high",
+      "condition": "-60dB",
+      "pick": "high",
+      "nominal_quantile": 0.95,
+      "actual_rank_quantile": 0.9502,
+      "sequence_id": 249,
+      "frame": 42,
+      "psnr_praf": 33.3443,
+      "psnr_sfp": 28.6548,
+      "delta_psnr": 4.6895,
+      "ssim_praf": 0.95736,
+      "ssim_sfp": 0.85205,
+      "delta_ssim": 0.10531,
+      "file": "docs/figures/final/neg60dB_high.png",
+      "image_width": 1280,
+      "image_height": 536
+    },
+    {
+      "group": "-60dB_low",
+      "condition": "-60dB",
+      "pick": "low",
+      "nominal_quantile": 0.02,
+      "actual_rank_quantile": 0.0198,
+      "sequence_id": 259,
+      "frame": 63,
+      "psnr_praf": 21.6452,
+      "psnr_sfp": 21.6414,
+      "delta_psnr": 0.0038,
+      "ssim_praf": 0.62603,
+      "ssim_sfp": 0.64123,
+      "delta_ssim": -0.01519,
+      "file": "docs/figures/final/neg60dB_low.png",
+      "image_width": 1280,
+      "image_height": 536
+    }
+  ],
+  "layout": "2x2, 7.16 in double-column width; column order input/SFP/PRAF-S/clean; 64 px crop, 5x nearest, at max PRAF-S error pixel",
+  "roi_source": "make_final_figures.py rule (max PRAF-S error pixel, 64 px, 5x); the legacy 0/-60 manifests do not store the numeric centre, so no coordinates are guessed or invented.",
+  "sample_policy": "fixed before viewing: median q=0.50, high q=0.95, low q=0.02; no sample was reselected after seeing the images.",
+  "low_gain_note": "-60 dB low has Delta PSNR ~0; it is labelled as near-zero gain, not as a failure.",
+  "neg50_manifest_checks": [
+    {
+      "pick": "median",
+      "manifest_seq_frame": [
+        269,
+        84
+      ],
+      "recomputed_seq_frame": [
+        269,
+        84
+      ],
+      "manifest_dpsnr": 1.6898,
+      "recomputed_dpsnr": 1.6898,
+      "psnr_matches": true
+    }
+  ]
+}

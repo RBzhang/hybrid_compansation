@@ -1,0 +1,153 @@
+{
+  "task": "w4r",
+  "title": "Reference mismatch: positive loss and Q25 failure range",
+  "status": "pass",
+  "definition": "loss = diagnostic clean - variant (positive means degradation); all losses use the same diagnostic clean, not the formal W1 clean",
+  "ranges": {
+    "key_spatial_shift_loss_db": [
+      0.087,
+      0.222
+    ],
+    "sequence_wrong_loss_db": [
+      1.048,
+      1.887
+    ],
+    "neg60_q25": [
+      53.3,
+      10.0
+    ]
+  },
+  "diagnostic_clean_vs_formal": {
+    "0dB": {
+      "diagnostic_clean_psnr": 33.4287,
+      "formal_psnr": 33.4249,
+      "abs_diff": 0.0038
+    },
+    "-10dB": {
+      "diagnostic_clean_psnr": 33.3261,
+      "formal_psnr": 33.3222,
+      "abs_diff": 0.0039
+    },
+    "-20dB": {
+      "diagnostic_clean_psnr": 33.1838,
+      "formal_psnr": 33.1786,
+      "abs_diff": 0.0052
+    },
+    "-40dB": {
+      "diagnostic_clean_psnr": 32.8986,
+      "formal_psnr": 32.8922,
+      "abs_diff": 0.0064
+    },
+    "-50dB": {
+      "diagnostic_clean_psnr": 31.6575,
+      "formal_psnr": 31.6527,
+      "abs_diff": 0.0048
+    },
+    "-60dB": {
+      "diagnostic_clean_psnr": 29.5288,
+      "formal_psnr": 29.5247,
+      "abs_diff": 0.0041
+    },
+    "-70dB": {
+      "diagnostic_clean_psnr": 25.4714,
+      "formal_psnr": 25.4698,
+      "abs_diff": 0.0016
+    }
+  },
+  "specialist_verified": {
+    "0dB": {
+      "loss_psnr": 1.089,
+      "source": "runs/diagnostics/v3_robustness_final_0dB_heavy.json"
+    },
+    "-40dB": {
+      "loss_psnr": 1.269,
+      "source": "runs/diagnostics/v3_robustness_neg40_mismatch.json"
+    },
+    "-60dB": {
+      "loss_psnr": 2.093,
+      "source": "runs/diagnostics/v3_robustness_final_neg60_heavy.json"
+    }
+  },
+  "specialist_scope": "only 0 / -40 / -60 dB were verified; no seven-condition extrapolation",
+  "occlusion": {
+    "0dB": {
+      "frames": 2430,
+      "fb_threshold_px": 1.0,
+      "quartiles": [
+        {
+          "label": "Q1",
+          "frames": 608,
+          "fail_rate": 0.01644736842105263,
+          "mean_psnr": 33.69815582350681,
+          "mean_ssim": 0.9645375466758483
+        },
+        {
+          "label": "Q2",
+          "frames": 607,
+          "fail_rate": 0.0214168039538715,
+          "mean_psnr": 33.580718582505256,
+          "mean_ssim": 0.9600345287134463
+        },
+        {
+          "label": "Q3",
+          "frames": 607,
+          "fail_rate": 0.019769357495881382,
+          "mean_psnr": 33.35300691909413,
+          "mean_ssim": 0.9588020474847891
+        },
+        {
+          "label": "Q4",
+          "frames": 608,
+          "fail_rate": 0.02138157894736842,
+          "mean_psnr": 33.06776674170243,
+          "mean_ssim": 0.955996426067462
+        }
+      ],
+      "fail_rate_high": 0.02138157894736842,
+      "fail_rate_low": 0.019209659714599342,
+      "note": "associational only; occlusion amplifies -60 dB but is not causal"
+    },
+    "-60dB": {
+      "frames": 2430,
+      "fb_threshold_px": 1.0,
+      "quartiles": [
+        {
+          "label": "Q1",
+          "frames": 608,
+          "fail_rate": 0.24013157894736842,
+          "mean_psnr": 30.055149395214883,
+          "mean_ssim": 0.9139893066236063
+        },
+        {
+          "label": "Q2",
+          "frames": 607,
+          "fail_rate": 0.4085667215815486,
+          "mean_psnr": 29.626566505117903,
+          "mean_ssim": 0.8973078576501158
+        },
+        {
+          "label": "Q3",
+          "frames": 607,
+          "fail_rate": 0.5485996705107083,
+          "mean_psnr": 29.401142264905047,
+          "mean_ssim": 0.8893651985356207
+        },
+        {
+          "label": "Q4",
+          "frames": 608,
+          "fail_rate": 0.6694078947368421,
+          "mean_psnr": 29.01579774367182,
+          "mean_ssim": 0.8796417146529022
+        }
+      ],
+      "fail_rate_high": 0.6694078947368421,
+      "fail_rate_low": 0.39901207464324917,
+      "note": "associational only; occlusion amplifies -60 dB but is not causal"
+    }
+  },
+  "notes": [
+    "key-spatial-shift is a (4, 4) px roll of the next Key in evaluate_v3_robustness.py.",
+    "the curves are descriptive; they are not a causal or strictly monotone claim.",
+    "independent-slot mismatch is not the same as all derived reference slots being damaged."
+  ]
+}

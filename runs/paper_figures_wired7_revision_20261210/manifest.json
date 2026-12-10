@@ -1,0 +1,64 @@
+{
+  "revision_plan": "docs/PAPER_FIGURE_EXPERIMENT_REVISION_20261210.md",
+  "first_round": "runs/paper_figures_wired7_20261210",
+  "baseline_commit": "2546ffc2b21f34e6ed284c1051e197bc60fad22b",
+  "code_commit": "a5f8dd1290a44f7ef4a0bde5f25a50e7c327909a",
+  "created_utc": "2026-12-10T12:16:29+00:00",
+  "split": "test",
+  "condition_mapping": {
+    "0dB": 0,
+    "-10dB": 1,
+    "-20dB": 2,
+    "-40dB": 3,
+    "-50dB": 4,
+    "-60dB": 5,
+    "-70dB": 6
+  },
+  "excluded_conditions": [
+    "wireless"
+  ],
+  "seed": 20261210,
+  "bootstrap_draws": 5000,
+  "environment": {
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.4.4",
+    "matplotlib": "3.11.1",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+  },
+  "checkpoints_sha256": {
+    "runs/window_v3_mixed_distill_nofilm_heavy_275k/best.pt": "ff571dda64fa9e4cc5f24d77a76a785b9f564aa550c142b2f4066b7676b9e34d",
+    "runs/window_v3_nafnet_0dB_ssim_heavy_v1/best.pt": "4a440b1db05427288a14639fff55699972a95500350f8114b2811145d92a0b9f",
+    "runs/nafnet_0dB_v1/best.pt": "0bb722f37ce050f5fb0077641ada477e248f95894176f75cace621fb3db12ffe",
+    "runs/window_v3_nafnet_neg10_ssim_heavy_v1/best.pt": "7d23bec5e715dfc1cbb925a2f96cbe86d4c612ea89d217c212f449fceca1f2a2",
+    "runs/nafnet_neg10_v1/best.pt": "284abc3b8b3c4908f406add6ff21009203de6baff6ab42bb4342e7c4fc919b61",
+    "runs/window_v3_nafnet_neg20_ssim_heavy_v1/best.pt": "ad2283455566e42601669ca7e47e9d9efff23df34476aac891195e572fdc992e",
+    "runs/nafnet_neg20_v1/best.pt": "7b6e4ad2f7a17d2d1b84e14b26110b177b49a78de5c58238373a85578c784337",
+    "runs/window_v3_neg40_mismatch_v1/best.pt": "43f57ee6462bba919404dfdfb92af493b493f4d054f49ce09f2929bb0265898e",
+    "runs/nafnet_neg40_v1/best.pt": "9c413cefd67bab67b9fafc1644374996b3d2839166007f8701924be3517d028a",
+    "runs/window_v3_neg50_ssim_heavy_v1/best.pt": "101dd1ab160b655b6465054a55fe1ee8555c43fbd327ebc05de1f54ae1367fe1",
+    "runs/nafnet_neg50_v1/best.pt": "f6aa39934fd05f3080c9524dab2774a5118fc12ba1ea555f4b3b4313b66ac4c2",
+    "runs/window_v3_neg60_ssim_heavy_v1/best.pt": "cb3ac780bc150e9c84f3e86ac1794f65ed0ac462e08644c181788a6f67e82c44",
+    "runs/nafnet_neg60_nonkey_v1/best.pt": "c20fc57c3d33c844cc8719b4e1728e29032bae0cdaf502202bc7d67c2e091ec6",
+    "runs/window_v3_neg70_mismatch_v1/best.pt": "8b72536f8aba080858c467438bca83baf06ad0a0e6da4b426658d9c34e89c35c",
+    "runs/nafnet_neg70_nonkey_v1/best.pt": "9e9d429a3d4145998a0cf866369be3f64a2e5f4b3376cb5313bc5f2832215138"
+  },
+  "tasks": {
+    "w1r": "pass",
+    "w2r": "pass",
+    "w3r": "pass",
+    "w4r": "pass",
+    "w5r": "pass",
+    "w6r": "pass"
+  },
+  "task_dirs": {
+    "w1r": "runs/paper_figures_wired7_revision_20261210/w1r_psnr_gain_q25",
+    "w2r": "runs/paper_figures_wired7_revision_20261210/w2r_qualitative_four_groups",
+    "w3r": "runs/paper_figures_wired7_revision_20261210/w3r_scene_stats",
+    "w4r": "runs/paper_figures_wired7_revision_20261210/w4r_mismatch",
+    "w5r": "runs/paper_figures_wired7_revision_20261210/w5r_timing",
+    "w6r": "runs/paper_figures_wired7_revision_20261210/w6r_scene_distribution"
+  }
+}

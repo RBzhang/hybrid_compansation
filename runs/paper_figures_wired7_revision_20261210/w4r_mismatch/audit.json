@@ -1,0 +1,32 @@
+{
+  "task": "w4r",
+  "status": "pass",
+  "diagnostic_files": {
+    "0dB": "runs/diagnostics/v3_robustness_final_nofilm_0dB.json",
+    "-10dB": "runs/diagnostics/v3_robustness_final_nofilm_neg10.json",
+    "-20dB": "runs/diagnostics/v3_robustness_final_nofilm_neg20.json",
+    "-40dB": "runs/diagnostics/v3_robustness_final_nofilm_neg40.json",
+    "-50dB": "runs/diagnostics/v3_robustness_final_nofilm_neg50.json",
+    "-60dB": "runs/diagnostics/v3_robustness_final_nofilm_neg60.json",
+    "-70dB": "runs/diagnostics/v3_robustness_final_nofilm_neg70.json"
+  },
+  "target_set": "2,430 frames per condition in every mode (asserted)",
+  "checkpoint": "runs/window_v3_mixed_distill_nofilm_heavy_275k/best.pt",
+  "shift_parameter": "(4, 4) px roll of the next Key (source: evaluate_v3_robustness.py)",
+  "loss_sign": "clean - variant (positive = loss)",
+  "diagnostic_vs_formal_clean_max_abs_diff": 0.0064,
+  "ranges": {
+    "key_spatial_shift_loss_db": [
+      0.087,
+      0.222
+    ],
+    "sequence_wrong_loss_db": [
+      1.048,
+      1.887
+    ],
+    "neg60_q25": [
+      53.3,
+      10.0
+    ]
+  }
+}

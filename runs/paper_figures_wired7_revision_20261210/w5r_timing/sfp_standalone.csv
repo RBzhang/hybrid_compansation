@@ -1,0 +1,3 @@
+condition,frames,p50_ms,p95_ms,note
+0dB,216,230.16,264.39,standalone NAFNet forward; not included in the online total
+-60dB,0,,,"restored cache was built by warp_neg60_cleankey_v2_20k, which is no longer present locally; SFP is cache-only"

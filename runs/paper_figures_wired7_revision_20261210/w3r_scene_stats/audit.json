@@ -1,0 +1,745 @@
+{
+  "task": "w3r",
+  "status": "pass",
+  "baseline_commit": "2546ffc2b21f34e6ed284c1051e197bc60fad22b",
+  "seed": 20261210,
+  "bootstrap_draws": 5000,
+  "definition": {
+    "identity_key": "(condition, sequence_id, frame)",
+    "duplicate_detection": "Counter over raw CSV/dump lines before any dict conversion",
+    "q25": "frame passes iff PSNR >= 25 dB AND SSIM >= 0.90 (joint threshold)",
+    "q30": "not displayed; would be PSNR >= 30 and SSIM >= 0.95",
+    "scene_ci": "27-scene cluster bootstrap, 5,000 draws",
+    "joint": "same 27 scenes resampled jointly across all seven conditions, equal weight"
+  },
+  "totals": {
+    "conditions": 7,
+    "frames_per_condition": 2430,
+    "frames_total": 17010,
+    "scenes_per_condition": 27,
+    "frames_per_scene": 90,
+    "union_key_hash": "15d66a9530df545367a80fc2351cc001f5ad944a1e133358648aecb709b9529a"
+  },
+  "dumps": {
+    "0dB": {
+      "teacher": {
+        "path": "runs/nafnet_0dB_v1/test_best.samples.jsonl",
+        "raw_lines": 2430,
+        "records": 2430,
+        "unique_keys": 2430,
+        "duplicate_keys": 0,
+        "duplicate_examples": [],
+        "scenes": 27,
+        "frames_per_scene": [
+          90
+        ],
+        "key_hash": "90ab40fa7da60f7c5ba75ffed6f4b9dae8b06687dca18bcb56a6f750a6d5e00f",
+        "condition_mismatch": 0
+      },
+      "specialist": {
+        "path": "runs/window_v3_nafnet_0dB_ssim_heavy_v1/test_best.samples.jsonl",
+        "raw_lines": 2430,
+        "records": 2430,
+        "unique_keys": 2430,
+        "duplicate_keys": 0,
+        "duplicate_examples": [],
+        "scenes": 27,
+        "frames_per_scene": [
+          90
+        ],
+        "key_hash": "90ab40fa7da60f7c5ba75ffed6f4b9dae8b06687dca18bcb56a6f750a6d5e00f",
+        "condition_mismatch": 0
+      },
+      "praf": {
+        "path": "runs/window_v3_mixed_distill_nofilm_heavy_275k/test_0dB.samples.jsonl",
+        "raw_lines": 2430,
+        "records": 2430,
+        "unique_keys": 2430,
+        "duplicate_keys": 0,
+        "duplicate_examples": [],
+        "scenes": 27,
+        "frames_per_scene": [
+          90
+        ],
+        "key_hash": "90ab40fa7da60f7c5ba75ffed6f4b9dae8b06687dca18bcb56a6f750a6d5e00f",
+        "condition_mismatch": 0
+      },
+      "keys_identical_across_sources": true,
+      "scenes": 27,
+      "frames_per_scene": 90
+    },
+    "-10dB": {
+      "teacher": {
+        "path": "runs/nafnet_neg10_v1/test_best.samples.jsonl",
+        "raw_lines": 2430,
+        "records": 2430,
+        "unique_keys": 2430,
+        "duplicate_keys": 0,
+        "duplicate_examples": [],
+        "scenes": 27,
+        "frames_per_scene": [
+          90
+        ],
+        "key_hash": "90ab40fa7da60f7c5ba75ffed6f4b9dae8b06687dca18bcb56a6f750a6d5e00f",
+        "condition_mismatch": 0
+      },
+      "specialist": {
+        "path": "runs/window_v3_nafnet_neg10_ssim_heavy_v1/test_best.samples.jsonl",
+        "raw_lines": 2430,
+        "records": 2430,
+        "unique_keys": 2430,
+        "duplicate_keys": 0,
+        "duplicate_examples": [],
+        "scenes": 27,
+        "frames_per_scene": [
+          90
+        ],
+        "key_hash": "90ab40fa7da60f7c5ba75ffed6f4b9dae8b06687dca18bcb56a6f750a6d5e00f",
+        "condition_mismatch": 0
+      },
+      "praf": {
+        "path": "runs/window_v3_mixed_distill_nofilm_heavy_275k/test_neg10.samples.jsonl",
+        "raw_lines": 2430,
+        "records": 2430,
+        "unique_keys": 2430,
+        "duplicate_keys": 0,
+        "duplicate_examples": [],
+        "scenes": 27,
+        "frames_per_scene": [
+          90
+        ],
+        "key_hash": "90ab40fa7da60f7c5ba75ffed6f4b9dae8b06687dca18bcb56a6f750a6d5e00f",
+        "condition_mismatch": 0
+      },
+      "keys_identical_across_sources": true,
+      "scenes": 27,
+      "frames_per_scene": 90
+    },
+    "-20dB": {
+      "teacher": {
+        "path": "runs/nafnet_neg20_v1/test_best.samples.jsonl",
+        "raw_lines": 2430,
+        "records": 2430,
+        "unique_keys": 2430,
+        "duplicate_keys": 0,
+        "duplicate_examples": [],
+        "scenes": 27,
+        "frames_per_scene": [
+          90
+        ],
+        "key_hash": "90ab40fa7da60f7c5ba75ffed6f4b9dae8b06687dca18bcb56a6f750a6d5e00f",
+        "condition_mismatch": 0
+      },
+      "specialist": {
+        "path": "runs/window_v3_nafnet_neg20_ssim_heavy_v1/test_best.samples.jsonl",
+        "raw_lines": 2430,
+        "records": 2430,
+        "unique_keys": 2430,
+        "duplicate_keys": 0,
+        "duplicate_examples": [],
+        "scenes": 27,
+        "frames_per_scene": [
+          90
+        ],
+        "key_hash": "90ab40fa7da60f7c5ba75ffed6f4b9dae8b06687dca18bcb56a6f750a6d5e00f",
+        "condition_mismatch": 0
+      },
+      "praf": {
+        "path": "runs/window_v3_mixed_distill_nofilm_heavy_275k/test_neg20.samples.jsonl",
+        "raw_lines": 2430,
+        "records": 2430,
+        "unique_keys": 2430,
+        "duplicate_keys": 0,
+        "duplicate_examples": [],
+        "scenes": 27,
+        "frames_per_scene": [
+          90
+        ],
+        "key_hash": "90ab40fa7da60f7c5ba75ffed6f4b9dae8b06687dca18bcb56a6f750a6d5e00f",
+        "condition_mismatch": 0
+      },
+      "keys_identical_across_sources": true,
+      "scenes": 27,
+      "frames_per_scene": 90
+    },
+    "-40dB": {
+      "teacher": {
+        "path": "runs/nafnet_neg40_v1/test_best.samples.jsonl",
+        "raw_lines": 2430,
+        "records": 2430,
+        "unique_keys": 2430,
+        "duplicate_keys": 0,
+        "duplicate_examples": [],
+        "scenes": 27,
+        "frames_per_scene": [
+          90
+        ],
+        "key_hash": "90ab40fa7da60f7c5ba75ffed6f4b9dae8b06687dca18bcb56a6f750a6d5e00f",
+        "condition_mismatch": 0
+      },
+      "specialist": {
+        "path": "runs/window_v3_neg40_mismatch_v1/test_best.samples.jsonl",
+        "raw_lines": 2430,
+        "records": 2430,
+        "unique_keys": 2430,
+        "duplicate_keys": 0,
+        "duplicate_examples": [],
+        "scenes": 27,
+        "frames_per_scene": [
+          90
+        ],
+        "key_hash": "90ab40fa7da60f7c5ba75ffed6f4b9dae8b06687dca18bcb56a6f750a6d5e00f",
+        "condition_mismatch": 0
+      },
+      "praf": {
+        "path": "runs/window_v3_mixed_distill_nofilm_heavy_275k/test_neg40.samples.jsonl",
+        "raw_lines": 2430,
+        "records": 2430,
+        "unique_keys": 2430,
+        "duplicate_keys": 0,
+        "duplicate_examples": [],
+        "scenes": 27,
+        "frames_per_scene": [
+          90
+        ],
+        "key_hash": "90ab40fa7da60f7c5ba75ffed6f4b9dae8b06687dca18bcb56a6f750a6d5e00f",
+        "condition_mismatch": 0
+      },
+      "keys_identical_across_sources": true,
+      "scenes": 27,
+      "frames_per_scene": 90
+    },
+    "-50dB": {
+      "teacher": {
+        "path": "runs/nafnet_neg50_v1/test_best.samples.jsonl",
+        "raw_lines": 2430,
+        "records": 2430,
+        "unique_keys": 2430,
+        "duplicate_keys": 0,
+        "duplicate_examples": [],
+        "scenes": 27,
+        "frames_per_scene": [
+          90
+        ],
+        "key_hash": "90ab40fa7da60f7c5ba75ffed6f4b9dae8b06687dca18bcb56a6f750a6d5e00f",
+        "condition_mismatch": 0
+      },
+      "specialist": {
+        "path": "runs/window_v3_neg50_ssim_heavy_v1/test_best.samples.jsonl",
+        "raw_lines": 2430,
+        "records": 2430,
+        "unique_keys": 2430,
+        "duplicate_keys": 0,
+        "duplicate_examples": [],
+        "scenes": 27,
+        "frames_per_scene": [
+          90
+        ],
+        "key_hash": "90ab40fa7da60f7c5ba75ffed6f4b9dae8b06687dca18bcb56a6f750a6d5e00f",
+        "condition_mismatch": 0
+      },
+      "praf": {
+        "path": "runs/window_v3_mixed_distill_nofilm_heavy_275k/test_neg50.samples.jsonl",
+        "raw_lines": 2430,
+        "records": 2430,
+        "unique_keys": 2430,
+        "duplicate_keys": 0,
+        "duplicate_examples": [],
+        "scenes": 27,
+        "frames_per_scene": [
+          90
+        ],
+        "key_hash": "90ab40fa7da60f7c5ba75ffed6f4b9dae8b06687dca18bcb56a6f750a6d5e00f",
+        "condition_mismatch": 0
+      },
+      "keys_identical_across_sources": true,
+      "scenes": 27,
+      "frames_per_scene": 90
+    },
+    "-60dB": {
+      "teacher": {
+        "path": "runs/nafnet_neg60_nonkey_v1/test_best.samples.jsonl",
+        "raw_lines": 2430,
+        "records": 2430,
+        "unique_keys": 2430,
+        "duplicate_keys": 0,
+        "duplicate_examples": [],
+        "scenes": 27,
+        "frames_per_scene": [
+          90
+        ],
+        "key_hash": "90ab40fa7da60f7c5ba75ffed6f4b9dae8b06687dca18bcb56a6f750a6d5e00f",
+        "condition_mismatch": 0
+      },
+      "specialist": {
+        "path": "runs/window_v3_neg60_ssim_heavy_v1/test_best.samples.jsonl",
+        "raw_lines": 2430,
+        "records": 2430,
+        "unique_keys": 2430,
+        "duplicate_keys": 0,
+        "duplicate_examples": [],
+        "scenes": 27,
+        "frames_per_scene": [
+          90
+        ],
+        "key_hash": "90ab40fa7da60f7c5ba75ffed6f4b9dae8b06687dca18bcb56a6f750a6d5e00f",
+        "condition_mismatch": 0
+      },
+      "praf": {
+        "path": "runs/window_v3_mixed_distill_nofilm_heavy_275k/test_neg60.samples.jsonl",
+        "raw_lines": 2430,
+        "records": 2430,
+        "unique_keys": 2430,
+        "duplicate_keys": 0,
+        "duplicate_examples": [],
+        "scenes": 27,
+        "frames_per_scene": [
+          90
+        ],
+        "key_hash": "90ab40fa7da60f7c5ba75ffed6f4b9dae8b06687dca18bcb56a6f750a6d5e00f",
+        "condition_mismatch": 0
+      },
+      "keys_identical_across_sources": true,
+      "scenes": 27,
+      "frames_per_scene": 90
+    },
+    "-70dB": {
+      "teacher": {
+        "path": "runs/nafnet_neg70_nonkey_v1/test_best.samples.jsonl",
+        "raw_lines": 2430,
+        "records": 2430,
+        "unique_keys": 2430,
+        "duplicate_keys": 0,
+        "duplicate_examples": [],
+        "scenes": 27,
+        "frames_per_scene": [
+          90
+        ],
+        "key_hash": "90ab40fa7da60f7c5ba75ffed6f4b9dae8b06687dca18bcb56a6f750a6d5e00f",
+        "condition_mismatch": 0
+      },
+      "specialist": {
+        "path": "runs/window_v3_neg70_mismatch_v1/test_best.samples.jsonl",
+        "raw_lines": 2430,
+        "records": 2430,
+        "unique_keys": 2430,
+        "duplicate_keys": 0,
+        "duplicate_examples": [],
+        "scenes": 27,
+        "frames_per_scene": [
+          90
+        ],
+        "key_hash": "90ab40fa7da60f7c5ba75ffed6f4b9dae8b06687dca18bcb56a6f750a6d5e00f",
+        "condition_mismatch": 0
+      },
+      "praf": {
+        "path": "runs/window_v3_mixed_distill_nofilm_heavy_275k/test_neg70.samples.jsonl",
+        "raw_lines": 2430,
+        "records": 2430,
+        "unique_keys": 2430,
+        "duplicate_keys": 0,
+        "duplicate_examples": [],
+        "scenes": 27,
+        "frames_per_scene": [
+          90
+        ],
+        "key_hash": "90ab40fa7da60f7c5ba75ffed6f4b9dae8b06687dca18bcb56a6f750a6d5e00f",
+        "condition_mismatch": 0
+      },
+      "keys_identical_across_sources": true,
+      "scenes": 27,
+      "frames_per_scene": 90
+    }
+  },
+  "input_psnr_cross_dump": {
+    "0dB": 3.814697265625e-06,
+    "-10dB": 3.814697265625e-06,
+    "-20dB": 3.814697265625e-06,
+    "-40dB": 3.814697265625e-06,
+    "-50dB": 3.814697265625e-06,
+    "-60dB": 3.814697265625e-06,
+    "-70dB": 2.86102294921875e-06
+  },
+  "w1_snapshot_comparison": {
+    "max_abs_diff": 4.69e-05,
+    "per_condition": [
+      {
+        "condition": "0dB",
+        "checks": {
+          "raw_psnr": {
+            "old": 23.0071,
+            "recomputed": 23.007054,
+            "abs_diff": 4.6e-05
+          },
+          "sfp_psnr": {
+            "old": 31.895,
+            "recomputed": 31.894993,
+            "abs_diff": 7e-06
+          },
+          "specialist_psnr": {
+            "old": 33.3988,
+            "recomputed": 33.39879,
+            "abs_diff": 1e-05
+          },
+          "praf_psnr": {
+            "old": 33.4249,
+            "recomputed": 33.424877,
+            "abs_diff": 2.3e-05
+          },
+          "sfp_q25": {
+            "old": 0.9786,
+            "recomputed": 0.978601,
+            "abs_diff": 1e-06
+          },
+          "specialist_q25": {
+            "old": 0.9802,
+            "recomputed": 0.980247,
+            "abs_diff": 4.7e-05
+          },
+          "praf_q25": {
+            "old": 0.9802,
+            "recomputed": 0.980247,
+            "abs_diff": 4.7e-05
+          },
+          "win_rate": {
+            "old": 0.9872,
+            "recomputed": 0.987243,
+            "abs_diff": 4.3e-05
+          }
+        }
+      },
+      {
+        "condition": "-10dB",
+        "checks": {
+          "raw_psnr": {
+            "old": 23.0426,
+            "recomputed": 23.042623,
+            "abs_diff": 2.3e-05
+          },
+          "sfp_psnr": {
+            "old": 31.8286,
+            "recomputed": 31.828578,
+            "abs_diff": 2.2e-05
+          },
+          "specialist_psnr": {
+            "old": 33.2698,
+            "recomputed": 33.269831,
+            "abs_diff": 3.1e-05
+          },
+          "praf_psnr": {
+            "old": 33.3222,
+            "recomputed": 33.322191,
+            "abs_diff": 9e-06
+          },
+          "sfp_q25": {
+            "old": 0.9679,
+            "recomputed": 0.967901,
+            "abs_diff": 1e-06
+          },
+          "specialist_q25": {
+            "old": 0.9708,
+            "recomputed": 0.970782,
+            "abs_diff": 1.8e-05
+          },
+          "praf_q25": {
+            "old": 0.9704,
+            "recomputed": 0.97037,
+            "abs_diff": 3e-05
+          },
+          "win_rate": {
+            "old": 0.9765,
+            "recomputed": 0.976543,
+            "abs_diff": 4.3e-05
+          }
+        }
+      },
+      {
+        "condition": "-20dB",
+        "checks": {
+          "raw_psnr": {
+            "old": 23.3011,
+            "recomputed": 23.301112,
+            "abs_diff": 1.2e-05
+          },
+          "sfp_psnr": {
+            "old": 31.8677,
+            "recomputed": 31.867692,
+            "abs_diff": 8e-06
+          },
+          "specialist_psnr": {
+            "old": 33.3897,
+            "recomputed": 33.389707,
+            "abs_diff": 7e-06
+          },
+          "praf_psnr": {
+            "old": 33.1786,
+            "recomputed": 33.178566,
+            "abs_diff": 3.4e-05
+          },
+          "sfp_q25": {
+            "old": 0.9667,
+            "recomputed": 0.966667,
+            "abs_diff": 3.3e-05
+          },
+          "specialist_q25": {
+            "old": 0.9745,
+            "recomputed": 0.974486,
+            "abs_diff": 1.4e-05
+          },
+          "praf_q25": {
+            "old": 0.9724,
+            "recomputed": 0.972428,
+            "abs_diff": 2.8e-05
+          },
+          "win_rate": {
+            "old": 0.9856,
+            "recomputed": 0.985597,
+            "abs_diff": 3e-06
+          }
+        }
+      },
+      {
+        "condition": "-40dB",
+        "checks": {
+          "raw_psnr": {
+            "old": 23.2354,
+            "recomputed": 23.235369,
+            "abs_diff": 3.1e-05
+          },
+          "sfp_psnr": {
+            "old": 31.5322,
+            "recomputed": 31.532225,
+            "abs_diff": 2.5e-05
+          },
+          "specialist_psnr": {
+            "old": 33.0214,
+            "recomputed": 33.021426,
+            "abs_diff": 2.6e-05
+          },
+          "praf_psnr": {
+            "old": 32.8922,
+            "recomputed": 32.892229,
+            "abs_diff": 2.9e-05
+          },
+          "sfp_q25": {
+            "old": 0.9605,
+            "recomputed": 0.960494,
+            "abs_diff": 6e-06
+          },
+          "specialist_q25": {
+            "old": 0.9737,
+            "recomputed": 0.973663,
+            "abs_diff": 3.7e-05
+          },
+          "praf_q25": {
+            "old": 0.9728,
+            "recomputed": 0.97284,
+            "abs_diff": 4e-05
+          },
+          "win_rate": {
+            "old": 0.9749,
+            "recomputed": 0.974897,
+            "abs_diff": 3e-06
+          }
+        }
+      },
+      {
+        "condition": "-50dB",
+        "checks": {
+          "raw_psnr": {
+            "old": 22.9839,
+            "recomputed": 22.983864,
+            "abs_diff": 3.6e-05
+          },
+          "sfp_psnr": {
+            "old": 29.8446,
+            "recomputed": 29.844578,
+            "abs_diff": 2.2e-05
+          },
+          "specialist_psnr": {
+            "old": 31.793,
+            "recomputed": 31.792961,
+            "abs_diff": 3.9e-05
+          },
+          "praf_psnr": {
+            "old": 31.6527,
+            "recomputed": 31.652708,
+            "abs_diff": 8e-06
+          },
+          "sfp_q25": {
+            "old": 0.7049,
+            "recomputed": 0.704938,
+            "abs_diff": 3.8e-05
+          },
+          "specialist_q25": {
+            "old": 0.9527,
+            "recomputed": 0.952675,
+            "abs_diff": 2.5e-05
+          },
+          "praf_q25": {
+            "old": 0.9486,
+            "recomputed": 0.94856,
+            "abs_diff": 4e-05
+          },
+          "win_rate": {
+            "old": 0.9811,
+            "recomputed": 0.98107,
+            "abs_diff": 3e-05
+          }
+        }
+      },
+      {
+        "condition": "-60dB",
+        "checks": {
+          "raw_psnr": {
+            "old": 20.0564,
+            "recomputed": 20.05639,
+            "abs_diff": 1e-05
+          },
+          "sfp_psnr": {
+            "old": 27.213,
+            "recomputed": 27.212958,
+            "abs_diff": 4.2e-05
+          },
+          "specialist_psnr": {
+            "old": 29.6354,
+            "recomputed": 29.63541,
+            "abs_diff": 1e-05
+          },
+          "praf_psnr": {
+            "old": 29.5247,
+            "recomputed": 29.524673,
+            "abs_diff": 2.7e-05
+          },
+          "sfp_q25": {
+            "old": 0.0016,
+            "recomputed": 0.001646,
+            "abs_diff": 4.6e-05
+          },
+          "specialist_q25": {
+            "old": 0.5663,
+            "recomputed": 0.566255,
+            "abs_diff": 4.5e-05
+          },
+          "praf_q25": {
+            "old": 0.5333,
+            "recomputed": 0.533333,
+            "abs_diff": 3.3e-05
+          },
+          "win_rate": {
+            "old": 0.9802,
+            "recomputed": 0.980247,
+            "abs_diff": 4.7e-05
+          }
+        }
+      },
+      {
+        "condition": "-70dB",
+        "checks": {
+          "raw_psnr": {
+            "old": 14.9231,
+            "recomputed": 14.923062,
+            "abs_diff": 3.8e-05
+          },
+          "sfp_psnr": {
+            "old": 23.1318,
+            "recomputed": 23.131843,
+            "abs_diff": 4.3e-05
+          },
+          "specialist_psnr": {
+            "old": 25.5141,
+            "recomputed": 25.514082,
+            "abs_diff": 1.8e-05
+          },
+          "praf_psnr": {
+            "old": 25.4698,
+            "recomputed": 25.469779,
+            "abs_diff": 2.1e-05
+          },
+          "sfp_q25": {
+            "old": 0.0,
+            "recomputed": 0.0,
+            "abs_diff": 0.0
+          },
+          "specialist_q25": {
+            "old": 0.063,
+            "recomputed": 0.062963,
+            "abs_diff": 3.7e-05
+          },
+          "praf_q25": {
+            "old": 0.0687,
+            "recomputed": 0.068724,
+            "abs_diff": 2.4e-05
+          },
+          "win_rate": {
+            "old": 0.9202,
+            "recomputed": 0.920165,
+            "abs_diff": 3.5e-05
+          }
+        }
+      }
+    ],
+    "status": "pass"
+  },
+  "external_local_snapshot": {
+    "status": "match_local_snapshot",
+    "specialist_psnr": 31.431714,
+    "praf_psnr": 31.352146,
+    "paired_gain_db": 1.736022,
+    "praf_ssim": 0.920783,
+    "praf_q25_percent": 77.807171
+  },
+  "frames_csv": {
+    "path": "runs/paper_figures_wired7_20261210/w3_scene_ci/frames.csv",
+    "raw_lines": 17011,
+    "records": 17010,
+    "unique_keys": 17010,
+    "duplicate_keys": 0,
+    "missing_keys": 0,
+    "key_hash": "fb96e080c204e37eaf65a47efc6a0e92d1fdca041807f1e0d8bc08275ef16777"
+  },
+  "scene_stats_rows": 189,
+  "scene_ci_max_delta_vs_first_round": 5.11e-05,
+  "joint_recomputation": {
+    "point_estimate_db": 1.736,
+    "scene_cluster_ci95": [
+      1.5225,
+      1.9732
+    ],
+    "first_round": {
+      "point_estimate_db": 1.736,
+      "scene_cluster_ci95": [
+        1.5225,
+        1.9732
+      ],
+      "note": "not the mean of the seven per-condition CI endpoints"
+    },
+    "delta_vs_first_round": {
+      "point": 1e-05,
+      "ci_low": 4e-05,
+      "ci_high": 3e-05
+    },
+    "note": "4-decimal rounding of frames.csv can move the CI by <0.01 dB; the random sequence is identical (same seed and algorithm)."
+  },
+  "q25_threshold_check": {
+    "praf_q25_joint": {
+      "0dB": 0.9802,
+      "-10dB": 0.9704,
+      "-20dB": 0.9724,
+      "-40dB": 0.9728,
+      "-50dB": 0.9486,
+      "-60dB": 0.5333,
+      "-70dB": 0.0687
+    },
+    "praf_q25_psnr_only": {
+      "0dB": 0.9827,
+      "-10dB": 0.9782,
+      "-20dB": 0.9807,
+      "-40dB": 0.9798,
+      "-50dB": 0.9835,
+      "-60dB": 0.9733,
+      "-70dB": 0.57
+    },
+    "note": "the table uses the joint threshold; the PSNR-only rate is kept only to show the two are not mixed."
+  }
+}

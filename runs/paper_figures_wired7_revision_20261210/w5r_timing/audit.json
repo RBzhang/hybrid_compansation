@@ -1,0 +1,54 @@
+{
+  "task": "w5r",
+  "status": "pass",
+  "frames_per_condition": 216,
+  "scenes": 27,
+  "frames_per_scene": 8,
+  "unique_frames": true,
+  "rounds": 3,
+  "warmup_frames": 20,
+  "flow_calls_per_frame": [
+    6
+  ],
+  "quality_tolerance": "PSNR/SSIM compared per frame to the original dump",
+  "quality": {
+    "0dB/online": {
+      "frames": 648,
+      "mean_abs_d_psnr_vs_dump": 0.00012,
+      "max_abs_d_psnr_vs_dump": 0.00066,
+      "mean_abs_d_ssim_vs_dump": 1e-06,
+      "max_abs_d_ssim_vs_dump": 6e-06
+    },
+    "0dB/precomputed": {
+      "frames": 648,
+      "mean_abs_d_psnr_vs_dump": 0.00012,
+      "max_abs_d_psnr_vs_dump": 0.00066,
+      "mean_abs_d_ssim_vs_dump": 1e-06,
+      "max_abs_d_ssim_vs_dump": 6e-06
+    },
+    "-60dB/online": {
+      "frames": 648,
+      "mean_abs_d_psnr_vs_dump": 0.0001,
+      "max_abs_d_psnr_vs_dump": 0.00055,
+      "mean_abs_d_ssim_vs_dump": 3e-06,
+      "max_abs_d_ssim_vs_dump": 1.3e-05
+    },
+    "-60dB/precomputed": {
+      "frames": 648,
+      "mean_abs_d_psnr_vs_dump": 0.0001,
+      "max_abs_d_psnr_vs_dump": 0.00055,
+      "mean_abs_d_ssim_vs_dump": 3e-06,
+      "max_abs_d_ssim_vs_dump": 1.3e-05
+    }
+  },
+  "cache_bytes": {
+    "0dB": {
+      "restored": 1555200128,
+      "warped": 9331200256
+    },
+    "-60dB": {
+      "restored": 1555200128,
+      "warped": 9331200256
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "task": "w6r",
+  "status": "pass",
+  "focus": [
+    "0dB",
+    "-50dB",
+    "-60dB",
+    "-70dB"
+  ],
+  "per_condition": {
+    "0dB": {
+      "scenes": 27,
+      "mean_gain_db": 1.5299,
+      "min_gain_db": 0.9115,
+      "max_gain_db": 2.9446,
+      "mean_q25": 0.9803,
+      "min_q25": 0.9444,
+      "max_q25": 1.0,
+      "pearson_gain_vs_q25": 0.0606
+    },
+    "-50dB": {
+      "scenes": 27,
+      "mean_gain_db": 1.8081,
+      "min_gain_db": 1.1092,
+      "max_gain_db": 3.3237,
+      "mean_q25": 0.9486,
+      "min_q25": 0.5667,
+      "max_q25": 1.0,
+      "pearson_gain_vs_q25": 0.3461
+    },
+    "-60dB": {
+      "scenes": 27,
+      "mean_gain_db": 2.3117,
+      "min_gain_db": 1.1966,
+      "max_gain_db": 4.617,
+      "mean_q25": 0.5333,
+      "min_q25": 0.0333,
+      "max_q25": 0.9667,
+      "pearson_gain_vs_q25": 0.7174
+    },
+    "-70dB": {
+      "scenes": 27,
+      "mean_gain_db": 2.3379,
+      "min_gain_db": 1.0566,
+      "max_gain_db": 5.7309,
+      "mean_q25": 0.0687,
+      "min_q25": 0.0,
+      "max_q25": 0.7556,
+      "pearson_gain_vs_q25": 0.8667
+    }
+  }
+}

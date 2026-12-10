@@ -1,0 +1,172 @@
+{
+  "task": "w3r",
+  "title": "Independent scene-level statistics and full identity audit",
+  "status": "pass",
+  "comparison": "PRAF-S minus matched SFP, same 2,430 frames/condition",
+  "audit_file": "audit.json",
+  "per_condition": {
+    "0dB": {
+      "frames": 2430,
+      "scenes": 27,
+      "frame_delta_psnr": 1.5299,
+      "scene_ci95": [
+        1.3585,
+        1.717
+      ],
+      "frame_ci95": [
+        1.5007,
+        1.5586
+      ],
+      "frame_win_rate": 0.9872,
+      "scene_mean_min": 0.9115,
+      "scene_mean_max": 2.9446,
+      "q25_sfp": 0.9786,
+      "q25_praf": 0.9802
+    },
+    "-10dB": {
+      "frames": 2430,
+      "scenes": 27,
+      "frame_delta_psnr": 1.4936,
+      "scene_ci95": [
+        1.3146,
+        1.689
+      ],
+      "frame_ci95": [
+        1.4631,
+        1.5245
+      ],
+      "frame_win_rate": 0.9765,
+      "scene_mean_min": 0.8837,
+      "scene_mean_max": 2.8904,
+      "q25_sfp": 0.9679,
+      "q25_praf": 0.9704
+    },
+    "-20dB": {
+      "frames": 2430,
+      "scenes": 27,
+      "frame_delta_psnr": 1.3109,
+      "scene_ci95": [
+        1.1503,
+        1.4866
+      ],
+      "frame_ci95": [
+        1.2827,
+        1.3397
+      ],
+      "frame_win_rate": 0.9856,
+      "scene_mean_min": 0.7093,
+      "scene_mean_max": 2.6645,
+      "q25_sfp": 0.9667,
+      "q25_praf": 0.9724
+    },
+    "-40dB": {
+      "frames": 2430,
+      "scenes": 27,
+      "frame_delta_psnr": 1.36,
+      "scene_ci95": [
+        1.1888,
+        1.5493
+      ],
+      "frame_ci95": [
+        1.3298,
+        1.3907
+      ],
+      "frame_win_rate": 0.9749,
+      "scene_mean_min": 0.7347,
+      "scene_mean_max": 2.7408,
+      "q25_sfp": 0.9605,
+      "q25_praf": 0.9728
+    },
+    "-50dB": {
+      "frames": 2430,
+      "scenes": 27,
+      "frame_delta_psnr": 1.8081,
+      "scene_ci95": [
+        1.6108,
+        2.0274
+      ],
+      "frame_ci95": [
+        1.7724,
+        1.8443
+      ],
+      "frame_win_rate": 0.9811,
+      "scene_mean_min": 1.1092,
+      "scene_mean_max": 3.3237,
+      "q25_sfp": 0.7049,
+      "q25_praf": 0.9486
+    },
+    "-60dB": {
+      "frames": 2430,
+      "scenes": 27,
+      "frame_delta_psnr": 2.3117,
+      "scene_ci95": [
+        2.0408,
+        2.6187
+      ],
+      "frame_ci95": [
+        2.2628,
+        2.3587
+      ],
+      "frame_win_rate": 0.9802,
+      "scene_mean_min": 1.1966,
+      "scene_mean_max": 4.617,
+      "q25_sfp": 0.0016,
+      "q25_praf": 0.5333
+    },
+    "-70dB": {
+      "frames": 2430,
+      "scenes": 27,
+      "frame_delta_psnr": 2.3379,
+      "scene_ci95": [
+        1.9558,
+        2.7816
+      ],
+      "frame_ci95": [
+        2.2623,
+        2.4183
+      ],
+      "frame_win_rate": 0.9202,
+      "scene_mean_min": 1.0566,
+      "scene_mean_max": 5.7309,
+      "q25_sfp": 0.0,
+      "q25_praf": 0.0687
+    }
+  },
+  "joint_equal_weight": {
+    "point_estimate_db": 1.736,
+    "scene_cluster_ci95": [
+      1.5225,
+      1.9732
+    ],
+    "first_round": {
+      "point_estimate_db": 1.736,
+      "scene_cluster_ci95": [
+        1.5225,
+        1.9732
+      ],
+      "note": "not the mean of the seven per-condition CI endpoints"
+    },
+    "delta_vs_first_round": {
+      "point": 1e-05,
+      "ci_low": 4e-05,
+      "ci_high": 3e-05
+    }
+  },
+  "files": {
+    "scene_stats": "scene_stats.csv (189 rows = 7 x 27)",
+    "scene_stats_columns": [
+      "condition",
+      "sequence_id",
+      "frames",
+      "mean_delta_psnr",
+      "mean_delta_ssim",
+      "frame_win_rate",
+      "q25_praf"
+    ]
+  },
+  "notes": [
+    "frames.csv was read line by line; duplicates were counted before dict conversion.",
+    "all original per-frame dumps were re-read for the teacher, specialist and PRAF-S.",
+    "the 27 common scenes and 90 frames/scene are asserted, not assumed."
+  ]
+}

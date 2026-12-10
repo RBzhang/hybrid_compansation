@@ -1,0 +1,71 @@
+{
+  "task": "w2r",
+  "status": "pass",
+  "image_dimensions": {
+    "0dB_median": [
+      1280,
+      536
+    ],
+    "-50dB_median": [
+      1280,
+      536
+    ],
+    "-60dB_high": [
+      1280,
+      536
+    ],
+    "-60dB_low": [
+      1280,
+      536
+    ]
+  },
+  "column_order": [
+    "input",
+    "single-frame (SFP)",
+    "PRAF-S",
+    "clean"
+  ],
+  "roi": {
+    "rule": "max PRAF-S error pixel; 64 px crop; 5x nearest",
+    "numeric_centre_available": false,
+    "reason": "not stored in the legacy 0/-60 manifests"
+  },
+  "quantile_check": [
+    {
+      "group": "0dB_median",
+      "nominal": 0.5,
+      "actual": 0.5002
+    },
+    {
+      "group": "-50dB_median",
+      "nominal": 0.5,
+      "actual": 0.5002
+    },
+    {
+      "group": "-60dB_high",
+      "nominal": 0.95,
+      "actual": 0.9502
+    },
+    {
+      "group": "-60dB_low",
+      "nominal": 0.02,
+      "actual": 0.0198
+    }
+  ],
+  "neg50_manifest_checks": [
+    {
+      "pick": "median",
+      "manifest_seq_frame": [
+        269,
+        84
+      ],
+      "recomputed_seq_frame": [
+        269,
+        84
+      ],
+      "manifest_dpsnr": 1.6898,
+      "recomputed_dpsnr": 1.6898,
+      "psnr_matches": true
+    }
+  ]
+}
