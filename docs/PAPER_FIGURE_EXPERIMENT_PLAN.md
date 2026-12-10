@@ -1,5 +1,7 @@
 # 论文图表补充实验计划：五档 REDS / Xiph（固定权重）
 
+> 第二轮修正与交付要求见 [PAPER_FIGURE_EXPERIMENT_REVISION_20261210.md](PAPER_FIGURE_EXPERIMENT_REVISION_20261210.md)，冲突时以新要求为准。本地工程仅负责本分支的提交，不承担跨仓库动作。
+
 日期：2026-12-10。基线 d4b6839；论文 [Hybrid_video @ 6dfceb4](https://github.com/RBzhang/Hybrid_video/tree/6dfceb454c612340c1e4b984ccc0b23837e8266a/paper)。仅使用已有权重和采集数据；不重训，不展示旧 wireless 条件，不覆盖原始结果。PRAF 为 BurstK6 base64/52k EMA；PRAF-DA 为退化感知版本；保留内部 key/gop 标识以便复现。
 
 | ID | 优先级 | 任务 | 类型 |
@@ -54,4 +56,4 @@ evaluate_analog.py --ref-mode keys-off 只替换独立槽；analog_data.py 中�
 
 ## 交付
 
-新建 runs/paper_figures_20261210/ 各任务目录，导出 data.csv、summary.json、figures/*.pdf/*.png、manifest.json、README.md。记录commit、checkpoint SHA256、EMA/raw、split/fold、场景名单、rate/L、目标ID哈希、缓存版本、seed、命令及软硬件；逐点数据含单位、样本数和CI类型。大文件本地保留，Git提交轻量结果及脚本。不覆盖旧实验，不因不利结果删样本。优先A4→A1→A2→A3→A5→A6→A7→A8。验收先核对30.65/29.34 dB和Xiph原矩阵；若无法复现记录差异。完成后通知主仓库按固定提交同步。本文件仅计划，尚未运行新实验。
+新建 runs/paper_figures_20261210/ 各任务目录，导出 data.csv、summary.json、figures/*.pdf/*.png、manifest.json、README.md。记录commit、checkpoint SHA256、EMA/raw、split/fold、场景名单、rate/L、目标ID哈希、缓存版本、seed、命令及软硬件；逐点数据含单位、样本数和CI类型。大文件本地保留，Git提交轻量结果及脚本。不覆盖旧实验，不因不利结果删样本。优先A4→A1→A2→A3→A5→A6→A7→A8。验收先核对30.65/29.34 dB和Xiph原矩阵；若无法复现记录差异。完成后只将结果、脚本及验收记录提交并推送至本实验分支，不需要访问、同步或通知其他仓库。本文件仅计划，尚未运行新实验。
