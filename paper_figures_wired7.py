@@ -676,12 +676,64 @@ def run_w2(args, out_root: Path, hashes: dict[str, str]) -> dict:
     )
     outputs = save_figure(fig, out_dir, "fig_w2")
 
+    # The plan keeps the existing 0 dB median and -60 dB high/low panels and
+    # asks for four groups together with the new -50 dB panel (no wireless).
+    legacy_specs = [
+        ("0dB", "median", "docs/figures/final/0dB_median.png",
+         "docs/figures/final/0dB_manifest.json"),
+        ("-60dB", "high", "docs/figures/final/neg60dB_high.png",
+         "docs/figures/final/neg60dB_manifest.json"),
+        ("-60dB", "low", "docs/figures/final/neg60dB_low.png",
+         "docs/figures/final/neg60dB_manifest.json"),
+    ]
+    four_groups = []
+    for condition_name, pick_name, image_path, manifest_path in legacy_specs:
+        entries = read_json(ROOT / manifest_path)
+        entry = next(e for e in entries if e["pick"] == pick_name)
+        four_groups.append({
+            "condition": condition_name,
+            "pick": pick_name,
+            "selection_quantile": quantiles[pick_name],
+            "sequence_id": int(entry["sequence_id"]),
+            "frame": int(entry["frame"]),
+            "delta_psnr_vs_sfp": round(float(entry["dpsnr_vs_nafnet"]), 4),
+            "file": image_path,
+            "source": manifest_path,
+        })
+    median_pick = next(pick for pick in picks if pick["pick"] == "median")
+    four_groups.insert(1, {
+        "condition": condition["name"],
+        "pick": "median",
+        "selection_quantile": 0.50,
+        "sequence_id": median_pick["sequence_id"],
+        "frame": median_pick["frame"],
+        "delta_psnr_vs_sfp": median_pick["delta_psnr_vs_sfp"],
+        "file": rel(out_dir / median_pick["file"]),
+        "source": "this task",
+    })
+    write_csv(out_dir / "four_groups.csv", list(four_groups[0].keys()), four_groups)
+
+    fig4, axes4 = plt.subplots(2, 2, figsize=(7.2, 5.4), constrained_layout=True)
+    for ax, item in zip(axes4.ravel(), four_groups):
+        ax.imshow(plt.imread(ROOT / item["file"]), cmap="gray", vmin=0.0, vmax=1.0,
+                  aspect="auto")
+        ax.axis("off")
+        ax.set_title(
+            f"{item['condition'].replace('-', '\u2212')}  {item['pick']}  "
+            f"seq {item['sequence_id']} frame {item['frame']}  "
+            f"\u0394PSNR {item['delta_psnr_vs_sfp']:+.2f} dB",
+            fontsize=7, loc="left",
+        )
+    outputs += save_figure(fig4, out_dir, "fig_w2_four_groups")
+
     summary = {
         "task": "w2",
         "title": "-50 dB qualitative panel (median / high / low paired gain)",
         "rule_fixed_before_viewing": True,
         "selection": quantiles,
         "picks": picks,
+        "four_groups": four_groups,
+        "four_group_layout": "2x2: 0 dB median, -50 dB median, -60 dB high, -60 dB low",
         "layout": "columns input / single-frame (SFP) / PRAF-S / clean; 64 px crop at the "
                   "largest PRAF-S error pixel, 5x nearest",
         "checkpoint": f"{PRAF_RUN}/best.pt",
@@ -702,7 +754,8 @@ def run_w2(args, out_root: Path, hashes: dict[str, str]) -> dict:
                      condition["teacher"] + "/best.pt": hashes[condition["teacher"] + "/best.pt"]},
         frame_hash=frame_keys_sha256(sorted(praf_dump)),
     )
-    manifest["outputs"] = ["data.csv", "summary.json", *[Path(p).name for p in outputs],
+    manifest["outputs"] = ["data.csv", "four_groups.csv", "summary.json",
+                           *[Path(p).name for p in outputs],
                            *[p["file"] for p in picks],
                            "neg50dB_manifest.json", "command.txt"]
     write_json(out_dir / "manifest.json", manifest)
