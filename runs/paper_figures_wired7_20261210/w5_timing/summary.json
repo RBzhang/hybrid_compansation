@@ -19,16 +19,16 @@
       "peak_vram_mib": 134.7,
       "restored_cache_gib": 1.45,
       "warped_cache_gib": 8.69,
-      "p50_total_ms": 120.74,
-      "p95_total_ms": 135.09
+      "p50_total_ms": 114.29,
+      "p95_total_ms": 124.33
     },
     "-60dB": {
       "frames_profiled": 60,
       "peak_vram_mib": 135.1,
       "restored_cache_gib": 1.45,
       "warped_cache_gib": 8.69,
-      "p50_total_ms": 124.57,
-      "p95_total_ms": 132.71
+      "p50_total_ms": 116.93,
+      "p95_total_ms": 333.52
     }
   },
   "caveats": [

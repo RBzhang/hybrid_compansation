@@ -1,0 +1,5 @@
+condition,pick,selection_quantile,sequence_id,frame,delta_psnr_vs_sfp,file,source
+0dB,median,0.5,268,54,1.4408,docs/figures/final/0dB_median.png,docs/figures/final/0dB_manifest.json
+-50dB,median,0.5,269,84,1.6898,runs/paper_figures_wired7_20261210/w2_qualitative_neg50/neg50dB_median.png,this task
+-60dB,high,0.95,249,42,4.6895,docs/figures/final/neg60dB_high.png,docs/figures/final/neg60dB_manifest.json
+-60dB,low,0.02,259,63,0.0038,docs/figures/final/neg60dB_low.png,docs/figures/final/neg60dB_manifest.json

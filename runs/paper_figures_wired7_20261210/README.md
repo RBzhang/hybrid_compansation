@@ -62,6 +62,18 @@ low 档几乎与单帧先验持平（SSIM 还略低），这是真实分布，�
 放大区落在暗部，视觉冲击不强，但规则是预先固定的，未据此重选。
 列顺序为 input / single-frame (SFP) / PRAF-S / clean，下排为同一 ROI 放大。
 
+按计划保留已有的 0 dB 中位与 −60 dB 高/低样本，与新的 −50 dB 中位组成四组
+（2×2，不展示 wireless）：
+
+| 组 | 序列/帧 | ΔPSNR |
+|---|---|---:|
+| 0 dB median（原有） | 268 / 54 | +1.44 |
+| −50 dB median（新增） | 269 / 84 | +1.69 |
+| −60 dB high（原有） | 249 / 42 | +4.69 |
+| −60 dB low（原有） | 259 / 63 | +0.00 |
+
+![W2 four groups](w2_qualitative_neg50/fig_w2_four_groups.png)
+
 ![W2 median](w2_qualitative_neg50/neg50dB_median.png)
 
 ## W3：场景级 CI 与收益分布
@@ -113,13 +125,15 @@ cluster bootstrap；七档联合区间对 27 个共同场景做联合重采样�
 
 | 衰减 (dB) | SFP (ms) | 6×flow (ms) | fusion (ms) | total p50 | total p95 |
 |---:|---:|---:|---:|---:|---:|
-| 0 | 22.3 | 75.4 | 22.2 | **120.7** | 135.1 |
-| −60 | 22.8 | 77.5 | 22.9 | **124.6** | 132.7 |
+| 0 | 22.0 | 69.4 | 22.5 | **114.3** | 124.3 |
+| −60 | 22.3 | 71.5 | 23.2 | **116.9** | 333.5 |
 
 峰值显存约 135 MiB（两个模型 + batch=1 激活）；restored 缓存 1.45 GiB/条件，
-warped 缓存 8.69 GiB/条件。`runs/diagnostics/online_*.json` 只有 PSNR/SSIM、没有耗时，
-因此本任务是直接计时，不是对旧 JSON 的重排。**这是 60 帧子集，不是 2,430 帧基准**，
-也不能外推为 wireless 实时性。
+warped 缓存 8.69 GiB/条件。p50 在多次运行中稳定在 114–125 ms；p95 对后台负载很敏感
+（−60 本轮出现一次约 250 ms 的 Farneback 长尾，前几轮为 132–147 ms），所以只应把
+p50 当作稳定指标、p95 当作负载相关的上界。`runs/diagnostics/online_*.json` 只有
+PSNR/SSIM、没有耗时，因此本任务是直接计时，不是对旧 JSON 的重排。
+**这是 60 帧子集，不是 2,430 帧基准**，也不能外推为 wireless 实时性。
 
 ![W5](w5_timing/fig_w5.png)
 

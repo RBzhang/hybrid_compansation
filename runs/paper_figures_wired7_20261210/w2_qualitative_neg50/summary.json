@@ -51,6 +51,49 @@
       "file": "neg50dB_low.png"
     }
   ],
+  "four_groups": [
+    {
+      "condition": "0dB",
+      "pick": "median",
+      "selection_quantile": 0.5,
+      "sequence_id": 268,
+      "frame": 54,
+      "delta_psnr_vs_sfp": 1.4408,
+      "file": "docs/figures/final/0dB_median.png",
+      "source": "docs/figures/final/0dB_manifest.json"
+    },
+    {
+      "condition": "-50dB",
+      "pick": "median",
+      "selection_quantile": 0.5,
+      "sequence_id": 269,
+      "frame": 84,
+      "delta_psnr_vs_sfp": 1.6898,
+      "file": "runs/paper_figures_wired7_20261210/w2_qualitative_neg50/neg50dB_median.png",
+      "source": "this task"
+    },
+    {
+      "condition": "-60dB",
+      "pick": "high",
+      "selection_quantile": 0.95,
+      "sequence_id": 249,
+      "frame": 42,
+      "delta_psnr_vs_sfp": 4.6895,
+      "file": "docs/figures/final/neg60dB_high.png",
+      "source": "docs/figures/final/neg60dB_manifest.json"
+    },
+    {
+      "condition": "-60dB",
+      "pick": "low",
+      "selection_quantile": 0.02,
+      "sequence_id": 259,
+      "frame": 63,
+      "delta_psnr_vs_sfp": 0.0038,
+      "file": "docs/figures/final/neg60dB_low.png",
+      "source": "docs/figures/final/neg60dB_manifest.json"
+    }
+  ],
+  "four_group_layout": "2x2: 0 dB median, -50 dB median, -60 dB high, -60 dB low",
   "layout": "columns input / single-frame (SFP) / PRAF-S / clean; 64 px crop at the largest PRAF-S error pixel, 5x nearest",
   "checkpoint": "runs/window_v3_mixed_distill_nofilm_heavy_275k/best.pt",
   "baseline": "runs/nafnet_neg50_v1/test_best.samples.jsonl",

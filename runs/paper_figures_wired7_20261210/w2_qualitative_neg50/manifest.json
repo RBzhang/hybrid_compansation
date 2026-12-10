@@ -1,8 +1,8 @@
 {
   "task": "w2",
-  "created_utc": "2026-12-10T08:39:02+00:00",
+  "created_utc": "2026-12-10T08:47:34+00:00",
   "plan": "docs/PAPER_FIGURE_EXPERIMENT_PLAN.md",
-  "code_commit": "0c870149e7b923001369a6a93d9db7d960f5398b",
+  "code_commit": "465ae4b5e2d785641a06213a5c161bc649d4919a",
   "working_tree_dirty": true,
   "split": "test",
   "frames_per_condition": 2430,
@@ -51,9 +51,12 @@
   },
   "outputs": [
     "data.csv",
+    "four_groups.csv",
     "summary.json",
     "fig_w2.pdf",
     "fig_w2.png",
+    "fig_w2_four_groups.pdf",
+    "fig_w2_four_groups.png",
     "neg50dB_median.png",
     "neg50dB_high.png",
     "neg50dB_low.png",

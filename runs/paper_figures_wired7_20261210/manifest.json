@@ -1,7 +1,7 @@
 {
   "plan": "docs/PAPER_FIGURE_EXPERIMENT_PLAN.md",
-  "created_utc": "2026-12-10T08:39:24+00:00",
-  "code_commit": "0c870149e7b923001369a6a93d9db7d960f5398b",
+  "created_utc": "2026-12-10T08:47:57+00:00",
+  "code_commit": "465ae4b5e2d785641a06213a5c161bc649d4919a",
   "split": "test",
   "condition_mapping": {
     "0dB": 0,
