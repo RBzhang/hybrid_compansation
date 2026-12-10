@@ -1,0 +1,48 @@
+{
+  "status": "pass",
+  "scope": "diagnostic only; not a paper-core latency claim",
+  "correction": "The earlier attribution to the balanced power scheme, GPU SW power cap or background load is retracted. summary.json recorded power_scheme='unavailable' and cpu_load='unavailable', so the cause of the ~7x difference is unconfirmed; run state and timing scope differ and absolute values are not directly comparable.",
+  "reliable_evidence": {
+    "targets_per_condition": 216,
+    "rounds": 3,
+    "total_per_mode": 648,
+    "online_scope": "reconstruct 6 references and fuse with the cached prior; target and neighbour SFP are cached",
+    "online_vs_cache_max_pixel_diff": 0.0,
+    "max_abs_psnr_diff_vs_original_eval_db": 0.00066,
+    "max_abs_ssim_diff_vs_original_eval": 1.3e-05,
+    "sfp_standalone_0dB_p50_ms": 230.16,
+    "neg60_sfp": "cache-only; matched prior checkpoint missing"
+  },
+  "latency_ms": {
+    "0dB": {
+      "online_p50": 780.79,
+      "online_p95": 858.27,
+      "precomputed_p50": 235.37,
+      "precomputed_p95": 279.78
+    },
+    "-60dB": {
+      "online_p50": 798.22,
+      "online_p95": 890.63,
+      "precomputed_p50": 243.98,
+      "precomputed_p95": 288.78
+    }
+  },
+  "cache_bytes": {
+    "0dB": {
+      "restored": 1555200128,
+      "warped": 9331200256
+    },
+    "-60dB": {
+      "restored": 1555200128,
+      "warped": 9331200256
+    }
+  },
+  "caveats": [
+    "the 0 pixel difference is valid only for the same cached prior and the same online/cache reference set; it is not evidence about a recomputed SFP path.",
+    "the -60 dB SFP source checkpoint is missing, so no full SFP+online path was run for -60 dB.",
+    "no network transmission, future-reference wait or OS-level cold-cache drop.",
+    "P1 controlled re-timing was not executed and is marked deferred."
+  ],
+  "p1": "deferred",
+  "old_summary": "runs/paper_figures_wired7_revision_20261210/w5r_timing/summary.json"
+}

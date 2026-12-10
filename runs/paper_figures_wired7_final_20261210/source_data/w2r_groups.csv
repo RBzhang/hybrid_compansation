@@ -1,0 +1,5 @@
+group,condition,pick,nominal_quantile,actual_rank_quantile,sequence_id,frame,psnr_praf,psnr_sfp,delta_psnr,ssim_praf,ssim_sfp,delta_ssim,file,image_width,image_height
+0dB_median,0dB,median,0.5,0.5002,268,54,34.2116,32.7708,1.4408,0.97278,0.96645,0.00633,docs/figures/final/0dB_median.png,1280,536
+-50dB_median,-50dB,median,0.5,0.5002,269,84,33.0008,31.3109,1.6898,0.94026,0.90468,0.03558,runs/paper_figures_wired7_20261210/w2_qualitative_neg50/neg50dB_median.png,1280,536
+-60dB_high,-60dB,high,0.95,0.9502,249,42,33.3443,28.6548,4.6895,0.95736,0.85205,0.10531,docs/figures/final/neg60dB_high.png,1280,536
+-60dB_low,-60dB,low,0.02,0.0198,259,63,21.6452,21.6414,0.0038,0.62603,0.64123,-0.01519,docs/figures/final/neg60dB_low.png,1280,536

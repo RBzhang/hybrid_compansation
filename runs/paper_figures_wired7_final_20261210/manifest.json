@@ -1,0 +1,80 @@
+{
+  "round": 3,
+  "plan": "docs/PAPER_FIGURE_FINAL_POLISH_20261210.md",
+  "standard": "docs/PAPER_FIGURE_PRESENTATION_STANDARD.md",
+  "baseline_commit": "4b1393245d72c94b504954237275a94c545ae31c",
+  "code_commit": "3b82f45487e7aca0f6e69e2ad43d57516560c063",
+  "created_utc": "2026-12-10T13:15:46+00:00",
+  "condition_mapping": {
+    "0dB": 0,
+    "-10dB": 10,
+    "-20dB": 20,
+    "-40dB": 40,
+    "-50dB": 50,
+    "-60dB": 60,
+    "-70dB": 70
+  },
+  "excluded": [
+    "wireless",
+    "30 dB (not measured)"
+  ],
+  "seed": 20261210,
+  "environment": {
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.4.4",
+    "matplotlib": "3.11.1",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+  },
+  "checkpoint": {
+    "path": "runs/window_v3_mixed_distill_nofilm_heavy_275k/best.pt",
+    "sha256": "ff571dda64fa9e4cc5f24d77a76a785b9f564aa550c142b2f4066b7676b9e34d"
+  },
+  "source_hashes": {
+    "runs/paper_figures_wired7_revision_20261210/w1r_psnr_gain_q25/data.csv": "3f27e2f807a5d4d9e5df560d8aaabe76e5d8fabbaf969f19a2e5dc5bb44e9238",
+    "runs/paper_figures_wired7_revision_20261210/w3r_scene_stats/scene_stats.csv": "0b2e0d3bdb17e13f3ef46abeaa67d4a2f7e3e82bd00704260122597c852bfeda",
+    "runs/paper_figures_wired7_revision_20261210/w3r_scene_stats/per_condition.csv": "eb5a079946f1a095be6d16f1d163670f531c87f4d51c397505dcf580863eab53",
+    "runs/paper_figures_wired7_revision_20261210/w2r_qualitative_four_groups/data.csv": "a07afa9b70da6fb4c5b60244f2fee49bc4bdb2c37b1deb0f83c15c227be35821",
+    "runs/paper_figures_wired7_revision_20261210/w4r_mismatch/data.csv": "76ab82cbb64215fd753dbbd59a33f0f8e27181eb4d9abf38c18c392845051408",
+    "runs/paper_figures_wired7_revision_20261210/w5r_timing/stage_summary.csv": "88d3c8ae5f958763373a9f33404599326b72e736c7bbfc330893d351532df762",
+    "runs/paper_figures_wired7_revision_20261210/w5r_timing/round_summary.csv": "ed07de35f143af68a35f28ce2a52d7ef672b6a7935eb24c56681849bb0e98860",
+    "runs/paper_figures_wired7_revision_20261210/w6r_scene_distribution/data.csv": "c919947188c7713446995592959282c6aab5025e2d6f60e1718f081a2040ea69"
+  },
+  "outputs": [
+    "README.md",
+    "audit.json",
+    "fig_w1_final_ci_compare.pdf",
+    "fig_w1_final_ci_compare.png",
+    "fig_w1_final_gain.pdf",
+    "fig_w1_final_gain.png",
+    "fig_w1_final_three_panel.pdf",
+    "fig_w1_final_three_panel.png",
+    "fig_w2_final_four_groups.pdf",
+    "fig_w2_final_four_groups.png",
+    "fig_w2_final_neg50_extra.pdf",
+    "fig_w2_final_neg50_extra.png",
+    "fig_w3_final_joint_interval.pdf",
+    "fig_w3_final_joint_interval.png",
+    "fig_w4_final_heatmap.pdf",
+    "fig_w4_final_heatmap.png",
+    "fig_w4_final_mismatch.pdf",
+    "fig_w4_final_mismatch.png",
+    "fig_w5_final_diagnostic.pdf",
+    "fig_w5_final_diagnostic.png",
+    "fig_w6_final_correlation.pdf",
+    "fig_w6_final_correlation.png",
+    "fig_w6_final_ecdf.pdf",
+    "fig_w6_final_ecdf.png",
+    "fig_w6_final_rho.pdf",
+    "fig_w6_final_rho.png",
+    "fig_w6_final_scene_gain.pdf",
+    "fig_w6_final_scene_gain.png",
+    "figure_index.csv",
+    "manifest.json",
+    "source_data/*.csv",
+    "w5r_timing_corrected.json"
+  ],
+  "p1": "deferred"
+}

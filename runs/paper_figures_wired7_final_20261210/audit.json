@@ -1,0 +1,174 @@
+{
+  "task": "third-round-final-polish",
+  "status": "pass",
+  "baseline_commit": "4b1393245d72c94b504954237275a94c545ae31c",
+  "standard": "docs/PAPER_FIGURE_PRESENTATION_STANDARD.md",
+  "axis": {
+    "attenuation": "A=[0,10,20,40,50,60,70] dB; original condition 0,-10,-20,-40,-50,-60,-70 kept in CSV",
+    "no_30db_point": true,
+    "x_direction": "attenuation increases left to right"
+  },
+  "checks": {
+    "scene_rows": 189,
+    "all_scene_gains_positive": true,
+    "scene_gain_min": 0.7093,
+    "scene_gain_max": 5.7309,
+    "joint_point_db": 1.736014,
+    "joint_reference_db": 1.73602,
+    "joint_abs_diff": 6e-06,
+    "total_frames": 17010,
+    "sfp_q25_neg60_percent": 0.16,
+    "praf_q25_neg60_percent": 53.33,
+    "mismatch_q25_neg60_percent": 9.96,
+    "no_wireless": true,
+    "attenuation_axis": "A=[0,10,20,40,50,60,70]; no 30 dB data point"
+  },
+  "sources": {
+    "runs/paper_figures_wired7_revision_20261210/w1r_psnr_gain_q25/data.csv": "3f27e2f807a5d4d9e5df560d8aaabe76e5d8fabbaf969f19a2e5dc5bb44e9238",
+    "runs/paper_figures_wired7_revision_20261210/w3r_scene_stats/scene_stats.csv": "0b2e0d3bdb17e13f3ef46abeaa67d4a2f7e3e82bd00704260122597c852bfeda",
+    "runs/paper_figures_wired7_revision_20261210/w3r_scene_stats/per_condition.csv": "eb5a079946f1a095be6d16f1d163670f531c87f4d51c397505dcf580863eab53",
+    "runs/paper_figures_wired7_revision_20261210/w2r_qualitative_four_groups/data.csv": "a07afa9b70da6fb4c5b60244f2fee49bc4bdb2c37b1deb0f83c15c227be35821",
+    "runs/paper_figures_wired7_revision_20261210/w4r_mismatch/data.csv": "76ab82cbb64215fd753dbbd59a33f0f8e27181eb4d9abf38c18c392845051408",
+    "runs/paper_figures_wired7_revision_20261210/w5r_timing/stage_summary.csv": "88d3c8ae5f958763373a9f33404599326b72e736c7bbfc330893d351532df762",
+    "runs/paper_figures_wired7_revision_20261210/w5r_timing/round_summary.csv": "ed07de35f143af68a35f28ce2a52d7ef672b6a7935eb24c56681849bb0e98860",
+    "runs/paper_figures_wired7_revision_20261210/w6r_scene_distribution/data.csv": "c919947188c7713446995592959282c6aab5025e2d6f60e1718f081a2040ea69"
+  },
+  "figures": [
+    "runs/paper_figures_wired7_final_20261210/fig_w1_final_three_panel.pdf",
+    "runs/paper_figures_wired7_final_20261210/fig_w1_final_three_panel.png",
+    "runs/paper_figures_wired7_final_20261210/fig_w1_final_gain.pdf",
+    "runs/paper_figures_wired7_final_20261210/fig_w1_final_gain.png",
+    "runs/paper_figures_wired7_final_20261210/fig_w1_final_ci_compare.pdf",
+    "runs/paper_figures_wired7_final_20261210/fig_w1_final_ci_compare.png",
+    "runs/paper_figures_wired7_final_20261210/fig_w3_final_joint_interval.pdf",
+    "runs/paper_figures_wired7_final_20261210/fig_w3_final_joint_interval.png",
+    "runs/paper_figures_wired7_final_20261210/fig_w2_final_four_groups.pdf",
+    "runs/paper_figures_wired7_final_20261210/fig_w2_final_four_groups.png",
+    "runs/paper_figures_wired7_final_20261210/fig_w2_final_neg50_extra.pdf",
+    "runs/paper_figures_wired7_final_20261210/fig_w2_final_neg50_extra.png",
+    "runs/paper_figures_wired7_final_20261210/fig_w4_final_mismatch.pdf",
+    "runs/paper_figures_wired7_final_20261210/fig_w4_final_mismatch.png",
+    "runs/paper_figures_wired7_final_20261210/fig_w4_final_heatmap.pdf",
+    "runs/paper_figures_wired7_final_20261210/fig_w4_final_heatmap.png",
+    "runs/paper_figures_wired7_final_20261210/fig_w6_final_scene_gain.pdf",
+    "runs/paper_figures_wired7_final_20261210/fig_w6_final_scene_gain.png",
+    "runs/paper_figures_wired7_final_20261210/fig_w6_final_correlation.pdf",
+    "runs/paper_figures_wired7_final_20261210/fig_w6_final_correlation.png",
+    "runs/paper_figures_wired7_final_20261210/fig_w6_final_rho.pdf",
+    "runs/paper_figures_wired7_final_20261210/fig_w6_final_rho.png",
+    "runs/paper_figures_wired7_final_20261210/fig_w6_final_ecdf.pdf",
+    "runs/paper_figures_wired7_final_20261210/fig_w6_final_ecdf.png",
+    "runs/paper_figures_wired7_final_20261210/fig_w5_final_diagnostic.pdf",
+    "runs/paper_figures_wired7_final_20261210/fig_w5_final_diagnostic.png",
+    "runs/paper_figures_wired7_final_20261210/w5r_timing_corrected.json"
+  ],
+  "figure_checks": {
+    "fig_w1_final_three_panel": {
+      "png_pixels": [
+        2155,
+        795
+      ],
+      "pdf_bytes": 19914,
+      "status": "pass"
+    },
+    "fig_w1_final_gain": {
+      "png_pixels": [
+        1036,
+        706
+      ],
+      "pdf_bytes": 11980,
+      "status": "pass"
+    },
+    "fig_w1_final_ci_compare": {
+      "png_pixels": [
+        1606,
+        766
+      ],
+      "pdf_bytes": 14844,
+      "status": "pass"
+    },
+    "fig_w3_final_joint_interval": {
+      "png_pixels": [
+        1066,
+        736
+      ],
+      "pdf_bytes": 13894,
+      "status": "pass"
+    },
+    "fig_w2_final_four_groups": {
+      "png_pixels": [
+        2138,
+        1286
+      ],
+      "pdf_bytes": 177049,
+      "status": "pass"
+    },
+    "fig_w2_final_neg50_extra": {
+      "png_pixels": [
+        2235,
+        1718
+      ],
+      "pdf_bytes": 6715,
+      "status": "pass"
+    },
+    "fig_w4_final_mismatch": {
+      "png_pixels": [
+        2134,
+        796
+      ],
+      "pdf_bytes": 17048,
+      "status": "pass"
+    },
+    "fig_w4_final_heatmap": {
+      "png_pixels": [
+        2134,
+        826
+      ],
+      "pdf_bytes": 17803,
+      "status": "pass"
+    },
+    "fig_w6_final_scene_gain": {
+      "png_pixels": [
+        1486,
+        826
+      ],
+      "pdf_bytes": 16977,
+      "status": "pass"
+    },
+    "fig_w6_final_correlation": {
+      "png_pixels": [
+        1666,
+        1366
+      ],
+      "pdf_bytes": 15388,
+      "status": "pass"
+    },
+    "fig_w6_final_rho": {
+      "png_pixels": [
+        1036,
+        706
+      ],
+      "pdf_bytes": 11234,
+      "status": "pass"
+    },
+    "fig_w6_final_ecdf": {
+      "png_pixels": [
+        1126,
+        766
+      ],
+      "pdf_bytes": 13036,
+      "status": "pass"
+    },
+    "fig_w5_final_diagnostic": {
+      "png_pixels": [
+        2134,
+        796
+      ],
+      "pdf_bytes": 14726,
+      "status": "pass"
+    }
+  },
+  "figure_index_rows": 13,
+  "w5_correction": "w5r_timing_corrected.json",
+  "p1": "deferred"
+}
