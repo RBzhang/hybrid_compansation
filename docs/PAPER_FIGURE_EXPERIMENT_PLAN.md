@@ -1,5 +1,7 @@
 # 论文图表补充任务：七档受控衰减恢复
 
+> 第二轮修正与交付要求见 [PAPER_FIGURE_EXPERIMENT_REVISION_20261210.md](PAPER_FIGURE_EXPERIMENT_REVISION_20261210.md)，冲突时以新要求为准。本地工程仅负责本分支的提交，不承担跨仓库动作。
+
 日期：2026-12-10。基线 b56d58c；论文 [Hybrid_video @ 6dfceb4](https://github.com/RBzhang/Hybrid_video/tree/6dfceb454c612340c1e4b984ccc0b23837e8266a/paper)。仅针对main的320×180补充批次，沿用原八条件混合训练的最终无FiLM PRAF-S权重 runs/window_v3_mixed_distill_nofilm_heavy_275k/best.pt 和原专用模型、匹配先验；不重训、不改condition ID/归一化（原映射保留）、不展示wireless。五档320×240和Xiph任务在feat/analog-v3另行安排。
 
 | ID | 优先级 | 任务 | 类型 |
@@ -32,4 +34,4 @@
 
 ## 交付
 
-新建 runs/paper_figures_wired7_20261210/，每任务保存data.csv、summary.json、矢量PDF、PNG、manifest.json及命令。manifest包含固定commit、checkpoint SHA256、原condition映射、split、目标帧身份哈希、缓存、seed、ROI、统计类型、运行环境。Git提交轻量结果和脚本，原始八条件不覆盖。优先W1/W4（无需GPU），其次W2/W3，最后W5。缺权重或缓存则记录阻塞，不伪造结果。完成后通知主仓库按固定提交同步。本文档仅计划，尚未执行。
+新建 runs/paper_figures_wired7_20261210/，每任务保存data.csv、summary.json、矢量PDF、PNG、manifest.json及命令。manifest包含固定commit、checkpoint SHA256、原condition映射、split、目标帧身份哈希、缓存、seed、ROI、统计类型、运行环境。Git提交轻量结果和脚本，原始八条件不覆盖。优先W1/W4（无需GPU），其次W2/W3，最后W5。缺权重或缓存则记录阻塞，不伪造结果。完成后只将结果、脚本及验收记录提交并推送至本实验分支，不需要访问、同步或通知其他仓库。本文档仅计划，尚未执行。
