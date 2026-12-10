@@ -26,5 +26,8 @@ runs/**/samples_*/
 tmp/
 outputs_tmp/
 
+# A1 per-reference alignment dump: 39 MB of regenerable CSV, kept local.
+runs/paper_figures_20261210/A1/ref_quality.csv
+
 # Local sandbox ACL repair records (see docs/PROJECT_LAYOUT.md)
 .sandbox_acl_recovery/

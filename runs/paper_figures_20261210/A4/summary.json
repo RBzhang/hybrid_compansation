@@ -1,0 +1,594 @@
+{
+  "protocol_audit": {
+    "frames_per_rate": [
+      400
+    ],
+    "seed": [
+      1234
+    ],
+    "condition_count": 22,
+    "required_conditions_present": true,
+    "same_samples_same_perturbation": "base and deg JSONs were produced with the same fixed per-condition seed (see docs/ANALOG_ADAPTATION.md 6.22); verified here by identical condition sets / frame counts and the documented seed.",
+    "checkpoints": {
+      "base_gop5": "runs/analog_burstk6_base64_48k_ssim_v1/best_ema.pt",
+      "deg_gop5": "runs/analog_burstk6_base64_48k_deg_ssim_v1/best_ema.pt",
+      "base_gop10": "runs/analog_burstk6_base64_48k_ssim_v1/best_ema.pt",
+      "deg_gop10": "runs/analog_burstk6_base64_48k_deg_ssim_v1/best_ema.pt"
+    }
+  },
+  "families": {
+    "noise": {
+      "conditions": {
+        "noise40": {
+          "severity": 40,
+          "base_gop5": {
+            "loss_db": 0.3583,
+            "clean_macro_psnr": 30.4625,
+            "ssim_100": 0.9415
+          },
+          "deg_gop5": {
+            "loss_db": 0.0815,
+            "clean_macro_psnr": 30.1665,
+            "ssim_100": 0.95
+          },
+          "base_gop10": {
+            "loss_db": 0.2406,
+            "clean_macro_psnr": 29.0186,
+            "ssim_100": 0.9296
+          },
+          "deg_gop10": {
+            "loss_db": 0.0611,
+            "clean_macro_psnr": 28.8956,
+            "ssim_100": 0.9372
+          }
+        },
+        "noise35": {
+          "severity": 35,
+          "base_gop5": {
+            "loss_db": 0.962,
+            "clean_macro_psnr": 30.4625,
+            "ssim_100": 0.914
+          },
+          "deg_gop5": {
+            "loss_db": 0.1862,
+            "clean_macro_psnr": 30.1665,
+            "ssim_100": 0.9477
+          },
+          "base_gop10": {
+            "loss_db": 0.6588,
+            "clean_macro_psnr": 29.0186,
+            "ssim_100": 0.9073
+          },
+          "deg_gop10": {
+            "loss_db": 0.1472,
+            "clean_macro_psnr": 28.8956,
+            "ssim_100": 0.9346
+          }
+        },
+        "noise30": {
+          "severity": 30,
+          "base_gop5": {
+            "loss_db": 2.2168,
+            "clean_macro_psnr": 30.4625,
+            "ssim_100": 0.8566
+          },
+          "deg_gop5": {
+            "loss_db": 0.3632,
+            "clean_macro_psnr": 30.1665,
+            "ssim_100": 0.9448
+          },
+          "base_gop10": {
+            "loss_db": 1.5752,
+            "clean_macro_psnr": 29.0186,
+            "ssim_100": 0.859
+          },
+          "deg_gop10": {
+            "loss_db": 0.3003,
+            "clean_macro_psnr": 28.8956,
+            "ssim_100": 0.9312
+          }
+        },
+        "noise25": {
+          "severity": 25,
+          "base_gop5": {
+            "loss_db": 4.1677,
+            "clean_macro_psnr": 30.4625,
+            "ssim_100": 0.7781
+          },
+          "deg_gop5": {
+            "loss_db": 0.6073,
+            "clean_macro_psnr": 30.1665,
+            "ssim_100": 0.9417
+          },
+          "base_gop10": {
+            "loss_db": 3.1045,
+            "clean_macro_psnr": 29.0186,
+            "ssim_100": 0.7922
+          },
+          "deg_gop10": {
+            "loss_db": 0.5351,
+            "clean_macro_psnr": 28.8956,
+            "ssim_100": 0.9274
+          }
+        },
+        "noise20": {
+          "severity": 20,
+          "base_gop5": {
+            "loss_db": 6.4217,
+            "clean_macro_psnr": 30.4625,
+            "ssim_100": 0.6968
+          },
+          "deg_gop5": {
+            "loss_db": 0.9173,
+            "clean_macro_psnr": 30.1665,
+            "ssim_100": 0.938
+          },
+          "base_gop10": {
+            "loss_db": 4.979,
+            "clean_macro_psnr": 29.0186,
+            "ssim_100": 0.7246
+          },
+          "deg_gop10": {
+            "loss_db": 0.8559,
+            "clean_macro_psnr": 28.8956,
+            "ssim_100": 0.9233
+          }
+        }
+      },
+      "macro": {}
+    },
+    "quantisation": {
+      "conditions": {
+        "quant8b": {
+          "severity": 8,
+          "base_gop5": {
+            "loss_db": 0.0,
+            "clean_macro_psnr": 30.4625,
+            "ssim_100": 0.9555
+          },
+          "deg_gop5": {
+            "loss_db": 0.0,
+            "clean_macro_psnr": 30.1665,
+            "ssim_100": 0.9528
+          },
+          "base_gop10": {
+            "loss_db": 0.0,
+            "clean_macro_psnr": 29.0186,
+            "ssim_100": 0.9407
+          },
+          "deg_gop10": {
+            "loss_db": 0.0,
+            "clean_macro_psnr": 28.8956,
+            "ssim_100": 0.9401
+          }
+        },
+        "quant6b": {
+          "severity": 6,
+          "base_gop5": {
+            "loss_db": 0.0858,
+            "clean_macro_psnr": 30.4625,
+            "ssim_100": 0.9524
+          },
+          "deg_gop5": {
+            "loss_db": 0.0251,
+            "clean_macro_psnr": 30.1665,
+            "ssim_100": 0.9517
+          },
+          "base_gop10": {
+            "loss_db": 0.0576,
+            "clean_macro_psnr": 29.0186,
+            "ssim_100": 0.9383
+          },
+          "deg_gop10": {
+            "loss_db": 0.0175,
+            "clean_macro_psnr": 28.8956,
+            "ssim_100": 0.9392
+          }
+        },
+        "quant4b": {
+          "severity": 4,
+          "base_gop5": {
+            "loss_db": 1.104,
+            "clean_macro_psnr": 30.4625,
+            "ssim_100": 0.921
+          },
+          "deg_gop5": {
+            "loss_db": 0.2892,
+            "clean_macro_psnr": 30.1665,
+            "ssim_100": 0.9453
+          },
+          "base_gop10": {
+            "loss_db": 0.7662,
+            "clean_macro_psnr": 29.0186,
+            "ssim_100": 0.913
+          },
+          "deg_gop10": {
+            "loss_db": 0.2295,
+            "clean_macro_psnr": 28.8956,
+            "ssim_100": 0.9322
+          }
+        },
+        "quant3b": {
+          "severity": 3,
+          "base_gop5": {
+            "loss_db": 2.7555,
+            "clean_macro_psnr": 30.4625,
+            "ssim_100": 0.8979
+          },
+          "deg_gop5": {
+            "loss_db": 0.7394,
+            "clean_macro_psnr": 30.1665,
+            "ssim_100": 0.9394
+          },
+          "base_gop10": {
+            "loss_db": 1.9394,
+            "clean_macro_psnr": 29.0186,
+            "ssim_100": 0.8961
+          },
+          "deg_gop10": {
+            "loss_db": 0.6522,
+            "clean_macro_psnr": 28.8956,
+            "ssim_100": 0.9255
+          }
+        }
+      },
+      "macro": {}
+    },
+    "blockloss": {
+      "conditions": {
+        "drop5pct": {
+          "severity": 5,
+          "base_gop5": {
+            "loss_db": 0.6522,
+            "clean_macro_psnr": 30.4625,
+            "ssim_100": 0.9491
+          },
+          "deg_gop5": {
+            "loss_db": 0.0689,
+            "clean_macro_psnr": 30.1665,
+            "ssim_100": 0.9519
+          },
+          "base_gop10": {
+            "loss_db": 0.564,
+            "clean_macro_psnr": 29.0186,
+            "ssim_100": 0.9347
+          },
+          "deg_gop10": {
+            "loss_db": 0.0713,
+            "clean_macro_psnr": 28.8956,
+            "ssim_100": 0.9391
+          }
+        },
+        "drop10pct": {
+          "severity": 10,
+          "base_gop5": {
+            "loss_db": 1.2178,
+            "clean_macro_psnr": 30.4625,
+            "ssim_100": 0.943
+          },
+          "deg_gop5": {
+            "loss_db": 0.1355,
+            "clean_macro_psnr": 30.1665,
+            "ssim_100": 0.951
+          },
+          "base_gop10": {
+            "loss_db": 1.0408,
+            "clean_macro_psnr": 29.0186,
+            "ssim_100": 0.9291
+          },
+          "deg_gop10": {
+            "loss_db": 0.1445,
+            "clean_macro_psnr": 28.8956,
+            "ssim_100": 0.9381
+          }
+        },
+        "drop20pct": {
+          "severity": 20,
+          "base_gop5": {
+            "loss_db": 2.207,
+            "clean_macro_psnr": 30.4625,
+            "ssim_100": 0.9313
+          },
+          "deg_gop5": {
+            "loss_db": 0.2728,
+            "clean_macro_psnr": 30.1665,
+            "ssim_100": 0.9492
+          },
+          "base_gop10": {
+            "loss_db": 1.8456,
+            "clean_macro_psnr": 29.0186,
+            "ssim_100": 0.9186
+          },
+          "deg_gop10": {
+            "loss_db": 0.2949,
+            "clean_macro_psnr": 28.8956,
+            "ssim_100": 0.936
+          }
+        },
+        "drop30pct": {
+          "severity": 30,
+          "base_gop5": {
+            "loss_db": 2.9958,
+            "clean_macro_psnr": 30.4625,
+            "ssim_100": 0.9209
+          },
+          "deg_gop5": {
+            "loss_db": 0.4129,
+            "clean_macro_psnr": 30.1665,
+            "ssim_100": 0.9474
+          },
+          "base_gop10": {
+            "loss_db": 2.4531,
+            "clean_macro_psnr": 29.0186,
+            "ssim_100": 0.9096
+          },
+          "deg_gop10": {
+            "loss_db": 0.4494,
+            "clean_macro_psnr": 28.8956,
+            "ssim_100": 0.9339
+          }
+        }
+      },
+      "macro": {}
+    },
+    "occlusion": {
+      "conditions": {
+        "occ10pct": {
+          "severity": 10,
+          "base_gop5": {
+            "loss_db": 0.5665,
+            "clean_macro_psnr": 30.4625,
+            "ssim_100": 0.9512
+          },
+          "deg_gop5": {
+            "loss_db": 0.1622,
+            "clean_macro_psnr": 30.1665,
+            "ssim_100": 0.9513
+          },
+          "base_gop10": {
+            "loss_db": 0.4809,
+            "clean_macro_psnr": 29.0186,
+            "ssim_100": 0.9366
+          },
+          "deg_gop10": {
+            "loss_db": 0.1719,
+            "clean_macro_psnr": 28.8956,
+            "ssim_100": 0.9384
+          }
+        },
+        "occ25pct": {
+          "severity": 25,
+          "base_gop5": {
+            "loss_db": 1.5259,
+            "clean_macro_psnr": 30.4625,
+            "ssim_100": 0.9437
+          },
+          "deg_gop5": {
+            "loss_db": 0.4176,
+            "clean_macro_psnr": 30.1665,
+            "ssim_100": 0.9489
+          },
+          "base_gop10": {
+            "loss_db": 1.2268,
+            "clean_macro_psnr": 29.0186,
+            "ssim_100": 0.9296
+          },
+          "deg_gop10": {
+            "loss_db": 0.4994,
+            "clean_macro_psnr": 28.8956,
+            "ssim_100": 0.9354
+          }
+        },
+        "occ40pct": {
+          "severity": 40,
+          "base_gop5": {
+            "loss_db": 2.3553,
+            "clean_macro_psnr": 30.4625,
+            "ssim_100": 0.9349
+          },
+          "deg_gop5": {
+            "loss_db": 0.663,
+            "clean_macro_psnr": 30.1665,
+            "ssim_100": 0.9464
+          },
+          "base_gop10": {
+            "loss_db": 1.8735,
+            "clean_macro_psnr": 29.0186,
+            "ssim_100": 0.9223
+          },
+          "deg_gop10": {
+            "loss_db": 0.8073,
+            "clean_macro_psnr": 28.8956,
+            "ssim_100": 0.9322
+          }
+        }
+      },
+      "macro": {}
+    },
+    "shift": {
+      "conditions": {
+        "shift1px": {
+          "severity": 1,
+          "base_gop5": {
+            "loss_db": 1.2278,
+            "clean_macro_psnr": 30.4625,
+            "ssim_100": 0.9483
+          },
+          "deg_gop5": {
+            "loss_db": 0.2824,
+            "clean_macro_psnr": 30.1665,
+            "ssim_100": 0.9494
+          },
+          "base_gop10": {
+            "loss_db": 0.7454,
+            "clean_macro_psnr": 29.0186,
+            "ssim_100": 0.936
+          },
+          "deg_gop10": {
+            "loss_db": 0.1902,
+            "clean_macro_psnr": 28.8956,
+            "ssim_100": 0.9376
+          }
+        },
+        "shift2px": {
+          "severity": 2,
+          "base_gop5": {
+            "loss_db": 2.011,
+            "clean_macro_psnr": 30.4625,
+            "ssim_100": 0.9347
+          },
+          "deg_gop5": {
+            "loss_db": 1.1199,
+            "clean_macro_psnr": 30.1665,
+            "ssim_100": 0.9384
+          },
+          "base_gop10": {
+            "loss_db": 1.3814,
+            "clean_macro_psnr": 29.0186,
+            "ssim_100": 0.9248
+          },
+          "deg_gop10": {
+            "loss_db": 0.916,
+            "clean_macro_psnr": 28.8956,
+            "ssim_100": 0.9285
+          }
+        }
+      },
+      "macro": {}
+    },
+    "rotation": {
+      "conditions": {
+        "rot0.5deg": {
+          "severity": 0.5,
+          "base_gop5": {
+            "loss_db": 1.1595,
+            "clean_macro_psnr": 30.4625,
+            "ssim_100": 0.9405
+          },
+          "deg_gop5": {
+            "loss_db": 0.4332,
+            "clean_macro_psnr": 30.1665,
+            "ssim_100": 0.9461
+          },
+          "base_gop10": {
+            "loss_db": 0.7339,
+            "clean_macro_psnr": 29.0186,
+            "ssim_100": 0.9296
+          },
+          "deg_gop10": {
+            "loss_db": 0.3103,
+            "clean_macro_psnr": 28.8956,
+            "ssim_100": 0.9343
+          }
+        },
+        "rot1.0deg": {
+          "severity": 1.0,
+          "base_gop5": {
+            "loss_db": 2.106,
+            "clean_macro_psnr": 30.4625,
+            "ssim_100": 0.9275
+          },
+          "deg_gop5": {
+            "loss_db": 1.0068,
+            "clean_macro_psnr": 30.1665,
+            "ssim_100": 0.9388
+          },
+          "base_gop10": {
+            "loss_db": 1.4644,
+            "clean_macro_psnr": 29.0186,
+            "ssim_100": 0.9189
+          },
+          "deg_gop10": {
+            "loss_db": 0.845,
+            "clean_macro_psnr": 28.8956,
+            "ssim_100": 0.9271
+          }
+        }
+      },
+      "macro": {}
+    }
+  },
+  "da_minus_base": {
+    "noise40": {
+      "gop5": -0.2768,
+      "gop10": -0.1795
+    },
+    "noise35": {
+      "gop5": -0.7758,
+      "gop10": -0.5116
+    },
+    "noise30": {
+      "gop5": -1.8536,
+      "gop10": -1.2749
+    },
+    "noise25": {
+      "gop5": -3.5604,
+      "gop10": -2.5694
+    },
+    "noise20": {
+      "gop5": -5.5044,
+      "gop10": -4.1231
+    },
+    "quant8b": {
+      "gop5": 0.0,
+      "gop10": 0.0
+    },
+    "quant6b": {
+      "gop5": -0.0607,
+      "gop10": -0.0401
+    },
+    "quant4b": {
+      "gop5": -0.8148,
+      "gop10": -0.5367
+    },
+    "quant3b": {
+      "gop5": -2.0161,
+      "gop10": -1.2872
+    },
+    "drop5pct": {
+      "gop5": -0.5833,
+      "gop10": -0.4927
+    },
+    "drop10pct": {
+      "gop5": -1.0823,
+      "gop10": -0.8963
+    },
+    "drop20pct": {
+      "gop5": -1.9342,
+      "gop10": -1.5507
+    },
+    "drop30pct": {
+      "gop5": -2.5829,
+      "gop10": -2.0037
+    },
+    "occ10pct": {
+      "gop5": -0.4043,
+      "gop10": -0.309
+    },
+    "occ25pct": {
+      "gop5": -1.1083,
+      "gop10": -0.7274
+    },
+    "occ40pct": {
+      "gop5": -1.6923,
+      "gop10": -1.0662
+    },
+    "shift1px": {
+      "gop5": -0.9454,
+      "gop10": -0.5552
+    },
+    "shift2px": {
+      "gop5": -0.8911,
+      "gop10": -0.4654
+    },
+    "rot0.5deg": {
+      "gop5": -0.7263,
+      "gop10": -0.4236
+    },
+    "rot1.0deg": {
+      "gop5": -1.0992,
+      "gop10": -0.6194
+    }
+  },
+  "figure_note": "Each series uses its own model's clean-Key PSNR as the reference; positive loss means the Key degradation hurts. Geometrically the shift and rotation families can also come out as a negative loss (a nudge may help), and the panels are drawn as measured."
+}

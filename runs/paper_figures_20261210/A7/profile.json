@@ -1,0 +1,38 @@
+{
+  "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "resolution": [
+    240,
+    320
+  ],
+  "batch": 1,
+  "precision": "fp16 autocast",
+  "parameters": {
+    "sfp_nafnet_base32": 1678625,
+    "praf_burstk_base64": 6586625
+  },
+  "latency": {
+    "sfp_forward": {
+      "p50_ms": 18.9,
+      "p95_ms": 19.45,
+      "mean_ms": 18.89,
+      "peak_vram_gib": 0.12
+    },
+    "praf_forward": {
+      "p50_ms": 22.39,
+      "p95_ms": 23.87,
+      "mean_ms": 22.44,
+      "peak_vram_gib": 0.21
+    },
+    "farneback_cpu": {
+      "p50_ms": 3.09,
+      "p95_ms": 3.2,
+      "per_frame": "one target -> one reference; PRAF needs 8 (6 neighbours + 2 Keys)"
+    }
+  },
+  "end_to_end_ms": {
+    "offline_cache_pipeline": 41.29,
+    "online_pipeline": 66.01,
+    "note": "offline = SFP + fusion (flow and warps precomputed and cached); online = SFP + 8 flows + fusion; neither is a radio delivery latency."
+  },
+  "ensemble": "the two-seed ensemble is four PRAF forward passes, not a wider network"
+}

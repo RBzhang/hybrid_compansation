@@ -1,0 +1,229 @@
+{
+  "selection_rule": "median / lowest mean(PRAF - SFP24k) over the five rates; ROI = 160x160 max GT gradient window; fixed before rendering",
+  "picks": {
+    "median": {
+      "scene": "262",
+      "frame": 11
+    },
+    "low": {
+      "scene": "250",
+      "frame": 99
+    }
+  },
+  "panel_scores": {
+    "median": {
+      "100": {
+        "scene": "262",
+        "frame": 11,
+        "roi": [
+          0,
+          44,
+          160
+        ],
+        "raw": {
+          "psnr": 24.03
+        },
+        "sfp": {
+          "psnr": 23.41
+        },
+        "praf": {
+          "psnr": 33.03
+        },
+        "gt": {
+          "psnr": null
+        }
+      },
+      "200": {
+        "scene": "262",
+        "frame": 11,
+        "roi": [
+          0,
+          44,
+          160
+        ],
+        "raw": {
+          "psnr": 21.56
+        },
+        "sfp": {
+          "psnr": 22.96
+        },
+        "praf": {
+          "psnr": 30.97
+        },
+        "gt": {
+          "psnr": null
+        }
+      },
+      "300": {
+        "scene": "262",
+        "frame": 11,
+        "roi": [
+          0,
+          44,
+          160
+        ],
+        "raw": {
+          "psnr": 20.08
+        },
+        "sfp": {
+          "psnr": 21.19
+        },
+        "praf": {
+          "psnr": 29.62
+        },
+        "gt": {
+          "psnr": null
+        }
+      },
+      "400": {
+        "scene": "262",
+        "frame": 11,
+        "roi": [
+          0,
+          44,
+          160
+        ],
+        "raw": {
+          "psnr": 19.53
+        },
+        "sfp": {
+          "psnr": 20.2
+        },
+        "praf": {
+          "psnr": 28.75
+        },
+        "gt": {
+          "psnr": null
+        }
+      },
+      "500": {
+        "scene": "262",
+        "frame": 11,
+        "roi": [
+          0,
+          44,
+          160
+        ],
+        "raw": {
+          "psnr": 19.13
+        },
+        "sfp": {
+          "psnr": 19.63
+        },
+        "praf": {
+          "psnr": 27.61
+        },
+        "gt": {
+          "psnr": null
+        }
+      }
+    },
+    "low": {
+      "100": {
+        "scene": "250",
+        "frame": 99,
+        "roi": [
+          0,
+          0,
+          160
+        ],
+        "raw": {
+          "psnr": 26.0
+        },
+        "sfp": {
+          "psnr": 24.42
+        },
+        "praf": {
+          "psnr": 31.64
+        },
+        "gt": {
+          "psnr": null
+        }
+      },
+      "200": {
+        "scene": "250",
+        "frame": 99,
+        "roi": [
+          0,
+          0,
+          160
+        ],
+        "raw": {
+          "psnr": 23.44
+        },
+        "sfp": {
+          "psnr": 24.14
+        },
+        "praf": {
+          "psnr": 28.76
+        },
+        "gt": {
+          "psnr": null
+        }
+      },
+      "300": {
+        "scene": "250",
+        "frame": 99,
+        "roi": [
+          0,
+          0,
+          160
+        ],
+        "raw": {
+          "psnr": 22.64
+        },
+        "sfp": {
+          "psnr": 23.46
+        },
+        "praf": {
+          "psnr": 27.61
+        },
+        "gt": {
+          "psnr": null
+        }
+      },
+      "400": {
+        "scene": "250",
+        "frame": 99,
+        "roi": [
+          0,
+          0,
+          160
+        ],
+        "raw": {
+          "psnr": 21.55
+        },
+        "sfp": {
+          "psnr": 21.63
+        },
+        "praf": {
+          "psnr": 26.64
+        },
+        "gt": {
+          "psnr": null
+        }
+      },
+      "500": {
+        "scene": "250",
+        "frame": 99,
+        "roi": [
+          0,
+          0,
+          160
+        ],
+        "raw": {
+          "psnr": 21.35
+        },
+        "sfp": {
+          "psnr": 21.68
+        },
+        "praf": {
+          "psnr": 26.12
+        },
+        "gt": {
+          "psnr": null
+        }
+      }
+    }
+  }
+}

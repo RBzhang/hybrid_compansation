@@ -1,0 +1,150 @@
+{
+  "task": "A1",
+  "title": "原始目标与 SFP 估流严格对照",
+  "goal": "Show whether the alignment flow should be estimated from the 24k single-frame prior (shipped) rather than from the raw received frame.",
+  "protocol": "L=10, 27 REDS test scenes, 2430 No-Key targets/rate; six neighbours (t+-1..3) + previous/next Key; Farneback at flow-scale 0.5, same remap as build_analog_warped_cache.py; four variants: none / raw target / SFP target / GT target (oracle).",
+  "caveats": [
+    "GT-target flow is an oracle and cannot be deployed.",
+    "The reference PSNR is measured against the clean target, so a neighbour at another time cannot match it even with a perfect flow.",
+    "The PRAF swap is a fixed-weight out-of-distribution intervention; the model was trained on the shipped SFP-flow cache."
+  ],
+  "environment": {
+    "date_utc": "2026-12-10T10:58:09+00:00",
+    "commit": "9f69a3d7c6bb5b2bf806b4d8bf68af8ca39eb1ce",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.11.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+  },
+  "inputs": {
+    "checkpoints_sha256": {
+      "runs/analog_burstk6_base64_48k_ssim_v1/best_ema.pt": "47b45116dc31f13f8e7a224bf419652f07a7cf4087263b132cf75b45db01c914",
+      "runs/analog_nafnet_v1/best.pt": "464f7d983ebcf2cd5596f193c5ed57d496cd6a285e2ad4b299466009a33ca92f",
+      "runs/analog_nafnet_24k_fft_v1/best.pt": "f596d78842ece0ae1e7a312d5a692ca651caae014b2dcf0ab0338e53da11b4a7"
+    },
+    "data_roots": [
+      "data/analog_cache",
+      "data/analog_restored",
+      "data/analog_warped",
+      "data/xiph_cache"
+    ]
+  },
+  "commands": {
+    "build.log": [],
+    "commands.log": [
+      "praf_raw_all : python evaluate_a1_flow_swap.py --mode raw --scope all --cache paper_out/20261210/A1/cache --cache-root data/analog_cache --restored-root data/analog_restored --warped-root data/analog_warped --checkpoint runs/analog_burstk6_base64_48k_ssim_v1/best_ema.pt --base 64 --neighbors=-3,-2,-1,1,2,3 --gop 10 --rates 100,200,300,400,500 --batch-size 4 --baseline-samples runs/analog_burstk6_base64_48k_ssim_v1/test_best_ema.samples.jsonl --samples-out paper_out/20261210/A1/dumps/praf_raw_all.samples.jsonl --out paper_out/20261210/A1/praf_raw_all.json",
+      "praf_raw_all : python runs/paper_figures_20261210/scripts/evaluate_a1_flow_swap.py --mode raw --scope all --cache paper_out/20261210/A1/cache --cache-root data/analog_cache --restored-root data/analog_restored --warped-root data/analog_warped --checkpoint runs/analog_burstk6_base64_48k_ssim_v1/best_ema.pt --base 64 --neighbors=-3,-2,-1,1,2,3 --gop 10 --rates 100,200,300,400,500 --batch-size 4 --baseline-samples runs/analog_burstk6_base64_48k_ssim_v1/test_best_ema.samples.jsonl --samples-out paper_out/20261210/A1/dumps/praf_raw_all.samples.jsonl --out paper_out/20261210/A1/praf_raw_all.json",
+      "praf_raw_keys : python runs/paper_figures_20261210/scripts/evaluate_a1_flow_swap.py --mode raw --scope keys --cache paper_out/20261210/A1/cache --cache-root data/analog_cache --restored-root data/analog_restored --warped-root data/analog_warped --checkpoint runs/analog_burstk6_base64_48k_ssim_v1/best_ema.pt --base 64 --neighbors=-3,-2,-1,1,2,3 --gop 10 --rates 100,200,300,400,500 --batch-size 4 --baseline-samples runs/analog_burstk6_base64_48k_ssim_v1/test_best_ema.samples.jsonl --samples-out paper_out/20261210/A1/dumps/praf_raw_keys.samples.jsonl --out paper_out/20261210/A1/praf_raw_keys.json",
+      "praf_gt_all : python runs/paper_figures_20261210/scripts/evaluate_a1_flow_swap.py --mode gt --scope all --cache paper_out/20261210/A1/cache --cache-root data/analog_cache --restored-root data/analog_restored --warped-root data/analog_warped --checkpoint runs/analog_burstk6_base64_48k_ssim_v1/best_ema.pt --base 64 --neighbors=-3,-2,-1,1,2,3 --gop 10 --rates 100,200,300,400,500 --batch-size 4 --baseline-samples runs/analog_burstk6_base64_48k_ssim_v1/test_best_ema.samples.jsonl --samples-out paper_out/20261210/A1/dumps/praf_gt_all.samples.jsonl --out paper_out/20261210/A1/praf_gt_all.json",
+      "praf_gt_keys : python runs/paper_figures_20261210/scripts/evaluate_a1_flow_swap.py --mode gt --scope keys --cache paper_out/20261210/A1/cache --cache-root data/analog_cache --restored-root data/analog_restored --warped-root data/analog_warped --checkpoint runs/analog_burstk6_base64_48k_ssim_v1/best_ema.pt --base 64 --neighbors=-3,-2,-1,1,2,3 --gop 10 --rates 100,200,300,400,500 --batch-size 4 --baseline-samples runs/analog_burstk6_base64_48k_ssim_v1/test_best_ema.samples.jsonl --samples-out paper_out/20261210/A1/dumps/praf_gt_keys.samples.jsonl --out paper_out/20261210/A1/praf_gt_keys.json"
+    ],
+    "swaps.log": []
+  },
+  "artifacts": [
+    {
+      "path": "alignment_summary.json",
+      "bytes": 1445,
+      "sha256": "bd3cd9d4154b1d131a29c86fc28f25aa894b4b8f7b3ae1b0cdb708a877f725ee"
+    },
+    {
+      "path": "build.log",
+      "bytes": 190,
+      "sha256": "e8abbfac31f8eaf23c35652172ba8de5f374e2082105761a53b02a59f2c43584"
+    },
+    {
+      "path": "commands.log",
+      "bytes": 2954,
+      "sha256": "8f2ac6b16e586aa49001940bbc05e09f1322e9bea204460cc3641f52df906685"
+    },
+    {
+      "path": "dumps\\praf_gt_all.samples.jsonl",
+      "bytes": 2825084,
+      "sha256": "f1322d7b0ca2d3b70a183fef4bda9a41742ece78b082045a00ffe5ee521f6ac2"
+    },
+    {
+      "path": "dumps\\praf_gt_keys.samples.jsonl",
+      "bytes": 2824911,
+      "sha256": "0d2f9312a80114e2ba192c26dad1f8e69a4a030f68da64ff749d7a1108d8b757"
+    },
+    {
+      "path": "dumps\\praf_raw_all.samples.jsonl",
+      "bytes": 2825466,
+      "sha256": "2b5aa3c2500e906ca915258c314c5b9f0d651bbea7e8f4836c6895d08c241f4b"
+    },
+    {
+      "path": "dumps\\praf_raw_keys.samples.jsonl",
+      "bytes": 2825245,
+      "sha256": "56780448ae89bece29046a7a4ec525e830da9c81d67ff7fa2d369b2c8203dd79"
+    },
+    {
+      "path": "figures\\alignment_quality.pdf",
+      "bytes": 24736,
+      "sha256": "8fae95bea9086b0389fa51d05b169c4a896c595bdde767ab40e5b73f977fe79d"
+    },
+    {
+      "path": "figures\\alignment_quality.png",
+      "bytes": 195653,
+      "sha256": "15145fa71c821eb587d584029ebf91377350eb581d659be0df31fdf1043f7371"
+    },
+    {
+      "path": "figures\\flow_source_final.pdf",
+      "bytes": 18662,
+      "sha256": "53aaea8bb3176ae4f8498c21475d44e457921096ea08db34761f633d2a8899aa"
+    },
+    {
+      "path": "figures\\flow_source_final.png",
+      "bytes": 64596,
+      "sha256": "27957ff2015d5435d4246331b6dfd272cc1d3156983270310e31e1d24ddc2235"
+    },
+    {
+      "path": "final_comparison.json",
+      "bytes": 1653,
+      "sha256": "41051304ada7a130ab18d40f1a2d384ed186392392a4197a680de4ac1aebf28a"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 9727,
+      "sha256": "61eaca3682a6d8caf5a106cd41038a31d96886650761be8b1e30d9172a0714f9"
+    },
+    {
+      "path": "praf_gt_all.json",
+      "bytes": 9373,
+      "sha256": "157ae4e2c4c0c3bc238e3a9e6c938720bab3bc2c8edfa83f32368ab4fe0769c7"
+    },
+    {
+      "path": "praf_gt_keys.json",
+      "bytes": 9363,
+      "sha256": "d5c3444d624b1fc9cf8ad7f475a3972005c455553d115d214911c96089882073"
+    },
+    {
+      "path": "praf_raw_all.json",
+      "bytes": 9372,
+      "sha256": "ceb485783254e79692d754a2dfacd1279409437db3b2607a50974cc93a902af2"
+    },
+    {
+      "path": "praf_raw_keys.json",
+      "bytes": 9365,
+      "sha256": "c56b6d9f8dd76155d40ee305e9f8c8c80a85881091c55a3024a37ba013fcf59d"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1493,
+      "sha256": "08b9e50f637ff020b2d4abde1877b24b9ae00a6e6554b6c47a8b541006a7f45e"
+    },
+    {
+      "path": "ref_quality.csv",
+      "bytes": 41522120,
+      "sha256": "91b6f2b41bf6fe680531fe4e58543aaed455227a427d8a515042b59719b62213"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 37695,
+      "sha256": "5c14218ef7ef86e1c73e28b8db2f890898df7fd1c045e8e9b9d8fb18a627cbd7"
+    },
+    {
+      "path": "swaps.log",
+      "bytes": 1248,
+      "sha256": "d63742ab42d01f9d3f82710afd3ba1e2443e6387efb0b5dd1dff33726c2b22fa"
+    }
+  ]
+}

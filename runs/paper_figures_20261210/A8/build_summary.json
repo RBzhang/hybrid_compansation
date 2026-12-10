@@ -1,0 +1,130 @@
+{
+  "task": "A8 unified source-reference degradation",
+  "split": "test",
+  "gop": 5,
+  "rates": [
+    100,
+    200,
+    300,
+    400,
+    500
+  ],
+  "offsets": [
+    -3,
+    -2,
+    -1,
+    1,
+    2,
+    3
+  ],
+  "conditions": {
+    "noise30": {
+      "kind": "noise",
+      "value": 30.0
+    },
+    "noise20": {
+      "kind": "noise",
+      "value": 20.0
+    },
+    "drop30": {
+      "kind": "drop",
+      "value": 0.3
+    }
+  },
+  "seeding": "one zlib.crc32 seed per (condition, rate, scene, frame, slot)",
+  "flow": "Farneback from the SFP target (shipped decision), after the source was degraded",
+  "per_rate": [
+    {
+      "condition": "noise30",
+      "rate": 100,
+      "reference_psnr_mean": 23.3813,
+      "references": 17280
+    },
+    {
+      "condition": "noise30",
+      "rate": 200,
+      "reference_psnr_mean": 22.7199,
+      "references": 17280
+    },
+    {
+      "condition": "noise30",
+      "rate": 300,
+      "reference_psnr_mean": 22.2468,
+      "references": 17280
+    },
+    {
+      "condition": "noise30",
+      "rate": 400,
+      "reference_psnr_mean": 21.8116,
+      "references": 17280
+    },
+    {
+      "condition": "noise30",
+      "rate": 500,
+      "reference_psnr_mean": 21.4674,
+      "references": 17280
+    },
+    {
+      "condition": "noise20",
+      "rate": 100,
+      "reference_psnr_mean": 20.5361,
+      "references": 17280
+    },
+    {
+      "condition": "noise20",
+      "rate": 200,
+      "reference_psnr_mean": 20.1988,
+      "references": 17280
+    },
+    {
+      "condition": "noise20",
+      "rate": 300,
+      "reference_psnr_mean": 19.9308,
+      "references": 17280
+    },
+    {
+      "condition": "noise20",
+      "rate": 400,
+      "reference_psnr_mean": 19.6788,
+      "references": 17280
+    },
+    {
+      "condition": "noise20",
+      "rate": 500,
+      "reference_psnr_mean": 19.4699,
+      "references": 17280
+    },
+    {
+      "condition": "drop30",
+      "rate": 100,
+      "reference_psnr_mean": 11.6004,
+      "references": 17280
+    },
+    {
+      "condition": "drop30",
+      "rate": 200,
+      "reference_psnr_mean": 11.6047,
+      "references": 17280
+    },
+    {
+      "condition": "drop30",
+      "rate": 300,
+      "reference_psnr_mean": 11.6005,
+      "references": 17280
+    },
+    {
+      "condition": "drop30",
+      "rate": 400,
+      "reference_psnr_mean": 11.5883,
+      "references": 17280
+    },
+    {
+      "condition": "drop30",
+      "rate": 500,
+      "reference_psnr_mean": 11.5766,
+      "references": 17280
+    }
+  ],
+  "seconds": 349.4,
+  "note": "Fixed-weight OOD ablation shared with A6; not a retrained robust baseline."
+}

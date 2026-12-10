@@ -1,0 +1,90 @@
+{
+  "task": "A6",
+  "title": "严格无数字参考的固定权重消融",
+  "goal": "Measure the model when no GT-derived pixel is available: every reference slot becomes the SFP of the received frame at that time.",
+  "protocol": "L=5, 27 test scenes; all 8 slots = restored[ref_frame], warped by Farneback from the raw target; fixed PRAF weights.",
+  "caveats": [
+    "This is an out-of-distribution ablation with fixed weights, not a retrained pure-analog baseline.",
+    "evaluate_analog.py --ref-mode keys-off only replaces the independent Key slots; this task exists because the neighbour slots that land on a Key position still carried GT pixels.",
+    "figures/analog_only.png places the ablation next to Raw / SFP / hybrid."
+  ],
+  "environment": {
+    "date_utc": "2026-12-10T10:58:09+00:00",
+    "commit": "9f69a3d7c6bb5b2bf806b4d8bf68af8ca39eb1ce",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.11.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+  },
+  "inputs": {
+    "checkpoints_sha256": {
+      "runs/analog_burstk6_base64_48k_ssim_v1/best_ema.pt": "47b45116dc31f13f8e7a224bf419652f07a7cf4087263b132cf75b45db01c914",
+      "runs/analog_nafnet_v1/best.pt": "464f7d983ebcf2cd5596f193c5ed57d496cd6a285e2ad4b299466009a33ca92f",
+      "runs/analog_nafnet_24k_fft_v1/best.pt": "f596d78842ece0ae1e7a312d5a692ca651caae014b2dcf0ab0338e53da11b4a7"
+    },
+    "data_roots": [
+      "data/analog_cache",
+      "data/analog_restored",
+      "data/analog_warped",
+      "data/xiph_cache"
+    ]
+  },
+  "commands": {
+    "build.log": [],
+    "commands.log": [
+      "praf_analog_all : python runs/paper_figures_20261210/scripts/evaluate_a1_flow_swap.py --mode analog --scope all --cache paper_out/20261210/A6/cache --gop 5 --rates 100,200,300,400,500 --batch-size 4 --baseline-samples paper_out/20261210/A2/dumps/praf_l5.samples.jsonl --samples-out paper_out/20261210/A6/praf_analog_all.samples.jsonl --out paper_out/20261210/A6/praf_analog_all.json"
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "build.log",
+      "bytes": 452,
+      "sha256": "6a366fa5291686835f7ca2815fc0f934ba76c883b54caa49fd481855e831ee2b"
+    },
+    {
+      "path": "build_summary.json",
+      "bytes": 1201,
+      "sha256": "b72628b6df6b1d5a228558c79210f89cf267bdef7b9504e829966e057a093a78"
+    },
+    {
+      "path": "commands.log",
+      "bytes": 384,
+      "sha256": "7fdee37991c36ad073e7348f933d7fa016e5ad91cb902f7e298cefcd2bef28f2"
+    },
+    {
+      "path": "figures\\analog_only.pdf",
+      "bytes": 19323,
+      "sha256": "5c16dca5253d8af0e5254e921b6f4fc63da8c3631b99f4a77740974201004a20"
+    },
+    {
+      "path": "figures\\analog_only.png",
+      "bytes": 63815,
+      "sha256": "d0e7346dd87906f68a44d19a7e4bcf88de698cb7ad727427ee055afc4b1ff25d"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 3685,
+      "sha256": "75a08c872862c46b70feaf60576b6099e878d564dc40a5d724c8b0fe442f723a"
+    },
+    {
+      "path": "praf_analog_all.json",
+      "bytes": 9313,
+      "sha256": "3b33f3b3df7248eaf3194e9e448268b6a9230f1731c47637dcd9b72aea36c288"
+    },
+    {
+      "path": "praf_analog_all.samples.jsonl",
+      "bytes": 2512532,
+      "sha256": "c3c9fe341490d5c9d50f4a1f444a774a1b6b49f25bda120c58eca16a57857c5e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 948,
+      "sha256": "48cbcf7ed799f7881add08b6b8080e177147db711af86a9331edf76385f08a0f"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 1360,
+      "sha256": "9f7f0c0b5456593f7ff0c67239c4cd7cb39381ff1d46a6a5e832771f4e3ba5a1"
+    }
+  ]
+}

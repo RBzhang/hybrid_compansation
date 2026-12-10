@@ -1,0 +1,63 @@
+{
+  "task": "A5",
+  "title": "Xiph 逐序列分布与运动分层",
+  "goal": "Per-scene gain, Key-density benefit and a motion stratification for the 32 Xiph scenes.",
+  "protocol": "Reuses runs/xiph_cv_paired.json and runs/xiph_cv_density_paired.json; adds a GT temporal-difference motion proxy sampled every 3 frames from data/xiph_cache/clean.npy; Spearman rank correlation over 32 scenes.",
+  "caveats": [
+    "Correlation is not causation: motion is confounded with texture and with the acquisition quality of each scene."
+  ],
+  "environment": {
+    "date_utc": "2026-12-10T10:58:09+00:00",
+    "commit": "9f69a3d7c6bb5b2bf806b4d8bf68af8ca39eb1ce",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.11.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+  },
+  "inputs": {
+    "checkpoints_sha256": {
+      "runs/analog_burstk6_base64_48k_ssim_v1/best_ema.pt": "47b45116dc31f13f8e7a224bf419652f07a7cf4087263b132cf75b45db01c914",
+      "runs/analog_nafnet_v1/best.pt": "464f7d983ebcf2cd5596f193c5ed57d496cd6a285e2ad4b299466009a33ca92f",
+      "runs/analog_nafnet_24k_fft_v1/best.pt": "f596d78842ece0ae1e7a312d5a692ca651caae014b2dcf0ab0338e53da11b4a7"
+    },
+    "data_roots": [
+      "data/analog_cache",
+      "data/analog_restored",
+      "data/analog_warped",
+      "data/xiph_cache"
+    ]
+  },
+  "commands": {},
+  "artifacts": [
+    {
+      "path": "data.csv",
+      "bytes": 3460,
+      "sha256": "869379991f3db895ab55c2147a5241936f7bcc91c26bae2ccaea03dc989ac961"
+    },
+    {
+      "path": "figures\\xiph_scenes.pdf",
+      "bytes": 28487,
+      "sha256": "000617ca20e91b48c5afb573607d400dd4e66f57bbb8735e6a67e025780c93dd"
+    },
+    {
+      "path": "figures\\xiph_scenes.png",
+      "bytes": 256816,
+      "sha256": "173cd6bd132da89fcb1f52cfd83e0a342874272bd62719681d31d108ae4c8eda"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 2051,
+      "sha256": "7da3e94b8a18fdd5508f97f329e54d7466d9fe36de6e590ebd04e839ccf246e1"
+    },
+    {
+      "path": "README.md",
+      "bytes": 830,
+      "sha256": "4dcf00d01be25278ba2cdeb764ca86ece403134b52952d8a9d2f4119896ed633"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 3805,
+      "sha256": "c7dbe35a41a1f34b311b27bda78b556f93480eb6fbf2f069ce0f388f08a148c1"
+    }
+  ]
+}

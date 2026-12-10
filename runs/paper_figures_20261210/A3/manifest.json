@@ -1,0 +1,109 @@
+{
+  "task": "A3",
+  "title": "参考间隔公共目标帧对照",
+  "goal": "Remove the evaluation-set confound: compare L=5/10/20 only on frames that are No-Key under all three intervals (frame % 5 != 0).",
+  "protocol": "REDS: PRAF dumps at L=5/10/20, 2160 common frames/rate. Xiph: per-fold dumps of the L20/L10/L5-trained models on common frames; cells that were never run stay empty.",
+  "caveats": [
+    "Xiph cells L10@L20, L5@L20 and L5@L10 do not exist and were not faked.",
+    "Fold-wise spread is not a confidence interval; per-scene paired differences are reported instead."
+  ],
+  "environment": {
+    "date_utc": "2026-12-10T10:58:09+00:00",
+    "commit": "9f69a3d7c6bb5b2bf806b4d8bf68af8ca39eb1ce",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.11.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+  },
+  "inputs": {
+    "checkpoints_sha256": {
+      "runs/analog_burstk6_base64_48k_ssim_v1/best_ema.pt": "47b45116dc31f13f8e7a224bf419652f07a7cf4087263b132cf75b45db01c914",
+      "runs/analog_nafnet_v1/best.pt": "464f7d983ebcf2cd5596f193c5ed57d496cd6a285e2ad4b299466009a33ca92f",
+      "runs/analog_nafnet_24k_fft_v1/best.pt": "f596d78842ece0ae1e7a312d5a692ca651caae014b2dcf0ab0338e53da11b4a7"
+    },
+    "data_roots": [
+      "data/analog_cache",
+      "data/analog_restored",
+      "data/analog_warped",
+      "data/xiph_cache"
+    ]
+  },
+  "commands": {
+    "commands.log": [
+      "praf_l20 : python evaluate_analog.py --arch burstk --base 64 --neighbors=-3,-2,-1,1,2,3 --gop 20 --split test --rates 100,200,300,400,500 --cache-root data/analog_cache --restored-root data/analog_restored --warped-root data/analog_warped --checkpoint runs/analog_burstk6_base64_48k_ssim_v1/best_ema.pt --batch-size 4 --samples-out paper_out/20261210/A3/dumps/praf_l20.samples.jsonl --out paper_out/20261210/A3/dumps/praf_l20.json"
+    ],
+    "l20.log": []
+  },
+  "artifacts": [
+    {
+      "path": "commands.log",
+      "bytes": 432,
+      "sha256": "70ade496009f72b091421888ce7b3e3391af52cb8377fab7ce1f0e24139d6d6d"
+    },
+    {
+      "path": "data.csv",
+      "bytes": 3784,
+      "sha256": "553094293c34a6749df5d7db135284da6bb04d60d5258b0563885e2f53ca0cd6"
+    },
+    {
+      "path": "dumps\\praf_l20.json",
+      "bytes": 31007,
+      "sha256": "0570ef7542272eafe02f40bd933262a3cb6dd4f5fe9fc0c7a78ad688b63b8beb"
+    },
+    {
+      "path": "dumps\\praf_l20.samples.jsonl",
+      "bytes": 4465491,
+      "sha256": "f691ed9654adf0aa5c56269b953ed12cbb37d6f086e38aeef913d9017d1da536"
+    },
+    {
+      "path": "figures\\density_paired.pdf",
+      "bytes": 18727,
+      "sha256": "c931c28d49ed55250c509520705493fb08925981a201cb49e9dfb6454b50ba0a"
+    },
+    {
+      "path": "figures\\density_paired.png",
+      "bytes": 113550,
+      "sha256": "99a95738a092362b7710a57513934bf0c472df873ce4cf2f529e58a480ecf54f"
+    },
+    {
+      "path": "figures\\density_reds.pdf",
+      "bytes": 19468,
+      "sha256": "96978f55214c8506dbb75fe060341879955bb6bdf5d8e35ff3bcf4977d73ef27"
+    },
+    {
+      "path": "figures\\density_reds.png",
+      "bytes": 123474,
+      "sha256": "7184018cddd5939fa019f3a92c92e1f76c143535e082db0f5a34372924e68933"
+    },
+    {
+      "path": "figures\\density_xiph.pdf",
+      "bytes": 22531,
+      "sha256": "80a58941f18629ff68c1d2ec1b104983abc48ddff22fa71247d195a33ff1a803"
+    },
+    {
+      "path": "figures\\density_xiph.png",
+      "bytes": 58462,
+      "sha256": "142a6176335c8daaf5da655bfd6410456bfa29460991beef8415efb541846adc"
+    },
+    {
+      "path": "l20.log",
+      "bytes": 440,
+      "sha256": "418c82a6c51f3fe8208fb6ea395a99906ec773cdeea8b8ab26978147abaa4260"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 3906,
+      "sha256": "ff88b82bf344b4aaf14588673056cd77b081629386e3ee1ce63e9fce64c9c93f"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1070,
+      "sha256": "39ed0ce3892c9b99c5fd6a6e7ec73c621a99d0ad427eb1b1ac3e6dacfa4e9d6c"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 8665,
+      "sha256": "0fa5b67778abaeb2b4e1fdc375ad84f2b894e8eb7487ff112ca82c10b81d0939"
+    }
+  ]
+}

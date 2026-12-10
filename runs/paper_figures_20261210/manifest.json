@@ -1,0 +1,110 @@
+{
+  "session": "paper-figures-20261210",
+  "plan": "docs/PAPER_FIGURE_EXPERIMENT_PLAN.md",
+  "plan_baseline_commit": "d4b6839",
+  "run_commit": "9f69a3d",
+  "date_local": "2026-12-10",
+  "environment": {
+    "python": "3.12.13 (C:\\Users\\ZY\\.conda\\envs\\kun\\python.exe)",
+    "torch": "2.11.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU 12 GB",
+    "os": "Windows"
+  },
+  "no_retraining": true,
+  "tasks": {
+    "A1": {
+      "status": "done",
+      "scope": "L=10, 27 test scenes, 2430 frames/rate; 6 neighbours + 2 Keys",
+      "result": {
+        "aligned_key_psnr_d1": {"none": 19.15, "raw": 25.56, "sfp": 26.97, "gt": 28.12},
+        "praf_mean_psnr": {"sfp_shipped": 29.34, "raw_keys": 28.8958, "raw_all": 27.4652,
+                            "gt_keys": 29.6972, "gt_all": 29.4346},
+        "paired_vs_sfp": {
+          "raw_keys": {"delta": -0.444, "ci95": [-0.457, -0.431], "win": 0.126},
+          "raw_all": {"delta": -1.875, "ci95": [-1.907, -1.841], "win": 0.017},
+          "gt_keys": {"delta": 0.357, "ci95": [0.350, 0.365], "win": 0.963},
+          "gt_all": {"delta": 0.095, "ci95": [0.088, 0.101], "win": 0.763}
+        }
+      },
+      "caveat": "fixed-weight out-of-distribution intervention; GT flow is an oracle"
+    },
+    "A2": {
+      "status": "done",
+      "scope": "L=5, 27 test scenes, 2160 frames/rate",
+      "result": {
+        "systems_mean_psnr": {"raw": 21.0702, "sfp12k": 24.0773, "sfp24k": 24.3196,
+                               "gated": 28.5721, "praf": 30.653, "ensemble": 30.8269},
+        "praf_vs_sfp24k": {"delta": 6.3335, "ci95": [5.7893, 6.9235], "win": 1.0},
+        "praf_vs_raw": {"delta": 9.5829, "ci95": [9.0231, 10.1521], "win": 1.0}
+      },
+      "caveat": "gated fusion and ensemble are aggregates only (no per-frame dump available)"
+    },
+    "A3": {
+      "status": "done",
+      "scope": "common target frames (frame % 5 != 0), REDS 2160/rate; Xiph 8-fold",
+      "result": {
+        "reds_common_mean": {"L5": 30.653, "L10": 29.4391, "L20": 28.1851},
+        "reds_per_scene_delta": {"L5_minus_L10": 1.214, "L10_minus_L20": 1.254,
+                                  "L5_minus_L20": 2.4679},
+        "xiph_matrix": {"L20": {"L20": 28.2373, "L10": 28.7757, "L5": 29.2427},
+                         "L10": {"L10": 28.6422, "L5": 29.1597},
+                         "L5": {"L5": 29.1893}}
+      },
+      "caveat": "Xiph cells L10@L20, L5@L20, L5@L10 were never run and stay empty"
+    },
+    "A4": {
+      "status": "done",
+      "scope": "22 conditions, 400 frames/rate, seed 1234, GOP 5 and 10",
+      "result": "six-family panels + DA-minus-base; loss referenced to each model's own clean PSNR",
+      "caveat": "DA-base deltas differ from the absolute-PSNR deltas in ANALOG_ADAPTATION 6.22"
+    },
+    "A5": {
+      "status": "done",
+      "scope": "32 Xiph scenes, 8-fold CV artefacts + GT temporal-difference motion proxy",
+      "result": {
+        "gain_gop5_per_scene_range": [0.9236, 7.394],
+        "gain_gop5_scene_equal_mean": 4.3481,
+        "gain_gop5_fold_equal_mean_doc": 4.71,
+        "spearman_motion_vs_gain_gop5": -0.6302,
+        "motion_tercile_gain_gop5": {"low": 5.4479, "mid": 4.14, "high": 3.3672}
+      },
+      "caveat": "correlation is not causation; motion is confounded with texture and quality"
+    },
+    "A6": {
+      "status": "done",
+      "scope": "L=5, all eight slots = SFP of the received frame, raw-target flow",
+      "result": {"mean_psnr": 24.82, "delta_vs_hybrid": -5.8333,
+                  "ci95": [-5.8712, -5.7953], "win": 0.0, "delta_vs_sfp24k": 0.5},
+      "caveat": "fixed-weight OOD ablation, not a retrained pure-analog baseline; figure A6/figures/analog_only.png"
+    },
+    "A7": {
+      "status": "done",
+      "scope": "batch 1, 320x240, fp16, warm-up + 30 iterations",
+      "result": {"params": {"sfp": 1681585, "praf": null},
+                  "latency_ms": {"sfp": 18.9, "praf": 22.39, "farneback_one_ref": 3.09},
+                  "peak_vram_gib": {"sfp": 0.12, "praf": 0.21}},
+      "caveat": "compute time is not radio delivery latency"
+    },
+    "A8": {
+      "status": "done",
+      "scope": "L=5, all eight source references degraded before re-alignment",
+      "result": {
+        "mean_psnr": {"baseline": 30.653, "noise30": 29.19, "noise20": 25.7358, "drop30": 23.8604},
+        "delta_vs_baseline": {"noise30": -1.463, "noise20": -4.9173, "drop30": -6.7927},
+        "paired_win_rate": {"noise30": 0.005, "noise20": 0.0, "drop30": 0.0}
+      },
+      "caveat": "optional P2 task, run on request; fixed-weight OOD ablation, not a real digital bit-error model"
+    }
+  },
+  "acceptance": {
+    "reds_gop5_mean_30_65": true,
+    "reds_gop10_mean_29_34": true,
+    "xiph_density_matrix_matches_doc": true,
+    "xiph_density_effects_match_doc": true
+  },
+  "storage": {
+    "deliverables": "runs/paper_figures_20261210/",
+    "large_caches": "data/paper_figures_20261210/ (A1_cache 15.4 GB, A6_cache 7.7 GB, gitignored)",
+    "samples_dumps": "runs/paper_figures_20261210/*/dumps/*.samples.jsonl (gitignored by runs/** rule)"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "task": "A7",
+  "title": "模型复杂度与耗时",
+  "goal": "Parameters, batch-1 latency and peak VRAM for SFP and PRAF, plus the offline Farneback cost.",
+  "protocol": "Same GPU, 320x240, batch 1, fp16 autocast, warm-up then 30 timed iterations; Farneback on CPU with the shipped parameters.",
+  "caveats": [
+    "The compute time is not a radio delivery latency.",
+    "The two-seed ensemble is four PRAF forward passes, not a wider network."
+  ],
+  "environment": {
+    "date_utc": "2026-12-10T10:58:09+00:00",
+    "commit": "9f69a3d7c6bb5b2bf806b4d8bf68af8ca39eb1ce",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.11.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+  },
+  "inputs": {
+    "checkpoints_sha256": {
+      "runs/analog_burstk6_base64_48k_ssim_v1/best_ema.pt": "47b45116dc31f13f8e7a224bf419652f07a7cf4087263b132cf75b45db01c914",
+      "runs/analog_nafnet_v1/best.pt": "464f7d983ebcf2cd5596f193c5ed57d496cd6a285e2ad4b299466009a33ca92f",
+      "runs/analog_nafnet_24k_fft_v1/best.pt": "f596d78842ece0ae1e7a312d5a692ca651caae014b2dcf0ab0338e53da11b4a7"
+    },
+    "data_roots": [
+      "data/analog_cache",
+      "data/analog_restored",
+      "data/analog_warped",
+      "data/xiph_cache"
+    ]
+  },
+  "commands": {
+    "commands.log": [
+      "profile : python runs/paper_figures_20261210/scripts/a7_profile.py --out paper_out/20261210/A7"
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "commands.log",
+      "bytes": 96,
+      "sha256": "203d7b3e49bdf08dc46feed3143df591b776a02d91f2e5592f234edb541514bc"
+    },
+    {
+      "path": "figures\\complexity.pdf",
+      "bytes": 14517,
+      "sha256": "6282121a80001dfa68d1a635513fb29fd10792a4494aa2259a320b08adfadbda"
+    },
+    {
+      "path": "figures\\complexity.png",
+      "bytes": 42670,
+      "sha256": "c39857345d170e1d946312bdb23a7fc18c667e7a8692738f8c4126b7c06b489c"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 2113,
+      "sha256": "00f60ad3553709fc9e6c5c91dff592b21200078f22c953c1f94d251192883e27"
+    },
+    {
+      "path": "profile.json",
+      "bytes": 1029,
+      "sha256": "a4b97343ca968527f7e30811fbd97f5d3ee5a1fffa431fec753217b6d77c31f6"
+    },
+    {
+      "path": "README.md",
+      "bytes": 734,
+      "sha256": "2bcdbb026e6c17abc5eb6e53b3d020b374924e781657de96ebd49ff6f1574f57"
+    }
+  ]
+}

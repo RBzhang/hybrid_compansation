@@ -1,0 +1,55 @@
+{
+  "task": "A6 strict no-digital-reference ablation",
+  "definition": "every reference slot = SFP of the received frame at that time, warped by Farneback from the raw received target",
+  "per_rate": {
+    "Raw received": {
+      "100": 23.7754,
+      "200": 21.6387,
+      "300": 20.6111,
+      "400": 19.909,
+      "500": 19.4167
+    },
+    "SFP 24k+FFT": {
+      "100": 27.4897,
+      "200": 25.0038,
+      "300": 23.8021,
+      "400": 22.9418,
+      "500": 22.3605
+    },
+    "All-analog refs": {
+      "100": 28.5526,
+      "200": 25.5696,
+      "300": 24.1741,
+      "400": 23.2304,
+      "500": 22.5723
+    },
+    "Hybrid PRAF": {
+      "100": 33.5413,
+      "200": 31.7013,
+      "300": 30.4158,
+      "400": 29.2774,
+      "500": 28.3294
+    }
+  },
+  "means": {
+    "Raw received": 21.0702,
+    "SFP 24k+FFT": 24.3196,
+    "All-analog refs": 24.8198,
+    "Hybrid PRAF": 30.653
+  },
+  "deltas": {
+    "all_analog_minus_sfp": 0.5002,
+    "hybrid_minus_all_analog": 5.8333,
+    "hybrid_minus_sfp": 6.3335
+  },
+  "paired_hybrid_minus_all_analog": {
+    "n": 10800,
+    "delta_psnr_mean": -5.8333,
+    "ci95": [
+      -5.8712,
+      -5.7953
+    ],
+    "win_rate": 0.0
+  },
+  "caveat": "fixed-weight out-of-distribution ablation; a retrained pure-analog model could do better than the all-analog bar."
+}

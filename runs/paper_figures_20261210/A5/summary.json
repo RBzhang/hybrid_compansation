@@ -1,0 +1,144 @@
+{
+  "scene_count": 32,
+  "motion_proxy": {
+    "definition": "mean |GT_t - GT_{t-1}| over sampled consecutive pairs (every 3 frames), 0-255 scale",
+    "sampled_pairs_total": 5765,
+    "min_scene": "akiyo_cif",
+    "max_scene": "husky_cif"
+  },
+  "gains_vs_prior": {
+    "gop10_mean": 3.7787,
+    "gop5_mean": 4.3481,
+    "gop10_min": 0.6351,
+    "gop10_max": 6.7372,
+    "gop5_min": 0.9236,
+    "gop5_max": 7.394,
+    "positive_scenes_gop10": 32,
+    "positive_scenes_gop5": 32
+  },
+  "density_effect": {
+    "20to10_mean": 0.5422,
+    "20to5_mean": 1.0327,
+    "20to5_positive_scenes": 32
+  },
+  "motion_stratification": {
+    "spearman_motion_vs_gain_gop10": -0.7248,
+    "spearman_motion_vs_gain_gop5": -0.6302,
+    "spearman_motion_vs_density_20to5": 0.3472,
+    "terciles": [
+      {
+        "label": "low",
+        "scenes": 11,
+        "motion_mean": 3.6304,
+        "gain_gop10_mean": 4.9758,
+        "gain_gop5_mean": 5.4479,
+        "density_20to5_mean": 0.9043,
+        "members": [
+          "akiyo_cif",
+          "bridge_far_cif",
+          "bridge_close_cif",
+          "students_cif",
+          "container_cif",
+          "mother_daughter_cif",
+          "hall_monitor_cif",
+          "news_cif",
+          "pamphlet_cif",
+          "mad900_cif",
+          "deadline_cif"
+        ]
+      },
+      {
+        "label": "mid",
+        "scenes": 11,
+        "motion_mean": 9.6452,
+        "gain_gop10_mean": 3.6456,
+        "gain_gop5_mean": 4.14,
+        "density_20to5_mean": 0.8988,
+        "members": [
+          "paris_cif",
+          "highway_cif",
+          "silent_cif",
+          "bowing_cif",
+          "sign_irene_cif",
+          "waterfall_cif",
+          "tt_sif",
+          "tennis_sif",
+          "tempete_cif",
+          "foreman_cif",
+          "coastguard_cif"
+        ]
+      },
+      {
+        "label": "high",
+        "scenes": 10,
+        "motion_mean": 29.0541,
+        "gain_gop10_mean": 2.6083,
+        "gain_gop5_mean": 3.3672,
+        "density_20to5_mean": 1.3212,
+        "members": [
+          "football_cif",
+          "stefan_sif_mono",
+          "stefan_sif",
+          "mobile_sif",
+          "mobile_sif_mono",
+          "flower_cif",
+          "bus_cif",
+          "mobile_cif",
+          "garden_sif",
+          "husky_cif"
+        ]
+      }
+    ],
+    "note": "Correlation is not causation; motion is confounded with texture and acquisition quality."
+  },
+  "highlights": {
+    "bus_cif": {
+      "scene": "bus_cif",
+      "frames": 150,
+      "motion": 27.0123,
+      "motion_pairs": 50,
+      "prior": 21.904,
+      "gop10_at_10": 22.6292,
+      "gop5_at_5": 23.054,
+      "gop20_at_20": 22.4124,
+      "gop20_at_10": 22.6467,
+      "gop20_at_5": 22.9631,
+      "gain_gop10": 0.7252,
+      "gain_gop5": 1.15,
+      "density_20to10": 0.2343,
+      "density_20to5": 0.5507
+    },
+    "football_cif": {
+      "scene": "football_cif",
+      "frames": 260,
+      "motion": 24.5235,
+      "motion_pairs": 87,
+      "prior": 26.1726,
+      "gop10_at_10": 26.8077,
+      "gop5_at_5": 27.0962,
+      "gop20_at_20": 26.5149,
+      "gop20_at_10": 26.6627,
+      "gop20_at_5": 26.8578,
+      "gain_gop10": 0.6351,
+      "gain_gop5": 0.9236,
+      "density_20to10": 0.1478,
+      "density_20to5": 0.3429
+    },
+    "news_cif": {
+      "scene": "news_cif",
+      "frames": 300,
+      "motion": 4.4073,
+      "motion_pairs": 100,
+      "prior": 23.1409,
+      "gop10_at_10": 29.8781,
+      "gop5_at_5": 30.535,
+      "gop20_at_20": 29.6572,
+      "gop20_at_10": 29.992,
+      "gop20_at_5": 30.2897,
+      "gain_gop10": 6.7372,
+      "gain_gop5": 7.394,
+      "density_20to10": 0.3348,
+      "density_20to5": 0.6325
+    }
+  }
+}

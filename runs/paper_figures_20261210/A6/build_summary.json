@@ -1,0 +1,54 @@
+{
+  "task": "A6 strict no-digital-reference ablation",
+  "split": "test",
+  "gop": 5,
+  "rates": [
+    100,
+    200,
+    300,
+    400,
+    500
+  ],
+  "offsets": [
+    -3,
+    -2,
+    -1,
+    1,
+    2,
+    3
+  ],
+  "source": "all eight slots = restored[ref_frame] (SFP of the received frame)",
+  "flow": "Farneback from the raw received target (deployable)",
+  "per_rate": [
+    {
+      "rate": 100,
+      "reference_psnr_mean": 23.4994,
+      "references": 17280
+    },
+    {
+      "rate": 200,
+      "reference_psnr_mean": 22.511,
+      "references": 17280
+    },
+    {
+      "rate": 300,
+      "reference_psnr_mean": 21.8951,
+      "references": 17280
+    },
+    {
+      "rate": 400,
+      "reference_psnr_mean": 21.3745,
+      "references": 17280
+    },
+    {
+      "rate": 500,
+      "reference_psnr_mean": 20.9885,
+      "references": 17280
+    }
+  ],
+  "seconds": 123.0,
+  "notes": [
+    "No clean/GT pixel is used as an input anywhere; the only GT use left is the loss/metric target, which is not an input.",
+    "This is a fixed-weight out-of-distribution ablation, not a retrained pure-analog baseline (the plan says so explicitly)."
+  ]
+}

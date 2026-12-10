@@ -1,0 +1,75 @@
+{
+  "task": "A8 unified source-reference degradation",
+  "scope": "L=5, 27 test scenes, 2160 frames/rate, fixed PRAF weights",
+  "per_rate": {
+    "baseline": {
+      "100": 33.5413,
+      "200": 31.7013,
+      "300": 30.4158,
+      "400": 29.2774,
+      "500": 28.3294
+    },
+    "noise30": {
+      "100": 31.2701,
+      "200": 29.9094,
+      "300": 29.0287,
+      "400": 28.2179,
+      "500": 27.524
+    },
+    "noise20": {
+      "100": 27.0523,
+      "200": 26.0514,
+      "300": 25.5685,
+      "400": 25.1647,
+      "500": 24.8419
+    },
+    "drop30": {
+      "100": 26.2837,
+      "200": 24.6287,
+      "300": 23.5571,
+      "400": 22.7209,
+      "500": 22.1114
+    }
+  },
+  "means": {
+    "baseline": 30.653,
+    "noise30": 29.19,
+    "noise20": 25.7358,
+    "drop30": 23.8604
+  },
+  "delta_vs_baseline": {
+    "noise30": -1.463,
+    "noise20": -4.9173,
+    "drop30": -6.7927
+  },
+  "paired_vs_baseline": {
+    "noise30": {
+      "n": 10800,
+      "delta_psnr_mean": -1.463,
+      "ci95": [
+        -1.4815,
+        -1.4451
+      ],
+      "win_rate": 0.0055
+    },
+    "noise20": {
+      "n": 10800,
+      "delta_psnr_mean": -4.9173,
+      "ci95": [
+        -4.9561,
+        -4.8804
+      ],
+      "win_rate": 0.0
+    },
+    "drop30": {
+      "n": 10800,
+      "delta_psnr_mean": -6.7927,
+      "ci95": [
+        -6.829,
+        -6.7571
+      ],
+      "win_rate": 0.0
+    }
+  },
+  "caveat": "fixed-weight out-of-distribution ablation; the perturbation is applied to the source before warping, so the warp sees degraded content (the difference from A4, which perturbs the already-warped slots)."
+}

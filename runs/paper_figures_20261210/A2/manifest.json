@@ -1,0 +1,148 @@
+{
+  "task": "A2",
+  "title": "五档主实验：配对增益、质量分布、定性样本",
+  "goal": "Main comparison at L=5 with fixed weights: Raw / SFP-12k / SFP-24k / gated fusion / PRAF / two-seed ensemble.",
+  "protocol": "L=5, 27 test scenes, 2160 No-Key frames/rate (10,800 total); paired by (scene, frame, rate); scene-cluster bootstrap 5,000x, seed 20261210.",
+  "caveats": [
+    "The gated-fusion and ensemble numbers are aggregates only: the gated v3 weights were deleted in the 2026-12-06 cleanup and the ensemble script does not write per-frame dumps, so no paired test is possible for them.",
+    "Q25 in the plan is reported here both as the 25th PSNR percentile and as the >=25 dB pass rate; the definitions are stated in summary.json."
+  ],
+  "environment": {
+    "date_utc": "2026-12-10T10:58:09+00:00",
+    "commit": "9f69a3d7c6bb5b2bf806b4d8bf68af8ca39eb1ce",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.11.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+  },
+  "inputs": {
+    "checkpoints_sha256": {
+      "runs/analog_burstk6_base64_48k_ssim_v1/best_ema.pt": "47b45116dc31f13f8e7a224bf419652f07a7cf4087263b132cf75b45db01c914",
+      "runs/analog_nafnet_v1/best.pt": "464f7d983ebcf2cd5596f193c5ed57d496cd6a285e2ad4b299466009a33ca92f",
+      "runs/analog_nafnet_24k_fft_v1/best.pt": "f596d78842ece0ae1e7a312d5a692ca651caae014b2dcf0ab0338e53da11b4a7"
+    },
+    "data_roots": [
+      "data/analog_cache",
+      "data/analog_restored",
+      "data/analog_warped",
+      "data/xiph_cache"
+    ]
+  },
+  "commands": {
+    "commands.log": [
+      "praf_l5 : python evaluate_analog.py --arch burstk --base 64 --neighbors=-3,-2,-1,1,2,3 --gop 5 --split test --rates 100,200,300,400,500 --cache-root data/analog_cache --restored-root data/analog_restored --warped-root data/analog_warped --checkpoint runs/analog_burstk6_base64_48k_ssim_v1/best_ema.pt --batch-size 4 --samples-out paper_out/20261210/A2/dumps/praf_l5.samples.jsonl --out paper_out/20261210/A2/dumps/praf_l5.json",
+      "prior12k_l5 : python evaluate_analog.py --arch nafnet --base 32 --gop 5 --split test --rates 100,200,300,400,500 --cache-root data/analog_cache --checkpoint runs/analog_nafnet_v1/best.pt --batch-size 8 --samples-out paper_out/20261210/A2/dumps/prior12k_l5.samples.jsonl --out paper_out/20261210/A2/dumps/prior12k_l5.json",
+      "prior24k_l5 : python evaluate_analog.py --arch nafnet --base 32 --gop 5 --split test --rates 100,200,300,400,500 --cache-root data/analog_cache --checkpoint runs/analog_nafnet_24k_fft_v1/best.pt --batch-size 8 --samples-out paper_out/20261210/A2/dumps/prior24k_l5.samples.jsonl --out paper_out/20261210/A2/dumps/prior24k_l5.json",
+      "qualitative : python runs/paper_figures_20261210/scripts/a2_qualitative.py --dumps paper_out/20261210/A2/dumps --out paper_out/20261210/A2",
+      "qualitative : python runs/paper_figures_20261210/scripts/a2_qualitative.py --dumps paper_out/20261210/A2/dumps --out paper_out/20261210/A2"
+    ],
+    "inference.log": []
+  },
+  "artifacts": [
+    {
+      "path": "commands.log",
+      "bytes": 1360,
+      "sha256": "71734fd3517d7b0726817791ebd9cd58dbd13d419cf3c6372042244314b7a370"
+    },
+    {
+      "path": "data.csv",
+      "bytes": 939913,
+      "sha256": "79902b8823469d80484301da46af4527b320bc600475235b1d02016b65e9239e"
+    },
+    {
+      "path": "dumps\\praf_l5.json",
+      "bytes": 17125,
+      "sha256": "df165cc43cf4e5546e076ef363634bcb23a3f9977c3323fa7055d01d0b9d2881"
+    },
+    {
+      "path": "dumps\\praf_l5.samples.jsonl",
+      "bytes": 3757885,
+      "sha256": "f8e6439579d4683f34c0ed145263d7a53a965b147385ae06c7d484e63b3ce6aa"
+    },
+    {
+      "path": "dumps\\prior12k_l5.json",
+      "bytes": 16984,
+      "sha256": "7c100a5f1fc94fa6418cdfedeb4d5fc6978e7108331e0893e8a7edc06a24a904"
+    },
+    {
+      "path": "dumps\\prior12k_l5.samples.jsonl",
+      "bytes": 3767699,
+      "sha256": "81b1077ef0b17ee4f47a94c732a4de16ca113aba3f714789d04f5d38770a4360"
+    },
+    {
+      "path": "dumps\\prior24k_l5.json",
+      "bytes": 16977,
+      "sha256": "60dc4eca6ccc1b775e67040a037d30a6d8bc9773c8cdfa6050d0c4fadf15c24f"
+    },
+    {
+      "path": "dumps\\prior24k_l5.samples.jsonl",
+      "bytes": 3766385,
+      "sha256": "99e2ab0b3d057786159163698ddf2d29754f77e1a3ec79dd3ec0ddbb277767c5"
+    },
+    {
+      "path": "figures\\ecdf_by_rate.pdf",
+      "bytes": 55482,
+      "sha256": "75187190d9b506b4985b640e36592ef51fc3c8a345ae6968185917afb6420b64"
+    },
+    {
+      "path": "figures\\ecdf_by_rate.png",
+      "bytes": 180676,
+      "sha256": "8791c2716d8b283ef5af975a5abca5480def1aec1407d88ee3e8a9f01ad1b34e"
+    },
+    {
+      "path": "figures\\paired_gains.pdf",
+      "bytes": 19010,
+      "sha256": "8cbd9cbdfa0fea6ca534ba41c7242e5bab61a8c5cb3279427f54a8f3f92aa2cf"
+    },
+    {
+      "path": "figures\\paired_gains.png",
+      "bytes": 61439,
+      "sha256": "509eab75532a78e5f517686711eae85993d84823afa56eda68f72cb8ead17b5a"
+    },
+    {
+      "path": "figures\\psnr_by_rate.pdf",
+      "bytes": 20246,
+      "sha256": "01586bfe2e70e9c2a0038a5751b69663138423aa4a32386b7505e6af61c63c5b"
+    },
+    {
+      "path": "figures\\psnr_by_rate.png",
+      "bytes": 69810,
+      "sha256": "cc23b1ece93f6310ce357afca5fc4b56313d301b16720013f33bb68ee2844b54"
+    },
+    {
+      "path": "figures\\qualitative.pdf",
+      "bytes": 748144,
+      "sha256": "e50fab0a6970487ca9b6323f9b1830e16b69b7e033dc78ec194e33474e144c69"
+    },
+    {
+      "path": "figures\\qualitative.png",
+      "bytes": 732083,
+      "sha256": "456dbae859ff258f61d6c2e32743454a3b853c1989c14995ef7ac39ee21a09ec"
+    },
+    {
+      "path": "inference.log",
+      "bytes": 1315,
+      "sha256": "724f678751a9df050e84de7a1852d4798631d912d6da9cf138d55298930bf82c"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 6213,
+      "sha256": "903756650babf2c2bc877f46c1043b2d516ab21780ca53972ddbc2bd61daeb64"
+    },
+    {
+      "path": "qualitative.json",
+      "bytes": 4009,
+      "sha256": "44c77acdb71f372d3391ba187a220739ddeffd026441bd4acd3bf7d793ed9d3c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1442,
+      "sha256": "4fd732462f99febb288eb969fd06539bcb8c9d3e4f3ff420a3d9f8242c1c0ab9"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 7431,
+      "sha256": "0619bfbebdeedbeaa0dc0e4108e4d452c9c05f947e2169bb151ccc43cdfda1dd"
+    }
+  ]
+}

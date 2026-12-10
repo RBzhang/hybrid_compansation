@@ -1,0 +1,108 @@
+{
+  "task": "A8",
+  "title": "统一参考派生槽退化（可选）",
+  "goal": "Degrade the reference *sources* (clean Key, restored neighbour) with one fixed-seed perturbation, re-align, and measure the fixed-weight PRAF.",
+  "protocol": "L=5, 27 test scenes; conditions 30 dB noise / 20 dB noise / 30% 8x8 block loss; one CRC32-seeded draw per (condition, rate, scene, frame, slot); Farneback from the SFP target after degradation, as shipped.",
+  "caveats": [
+    "This is the source-side counterpart of A4's slot-side sweep, not a real digital bit-error model.",
+    "Fixed-weight out-of-distribution ablation, like A6; not a retrained robust baseline."
+  ],
+  "environment": {
+    "date_utc": "2026-12-10T10:58:09+00:00",
+    "commit": "9f69a3d7c6bb5b2bf806b4d8bf68af8ca39eb1ce",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.11.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+  },
+  "inputs": {
+    "checkpoints_sha256": {
+      "runs/analog_burstk6_base64_48k_ssim_v1/best_ema.pt": "47b45116dc31f13f8e7a224bf419652f07a7cf4087263b132cf75b45db01c914",
+      "runs/analog_nafnet_v1/best.pt": "464f7d983ebcf2cd5596f193c5ed57d496cd6a285e2ad4b299466009a33ca92f",
+      "runs/analog_nafnet_24k_fft_v1/best.pt": "f596d78842ece0ae1e7a312d5a692ca651caae014b2dcf0ab0338e53da11b4a7"
+    },
+    "data_roots": [
+      "data/analog_cache",
+      "data/analog_restored",
+      "data/analog_warped",
+      "data/xiph_cache"
+    ]
+  },
+  "commands": {
+    "build.log": [],
+    "commands.log": [
+      "praf_noise30 : python runs/paper_figures_20261210/scripts/evaluate_a1_flow_swap.py --mode analog --cache-pattern a8_noise30_{rate}.npy --cache paper_out/A8/cache --gop 5 --rates 100,200,300,400,500 --batch-size 4 --baseline-samples runs/paper_figures_20261210/A2/dumps/praf_l5.samples.jsonl --samples-out paper_out/A8/praf_noise30.samples.jsonl --out paper_out/A8/praf_noise30.json",
+      "praf_noise30 : python runs/paper_figures_20261210/scripts/evaluate_a1_flow_swap.py --mode analog --scope all --cache-pattern a8_noise30_{rate}.npy --cache paper_out/A8/cache --gop 5 --rates 100,200,300,400,500 --batch-size 4 --baseline-samples runs/paper_figures_20261210/A2/dumps/praf_l5.samples.jsonl --samples-out paper_out/A8/praf_noise30.samples.jsonl --out paper_out/A8/praf_noise30.json",
+      "praf_noise20 : python runs/paper_figures_20261210/scripts/evaluate_a1_flow_swap.py --mode analog --scope all --cache-pattern a8_noise20_{rate}.npy --cache paper_out/A8/cache --gop 5 --rates 100,200,300,400,500 --batch-size 4 --baseline-samples runs/paper_figures_20261210/A2/dumps/praf_l5.samples.jsonl --samples-out paper_out/A8/praf_noise20.samples.jsonl --out paper_out/A8/praf_noise20.json",
+      "praf_drop30 : python runs/paper_figures_20261210/scripts/evaluate_a1_flow_swap.py --mode analog --scope all --cache-pattern a8_drop30_{rate}.npy --cache paper_out/A8/cache --gop 5 --rates 100,200,300,400,500 --batch-size 4 --baseline-samples runs/paper_figures_20261210/A2/dumps/praf_l5.samples.jsonl --samples-out paper_out/A8/praf_drop30.samples.jsonl --out paper_out/A8/praf_drop30.json"
+    ],
+    "eval.log": []
+  },
+  "artifacts": [
+    {
+      "path": "build.log",
+      "bytes": 1833,
+      "sha256": "37b6fcda31eec13ee981b3199b6785abd34461da70e8fe8a5ddaa8982881734c"
+    },
+    {
+      "path": "build_summary.json",
+      "bytes": 2745,
+      "sha256": "86c069e7f7f7155e091d78cdeb22e8aba16a07d72110150b88d957986119a059"
+    },
+    {
+      "path": "commands.log",
+      "bytes": 1564,
+      "sha256": "68106ed4b53777e4d675074c0a040aac6ec93916ede6831027016f35128faa14"
+    },
+    {
+      "path": "eval.log",
+      "bytes": 908,
+      "sha256": "2854cc55b2ef842d1284d6475025427ff5b2c44c0ecc02f3efa1d5b49bc11131"
+    },
+    {
+      "path": "figures\\a8_unified.pdf",
+      "bytes": 21520,
+      "sha256": "b47e123e693dacc2e739cd4f329ad4b4612949930755cd5acf1703bd8a36d19f"
+    },
+    {
+      "path": "figures\\a8_unified.png",
+      "bytes": 111194,
+      "sha256": "0fcf11aae530533a3d742e38c774db9ab94507cdb2efd01f19efab15151fe017"
+    },
+    {
+      "path": "praf_drop30.json",
+      "bytes": 9315,
+      "sha256": "43435c7183e75d2a057c65e944962a18dfd0444a7c60472ef4846cf1b9a4b845"
+    },
+    {
+      "path": "praf_drop30.samples.jsonl",
+      "bytes": 2512234,
+      "sha256": "3dec8ed4a1381b23435cd81223abddfbd240158aacd5b4adc8d2dc0058cbe85e"
+    },
+    {
+      "path": "praf_noise20.json",
+      "bytes": 9287,
+      "sha256": "2677bcffe385c78f39f3589d94ddc1d3700bddf8169d20e55f98c91159e7302d"
+    },
+    {
+      "path": "praf_noise20.samples.jsonl",
+      "bytes": 2511518,
+      "sha256": "77b0a008160dff0026f2b12d0d9541d9d58e3a08bc04b99e38792984c70affaa"
+    },
+    {
+      "path": "praf_noise30.json",
+      "bytes": 9382,
+      "sha256": "bca2124b9b9ff6f08f686f0810d2e8634543524ace724af5662040df8e1b1ca0"
+    },
+    {
+      "path": "praf_noise30.samples.jsonl",
+      "bytes": 2511706,
+      "sha256": "f92adef4ed0aa9fdc69ee203c6f3a5e5e8f98ff6a4c16ccbb1cb27e1c10e9943"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 1676,
+      "sha256": "6c7bb63d980690ef276df1dc2bcbfb48bf7751f1571aea78cb0d2350110976b9"
+    }
+  ]
+}

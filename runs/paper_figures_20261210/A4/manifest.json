@@ -1,0 +1,74 @@
+{
+  "task": "A4",
+  "title": "六类参考退化组合图",
+  "goal": "Redraw the Key-degradation sensitivity as six families (noise, quantisation, block loss, occlusion, shift, rotation).",
+  "protocol": "Reads the fixed-seed sweeps runs/key_robustness_gop{5,10}_{base,deg}.json; 400 frames/rate; loss = each model's own clean-Key PSNR minus the degraded PSNR; 22 conditions verified present in all four runs.",
+  "caveats": [
+    "Because the loss is referenced to each model's own clean PSNR, the DA-base deltas differ from the absolute-PSNR deltas printed in docs/ANALOG_ADAPTATION.md 6.22 (e.g. noise 30 dB, GOP 5: +1.85 dB here vs +1.56 dB in the doc). Both are correct under their own definition.",
+    "Perturbing an independent key slot does not damage every GT-derived reference slot, as the plan notes."
+  ],
+  "environment": {
+    "date_utc": "2026-12-10T10:58:09+00:00",
+    "commit": "9f69a3d7c6bb5b2bf806b4d8bf68af8ca39eb1ce",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.11.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+  },
+  "inputs": {
+    "checkpoints_sha256": {
+      "runs/analog_burstk6_base64_48k_ssim_v1/best_ema.pt": "47b45116dc31f13f8e7a224bf419652f07a7cf4087263b132cf75b45db01c914",
+      "runs/analog_nafnet_v1/best.pt": "464f7d983ebcf2cd5596f193c5ed57d496cd6a285e2ad4b299466009a33ca92f",
+      "runs/analog_nafnet_24k_fft_v1/best.pt": "f596d78842ece0ae1e7a312d5a692ca651caae014b2dcf0ab0338e53da11b4a7"
+    },
+    "data_roots": [
+      "data/analog_cache",
+      "data/analog_restored",
+      "data/analog_warped",
+      "data/xiph_cache"
+    ]
+  },
+  "commands": {},
+  "artifacts": [
+    {
+      "path": "data.csv",
+      "bytes": 32806,
+      "sha256": "5b0bad02d17cf76474af6d9830ff954107d0f4b9b9bb93a3cafc86e5c6241e5e"
+    },
+    {
+      "path": "figures\\da_minus_base.pdf",
+      "bytes": 18172,
+      "sha256": "e59107a05d111695a1b1a5f914f645cabd0e861f51a6a165d2ab5ace8f9714a5"
+    },
+    {
+      "path": "figures\\da_minus_base.png",
+      "bytes": 88611,
+      "sha256": "8271885ad781b1c9e97b1f7e58f305287a956be74973d33ab4ca88f1ec4d85f4"
+    },
+    {
+      "path": "figures\\key_robustness_6panel.pdf",
+      "bytes": 31907,
+      "sha256": "d422c65202e3d465c92043083649359b788b31de40c4c05ef822af8c5232921b"
+    },
+    {
+      "path": "figures\\key_robustness_6panel.png",
+      "bytes": 406642,
+      "sha256": "5e3977406af68b3f4c8dd0bd3821dcefe491c88f4742620a520a065744388fea"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 2694,
+      "sha256": "0253cd76f704a9c9e23e2dd2bae89ef08773a660e8c32605d43be95ba3e889c7"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1194,
+      "sha256": "f7c28d56db44cf35cab9652051179ad5055d7dab952865983b37c8ade06119cd"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 15885,
+      "sha256": "57abaf32a0778156bc5d82ea845f706bdeade49906c9f230637b44176700f5b8"
+    }
+  ]
+}
