@@ -1,0 +1,150 @@
+{
+  "task": "w4",
+  "title": "Reference mismatch: PSNR loss by mode and Q25 clean-vs-mismatch",
+  "source": "runs/diagnostics/v3_robustness_final_nofilm_*.json",
+  "modes": [
+    "clean",
+    "key-wrong",
+    "neighbour-wrong",
+    "key-shifted",
+    "neighbour-shift",
+    "key-spatial-shift",
+    "half-wrong",
+    "sequence-wrong"
+  ],
+  "definitions": {
+    "delta": "mode minus its own diagnostic clean (not the formal table)",
+    "Q25": "fraction of frames with PSNR >= 25 dB and SSIM >= 0.90 (Tier C)"
+  },
+  "per_condition_clean": {
+    "0dB": {
+      "n": 2430,
+      "psnr": 33.4287,
+      "ssim": 0.9599,
+      "ms_ssim_std": 0.9918,
+      "tier_c": 0.9802,
+      "tier_b": 0.8864
+    },
+    "-10dB": {
+      "n": 2430,
+      "psnr": 33.3261,
+      "ssim": 0.9571,
+      "ms_ssim_std": 0.9911,
+      "tier_c": 0.9704,
+      "tier_b": 0.8687
+    },
+    "-20dB": {
+      "n": 2430,
+      "psnr": 33.1838,
+      "ssim": 0.9565,
+      "ms_ssim_std": 0.991,
+      "tier_c": 0.9724,
+      "tier_b": 0.8383
+    },
+    "-40dB": {
+      "n": 2430,
+      "psnr": 32.8986,
+      "ssim": 0.9534,
+      "ms_ssim_std": 0.9904,
+      "tier_c": 0.9728,
+      "tier_b": 0.7942
+    },
+    "-50dB": {
+      "n": 2430,
+      "psnr": 31.6575,
+      "ssim": 0.9374,
+      "ms_ssim_std": 0.9873,
+      "tier_c": 0.9486,
+      "tier_b": 0.3918
+    },
+    "-60dB": {
+      "n": 2430,
+      "psnr": 29.5288,
+      "ssim": 0.8952,
+      "ms_ssim_std": 0.9759,
+      "tier_c": 0.5333,
+      "tier_b": 0.0362
+    },
+    "-70dB": {
+      "n": 2430,
+      "psnr": 25.4714,
+      "ssim": 0.7863,
+      "ms_ssim_std": 0.9337,
+      "tier_c": 0.0687,
+      "tier_b": 0.0037
+    }
+  },
+  "plan_cross_check": {
+    "status": "match",
+    "plan_reference": {
+      "key_spatial_shift_loss_db": [
+        0.087,
+        0.222
+      ],
+      "sequence_wrong_loss_db": [
+        1.048,
+        1.887
+      ],
+      "neg60_q25_clean_to_mismatch": [
+        53.3,
+        10.0
+      ]
+    },
+    "computed": {
+      "key_spatial_shift_loss_db": [
+        0.087,
+        0.222
+      ],
+      "sequence_wrong_loss_db": [
+        1.048,
+        1.887
+      ],
+      "neg60_q25_clean_to_mismatch": [
+        53.3,
+        10.0
+      ]
+    }
+  },
+  "diagnostic_vs_formal_clean": {
+    "0dB": {
+      "diagnostic_clean_psnr": 33.4287,
+      "formal_table_psnr": 33.4249,
+      "abs_diff": 0.0038
+    },
+    "-10dB": {
+      "diagnostic_clean_psnr": 33.3261,
+      "formal_table_psnr": 33.3222,
+      "abs_diff": 0.0039
+    },
+    "-20dB": {
+      "diagnostic_clean_psnr": 33.1838,
+      "formal_table_psnr": 33.1786,
+      "abs_diff": 0.0052
+    },
+    "-40dB": {
+      "diagnostic_clean_psnr": 32.8986,
+      "formal_table_psnr": 32.8922,
+      "abs_diff": 0.0064
+    },
+    "-50dB": {
+      "diagnostic_clean_psnr": 31.6575,
+      "formal_table_psnr": 31.6527,
+      "abs_diff": 0.0048
+    },
+    "-60dB": {
+      "diagnostic_clean_psnr": 29.5288,
+      "formal_table_psnr": 29.5247,
+      "abs_diff": 0.0041
+    },
+    "-70dB": {
+      "diagnostic_clean_psnr": 25.4714,
+      "formal_table_psnr": 25.4698,
+      "abs_diff": 0.0016
+    }
+  },
+  "notes": [
+    "diagnostic clean and the formal per-condition table come from separate inference passes; they differ by <= 0.006 dB here and must not be mixed.",
+    "the specialists' independent control is verified only for 0/-40/-60 dB, so no seven-condition specialist claim is made.",
+    "occlusion stratification is non-causal and is not plotted here."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "purpose": "External seven-condition CSV from the paper repository, used only for cross-checking W1 aggregates. Treat as read-only external data.",
+  "repository": "RBzhang/Hybrid_video",
+  "commit": "6dfceb454c612340c1e4b984ccc0b23837e8266a",
+  "fetched_at": "2026-12-10",
+  "files": {
+    "window_v3_wired7_summary.csv": "https://raw.githubusercontent.com/RBzhang/Hybrid_video/6dfceb454c612340c1e4b984ccc0b23837e8266a/docs/evaluation/data/window_v3_wired7_summary.csv",
+    "window_v3_wired7_shared.csv": "https://raw.githubusercontent.com/RBzhang/Hybrid_video/6dfceb454c612340c1e4b984ccc0b23837e8266a/docs/evaluation/data/window_v3_wired7_shared.csv",
+    "window_v3_wired7_specialist.csv": "https://raw.githubusercontent.com/RBzhang/Hybrid_video/6dfceb454c612340c1e4b984ccc0b23837e8266a/docs/evaluation/data/window_v3_wired7_specialist.csv",
+    "Wired7_Paper_Results.md": "https://raw.githubusercontent.com/RBzhang/Hybrid_video/6dfceb454c612340c1e4b984ccc0b23837e8266a/docs/evaluation/Wired7_Paper_Results.md"
+  },
+  "note": "The shared CSV also records source_commit b56d58c, the same baseline commit this checkout was on before the figure work."
+}

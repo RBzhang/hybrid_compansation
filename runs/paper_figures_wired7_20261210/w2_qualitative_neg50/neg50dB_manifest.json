@@ -1,0 +1,32 @@
+[
+  {
+    "condition": "-50dB",
+    "pick": "median",
+    "sequence_id": 269,
+    "frame": 84,
+    "dpsnr_vs_nafnet": 1.6898422241210938,
+    "psnr_final": 33.00077438354492,
+    "psnr_nafnet": 31.310932159423828,
+    "file": "runs\\paper_figures_wired7_20261210\\w2_qualitative_neg50\\neg50dB_median.png"
+  },
+  {
+    "condition": "-50dB",
+    "pick": "high",
+    "sequence_id": 249,
+    "frame": 44,
+    "dpsnr_vs_nafnet": 3.4761714935302734,
+    "psnr_final": 34.521419525146484,
+    "psnr_nafnet": 31.04524803161621,
+    "file": "runs\\paper_figures_wired7_20261210\\w2_qualitative_neg50\\neg50dB_high.png"
+  },
+  {
+    "condition": "-50dB",
+    "pick": "low",
+    "sequence_id": 260,
+    "frame": 41,
+    "dpsnr_vs_nafnet": 0.0254669189453125,
+    "psnr_final": 20.443885803222656,
+    "psnr_nafnet": 20.418418884277344,
+    "file": "runs\\paper_figures_wired7_20261210\\w2_qualitative_neg50\\neg50dB_low.png"
+  }
+]

@@ -1,0 +1,60 @@
+{
+  "task": "w4",
+  "created_utc": "2026-12-10T08:38:52+00:00",
+  "plan": "docs/PAPER_FIGURE_EXPERIMENT_PLAN.md",
+  "code_commit": "0c870149e7b923001369a6a93d9db7d960f5398b",
+  "working_tree_dirty": true,
+  "split": "test",
+  "frames_per_condition": 2430,
+  "condition_mapping": {
+    "0dB": 0,
+    "-10dB": 1,
+    "-20dB": 2,
+    "-40dB": 3,
+    "-50dB": 4,
+    "-60dB": 5,
+    "-70dB": 6
+  },
+  "excluded_conditions": [
+    "wireless"
+  ],
+  "seed": 20261210,
+  "bootstrap_draws": 5000,
+  "frame_keys_sha256": null,
+  "checkpoints": {
+    "runs/window_v3_mixed_distill_nofilm_heavy_275k/best.pt": "ff571dda64fa9e4cc5f24d77a76a785b9f564aa550c142b2f4066b7676b9e34d"
+  },
+  "environment": {
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.4.4",
+    "matplotlib": "3.11.1",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+  },
+  "inputs": {
+    "diagnostics": "runs/diagnostics/v3_robustness_final_nofilm_*.json",
+    "checkpoint": "runs/window_v3_mixed_distill_nofilm_heavy_275k/best.pt"
+  },
+  "params": {
+    "modes": [
+      "clean",
+      "key-wrong",
+      "neighbour-wrong",
+      "key-shifted",
+      "neighbour-shift",
+      "key-spatial-shift",
+      "half-wrong",
+      "sequence-wrong"
+    ],
+    "statistics": "descriptive means over 2,430 frames per condition"
+  },
+  "outputs": [
+    "data.csv",
+    "summary.json",
+    "fig_w4.pdf",
+    "fig_w4.png"
+  ],
+  "command": "python.exe paper_figures_wired7.py --task all"
+}

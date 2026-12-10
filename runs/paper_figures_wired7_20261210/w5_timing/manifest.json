@@ -1,0 +1,70 @@
+{
+  "task": "w5",
+  "created_utc": "2026-12-10T08:39:24+00:00",
+  "plan": "docs/PAPER_FIGURE_EXPERIMENT_PLAN.md",
+  "code_commit": "0c870149e7b923001369a6a93d9db7d960f5398b",
+  "working_tree_dirty": true,
+  "split": "test",
+  "frames_per_condition": 2430,
+  "condition_mapping": {
+    "0dB": 0,
+    "-10dB": 1,
+    "-20dB": 2,
+    "-40dB": 3,
+    "-50dB": 4,
+    "-60dB": 5,
+    "-70dB": 6
+  },
+  "excluded_conditions": [
+    "wireless"
+  ],
+  "seed": 20261210,
+  "bootstrap_draws": 5000,
+  "frame_keys_sha256": null,
+  "checkpoints": {
+    "runs/window_v3_mixed_distill_nofilm_heavy_275k/best.pt": "ff571dda64fa9e4cc5f24d77a76a785b9f564aa550c142b2f4066b7676b9e34d"
+  },
+  "environment": {
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.4.4",
+    "matplotlib": "3.11.1",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+  },
+  "inputs": {
+    "conditions": {
+      "0dB": {
+        "cache": "data/array_cache_0dB",
+        "restored_cache": "data/array_cache_restored_nafnet_0dB",
+        "warped_cache": "data/array_cache_warped_nafnet_0dB",
+        "specialist_run": "runs/window_v3_nafnet_0dB_ssim_heavy_v1",
+        "teacher_run": "runs/nafnet_0dB_v1",
+        "praf_run": "runs/window_v3_mixed_distill_nofilm_heavy_275k"
+      },
+      "neg60": {
+        "cache": "data/array_cache_neg60_transfer",
+        "restored_cache": "data/array_cache_restored_neg60",
+        "warped_cache": "data/array_cache_warped_neg60",
+        "specialist_run": "runs/window_v3_neg60_ssim_heavy_v1",
+        "teacher_run": "runs/nafnet_neg60_nonkey_v1",
+        "praf_run": "runs/window_v3_mixed_distill_nofilm_heavy_275k"
+      }
+    },
+    "tool": "build_warped_reference_cache.aligned_warp"
+  },
+  "params": {
+    "batch_size": 1,
+    "frames_per_condition": 60,
+    "warmup_frames": 10,
+    "statistics": "p50/p95 wall-clock"
+  },
+  "outputs": [
+    "data.csv",
+    "summary.json",
+    "fig_w5.pdf",
+    "fig_w5.png"
+  ],
+  "command": "python.exe paper_figures_wired7.py --task all"
+}

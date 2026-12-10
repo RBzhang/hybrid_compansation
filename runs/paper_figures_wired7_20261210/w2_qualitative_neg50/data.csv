@@ -1,0 +1,4 @@
+pick,selection_quantile,sequence_id,frame,condition,delta_psnr_vs_sfp,psnr_praf,psnr_sfp,ssim_praf,ssim_sfp,delta_ssim_vs_sfp,file
+median,0.5,269,84,-50dB,1.6898,33.0008,31.3109,0.9403,0.9047,0.03558,neg50dB_median.png
+high,0.95,249,44,-50dB,3.4762,34.5214,31.0452,0.9709,0.925,0.04599,neg50dB_high.png
+low,0.02,260,41,-50dB,0.0255,20.4439,20.4184,0.5783,0.5926,-0.01429,neg50dB_low.png

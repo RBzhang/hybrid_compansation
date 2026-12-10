@@ -1,0 +1,40 @@
+{
+  "task": "w5",
+  "status": "ok",
+  "title": "Online-align stage latency (indicative subset)",
+  "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "precision": "fp16 autocast for GPU stages; Farneback on CPU",
+  "batch_size": 1,
+  "frames_per_condition": 60,
+  "warmup_frames": 10,
+  "stages": {
+    "sfp": "NAFNet single-frame prior forward",
+    "flow": "6 x Farneback aligned_warp (4 neighbours + 2 keys), flow-scale 1.0",
+    "fusion": "window v3 forward with the warped references and the SFP prior",
+    "total": "sfp + flow + fusion"
+  },
+  "per_condition": {
+    "0dB": {
+      "frames_profiled": 60,
+      "peak_vram_mib": 134.7,
+      "restored_cache_gib": 1.45,
+      "warped_cache_gib": 8.69,
+      "p50_total_ms": 120.74,
+      "p95_total_ms": 135.09
+    },
+    "-60dB": {
+      "frames_profiled": 60,
+      "peak_vram_mib": 135.1,
+      "restored_cache_gib": 1.45,
+      "warped_cache_gib": 8.69,
+      "p50_total_ms": 124.57,
+      "p95_total_ms": 132.71
+    }
+  },
+  "caveats": [
+    "subset profiling (60 frames/condition), not a full 2,430-frame benchmark.",
+    "runs/diagnostics/online_*.json contain PSNR/SSIM only (no latency), so the stage timings were measured directly with the same aligned_warp function.",
+    "aggregate PSNR equality between cache and online alignment does not imply per-pixel equality, and this is not a wireless real-time claim.",
+    "different devices/branches must be reported separately."
+  ]
+}

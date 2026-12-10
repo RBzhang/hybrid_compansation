@@ -1,0 +1,59 @@
+{
+  "task": "w2",
+  "title": "-50 dB qualitative panel (median / high / low paired gain)",
+  "rule_fixed_before_viewing": true,
+  "selection": {
+    "median": 0.5,
+    "high": 0.95,
+    "low": 0.02
+  },
+  "picks": [
+    {
+      "pick": "median",
+      "selection_quantile": 0.5,
+      "sequence_id": 269,
+      "frame": 84,
+      "condition": "-50dB",
+      "delta_psnr_vs_sfp": 1.6898,
+      "psnr_praf": 33.0008,
+      "psnr_sfp": 31.3109,
+      "ssim_praf": 0.9403,
+      "ssim_sfp": 0.9047,
+      "delta_ssim_vs_sfp": 0.03558,
+      "file": "neg50dB_median.png"
+    },
+    {
+      "pick": "high",
+      "selection_quantile": 0.95,
+      "sequence_id": 249,
+      "frame": 44,
+      "condition": "-50dB",
+      "delta_psnr_vs_sfp": 3.4762,
+      "psnr_praf": 34.5214,
+      "psnr_sfp": 31.0452,
+      "ssim_praf": 0.9709,
+      "ssim_sfp": 0.925,
+      "delta_ssim_vs_sfp": 0.04599,
+      "file": "neg50dB_high.png"
+    },
+    {
+      "pick": "low",
+      "selection_quantile": 0.02,
+      "sequence_id": 260,
+      "frame": 41,
+      "condition": "-50dB",
+      "delta_psnr_vs_sfp": 0.0255,
+      "psnr_praf": 20.4439,
+      "psnr_sfp": 20.4184,
+      "ssim_praf": 0.5783,
+      "ssim_sfp": 0.5926,
+      "delta_ssim_vs_sfp": -0.01429,
+      "file": "neg50dB_low.png"
+    }
+  ],
+  "layout": "columns input / single-frame (SFP) / PRAF-S / clean; 64 px crop at the largest PRAF-S error pixel, 5x nearest",
+  "checkpoint": "runs/window_v3_mixed_distill_nofilm_heavy_275k/best.pt",
+  "baseline": "runs/nafnet_neg50_v1/test_best.samples.jsonl",
+  "samples": "runs/window_v3_mixed_distill_nofilm_heavy_275k/test_neg50.samples.jsonl",
+  "reused_tool": "make_final_figures.py (unmodified selection rule)"
+}

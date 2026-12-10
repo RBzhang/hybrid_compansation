@@ -1,0 +1,150 @@
+{
+  "task": "w3",
+  "title": "Scene-level paired CI, per-scene gains and PSNR/SSIM ECDFs",
+  "comparison": "PRAF-S minus matched SFP (NAFNet), same 2,430 test frames/condition",
+  "statistics": {
+    "frame_level": "5,000-draw frame bootstrap from runs/paired_final_single_vs_nafnet (reported as the original frame-level CI)",
+    "scene_level": "5,000-draw cluster bootstrap over the 27 test scenes per condition",
+    "joint": "5,000 draws over the 27 common scenes, resampled jointly across all seven conditions, equal weight per condition"
+  },
+  "audit": {
+    "frames_per_condition": 2430,
+    "scenes_per_condition": 27,
+    "duplicate_frames": 0,
+    "missing_frames": 0,
+    "identical_frame_sets": true
+  },
+  "per_condition": {
+    "0dB": {
+      "frames": 2430,
+      "scenes": 27,
+      "frame_delta_psnr": 1.5299,
+      "frame_ci95": [
+        1.5007,
+        1.5586
+      ],
+      "scene_ci95": [
+        1.3585,
+        1.717
+      ],
+      "frame_win_rate": 0.9872,
+      "scene_mean_min": 0.9115,
+      "scene_mean_max": 2.9446,
+      "frame_delta_ssim": 0.01334
+    },
+    "-10dB": {
+      "frames": 2430,
+      "scenes": 27,
+      "frame_delta_psnr": 1.4936,
+      "frame_ci95": [
+        1.4631,
+        1.5245
+      ],
+      "scene_ci95": [
+        1.3146,
+        1.689
+      ],
+      "frame_win_rate": 0.9765,
+      "scene_mean_min": 0.8837,
+      "scene_mean_max": 2.8904,
+      "frame_delta_ssim": 0.01369
+    },
+    "-20dB": {
+      "frames": 2430,
+      "scenes": 27,
+      "frame_delta_psnr": 1.3109,
+      "frame_ci95": [
+        1.2827,
+        1.3397
+      ],
+      "scene_ci95": [
+        1.1503,
+        1.4865
+      ],
+      "frame_win_rate": 0.9856,
+      "scene_mean_min": 0.7093,
+      "scene_mean_max": 2.6645,
+      "frame_delta_ssim": 0.01274
+    },
+    "-40dB": {
+      "frames": 2430,
+      "scenes": 27,
+      "frame_delta_psnr": 1.36,
+      "frame_ci95": [
+        1.3298,
+        1.3907
+      ],
+      "scene_ci95": [
+        1.1888,
+        1.5493
+      ],
+      "frame_win_rate": 0.9749,
+      "scene_mean_min": 0.7347,
+      "scene_mean_max": 2.7408,
+      "frame_delta_ssim": 0.01607
+    },
+    "-50dB": {
+      "frames": 2430,
+      "scenes": 27,
+      "frame_delta_psnr": 1.8081,
+      "frame_ci95": [
+        1.7724,
+        1.8443
+      ],
+      "scene_ci95": [
+        1.6108,
+        2.0274
+      ],
+      "frame_win_rate": 0.9811,
+      "scene_mean_min": 1.1092,
+      "scene_mean_max": 3.3237,
+      "frame_delta_ssim": 0.03281
+    },
+    "-60dB": {
+      "frames": 2430,
+      "scenes": 27,
+      "frame_delta_psnr": 2.3117,
+      "frame_ci95": [
+        2.2628,
+        2.3587
+      ],
+      "scene_ci95": [
+        2.0408,
+        2.6187
+      ],
+      "frame_win_rate": 0.9802,
+      "scene_mean_min": 1.1966,
+      "scene_mean_max": 4.617,
+      "frame_delta_ssim": 0.07435
+    },
+    "-70dB": {
+      "frames": 2430,
+      "scenes": 27,
+      "frame_delta_psnr": 2.3379,
+      "frame_ci95": [
+        2.2623,
+        2.4183
+      ],
+      "scene_ci95": [
+        1.9558,
+        2.7816
+      ],
+      "frame_win_rate": 0.9202,
+      "scene_mean_min": 1.0566,
+      "scene_mean_max": 5.7309,
+      "frame_delta_ssim": 0.12768
+    }
+  },
+  "joint_equal_weight": {
+    "point_estimate_db": 1.736,
+    "scene_cluster_ci95": [
+      1.5225,
+      1.9732
+    ],
+    "note": "not the mean of the seven per-condition CI endpoints"
+  },
+  "notes": [
+    "frame-level and scene-level intervals answer different questions and are reported side by side, never mixed.",
+    "all 2,430 frames of a condition belong to 27 sequences (90 frames each)."
+  ]
+}

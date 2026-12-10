@@ -1,0 +1,234 @@
+{
+  "task": "w1",
+  "title": "Seven-condition absolute PSNR, PRAF-S paired gain and Q25",
+  "sources": {
+    "raw": "PRAF-S test JSON input_psnr.mean (2,430 test frames/condition)",
+    "sfp": "matched NAFNet single-frame prior, per-frame dump",
+    "specialist": "per-condition v3 final checkpoint, per-frame dump",
+    "praf": "final shared no-FiLM 27.5k checkpoint, per-frame dump",
+    "paired_gain": "runs/paired_final_single_vs_nafnet/*.json (frame-level paired bootstrap, 5,000 draws)"
+  },
+  "definitions": {
+    "Q25": "fraction of frames with PSNR >= 25 dB and SSIM >= 0.90 (Tier C)",
+    "paired_gain_db": "mean per-frame PSNR(PRAF-S) - PSNR(SFP), same 2,430 frames",
+    "x_axis": "equal-spaced categorical attenuation labels (actual values shown; no -30 dB point)"
+  },
+  "per_condition": [
+    {
+      "condition": "0dB",
+      "attenuation_db": 0,
+      "frames": 2430,
+      "raw_psnr": 23.0071,
+      "sfp_psnr": 31.895,
+      "specialist_psnr": 33.3988,
+      "praf_psnr": 33.4249,
+      "paired_gain_db": 1.5299,
+      "ci95_low": 1.5007,
+      "ci95_high": 1.5586,
+      "win_rate": 0.9872,
+      "sfp_ssim": 0.9465,
+      "specialist_ssim": 0.9601,
+      "praf_ssim": 0.9598,
+      "sfp_q25": 0.9786,
+      "specialist_q25": 0.9802,
+      "praf_q25": 0.9802
+    },
+    {
+      "condition": "-10dB",
+      "attenuation_db": -10,
+      "frames": 2430,
+      "raw_psnr": 23.0426,
+      "sfp_psnr": 31.8286,
+      "specialist_psnr": 33.2698,
+      "praf_psnr": 33.3222,
+      "paired_gain_db": 1.4936,
+      "ci95_low": 1.4631,
+      "ci95_high": 1.5245,
+      "win_rate": 0.9765,
+      "sfp_ssim": 0.9434,
+      "specialist_ssim": 0.9569,
+      "praf_ssim": 0.9571,
+      "sfp_q25": 0.9679,
+      "specialist_q25": 0.9708,
+      "praf_q25": 0.9704
+    },
+    {
+      "condition": "-20dB",
+      "attenuation_db": -20,
+      "frames": 2430,
+      "raw_psnr": 23.3011,
+      "sfp_psnr": 31.8677,
+      "specialist_psnr": 33.3897,
+      "praf_psnr": 33.1786,
+      "paired_gain_db": 1.3109,
+      "ci95_low": 1.2827,
+      "ci95_high": 1.3397,
+      "win_rate": 0.9856,
+      "sfp_ssim": 0.9437,
+      "specialist_ssim": 0.9588,
+      "praf_ssim": 0.9565,
+      "sfp_q25": 0.9667,
+      "specialist_q25": 0.9745,
+      "praf_q25": 0.9724
+    },
+    {
+      "condition": "-40dB",
+      "attenuation_db": -40,
+      "frames": 2430,
+      "raw_psnr": 23.2354,
+      "sfp_psnr": 31.5322,
+      "specialist_psnr": 33.0214,
+      "praf_psnr": 32.8922,
+      "paired_gain_db": 1.36,
+      "ci95_low": 1.3298,
+      "ci95_high": 1.3907,
+      "win_rate": 0.9749,
+      "sfp_ssim": 0.9373,
+      "specialist_ssim": 0.9527,
+      "praf_ssim": 0.9534,
+      "sfp_q25": 0.9605,
+      "specialist_q25": 0.9737,
+      "praf_q25": 0.9728
+    },
+    {
+      "condition": "-50dB",
+      "attenuation_db": -50,
+      "frames": 2430,
+      "raw_psnr": 22.9839,
+      "sfp_psnr": 29.8446,
+      "specialist_psnr": 31.793,
+      "praf_psnr": 31.6527,
+      "paired_gain_db": 1.8081,
+      "ci95_low": 1.7724,
+      "ci95_high": 1.8443,
+      "win_rate": 0.9811,
+      "sfp_ssim": 0.9045,
+      "specialist_ssim": 0.9381,
+      "praf_ssim": 0.9374,
+      "sfp_q25": 0.7049,
+      "specialist_q25": 0.9527,
+      "praf_q25": 0.9486
+    },
+    {
+      "condition": "-60dB",
+      "attenuation_db": -60,
+      "frames": 2430,
+      "raw_psnr": 20.0564,
+      "sfp_psnr": 27.213,
+      "specialist_psnr": 29.6354,
+      "praf_psnr": 29.5247,
+      "paired_gain_db": 2.3117,
+      "ci95_low": 2.2628,
+      "ci95_high": 2.3587,
+      "win_rate": 0.9802,
+      "sfp_ssim": 0.8207,
+      "specialist_ssim": 0.8975,
+      "praf_ssim": 0.8951,
+      "sfp_q25": 0.0016,
+      "specialist_q25": 0.5663,
+      "praf_q25": 0.5333
+    },
+    {
+      "condition": "-70dB",
+      "attenuation_db": -70,
+      "frames": 2430,
+      "raw_psnr": 14.9231,
+      "sfp_psnr": 23.1318,
+      "specialist_psnr": 25.5141,
+      "praf_psnr": 25.4698,
+      "paired_gain_db": 2.3379,
+      "ci95_low": 2.2623,
+      "ci95_high": 2.4183,
+      "win_rate": 0.9202,
+      "sfp_ssim": 0.6586,
+      "specialist_ssim": 0.7896,
+      "praf_ssim": 0.7862,
+      "sfp_q25": 0.0,
+      "specialist_q25": 0.063,
+      "praf_q25": 0.0687
+    }
+  ],
+  "aggregate": {
+    "specialist_psnr": 31.4317,
+    "praf_psnr": 31.3522,
+    "paired_gain_db": 1.736,
+    "praf_ssim": 0.9208,
+    "praf_q25": 77.8057,
+    "frames_total": 17010
+  },
+  "plan_reference": {
+    "specialist_psnr": 31.432,
+    "praf_psnr": 31.352,
+    "paired_gain_db": 1.736,
+    "praf_ssim": 0.921,
+    "praf_q25": 77.8,
+    "frames_total": 17010
+  },
+  "plan_cross_check": {
+    "status": "match",
+    "checks": {
+      "specialist_psnr": {
+        "plan": 31.432,
+        "computed": 31.4317,
+        "abs_diff": 0.0003
+      },
+      "praf_psnr": {
+        "plan": 31.352,
+        "computed": 31.3522,
+        "abs_diff": 0.0002
+      },
+      "paired_gain_db": {
+        "plan": 1.736,
+        "computed": 1.736,
+        "abs_diff": 0.0
+      },
+      "praf_ssim": {
+        "plan": 0.921,
+        "computed": 0.9208,
+        "abs_diff": 0.0002
+      },
+      "praf_q25": {
+        "plan": 77.8,
+        "computed": 77.8057,
+        "abs_diff": 0.0057
+      },
+      "frames_total": {
+        "plan": 17010,
+        "computed": 17010,
+        "abs_diff": 0
+      }
+    },
+    "external_paper_repo_csv": {
+      "status": "match",
+      "source": "external/SOURCE.json",
+      "source_commit": "6dfceb454c612340c1e4b984ccc0b23837e8266a",
+      "files": [
+        "external/window_v3_wired7_shared.csv",
+        "external/window_v3_wired7_summary.csv",
+        "external/window_v3_wired7_specialist.csv",
+        "external/Wired7_Paper_Results.md"
+      ],
+      "per_condition_max_abs_diff": 0.0004,
+      "aggregate_abs_diff": {
+        "specialist_psnr": 2.86e-05,
+        "praf_psnr": 1.1e-05,
+        "paired_gain_db": 8e-06,
+        "praf_ssim": 2.3e-06,
+        "praf_q25_percent": 0.0014571,
+        "frames_total": 0.0
+      },
+      "external_aggregate": {
+        "specialist_psnr": 31.4317,
+        "praf_psnr": 31.3521,
+        "paired_gain_db": 1.736,
+        "praf_ssim": 0.9208,
+        "praf_q25_percent": 77.8072,
+        "frames_total": 17010
+      }
+    }
+  },
+  "notes": [
+    "wireless is excluded by design.",
+    "The Q25 values are recomputed from the same per-frame dumps used by the tables."
+  ]
+}

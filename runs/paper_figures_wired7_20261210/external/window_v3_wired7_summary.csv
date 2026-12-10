@@ -1,0 +1,17 @@
+metric,value
+conditions,7
+source_records,189000
+test_frames,17010
+frames_per_condition,2430
+input_psnr,21.507
+sfp_psnr,29.616285714285713
+specialist_psnr,31.43171428571429
+specialist_gain,1.8154285714285714
+film_psnr,31.358512
+praf_s_psnr,31.35214614285714
+praf_s_gain,1.73602231
+praf_s_minus_specialist,-0.07956814285715
+praf_s_minus_film,-0.00636585714286
+praf_s_ssim,0.9207834285714286
+praf_s_q25,0.7780717142857141
+praf_s_win_fraction,0.9722517142857143

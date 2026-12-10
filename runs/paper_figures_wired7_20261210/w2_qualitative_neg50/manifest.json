@@ -1,0 +1,64 @@
+{
+  "task": "w2",
+  "created_utc": "2026-12-10T08:39:02+00:00",
+  "plan": "docs/PAPER_FIGURE_EXPERIMENT_PLAN.md",
+  "code_commit": "0c870149e7b923001369a6a93d9db7d960f5398b",
+  "working_tree_dirty": true,
+  "split": "test",
+  "frames_per_condition": 2430,
+  "condition_mapping": {
+    "0dB": 0,
+    "-10dB": 1,
+    "-20dB": 2,
+    "-40dB": 3,
+    "-50dB": 4,
+    "-60dB": 5,
+    "-70dB": 6
+  },
+  "excluded_conditions": [
+    "wireless"
+  ],
+  "seed": 20261210,
+  "bootstrap_draws": 5000,
+  "frame_keys_sha256": "90ab40fa7da60f7c5ba75ffed6f4b9dae8b06687dca18bcb56a6f750a6d5e00f",
+  "checkpoints": {
+    "runs/window_v3_mixed_distill_nofilm_heavy_275k/best.pt": "ff571dda64fa9e4cc5f24d77a76a785b9f564aa550c142b2f4066b7676b9e34d",
+    "runs/nafnet_neg50_v1/best.pt": "f6aa39934fd05f3080c9524dab2774a5118fc12ba1ea555f4b3b4313b66ac4c2"
+  },
+  "environment": {
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.4.4",
+    "matplotlib": "3.11.1",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+  },
+  "inputs": {
+    "samples": "runs/window_v3_mixed_distill_nofilm_heavy_275k/test_neg50.samples.jsonl",
+    "baseline": "runs/nafnet_neg50_v1/test_best.samples.jsonl",
+    "cache": "data/array_cache_severe",
+    "restored_cache": "data/array_cache_restored_neg50",
+    "warped_cache": "data/array_cache_warped_neg50"
+  },
+  "params": {
+    "selection_quantiles": {
+      "median": 0.5,
+      "high": 0.95,
+      "low": 0.02
+    },
+    "roi": "64 px crop, 5x nearest, centred on max PRAF-S error pixel"
+  },
+  "outputs": [
+    "data.csv",
+    "summary.json",
+    "fig_w2.pdf",
+    "fig_w2.png",
+    "neg50dB_median.png",
+    "neg50dB_high.png",
+    "neg50dB_low.png",
+    "neg50dB_manifest.json",
+    "command.txt"
+  ],
+  "command": "python.exe paper_figures_wired7.py --task all"
+}

@@ -1,0 +1,7 @@
+C:\Users\ZY\Documents\Codex\2026-07-18\qin\kun\python.exe make_final_figures.py --condition=-50dB --cache data/array_cache_severe --restored-cache data/array_cache_restored_neg50 --warped-cache data/array_cache_warped_neg50 --checkpoint runs/window_v3_mixed_distill_nofilm_heavy_275k/best.pt --samples runs/window_v3_mixed_distill_nofilm_heavy_275k/test_neg50.samples.jsonl --baseline runs/nafnet_neg50_v1/test_best.samples.jsonl --out-dir runs/paper_figures_wired7_20261210/w2_qualitative_neg50
+
+runs\paper_figures_wired7_20261210\w2_qualitative_neg50\neg50dB_median.png  seq=269 frame=84 dpsnr=+1.69
+runs\paper_figures_wired7_20261210\w2_qualitative_neg50\neg50dB_high.png  seq=249 frame=44 dpsnr=+3.48
+runs\paper_figures_wired7_20261210\w2_qualitative_neg50\neg50dB_low.png  seq=260 frame=41 dpsnr=+0.03
+C:\baidunetdiskdownload\kfm_restore_baseline\warped_data.py:172: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  return torch.from_numpy(np.ascontiguousarray(array[sequence, frame])).unsqueeze(0)
