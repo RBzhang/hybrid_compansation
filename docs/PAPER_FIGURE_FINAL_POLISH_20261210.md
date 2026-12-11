@@ -1,5 +1,7 @@
 # 第三轮：七档受控衰减图统一横轴与最终验收（main）
 
+> 2026-12-11 补充要求：[七档场景收益图完整条件修订](WIRED7_FULL_CONDITION_FIGURES_20261211.md)。W6场景分布、rho及ECDF须覆盖七档；代表性分面须明确标注。
+
 2026-12-10；基线 4b1393245d72c94b504954237275a94c545ae31c。先读 [全稿绘图规范](PAPER_FIGURE_PRESENTATION_STANDARD.md)。W1-R至W4-R和W6-R已有充分数据，不重跑模型，不重新训练，不改权重、condition ID/元数据或归一化，不展示wireless。新产物 runs/paper_figures_wired7_final_20261210/，前两轮结果保留。只在本实验仓库main工作并正常commit/push origin main；禁止访问、修改、同步或通知论文主仓库，禁止跨分支合并。
 
 ## P0：W1-R / W3-R 三联图（最高优先级）
