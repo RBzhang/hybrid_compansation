@@ -173,5 +173,7 @@
     "C:\\baidunetdiskdownload\\kfm_restore_baseline\\data\\metaiot_received_dataset\\metadata_wired8\\train.jsonl": "1cd9188a30f8c3f242375337232528838d8b1b2c39bd7ce2a4679a63630e91f5",
     "C:\\baidunetdiskdownload\\kfm_restore_baseline\\data\\metaiot_received_dataset\\metadata_wired8\\val.jsonl": "ca8a3fea6822ea483dd8ff085f2117e4d5d56341c71f7d77958ad4a0683bb962",
     "C:\\baidunetdiskdownload\\kfm_restore_baseline\\data\\metaiot_received_dataset\\metadata_wired8\\test.jsonl": "626dec6b4c0f5b829f38c8eb9621b485b7ce87991d9fde7b127824a5f754d4cc"
-  }
+  },
+  "protocol_audit": "protocol_audit.json",
+  "same_physical_session": "not proven: separate capture dates and no hardware settings log; same-source/same-export/same-test protocol verified"
 }

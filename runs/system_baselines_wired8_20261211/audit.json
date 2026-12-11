@@ -63,5 +63,13 @@
       "status": "pass"
     }
   },
-  "code_commit": "f845c035d8564971866797b56be0acad991fdd6c"
+  "code_commit": "f845c035d8564971866797b56be0acad991fdd6c",
+  "official_nafnet_neg30_test": {
+    "psnr_mean": 30.2124,
+    "input_psnr_mean": 23.4593,
+    "ssim_mean": 0.9025,
+    "count": 2430,
+    "crop_size": 0
+  },
+  "evaluation_correction": "full-frame 320x180 required; default crop 128 was a tool mismatch"
 }

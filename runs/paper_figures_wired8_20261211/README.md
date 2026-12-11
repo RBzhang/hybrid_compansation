@@ -21,6 +21,25 @@
 - `metadata_wired8`：216,000 条，train/val/test 172,800/21,600/21,600；八档各 27,000；
   重复 0、缺失 0、split 序列交集为空；test 21,600 帧（2,160 参考 + 19,440 模拟）。
 
+## 同条件核查（2026-12-11 补充）
+
+- 同源/同几何/同 split：`source/` 与 `clean/` 27,000/27,000 帧 SHA256 一致；七档各抽
+  1,350 帧与 `analog_video/receivedImage_*` 比对 0 不匹配；−30 的 27,000 帧复制 0 不匹配；
+  全部 270×100、320×180、8-bit L、同一 ordinal 映射、GOP=10、2,160 参考/19,440 模拟。
+- **评测口径修正**：此前官方 `evaluate.py` 复核误用了默认 `--crop-size 128`；
+  七档历史 SFP 是全帧 320×180。已用 `--crop-size 0` 重跑 −30，得到
+  **PSNR 30.2124 / input 23.4593 / SSIM 0.9025 / n=2,430**，与七档全帧一致。
+- **训练协议**：−30 NAFNet 10k、batch16、crop128、lr2e-4、seed1234、全 val 选 best，
+  与 0/−10/−20 一致；−40/−50 历史配置为 `val_batches=32`。
+- **PRAF-S 条件槽**：loader 对 −30 回退到 0；改用 `--meta-condition-id 3` 重跑为
+  31.4891 dB，与默认 31.4888 dB 差 0.0003 dB，条件槽影响可忽略。
+- **仍不能证明**：归档各档在不同日期/时段采集，且没有逐档硬件设置日志；严格“同一物理
+  session/完全同一设置”无法由现有数据证明。−30 的 flat-noise σ=3.54，高于 −20 的 2.46/
+  −40 的 3.23，与模型在 −30 的下降一致。若要求严格同 session，需要采集日志或重新采集
+  −30；不能用插值/复制/重标替代。
+- 详细审计：[docs/WIRED8_NEG30_PROTOCOL_AUDIT_20261211.md](../../docs/WIRED8_NEG30_PROTOCOL_AUDIT_20261211.md)、
+  `data_recovery/protocol_audit.json`。
+
 ## W1：八档模拟目标
 
 | A (dB) | Raw | Analog+SFP | PRAF-S | gain | PRAF SSIM | Q25 |
@@ -82,7 +101,8 @@
 `w1_wired8.csv`、`w3_scene_stats_wired8.csv`、`w3_per_condition.csv`、
 `summary.json`、`audit.json`、`manifest.json`、`figure_index.csv`、
 `fig_w1_wired8_panel.*`、`fig_w3_wired8_joint.*`、`fig_w6_wired8_*.*`、
-`w4_selected7/`、`qualitative_neg30/`、`data_recovery/`、`neg30/`。
+`w4_selected7/`、`qualitative_neg30/`、`data_recovery/`（含 `protocol_audit.json`）、
+`neg30/`（含官方全帧 `official_nafnet_test_fullframe.json` 与 `praf_cid3_test.json`）。
 
 ## 复现
 
@@ -91,6 +111,8 @@
 $py .\prepare_wired8_neg30.py --verify-only
 # NAFNet -30（10k，train-only，val 选 best）
 $py .\train.py --data-root data/metaiot_received_dataset --metadata-dir data/metaiot_received_dataset/metadata_wired8 --condition=-30dB --model nafnet --steps 10000 --batch-size 16 --crop-size 128 --workers 0 --lr 0.0002 --eval-every 1000 --val-batches 0 --key-source noisy --non-key-only --array-cache-root data/array_cache_wired8_neg30 --preload-arrays --seed 1234 --out runs/nafnet_neg30_v1
+# 官方全帧 SFP 测试（必须 --crop-size 0，与七档一致）
+$py .\evaluate.py --data-root data/metaiot_received_dataset --metadata-dir data/metaiot_received_dataset/metadata_wired8 --condition=-30dB --model nafnet --base 32 --crop-size 0 --checkpoint runs/nafnet_neg30_v1/best.pt --array-cache-root data/array_cache_wired8_neg30 --non-key-only --batch-size 16 --per-sample-out runs/nafnet_neg30_v1/test_best.samples.jsonl --out runs/nafnet_neg30_v1/test_best.json
 # 修复/预对齐缓存与 PRAF-S 评测见 README 的命令记录
 $py .\evaluate_wired8_neg30.py
 $py .\build_wired8_results.py
@@ -103,3 +125,5 @@ $py .\build_wired8_results.py
   条件标签影响很小，但 −30 仍是未见条件测试。
 - NAFNet −30 为 10k 协议；−30 的 SFP/PRAF 数值低于相邻 −20/−40，可能是该档采集/退化
   特性，未用 test 调参，原样报告。
+- 严格“同一物理 session/同一硬件设置”未被归档证明；各档采集日期不同且无设置日志。
+  若该条件是硬性要求，需要重新采集 −30 或提供采集日志；当前结果只能声称同源/同协议。

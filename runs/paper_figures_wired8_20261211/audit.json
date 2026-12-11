@@ -261,5 +261,13 @@
       "pdf_bytes": 18101
     }
   },
-  "code_commit": "f845c035d8564971866797b56be0acad991fdd6c"
+  "code_commit": "f845c035d8564971866797b56be0acad991fdd6c",
+  "protocol_audit": "data_recovery/protocol_audit.json",
+  "protocol_status": "same-source/export/test protocol verified; strict physical session unproven",
+  "evaluation_correction": "official evaluate.py required --crop-size 0; full-frame NAFNet -30 PSNR 30.2124, input 23.4593, SSIM 0.9025",
+  "praf_condition_slot": {
+    "cid0": 31.4888,
+    "cid3": 31.4891,
+    "delta_db": 0.0003
+  }
 }

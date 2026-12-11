@@ -21,6 +21,23 @@
 审计：`runs/paper_figures_wired8_20261211/data_recovery/audit.json`；
 生成脚本：`prepare_wired8_neg30.py`。
 
+### 1.1 同条件核查（补充）
+
+- **可验证同条件**：`source/` 与 `clean/` 27,000/27,000 帧 SHA256 一致；七档各抽
+  1,350 帧与 `analog_video/receivedImage_*` 比对 0 不匹配；−30 复制 27,000 帧 0 不匹配；
+  同 270×100、320×180、8-bit L、ordinal 映射、split、GOP=10、2,160/19,440 测试口径。
+- **评测口径修正**：官方 `evaluate.py` 默认 `--crop-size 128`（中心裁剪），与七档全帧
+  不一致；已用 `--crop-size 0` 重跑 −30，得 **PSNR 30.2124 / input 23.4593 / SSIM 0.9025 /
+  n=2,430**，与七档全帧一致。此前的 30.0147/23.1743 已废弃。
+- **PRAF-S 条件槽**：默认回退 0 得 31.4888 dB；改用 `--meta-condition-id 3` 得 31.4891 dB，
+  差 0.0003 dB，条件槽影响可忽略。
+- **不能证明**：各档归档时间在不同日期/时段，且无逐档增益/衰减/光功率等设置日志；
+  严格“同一物理 session/同一硬件设置”无法由归档证明。−30 的 flat-noise σ=3.54，
+  高于 −20 的 2.46/−40 的 3.23，与模型在 −30 的下降一致。若严格同 session 是硬性要求，
+  需采集日志或重新采集 −30；不能用插值/复制/重标替代。
+- 详细：`docs/WIRED8_NEG30_PROTOCOL_AUDIT_20261211.md`、
+  `runs/paper_figures_wired8_20261211/data_recovery/protocol_audit.json`。
+
 ## 2. 模型评价
 
 - 新增 −30 dB NAFNet：10k 步、train-only、val 选 best（val PSNR 31.16），
@@ -83,6 +100,8 @@ Raw/SFP/GT 与逐场景/逐帧数值见
 - **W6**：场景收益箱线/散点/均值 CI、rho、ECDF 已覆盖八档。
 - **W-S3**：保留 selected 0/50/60 代表样本，另补 −30 中位样本（seq 262/frame 68）。
 - **W-S4**：插值基线未执行（deferred）。
+- **严格同物理 session**：未被证明；各档采集日期不同且无硬件设置日志。若这是硬性要求，
+  需要重新采集 −30 或提供采集日志；当前八档结果只能声称同源/同工程协议。
 - 完整视频是同一成功采集的离线拼接；Ideal Digital 是 GT 无损假设，不是实际数字链路；
   不推导吞吐、时延、能量或可靠性。不展示 wireless。
 

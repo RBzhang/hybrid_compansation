@@ -45,11 +45,14 @@
     "w3_scene_stats_wired8.csv",
     "data_recovery/audit.json",
     "data_recovery/conditions.json",
+    "data_recovery/protocol_audit.json",
     "data_recovery/README.md",
     "data_recovery/source_inventory.csv",
     "data_recovery/summary.json",
     "neg30/frames_neg30.csv",
     "neg30/nafnet_training.json",
+    "neg30/official_nafnet_test_fullframe.json",
+    "neg30/praf_cid3_test.json",
     "neg30/praf_test_neg30.json",
     "neg30/restored_cache_summary.json",
     "neg30/scenes_neg30.csv",
@@ -69,5 +72,7 @@
     "specialist -30 missing",
     "W4 selected seven-condition",
     "no retraining of the shared PRAF-S"
-  ]
+  ],
+  "protocol_audit": "data_recovery/protocol_audit.json",
+  "official_test": "neg30/official_nafnet_test_fullframe.json"
 }

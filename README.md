@@ -11,6 +11,8 @@ B4、ReferenceWarpNet 和多帧 `window` v2 统一到一个可复现实验入口
 > PRAF-S。新八档结果见
 > [docs/WIRED8_RESULTS_20261211.md](docs/WIRED8_RESULTS_20261211.md) 与
 > `runs/paper_figures_wired8_20261211/`、`runs/system_baselines_wired8_20261211/`。
+> 同条件核查（评测全帧口径、PRAF-S 条件槽、物理 session 限制）见
+> [docs/WIRED8_NEG30_PROTOCOL_AUDIT_20261211.md](docs/WIRED8_NEG30_PROTOCOL_AUDIT_20261211.md)。
 > 历史“七档有线”与“七档+wireless”口径保持不变，不能被新八档覆盖或混用。
 
 工程根目录：

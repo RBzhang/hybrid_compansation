@@ -1,0 +1,35 @@
+{
+  "model": "nafnet",
+  "split": "test",
+  "checkpoint": "runs/nafnet_neg30_v1/best.pt",
+  "crop_size": 0,
+  "full_frame": true,
+  "metadata_dir": "data/metaiot_received_dataset/metadata_wired8",
+  "key_source": "noisy",
+  "non_key_only": true,
+  "groups": {
+    "-30dB/non_key": {
+      "count": 2430,
+      "psnr_mean": 30.212392157880366,
+      "mae_mean": 0.0215650902214027,
+      "ssim_mean": 0.9025143519595817,
+      "ms_ssim_mean": 0.9453854497077534,
+      "ms_ssim_std_mean": 0.9749407937006696,
+      "input_psnr_mean": 23.459324770797917,
+      "input_mae_mean": 0.04998845676182474,
+      "input_ssim_mean": 0.6993771456396629,
+      "input_ms_ssim_mean": 0.8228221894291693,
+      "input_ms_ssim_std_mean": 0.9298481492593946
+    }
+  },
+  "conditions": [
+    "0dB",
+    "-10dB",
+    "-20dB",
+    "-40dB",
+    "-50dB",
+    "-60dB",
+    "-70dB",
+    "wireless"
+  ]
+}
