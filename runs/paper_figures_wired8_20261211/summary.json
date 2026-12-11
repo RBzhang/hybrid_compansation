@@ -91,7 +91,7 @@
       "frames": 2430,
       "raw_psnr": 23.4593,
       "sfp_psnr": 30.2124,
-      "specialist_psnr": "",
+      "specialist_psnr": 31.4593,
       "praf_psnr": 31.4888,
       "paired_gain_db": 1.2764,
       "scene_ci95_low": 1.1042,
@@ -100,10 +100,10 @@
       "frame_ci95_high": 1.312,
       "win_rate": 0.8979,
       "sfp_ssim": 0.902515,
-      "specialist_ssim": "",
+      "specialist_ssim": 0.9207,
       "praf_ssim": 0.918921,
       "sfp_q25": 0.858848,
-      "specialist_q25": "",
+      "specialist_q25": 0.8794,
       "praf_q25": 0.877366
     },
     {

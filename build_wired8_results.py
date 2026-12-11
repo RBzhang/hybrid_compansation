@@ -32,6 +32,8 @@ OLD_W1 = ROOT / "runs" / "paper_figures_wired7_revision_20261210" / "w1r_psnr_ga
 OLD_W3_FRAMES = ROOT / "runs" / "paper_figures_wired7_20261210" / "w3_scene_ci" / "frames.csv"
 OLD_SYS = ROOT / "runs" / "system_baselines_wired7_20261211" / "frames_full.csv"
 NEG = ROOT / "runs" / "paper_figures_wired8_20261211" / "neg30"
+SPECIALIST = NEG / "specialist_test.json"
+SPECIALIST_SAMPLES = NEG / "specialist_samples.csv"
 CONDITIONS = ["0dB", "-10dB", "-20dB", "-30dB", "-40dB", "-50dB", "-60dB", "-70dB"]
 A_BY = {"0dB": 0, "-10dB": 10, "-20dB": 20, "-30dB": 30,
         "-40dB": 40, "-50dB": 50, "-60dB": 60, "-70dB": 70}
@@ -225,11 +227,21 @@ def main() -> None:
             "praf_q25": float(row["praf_q25"]),
         })
     agg = neg_summary["aggregates"]
+    spec_psnr = spec_ssim = spec_q25 = ""
+    if SPECIALIST.exists():
+        spec = read_json(SPECIALIST)
+        spec_psnr = round(float(spec["metrics"]["psnr"]["mean"]), 4)
+        spec_ssim = round(float(spec["metrics"]["ssim"]["mean"]), 4)
+        if SPECIALIST_SAMPLES.exists():
+            samples = read_csv(SPECIALIST_SAMPLES)
+            spec_q25 = round(float(np.mean([
+                (float(row["psnr"]) >= 25.0) and (float(row["ssim"]) >= 0.90)
+                for row in samples])), 4)
     w1_rows.append({
         "condition": "-30dB", "attenuation_db": 30, "frames": 2430,
         "raw_psnr": agg["raw/simulated"]["mean_frame_psnr_finite"],
         "sfp_psnr": agg["sfp/simulated"]["mean_frame_psnr_finite"],
-        "specialist_psnr": "",
+        "specialist_psnr": spec_psnr,
         "praf_psnr": agg["hybrid/simulated"]["mean_frame_psnr_finite"],
         "paired_gain_db": round(agg["hybrid/simulated"]["mean_frame_psnr_finite"] -
                                 agg["sfp/simulated"]["mean_frame_psnr_finite"], 4),
@@ -239,10 +251,10 @@ def main() -> None:
         "frame_ci95_high": w3_per_condition["-30dB"]["frame_ci95"][1],
         "win_rate": w3_per_condition["-30dB"]["frame_win_rate"],
         "sfp_ssim": agg["sfp/simulated"]["ssim"],
-        "specialist_ssim": "",
+        "specialist_ssim": spec_ssim,
         "praf_ssim": agg["hybrid/simulated"]["ssim"],
         "sfp_q25": agg["sfp/simulated"]["q25"],
-        "specialist_q25": "",
+        "specialist_q25": spec_q25,
         "praf_q25": agg["hybrid/simulated"]["q25"],
     })
     w1_rows.sort(key=lambda row: row["attenuation_db"])
@@ -255,6 +267,9 @@ def main() -> None:
             ls=(0, (4, 2)), marker="s", label="Raw", mec="k", mew=0.3)
     ax.plot(x, [row["sfp_psnr"] for row in w1_rows], color=style.COLORS["sfp"],
             ls=(0, (4, 2)), marker="^", label="SFP", mec="k", mew=0.3)
+    if all(row["specialist_psnr"] != "" for row in w1_rows):
+        ax.plot(x, [row["specialist_psnr"] for row in w1_rows], color="#8c564b",
+                ls=(0, (1, 1)), marker="D", label="Specialist", mec="k", mew=0.3)
     ax.plot(x, [row["praf_psnr"] for row in w1_rows], color=style.COLORS["praf"],
             ls="-", marker="o", label="PRAF-S", mec="k", mew=0.3)
     style.axis_attenuation(ax, "PSNR (dB)", "(a) Absolute quality",
@@ -278,11 +293,14 @@ def main() -> None:
     ax.set_ylim(0, max(gains + hi) * 1.25)
 
     ax = axes[2]
-    for key, label, field in (
-        ("sfp", "SFP", "sfp_q25"), ("praf", "PRAF-S", "praf_q25")):
-        ax.plot(x, [100 * row[field] for row in w1_rows], color=style.COLORS[key],
-                ls="-" if key == "praf" else (0, (4, 2)),
-                marker="o" if key == "praf" else "^", label=label, mec="k", mew=0.3)
+    series = [("sfp", "SFP", "sfp_q25"), ("praf", "PRAF-S", "praf_q25")]
+    if all(row["specialist_q25"] != "" for row in w1_rows):
+        series.insert(0, ("specialist", "Specialist", "specialist_q25"))
+    for key, label, field in series:
+        ax.plot(x, [100 * row[field] for row in w1_rows], color=style.COLORS.get(key, "#8c564b"),
+                ls="-" if key == "praf" else ((0, (1, 1)) if key == "specialist" else (0, (4, 2))),
+                marker="o" if key == "praf" else ("D" if key == "specialist" else "^"),
+                label=label, mec="k", mew=0.3)
     style.axis_attenuation(ax, "Q25 (%)", "(c) Q25 (joint threshold)",
                            ticks=A_VALUES)
     ax.set_xlim(-4, 74)

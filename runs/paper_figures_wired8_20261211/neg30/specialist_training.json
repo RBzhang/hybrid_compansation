@@ -1,0 +1,283 @@
+{
+  "purpose": "-30 specialist v3, same 18k schedule as 0/-10/-20",
+  "stages": [
+    {
+      "run": "window_v3_neg30_v1",
+      "config": {
+        "data_root": "data/metaiot_received_dataset",
+        "condition": "-30dB",
+        "cache": "data/array_cache_wired8_neg30",
+        "metadata_dir": "data/metaiot_received_dataset/metadata_wired8",
+        "steps": 10000,
+        "batch_size": 16,
+        "crop_size": 128,
+        "base": 32,
+        "film": false,
+        "neighbors": "-2,-1,1,2",
+        "no_clean_keys": false,
+        "arch": "v3",
+        "neighbor_source": "noisy",
+        "restored_cache": "data/array_cache_restored_nafnet_neg30",
+        "warped_cache": "data/array_cache_warped_nafnet_neg30",
+        "flow_init": null,
+        "photo_weight": 0.5,
+        "flow_smooth_weight": 0.01,
+        "lr": 0.0002,
+        "weight_decay": 0.0001,
+        "ssim_weight": 0.0,
+        "ref_dropout": 0.2,
+        "key_shuffle_prob": 0.1,
+        "prior_dropout": 0.05,
+        "ref_mismatch": 0.15,
+        "distill_weight": 0.0,
+        "distill_teachers": null,
+        "mix_conditions": null,
+        "eval_every": 1000,
+        "val_batches": 0,
+        "device": "cuda",
+        "seed": 1234,
+        "no_preload": false,
+        "resume": null,
+        "out": "runs/window_v3_neg30_v1"
+      },
+      "best_val": {
+        "step": 10000,
+        "loss": -0.13460299372673035,
+        "rec": 0.018770724534988403,
+        "gradient": 0.03536037355661392,
+        "multiscale": 0.014492496848106384,
+        "img_per_sec": 24.664870389926314,
+        "sec_per_step": 0.6486958880000748,
+        "uncertainty": -3.167180061340332,
+        "reference_weights": [
+          0.035,
+          0.112,
+          0.134,
+          0.039,
+          0.312,
+          0.367
+        ],
+        "val": {
+          "loss": -0.13947896982539337,
+          "psnr": 31.682746278111335,
+          "ssim": 0.9223157427438493,
+          "ms_ssim_std": 0.9790880992088788
+        }
+      },
+      "checkpoint_sha256": "e36d6a993182ecbf9c331264863daf042f7bba9300c955298588f885b1e6530e"
+    },
+    {
+      "run": "window_v3_neg30_ssim_v1",
+      "config": {
+        "data_root": "data/metaiot_received_dataset",
+        "condition": "-30dB",
+        "cache": "data/array_cache_wired8_neg30",
+        "metadata_dir": "data/metaiot_received_dataset/metadata_wired8",
+        "steps": 14000,
+        "batch_size": 16,
+        "crop_size": 128,
+        "base": 32,
+        "film": false,
+        "neighbors": "-2,-1,1,2",
+        "no_clean_keys": false,
+        "arch": "v3",
+        "neighbor_source": "noisy",
+        "restored_cache": "data/array_cache_restored_nafnet_neg30",
+        "warped_cache": "data/array_cache_warped_nafnet_neg30",
+        "flow_init": null,
+        "photo_weight": 0.5,
+        "flow_smooth_weight": 0.01,
+        "lr": 5e-05,
+        "weight_decay": 0.0001,
+        "ssim_weight": 0.15,
+        "ref_dropout": 0.2,
+        "key_shuffle_prob": 0.1,
+        "prior_dropout": 0.05,
+        "ref_mismatch": 0.15,
+        "distill_weight": 0.0,
+        "distill_teachers": null,
+        "mix_conditions": null,
+        "eval_every": 1000,
+        "val_batches": 0,
+        "device": "cuda",
+        "seed": 1234,
+        "no_preload": false,
+        "resume": "runs/window_v3_neg30_v1/best.pt",
+        "out": "runs/window_v3_neg30_ssim_v1"
+      },
+      "best_val": {
+        "step": 14000,
+        "loss": -0.11955436319112778,
+        "rec": 0.02009909227490425,
+        "gradient": 0.03766566514968872,
+        "multiscale": 0.015343188308179379,
+        "img_per_sec": 17.704761727305392,
+        "sec_per_step": 0.9037116820004303,
+        "uncertainty": -3.1387414932250977,
+        "ssim_term": 0.07988488674163818,
+        "reference_weights": [
+          0.065,
+          0.154,
+          0.162,
+          0.069,
+          0.229,
+          0.321
+        ],
+        "val": {
+          "loss": -0.14290369258496005,
+          "psnr": 31.834951304996945,
+          "ssim": 0.9255937505651404,
+          "ms_ssim_std": 0.9801634341110418
+        }
+      },
+      "checkpoint_sha256": "39ff33b5de1d642303ff3b25309b1edac2aa0e7f42179791e827ca6047887607"
+    },
+    {
+      "run": "window_v3_neg30_ssim_heavy_v1",
+      "config": {
+        "data_root": "data/metaiot_received_dataset",
+        "condition": "-30dB",
+        "cache": "data/array_cache_wired8_neg30",
+        "metadata_dir": "data/metaiot_received_dataset/metadata_wired8",
+        "steps": 18000,
+        "batch_size": 16,
+        "crop_size": 128,
+        "base": 32,
+        "film": false,
+        "neighbors": "-2,-1,1,2",
+        "no_clean_keys": false,
+        "arch": "v3",
+        "neighbor_source": "noisy",
+        "restored_cache": "data/array_cache_restored_nafnet_neg30",
+        "warped_cache": "data/array_cache_warped_nafnet_neg30",
+        "flow_init": null,
+        "photo_weight": 0.5,
+        "flow_smooth_weight": 0.01,
+        "lr": 5e-05,
+        "weight_decay": 0.0001,
+        "ssim_weight": 0.3,
+        "ref_dropout": 0.2,
+        "key_shuffle_prob": 0.1,
+        "prior_dropout": 0.05,
+        "ref_mismatch": 0.15,
+        "distill_weight": 0.0,
+        "distill_teachers": null,
+        "mix_conditions": null,
+        "eval_every": 1000,
+        "val_batches": 0,
+        "device": "cuda",
+        "seed": 1234,
+        "no_preload": false,
+        "resume": "runs/window_v3_neg30_ssim_v1/best.pt",
+        "out": "runs/window_v3_neg30_ssim_heavy_v1"
+      },
+      "best_val": {
+        "step": 18000,
+        "loss": -0.10960611701011658,
+        "rec": 0.0199422650039196,
+        "gradient": 0.03742757439613342,
+        "multiscale": 0.015222783200442791,
+        "img_per_sec": 24.15334516840762,
+        "sec_per_step": 0.6624341220001224,
+        "uncertainty": -3.1659083366394043,
+        "ssim_term": 0.07827335596084595,
+        "reference_weights": [
+          0.078,
+          0.178,
+          0.183,
+          0.081,
+          0.2,
+          0.281
+        ],
+        "val": {
+          "loss": -0.14473579490381014,
+          "psnr": 31.912366953406313,
+          "ssim": 0.9276341265611687,
+          "ms_ssim_std": 0.9808217252723475
+        }
+      },
+      "checkpoint_sha256": "07460052443b201e001d97c06a809c596aca51282192bf6f344c1d40be47b671"
+    }
+  ],
+  "test": {
+    "condition": "-30dB",
+    "split": "test",
+    "checkpoint": "runs/window_v3_neg30_ssim_heavy_v1/best.pt",
+    "crop_size": 0,
+    "num_neighbors": 4,
+    "use_clean_keys": true,
+    "count": 2430,
+    "metrics": {
+      "psnr": {
+        "mean": 31.45925924787796,
+        "median": 32.20676803588867,
+        "p5": 20.882169723510742,
+        "p95": 36.01912002563476,
+        "min": 15.92866039276123,
+        "max": 38.0749397277832
+      },
+      "rmse_255": {
+        "mean": 7.87178284072091,
+        "median": 6.254633665084839,
+        "p5": 4.032592368125916,
+        "p95": 23.037552356719914,
+        "min": 3.1826822757720947,
+        "max": 40.748077392578125
+      },
+      "mae_255": {
+        "mean": 4.854936385449068,
+        "median": 3.8684210777282715,
+        "p5": 2.4865602374076845,
+        "p95": 13.681373977661083,
+        "min": 2.0543949604034424,
+        "max": 24.300416946411133
+      },
+      "ssim": {
+        "mean": 0.9207063267137778,
+        "median": 0.9550982713699341,
+        "p5": 0.6570212274789811,
+        "p95": 0.9716341227293015,
+        "min": 0.3573968708515167,
+        "max": 0.980186939239502
+      },
+      "ms_ssim_std": {
+        "mean": 0.9794345983997784,
+        "median": 0.9919439554214478,
+        "p5": 0.8824020564556122,
+        "p95": 0.9952735185623169,
+        "min": 0.7170308232307434,
+        "max": 0.9967954754829407
+      },
+      "grad_corr": {
+        "mean": 0.967101535213337,
+        "median": 0.9848518371582031,
+        "p5": 0.8251947194337845,
+        "p95": 0.992370992898941,
+        "min": 0.6296018362045288,
+        "max": 0.9954894185066223
+      },
+      "hf_ratio": {
+        "mean": 0.9339374824806496,
+        "median": 0.9345362484455109,
+        "p5": 0.8939387112855911,
+        "p95": 0.9693811267614365,
+        "min": 0.8259865641593933,
+        "max": 1.020708680152893
+      }
+    },
+    "input_psnr": {
+      "mean": 23.459324470174657,
+      "median": 23.52946376800537,
+      "p5": 21.417926692962645,
+      "p95": 25.4589693069458,
+      "min": 17.1179141998291,
+      "max": 27.353572845458984
+    },
+    "acceptance": {
+      "tier_a_pass_rate": 0.00041152263374485596,
+      "tier_b_pass_rate": 0.6176954732510288,
+      "tier_c_pass_rate": 0.8794238683127572,
+      "worse_than_input_rate": 0.08683127572016461
+    }
+  }
+}

@@ -1,7 +1,6 @@
 {
-  "task": "wired8-paper-results",
+  "task": "wired8-results",
   "status": "partial",
-  "baseline_commit": "ccbe710521779911987b3f75fbd192f148b0e12f",
   "conditions": [
     "0dB",
     "-10dB",
@@ -12,16 +11,40 @@
     "-60dB",
     "-70dB"
   ],
-  "counts": {
+  "identity": {
     "simulated": 19440,
     "full": 21600,
     "reference": 2160,
+    "per_condition": 2700,
     "scenes": 27,
-    "per_condition": 2700
+    "w3_rows": 19440,
+    "system_rows": 21600,
+    "duplicates": 0,
+    "missing": 0
   },
-  "data_recovery": "data_recovery/audit.json",
-  "w1": {
-    "0dB": {
+  "historical_regression": {
+    "note": "seven-condition values are read from the frozen seven-round CSVs; the -30 row is the only new condition"
+  },
+  "missing": {
+    "w4_-30": "not run; W4 remains selected seven-condition"
+  },
+  "joint": {
+    "point": 1.6786,
+    "ci": [
+      1.4683,
+      1.9147
+    ]
+  },
+  "specialist": {
+    "checkpoint": "runs/window_v3_neg30_ssim_heavy_v1/best.pt",
+    "test": "neg30/specialist_test.json",
+    "psnr": 31.4593,
+    "ssim": 0.9207,
+    "q25": 0.8794,
+    "protocol": "18k v3, 10k base + 14k SSIM0.15 + 18k SSIM0.3, seed1234, full-frame test"
+  },
+  "w1": [
+    {
       "condition": "0dB",
       "attenuation_db": "0",
       "frames": "2430",
@@ -42,7 +65,7 @@
       "specialist_q25": "0.9802",
       "praf_q25": "0.9802"
     },
-    "-10dB": {
+    {
       "condition": "-10dB",
       "attenuation_db": "10",
       "frames": "2430",
@@ -63,7 +86,7 @@
       "specialist_q25": "0.9708",
       "praf_q25": "0.9704"
     },
-    "-20dB": {
+    {
       "condition": "-20dB",
       "attenuation_db": "20",
       "frames": "2430",
@@ -84,13 +107,13 @@
       "specialist_q25": "0.9745",
       "praf_q25": "0.9724"
     },
-    "-30dB": {
+    {
       "condition": "-30dB",
       "attenuation_db": "30",
       "frames": "2430",
       "raw_psnr": "23.4593",
       "sfp_psnr": "30.2124",
-      "specialist_psnr": "",
+      "specialist_psnr": "31.4593",
       "praf_psnr": "31.4888",
       "paired_gain_db": "1.2764",
       "scene_ci95_low": "1.1042",
@@ -99,13 +122,13 @@
       "frame_ci95_high": "1.312",
       "win_rate": "0.8979",
       "sfp_ssim": "0.902515",
-      "specialist_ssim": "",
+      "specialist_ssim": "0.9207",
       "praf_ssim": "0.918921",
       "sfp_q25": "0.858848",
-      "specialist_q25": "",
+      "specialist_q25": "0.8794",
       "praf_q25": "0.877366"
     },
-    "-40dB": {
+    {
       "condition": "-40dB",
       "attenuation_db": "40",
       "frames": "2430",
@@ -126,7 +149,7 @@
       "specialist_q25": "0.9737",
       "praf_q25": "0.9728"
     },
-    "-50dB": {
+    {
       "condition": "-50dB",
       "attenuation_db": "50",
       "frames": "2430",
@@ -147,7 +170,7 @@
       "specialist_q25": "0.9527",
       "praf_q25": "0.9486"
     },
-    "-60dB": {
+    {
       "condition": "-60dB",
       "attenuation_db": "60",
       "frames": "2430",
@@ -168,7 +191,7 @@
       "specialist_q25": "0.5663",
       "praf_q25": "0.5333"
     },
-    "-70dB": {
+    {
       "condition": "-70dB",
       "attenuation_db": "70",
       "frames": "2430",
@@ -189,85 +212,5 @@
       "specialist_q25": "0.063",
       "praf_q25": "0.0687"
     }
-  },
-  "w3_joint": {
-    "point_estimate_db": 1.6786,
-    "scene_cluster_ci95": [
-      1.4683,
-      1.9147
-    ],
-    "draws": 5000,
-    "seed": 20261211
-  },
-  "missing": {
-    "specialist_-30": "not trained; W1 specialist cell blank",
-    "w4_-30": "not run; W4 is selected seven-condition"
-  },
-  "checkpoint_sha256": {
-    "praf": "ff571dda64fa9e4cc5f24d77a76a785b9f564aa550c142b2f4066b7676b9e34d",
-    "nafnet_neg30": "50173eeb667c41b318be0338b7e1b7e3a180708a0ebb2eeb71f13faf7e90198b"
-  },
-  "figures": [
-    "runs/paper_figures_wired8_20261211/fig_w1_wired8_panel.pdf",
-    "runs/paper_figures_wired8_20261211/fig_w3_wired8_joint.pdf",
-    "runs/paper_figures_wired8_20261211/fig_w6_wired8_scene_gain.pdf",
-    "runs/paper_figures_wired8_20261211/fig_w6_wired8_rho.pdf",
-    "runs/paper_figures_wired8_20261211/fig_w6_wired8_ecdf.pdf",
-    "runs/paper_figures_wired8_20261211/fig_w6_wired8_correlation.pdf",
-    "runs/paper_figures_wired8_20261211/w4_selected7/fig_w4_selected7.pdf",
-    "runs/paper_figures_wired8_20261211/qualitative_neg30/neg30dB_median.png"
-  ],
-  "figure_checks": {
-    "fig_w1_wired8_panel": {
-      "png_pixels": [
-        2134,
-        766
-      ],
-      "pdf_bytes": 18288
-    },
-    "fig_w3_wired8_joint": {
-      "png_pixels": [
-        1066,
-        736
-      ],
-      "pdf_bytes": 13646
-    },
-    "fig_w6_wired8_correlation": {
-      "png_pixels": [
-        1726,
-        1546
-      ],
-      "pdf_bytes": 17838
-    },
-    "fig_w6_wired8_ecdf": {
-      "png_pixels": [
-        1126,
-        766
-      ],
-      "pdf_bytes": 14013
-    },
-    "fig_w6_wired8_rho": {
-      "png_pixels": [
-        1066,
-        676
-      ],
-      "pdf_bytes": 11295
-    },
-    "fig_w6_wired8_scene_gain": {
-      "png_pixels": [
-        1066,
-        676
-      ],
-      "pdf_bytes": 18101
-    }
-  },
-  "code_commit": "f845c035d8564971866797b56be0acad991fdd6c",
-  "protocol_audit": "data_recovery/protocol_audit.json",
-  "protocol_status": "same-source/export/test protocol verified; strict physical session unproven",
-  "evaluation_correction": "official evaluate.py required --crop-size 0; full-frame NAFNet -30 PSNR 30.2124, input 23.4593, SSIM 0.9025",
-  "praf_condition_slot": {
-    "cid0": 31.4888,
-    "cid3": 31.4891,
-    "delta_db": 0.0003
-  }
+  ]
 }

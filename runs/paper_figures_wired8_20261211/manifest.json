@@ -19,8 +19,10 @@
     "nafnet_neg30": "C:\\baidunetdiskdownload\\kfm_restore_baseline\\runs\\nafnet_neg30_v1\\best.pt",
     "sha256": {
       "praf": "ff571dda64fa9e4cc5f24d77a76a785b9f564aa550c142b2f4066b7676b9e34d",
-      "nafnet_neg30": "50173eeb667c41b318be0338b7e1b7e3a180708a0ebb2eeb71f13faf7e90198b"
-    }
+      "nafnet_neg30": "50173eeb667c41b318be0338b7e1b7e3a180708a0ebb2eeb71f13faf7e90198b",
+      "specialist_neg30": "07460052443b201e001d97c06a809c596aca51282192bf6f344c1d40be47b671"
+    },
+    "specialist_neg30": "runs\\window_v3_neg30_ssim_heavy_v1\\best.pt"
   },
   "outputs": [
     "audit.json",
@@ -56,6 +58,8 @@
     "neg30/praf_test_neg30.json",
     "neg30/restored_cache_summary.json",
     "neg30/scenes_neg30.csv",
+    "neg30/specialist_samples.csv",
+    "neg30/specialist_test.json",
     "neg30/summary.json",
     "neg30/warped_cache_summary.json",
     "qualitative_neg30/neg30dB_high.png",
