@@ -1,7 +1,7 @@
 {
   "task": "wired8-paper-results",
   "baseline_commit": "ccbe710521779911987b3f75fbd192f148b0e12f",
-  "code_commit": "f845c035d8564971866797b56be0acad991fdd6c",
+  "code_commit": "dbbbea67e81689e90e41b87540da59eae9a388eb",
   "created_utc": "2026-12-11T10:32:20+00:00",
   "conditions": {
     "0dB": 0,
@@ -60,6 +60,7 @@
     "neg30/scenes_neg30.csv",
     "neg30/specialist_samples.csv",
     "neg30/specialist_test.json",
+    "neg30/specialist_training.json",
     "neg30/summary.json",
     "neg30/warped_cache_summary.json",
     "qualitative_neg30/neg30dB_high.png",
