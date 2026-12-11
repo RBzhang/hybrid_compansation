@@ -1,0 +1,107 @@
+{
+  "task": "full-seven-condition-w6",
+  "status": "pass",
+  "baseline_commit": "9aaaa941596803d9839d37f695c0c4d1c47a793a",
+  "requirements": "docs/WIRED7_FULL_CONDITION_FIGURES_20261211.md",
+  "coverage": {
+    "conditions": [
+      "0dB",
+      "-10dB",
+      "-20dB",
+      "-40dB",
+      "-50dB",
+      "-60dB",
+      "-70dB"
+    ],
+    "attenuation_db": [
+      0,
+      10,
+      20,
+      40,
+      50,
+      60,
+      70
+    ],
+    "scenes_per_condition": {
+      "0dB": 27,
+      "-10dB": 27,
+      "-20dB": 27,
+      "-40dB": 27,
+      "-50dB": 27,
+      "-60dB": 27,
+      "-70dB": 27
+    },
+    "scene_id_sets_identical": true,
+    "rows": 189
+  },
+  "checks": {
+    "joint_gain_db": 1.736014,
+    "joint_reference_db": 1.73602,
+    "joint_abs_diff": 6e-06,
+    "all_scene_gains_positive": true,
+    "scene_gain_min": 0.7093,
+    "scene_gain_max": 5.7309,
+    "all_finite": true,
+    "no_wireless": true,
+    "no_30db_point": true
+  },
+  "sources": {
+    "scene_stats": {
+      "path": "runs/paper_figures_wired7_revision_20261210/w3r_scene_stats/scene_stats.csv",
+      "sha256": "0b2e0d3bdb17e13f3ef46abeaa67d4a2f7e3e82bd00704260122597c852bfeda"
+    },
+    "w3r_summary": {
+      "path": "runs/paper_figures_wired7_revision_20261210/w3r_scene_stats/summary.json",
+      "sha256": "5ad5f842de5edc5c57d7b7b9706f58859106530697266efe8833c3ab8f815b3e"
+    }
+  },
+  "figures": [
+    "runs/paper_figures_wired7_full_conditions_20261211/fig_w6_final_scene_gain.pdf",
+    "runs/paper_figures_wired7_full_conditions_20261211/fig_w6_final_scene_gain.png",
+    "runs/paper_figures_wired7_full_conditions_20261211/fig_w6_final_correlation.pdf",
+    "runs/paper_figures_wired7_full_conditions_20261211/fig_w6_final_correlation.png",
+    "runs/paper_figures_wired7_full_conditions_20261211/fig_w6_final_rho.pdf",
+    "runs/paper_figures_wired7_full_conditions_20261211/fig_w6_final_rho.png",
+    "runs/paper_figures_wired7_full_conditions_20261211/fig_w6_final_ecdf.pdf",
+    "runs/paper_figures_wired7_full_conditions_20261211/fig_w6_final_ecdf.png"
+  ],
+  "figure_checks": {
+    "fig_w6_final_scene_gain": {
+      "png_pixels": [
+        1036,
+        646
+      ],
+      "pdf_bytes": 17114,
+      "status": "pass"
+    },
+    "fig_w6_final_correlation": {
+      "png_pixels": [
+        1666,
+        1366
+      ],
+      "pdf_bytes": 15401,
+      "status": "pass"
+    },
+    "fig_w6_final_rho": {
+      "png_pixels": [
+        1036,
+        646
+      ],
+      "pdf_bytes": 11098,
+      "status": "pass"
+    },
+    "fig_w6_final_ecdf": {
+      "png_pixels": [
+        1036,
+        766
+      ],
+      "pdf_bytes": 13790,
+      "status": "pass"
+    }
+  },
+  "figure_index_rows": 4,
+  "non_scope": {
+    "W1/W3/W4": "already cover all seven conditions; unchanged",
+    "W5": "0/60 dB diagnostic only; no unexecuted condition is filled"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "task": "full-seven-condition-w6",
+  "baseline_commit": "9aaaa941596803d9839d37f695c0c4d1c47a793a",
+  "code_commit": "ea521628a99225c7d257a46fd3f4b3db38e2a3eb",
+  "created_utc": "2026-12-11T05:45:09+00:00",
+  "no_model_run": true,
+  "source_hashes": {
+    "scene_stats": "0b2e0d3bdb17e13f3ef46abeaa67d4a2f7e3e82bd00704260122597c852bfeda",
+    "w3r_summary": "5ad5f842de5edc5c57d7b7b9706f58859106530697266efe8833c3ab8f815b3e"
+  },
+  "condition_mapping": {
+    "0dB": 0,
+    "-10dB": 10,
+    "-20dB": 20,
+    "-40dB": 40,
+    "-50dB": 50,
+    "-60dB": 60,
+    "-70dB": 70
+  },
+  "excluded": [
+    "wireless",
+    "30 dB (not measured)"
+  ],
+  "environment": {
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.4.4",
+    "matplotlib": "3.11.1",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+  },
+  "outputs": [
+    "README.md",
+    "audit.json",
+    "fig_w6_final_correlation.pdf",
+    "fig_w6_final_correlation.png",
+    "fig_w6_final_ecdf.pdf",
+    "fig_w6_final_ecdf.png",
+    "fig_w6_final_rho.pdf",
+    "fig_w6_final_rho.png",
+    "fig_w6_final_scene_gain.pdf",
+    "fig_w6_final_scene_gain.png",
+    "figure_index.csv",
+    "manifest.json",
+    "per_condition.csv",
+    "scene_points.csv",
+    "source_data/w3r_scene_stats.csv",
+    "source_data/w3r_summary.json"
+  ]
+}
