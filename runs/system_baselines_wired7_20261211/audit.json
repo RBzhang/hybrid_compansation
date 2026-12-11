@@ -1,0 +1,216 @@
+{
+  "task": "system-baselines-wired7",
+  "status": "pass",
+  "baseline_commit": "7faa8d72e9976111849199f542a307a4c2e03afc",
+  "identity": {
+    "full": {
+      "n": 18900,
+      "per_condition": 2700,
+      "scenes": 27,
+      "frames_per_scene": 100
+    },
+    "simulated": {
+      "n": 17010,
+      "per_condition": 2430,
+      "scenes": 27,
+      "frames_per_scene": 90
+    },
+    "reference": {
+      "n": 1890,
+      "per_condition": 270
+    },
+    "reference_simulated_disjoint": true,
+    "reference_simulated_union_full": true,
+    "duplicates": 0,
+    "missing": 0
+  },
+  "gt_use": {
+    "hybrid_reference_positions": "GT by design",
+    "ideal_every_position": "GT by definition",
+    "analog_sfp": "new NAFNet inference from noisy only; no GT/Keys as input",
+    "existing_restored_caches": {
+      "0dB": {
+        "path": "data/array_cache_restored_nafnet_0dB/restored.npy",
+        "bytes": 1555200128,
+        "sha256": "f969b04d6002b914f67bc41ecc5083ab7991a651ab65d25b1f60980b43a00c5e",
+        "key_positions": 270,
+        "key_positions_equal_gt": 270,
+        "gt_leak_fraction": 1.0,
+        "used_for_analog_sfp": false,
+        "reason": "build_restored_cache.py initialises output with clean and skips Key frames, so Key positions are GT; not a pure-analog cache"
+      },
+      "-10dB": {
+        "path": "data/array_cache_restored_nafnet_neg10/restored.npy",
+        "bytes": 1555200128,
+        "sha256": "943538f9cb496dc14fc703bb0dc78a63dc7fa7a18968d910b7a3f44722a4075e",
+        "key_positions": 270,
+        "key_positions_equal_gt": 270,
+        "gt_leak_fraction": 1.0,
+        "used_for_analog_sfp": false,
+        "reason": "build_restored_cache.py initialises output with clean and skips Key frames, so Key positions are GT; not a pure-analog cache"
+      },
+      "-20dB": {
+        "path": "data/array_cache_restored_nafnet_neg20/restored.npy",
+        "bytes": 1555200128,
+        "sha256": "cdca082755c52c492f18f715ee2e5b269d758ee96d992a7d0cfb319e64b61bd0",
+        "key_positions": 270,
+        "key_positions_equal_gt": 270,
+        "gt_leak_fraction": 1.0,
+        "used_for_analog_sfp": false,
+        "reason": "build_restored_cache.py initialises output with clean and skips Key frames, so Key positions are GT; not a pure-analog cache"
+      },
+      "-40dB": {
+        "path": "data/array_cache_restored_neg40/restored.npy",
+        "bytes": 1555200128,
+        "sha256": "ef4fdd1261bd790f5884f18f054ad0d0f3828e10dfbf621744b83d534d0f21bd",
+        "key_positions": 270,
+        "key_positions_equal_gt": 270,
+        "gt_leak_fraction": 1.0,
+        "used_for_analog_sfp": false,
+        "reason": "build_restored_cache.py initialises output with clean and skips Key frames, so Key positions are GT; not a pure-analog cache"
+      },
+      "-50dB": {
+        "path": "data/array_cache_restored_neg50/restored.npy",
+        "bytes": 1555200128,
+        "sha256": "593076f5e3622e50fd04d8af5cbe0404d39facf2ecc1b14418c87c83556139f8",
+        "key_positions": 270,
+        "key_positions_equal_gt": 270,
+        "gt_leak_fraction": 1.0,
+        "used_for_analog_sfp": false,
+        "reason": "build_restored_cache.py initialises output with clean and skips Key frames, so Key positions are GT; not a pure-analog cache"
+      },
+      "-60dB": {
+        "path": "data/array_cache_restored_neg60/restored.npy",
+        "bytes": 1555200128,
+        "sha256": "064cc99d62763f1759e8a691b297a0c0fc9480cce05500ab1f442b45dd1073b1",
+        "key_positions": 270,
+        "key_positions_equal_gt": 270,
+        "gt_leak_fraction": 1.0,
+        "used_for_analog_sfp": false,
+        "reason": "build_restored_cache.py initialises output with clean and skips Key frames, so Key positions are GT; not a pure-analog cache"
+      },
+      "-70dB": {
+        "path": "data/array_cache_restored_neg70/restored.npy",
+        "bytes": 1555200128,
+        "sha256": "cec04ab366d0a9e0cf0d6180784cc80f462e5f20ef5c63d1d6ee38eff6df17b4",
+        "key_positions": 270,
+        "key_positions_equal_gt": 270,
+        "gt_leak_fraction": 1.0,
+        "used_for_analog_sfp": false,
+        "reason": "build_restored_cache.py initialises output with clean and skips Key frames, so Key positions are GT; not a pure-analog cache"
+      }
+    }
+  },
+  "checkpoint_sha256": {
+    "runs/window_v3_mixed_distill_nofilm_heavy_275k/best.pt": "ff571dda64fa9e4cc5f24d77a76a785b9f564aa550c142b2f4066b7676b9e34d",
+    "runs/nafnet_0dB_v1/best.pt": "0bb722f37ce050f5fb0077641ada477e248f95894176f75cace621fb3db12ffe",
+    "runs/nafnet_neg10_v1/best.pt": "284abc3b8b3c4908f406add6ff21009203de6baff6ab42bb4342e7c4fc919b61",
+    "runs/nafnet_neg20_v1/best.pt": "7b6e4ad2f7a17d2d1b84e14b26110b177b49a78de5c58238373a85578c784337",
+    "runs/nafnet_neg40_v1/best.pt": "9c413cefd67bab67b9fafc1644374996b3d2839166007f8701924be3517d028a",
+    "runs/nafnet_neg50_v1/best.pt": "f6aa39934fd05f3080c9524dab2774a5118fc12ba1ea555f4b3b4313b66ac4c2",
+    "runs/nafnet_neg60_nonkey_v1/best.pt": "c20fc57c3d33c844cc8719b4e1728e29032bae0cdaf502202bc7d67c2e091ec6",
+    "runs/nafnet_neg70_nonkey_v1/best.pt": "9e9d429a3d4145998a0cf866369be3f64a2e5f4b3376cb5313bc5f2832215138"
+  },
+  "source_sha256": {
+    "data/array_cache_0dB/clean.npy": "157d0afb2a24280ff13f7f6531adfffa7bfa7d0ce1e6e980feb9876b8469ddc2",
+    "data/array_cache_0dB/noisy/0dB.npy": "1c92c56f71e7421e419be84591ac996716deaba42abb5cf5825a6bb7b41653e9",
+    "data/array_cache_mid/clean.npy": "157d0afb2a24280ff13f7f6531adfffa7bfa7d0ce1e6e980feb9876b8469ddc2",
+    "data/array_cache_mid/noisy/-10dB.npy": "84dc807f6379d91daa4d376b5e3c3ed8941e9780f6e6fb5a449cdd2f3a524e18",
+    "data/array_cache_mid/noisy/-20dB.npy": "aa9c3f5992f836666cb8a3430c0aa4e04e6ec891a19aa927b1d1bb82b191ec5a",
+    "data/array_cache_mild/clean.npy": "157d0afb2a24280ff13f7f6531adfffa7bfa7d0ce1e6e980feb9876b8469ddc2",
+    "data/array_cache_mild/noisy/-40dB.npy": "8e91079d6d98757b6319a94d688c13722803e659fa9b25fe4195ca5285ae7c49",
+    "data/array_cache_neg60_transfer/clean.npy": "157d0afb2a24280ff13f7f6531adfffa7bfa7d0ce1e6e980feb9876b8469ddc2",
+    "data/array_cache_neg60_transfer/noisy/-60dB.npy": "47e571b0865adb0f81d502b9d7009344c5c78390c3ab828315ded904a9a76b7c",
+    "data/array_cache_severe/clean.npy": "157d0afb2a24280ff13f7f6531adfffa7bfa7d0ce1e6e980feb9876b8469ddc2",
+    "data/array_cache_severe/noisy/-50dB.npy": "01ec0802df9ff9eff636f0c93ebb06b21b8581c97de7a489c472bb8673953332",
+    "data/array_cache_severe/noisy/-70dB.npy": "6dcaa23d82009fa55804c55f8703d1025537ceb086062cc2ebaa093d6da74a84",
+    "runs/window_v3_mixed_distill_nofilm_heavy_275k/test_0dB.samples.jsonl": "b1a9ac3dd7a5a140e6700aeccb3b88b1ade81ce6373c59d629200e7cf08d80d5",
+    "runs/window_v3_mixed_distill_nofilm_heavy_275k/test_neg10.samples.jsonl": "fc25f84a94f9a18863a99a6671d6ecba7fef27d6d8c9ec9c98805a4b8be68dd1",
+    "runs/window_v3_mixed_distill_nofilm_heavy_275k/test_neg20.samples.jsonl": "6bab0f53a9fd2c916fe5192ea509cf15b5f31bbedd99633e2c217fc15b4ca7b3",
+    "runs/window_v3_mixed_distill_nofilm_heavy_275k/test_neg40.samples.jsonl": "4576824b0c057a1c4204ea5346792bc965be43a4055d7c713e8ca5fff0a9c9bb",
+    "runs/window_v3_mixed_distill_nofilm_heavy_275k/test_neg50.samples.jsonl": "cf02cd827637845d5dccb2b062f73e56cb945652d270193103f4e68eb5e566d6",
+    "runs/window_v3_mixed_distill_nofilm_heavy_275k/test_neg60.samples.jsonl": "48e400eda372eafaaf4c294146d9fb0765a232a0c9e8c744b29ee33a037b7168",
+    "runs/window_v3_mixed_distill_nofilm_heavy_275k/test_neg70.samples.jsonl": "cf3f5db50c7f02293e6a1a088dc5a638732e0dffa11bdd4d7fae5edb7e53ba6a",
+    "data/metaiot_received_dataset/metadata/train.jsonl": "add3209d785e10b793cdb6615fd97234f76e86675bd34db8a71b05b1ab95b65e",
+    "data/metaiot_received_dataset/metadata/val.jsonl": "717ef9bdad0c46fd47e8edb532b95f92471e8fba14c4afd8eed588611dcf54d4",
+    "data/metaiot_received_dataset/metadata/test.jsonl": "530907dd8cbf4822816a0b69f75b3ba8af7c2b0e825ac117ec8abb161c158ea1"
+  },
+  "historical_nonreference_diff": {
+    "raw_psnr": 6.8e-05,
+    "sfp_psnr": 0.000124,
+    "hybrid_psnr": 0.000146,
+    "hybrid_q25": -2.8e-05,
+    "paired_gain": 3e-06
+  },
+  "dump_psnr_mse_max_gap": 6e-06,
+  "sfp_key_exact_gt_matches": {
+    "0dB": {
+      "matches": 0,
+      "total": 270,
+      "fraction": 0.0
+    },
+    "-10dB": {
+      "matches": 0,
+      "total": 270,
+      "fraction": 0.0
+    },
+    "-20dB": {
+      "matches": 0,
+      "total": 270,
+      "fraction": 0.0
+    },
+    "-40dB": {
+      "matches": 0,
+      "total": 270,
+      "fraction": 0.0
+    },
+    "-50dB": {
+      "matches": 0,
+      "total": 270,
+      "fraction": 0.0
+    },
+    "-60dB": {
+      "matches": 0,
+      "total": 270,
+      "fraction": 0.0
+    },
+    "-70dB": {
+      "matches": 0,
+      "total": 270,
+      "fraction": 0.0
+    }
+  },
+  "coverage": {
+    "conditions": [
+      0,
+      10,
+      20,
+      40,
+      50,
+      60,
+      70
+    ],
+    "no_wireless": true,
+    "no_30db": true,
+    "analog_sfp_all_conditions": true
+  },
+  "w_s4": "deferred",
+  "figure_checks": {
+    "fig_ws2_full_video_metrics": {
+      "png_pixels": [
+        2254,
+        797
+      ],
+      "pdf_bytes": 19354,
+      "status": "pass"
+    },
+    "fig_ws3_qualitative": {
+      "png_pixels": [
+        2607,
+        1416
+      ],
+      "pdf_bytes": 188208,
+      "status": "pass"
+    }
+  }
+}

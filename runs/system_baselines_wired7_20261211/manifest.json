@@ -1,0 +1,79 @@
+{
+  "task": "system-baselines-wired7",
+  "baseline_commit": "7faa8d72e9976111849199f542a307a4c2e03afc",
+  "code_commit": "81663436a80ad42fa0e3453aae280c0e6ee3d355",
+  "created_utc": "2026-12-11T06:30:03+00:00",
+  "condition_mapping": {
+    "0dB": 0,
+    "-10dB": 10,
+    "-20dB": 20,
+    "-40dB": 40,
+    "-50dB": 50,
+    "-60dB": 60,
+    "-70dB": 70
+  },
+  "excluded": [
+    "wireless",
+    "30 dB (not measured)"
+  ],
+  "checkpoint_sha256": {
+    "runs/window_v3_mixed_distill_nofilm_heavy_275k/best.pt": "ff571dda64fa9e4cc5f24d77a76a785b9f564aa550c142b2f4066b7676b9e34d",
+    "runs/nafnet_0dB_v1/best.pt": "0bb722f37ce050f5fb0077641ada477e248f95894176f75cace621fb3db12ffe",
+    "runs/nafnet_neg10_v1/best.pt": "284abc3b8b3c4908f406add6ff21009203de6baff6ab42bb4342e7c4fc919b61",
+    "runs/nafnet_neg20_v1/best.pt": "7b6e4ad2f7a17d2d1b84e14b26110b177b49a78de5c58238373a85578c784337",
+    "runs/nafnet_neg40_v1/best.pt": "9c413cefd67bab67b9fafc1644374996b3d2839166007f8701924be3517d028a",
+    "runs/nafnet_neg50_v1/best.pt": "f6aa39934fd05f3080c9524dab2774a5118fc12ba1ea555f4b3b4313b66ac4c2",
+    "runs/nafnet_neg60_nonkey_v1/best.pt": "c20fc57c3d33c844cc8719b4e1728e29032bae0cdaf502202bc7d67c2e091ec6",
+    "runs/nafnet_neg70_nonkey_v1/best.pt": "9e9d429a3d4145998a0cf866369be3f64a2e5f4b3376cb5313bc5f2832215138"
+  },
+  "source_sha256": {
+    "data/array_cache_0dB/clean.npy": "157d0afb2a24280ff13f7f6531adfffa7bfa7d0ce1e6e980feb9876b8469ddc2",
+    "data/array_cache_0dB/noisy/0dB.npy": "1c92c56f71e7421e419be84591ac996716deaba42abb5cf5825a6bb7b41653e9",
+    "data/array_cache_mid/clean.npy": "157d0afb2a24280ff13f7f6531adfffa7bfa7d0ce1e6e980feb9876b8469ddc2",
+    "data/array_cache_mid/noisy/-10dB.npy": "84dc807f6379d91daa4d376b5e3c3ed8941e9780f6e6fb5a449cdd2f3a524e18",
+    "data/array_cache_mid/noisy/-20dB.npy": "aa9c3f5992f836666cb8a3430c0aa4e04e6ec891a19aa927b1d1bb82b191ec5a",
+    "data/array_cache_mild/clean.npy": "157d0afb2a24280ff13f7f6531adfffa7bfa7d0ce1e6e980feb9876b8469ddc2",
+    "data/array_cache_mild/noisy/-40dB.npy": "8e91079d6d98757b6319a94d688c13722803e659fa9b25fe4195ca5285ae7c49",
+    "data/array_cache_neg60_transfer/clean.npy": "157d0afb2a24280ff13f7f6531adfffa7bfa7d0ce1e6e980feb9876b8469ddc2",
+    "data/array_cache_neg60_transfer/noisy/-60dB.npy": "47e571b0865adb0f81d502b9d7009344c5c78390c3ab828315ded904a9a76b7c",
+    "data/array_cache_severe/clean.npy": "157d0afb2a24280ff13f7f6531adfffa7bfa7d0ce1e6e980feb9876b8469ddc2",
+    "data/array_cache_severe/noisy/-50dB.npy": "01ec0802df9ff9eff636f0c93ebb06b21b8581c97de7a489c472bb8673953332",
+    "data/array_cache_severe/noisy/-70dB.npy": "6dcaa23d82009fa55804c55f8703d1025537ceb086062cc2ebaa093d6da74a84",
+    "runs/window_v3_mixed_distill_nofilm_heavy_275k/test_0dB.samples.jsonl": "b1a9ac3dd7a5a140e6700aeccb3b88b1ade81ce6373c59d629200e7cf08d80d5",
+    "runs/window_v3_mixed_distill_nofilm_heavy_275k/test_neg10.samples.jsonl": "fc25f84a94f9a18863a99a6671d6ecba7fef27d6d8c9ec9c98805a4b8be68dd1",
+    "runs/window_v3_mixed_distill_nofilm_heavy_275k/test_neg20.samples.jsonl": "6bab0f53a9fd2c916fe5192ea509cf15b5f31bbedd99633e2c217fc15b4ca7b3",
+    "runs/window_v3_mixed_distill_nofilm_heavy_275k/test_neg40.samples.jsonl": "4576824b0c057a1c4204ea5346792bc965be43a4055d7c713e8ca5fff0a9c9bb",
+    "runs/window_v3_mixed_distill_nofilm_heavy_275k/test_neg50.samples.jsonl": "cf02cd827637845d5dccb2b062f73e56cb945652d270193103f4e68eb5e566d6",
+    "runs/window_v3_mixed_distill_nofilm_heavy_275k/test_neg60.samples.jsonl": "48e400eda372eafaaf4c294146d9fb0765a232a0c9e8c744b29ee33a037b7168",
+    "runs/window_v3_mixed_distill_nofilm_heavy_275k/test_neg70.samples.jsonl": "cf3f5db50c7f02293e6a1a088dc5a638732e0dffa11bdd4d7fae5edb7e53ba6a",
+    "data/metaiot_received_dataset/metadata/train.jsonl": "add3209d785e10b793cdb6615fd97234f76e86675bd34db8a71b05b1ab95b65e",
+    "data/metaiot_received_dataset/metadata/val.jsonl": "717ef9bdad0c46fd47e8edb532b95f92471e8fba14c4afd8eed588611dcf54d4",
+    "data/metaiot_received_dataset/metadata/test.jsonl": "530907dd8cbf4822816a0b69f75b3ba8af7c2b0e825ac117ec8abb161c158ea1"
+  },
+  "environment": {
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.4.4",
+    "matplotlib": "3.11.1",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+  },
+  "no_training": true,
+  "w_s4": "deferred",
+  "outputs": [
+    "audit.json",
+    "fig_ws2_full_video_metrics.pdf",
+    "fig_ws2_full_video_metrics.png",
+    "fig_ws3_qualitative.pdf",
+    "fig_ws3_qualitative.png",
+    "figure_index.csv",
+    "frames_full.csv",
+    "manifest.json",
+    "payload.csv",
+    "per_condition.csv",
+    "per_scene.csv",
+    "summary.json",
+    "README.md"
+  ]
+}
