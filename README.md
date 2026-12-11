@@ -4,6 +4,15 @@
 B4、ReferenceWarpNet 和多帧 `window` v2 统一到一个可复现实验入口中。
 当前主模型是多帧 `window` v2，当前权威口径见下节"最新主结果"。
 
+> **2026-12-11 更新：−30 dB 已恢复。** 原始归档
+> `C:\baidunetdiskdownload\analog_video\receivedImage_-30dB` 内确有 27,000 个
+> 320×180 BMP；此前工程 manifest/条件白名单遗漏了该档（不是采集缺失）。现已生成
+> 版本化 `metadata_wired8`（八档有线 216,000 条）并补训 −30 dB NAFNet、评测固定
+> PRAF-S。新八档结果见
+> [docs/WIRED8_RESULTS_20261211.md](docs/WIRED8_RESULTS_20261211.md) 与
+> `runs/paper_figures_wired8_20261211/`、`runs/system_baselines_wired8_20261211/`。
+> 历史“七档有线”与“七档+wireless”口径保持不变，不能被新八档覆盖或混用。
+
 工程根目录：
 
 ```text

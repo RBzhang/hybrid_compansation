@@ -33,6 +33,8 @@ from window_models_v3 import build_window_model_v3
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-root", default="data/metaiot_received_dataset")
+    parser.add_argument("--metadata-dir", default=None,
+                        help="optional versioned metadata directory (e.g. metadata_wired8)")
     parser.add_argument("--condition", required=True)
     parser.add_argument("--cache", required=True)
     parser.add_argument("--restored-cache", required=True)
@@ -77,7 +79,8 @@ def main() -> None:
     dataset = WarpedWindowDataset(
         data_root=args.data_root, split=args.split, condition=args.condition,
         cache=args.cache, warped_cache=args.warped_cache,
-        restored_cache=args.restored_cache, neighbor_offsets=offsets,
+        restored_cache=args.restored_cache, metadata_dir=args.metadata_dir,
+        neighbor_offsets=offsets,
         crop_size=0, train=False, prealigned=True,
     )
     index = {(int(record["sequence_id"]), int(record["frame"])): i
