@@ -1,0 +1,12 @@
+figure,method,reference_ratio_pct,n,ssim,mse,pooled_psnr,Q25_pct,Q30_pct,is_lossless,payload_per_100_frames_kib,reduction_vs_full_digital_pct
+F-S1,raw,0,13500,0.513412,0.00879643,20.5569,0.0,0.0,False,,
+F-S1,sfp,0,13500,0.69786,0.00433079,23.6343,0.059,0.0,False,,
+F-S1,hybrid,5,13500,0.85864,0.00195961,27.0783,36.815,12.022,False,,
+F-S1,hybrid,10,13500,0.898477,0.00138478,28.5862,55.563,22.57,False,,
+F-S1,hybrid,20,13500,0.932844,0.00089022,30.505,77.089,39.881,False,,
+F-S1,gt,100,13500,1.0,0.0,,100.0,100.0,True,,
+F-S1c,payload_Lanalog-only,0.0,,,,,,,,0.0,100.0
+F-S1c,payload_L5,20.0,,,,,,,,1500.0,80.0
+F-S1c,payload_L10,10.0,,,,,,,,750.0,90.0
+F-S1c,payload_L20,5.0,,,,,,,,375.0,95.0
+F-S1c,payload_Lgt,100.0,,,,,,,,7500.0,0.0

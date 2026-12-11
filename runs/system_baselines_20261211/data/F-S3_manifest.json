@@ -1,0 +1,50 @@
+[
+  {
+    "sample": "median",
+    "scene": "262",
+    "frame": 11,
+    "rate": 100,
+    "roi": [
+      0,
+      44,
+      160
+    ],
+    "source": "round-1 A2 selection"
+  },
+  {
+    "sample": "median",
+    "scene": "262",
+    "frame": 11,
+    "rate": 500,
+    "roi": [
+      0,
+      44,
+      160
+    ],
+    "source": "round-1 A2 selection"
+  },
+  {
+    "sample": "low",
+    "scene": "250",
+    "frame": 99,
+    "rate": 100,
+    "roi": [
+      0,
+      44,
+      160
+    ],
+    "source": "round-1 A2 selection"
+  },
+  {
+    "sample": "low",
+    "scene": "250",
+    "frame": 99,
+    "rate": 500,
+    "roi": [
+      0,
+      44,
+      160
+    ],
+    "source": "round-1 A2 selection"
+  }
+]

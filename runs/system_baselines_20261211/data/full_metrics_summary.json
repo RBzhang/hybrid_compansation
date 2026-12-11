@@ -1,0 +1,1 @@
+{"definition": "MSE on [0,1] after /255; SSIM from losses.ssim_per_sample; arrays indexed [scene_local, frame]", "scenes": [243..269], "frames": 100}

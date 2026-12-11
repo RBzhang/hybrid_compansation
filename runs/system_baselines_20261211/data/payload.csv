@@ -1,0 +1,6 @@
+L,reference_ratio_pct,digital_frames_per_rate,total_frames_per_rate,payload_per_100_frames_kib,payload_per_frame_kib,reduction_vs_full_digital_pct
+analog-only,0,0,2700,0.0,0.0,100.0
+5,20,540,2700,1500.0,15.0,80.0
+10,10,270,2700,750.0,7.5,90.0
+20,5,135,2700,375.0,3.75,95.0
+gt,100,2700,2700,7500.0,75.0,0.0

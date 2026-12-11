@@ -1,0 +1,56 @@
+{
+  "scope": "L=5, 2160 analog targets (80/scene), rate-independent by construction",
+  "no_analog_input": true,
+  "methods": {
+    "hold": {
+      "n": 2160,
+      "mse_mean": 0.02659278,
+      "ssim_mean": 0.396362,
+      "pooled_psnr": 15.7524,
+      "Q25_pct": 1.806,
+      "Q30_pct": 0.324,
+      "finite_psnr_mean": 16.9086,
+      "tail_frames": 108,
+      "full_video_ssim": 0.51709
+    },
+    "linear": {
+      "n": 2160,
+      "mse_mean": 0.01651832,
+      "ssim_mean": 0.457135,
+      "pooled_psnr": 17.8203,
+      "Q25_pct": 3.194,
+      "Q30_pct": 0.231,
+      "finite_psnr_mean": 18.9976,
+      "tail_frames": 108,
+      "full_video_ssim": 0.565708
+    }
+  },
+  "hybrid_analog": {
+    "100": {
+      "ssim_mean": 0.953454,
+      "Q25_pct": 98.565,
+      "finite_psnr_mean": 33.5413
+    },
+    "200": {
+      "ssim_mean": 0.933256,
+      "Q25_pct": 86.806,
+      "finite_psnr_mean": 31.7013
+    },
+    "300": {
+      "ssim_mean": 0.915664,
+      "Q25_pct": 73.657,
+      "finite_psnr_mean": 30.4158
+    },
+    "400": {
+      "ssim_mean": 0.897673,
+      "Q25_pct": 57.037,
+      "finite_psnr_mean": 29.2774
+    },
+    "500": {
+      "ssim_mean": 0.880225,
+      "Q25_pct": 40.741,
+      "finite_psnr_mean": 28.3294
+    }
+  },
+  "note": "the interpolation baselines consume only the GT references, so their quality does not depend on the pixel rate and the five rates are not independent samples; they are not an advanced VFI upper bound"
+}

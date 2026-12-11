@@ -1,0 +1,206 @@
+{
+  "round": "system-baselines-20261211",
+  "requirement": "docs/SYSTEM_BASELINE_COMPARISON_20261211.md",
+  "scope": "offline system comparison on the existing successful captures; GT used as the ideal digital payload, no new capture, no retraining, no wireless",
+  "environment": {
+    "date_utc": "2026-12-11T06:28:18+00:00",
+    "commit": "8fab434a374fe5abed7bea39269b00923c9702ed",
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.11.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+  },
+  "inputs": {
+    "raw": "data/analog_cache/noisy_<rate>.npy",
+    "sfp": "data/paper_figures_revision_20261210/teacher/teacher_<rate>.npy (teacher-only)",
+    "hybrid_weights": "runs/analog_burstk6_base64_48k_ssim_v1/best_ema.pt",
+    "hybrid_dumps": {
+      "L5": "runs/paper_figures_20261210/A2/dumps/praf_l5.samples.jsonl",
+      "L10": "runs/analog_burstk6_base64_48k_ssim_v1/test_best_ema.samples.jsonl",
+      "L20": "runs/paper_figures_20261210/A3/dumps/praf_l20.samples.jsonl"
+    },
+    "gt": "data/analog_cache/clean.npy",
+    "gt_leak_audit": "runs/paper_figures_final_20261210/data/a6_evidence.json"
+  },
+  "definitions": {
+    "Q25": "MSE <= 10^-2.5 AND SSIM >= 0.90",
+    "Q30": "MSE <= 10^-3 AND SSIM >= 0.95",
+    "pooled_psnr": "10log10(1/mean MSE); null (infinite) for the lossless GT row",
+    "payload": "uncompressed 8-bit grey: 75 KiB per digital frame",
+    "ci": "27 scenes, scene-cluster bootstrap 5000, seed 20261211",
+    "scopes": "full video (all 2700 frames/rate) and analog targets (non-reference frames of each L)"
+  },
+  "commands": {
+    "metrics": "python runs/system_baselines_20261211/scripts/compute_full_metrics.py",
+    "tables": "python runs/system_baselines_20261211/scripts/build_systems.py",
+    "figures": "python runs/system_baselines_20261211/scripts/figures_system.py",
+    "interp": "python runs/system_baselines_20261211/scripts/a_s4_interp.py"
+  },
+  "artifacts": [
+    {
+      "path": "data\\as4_per_frame.csv",
+      "bytes": 241410,
+      "sha256": "7070f7d11feb3e03ae7ecd7de22ad0b29d23b5de2a19bff19bb360d6b539cae4"
+    },
+    {
+      "path": "data\\as4_summary.json",
+      "bytes": 1506,
+      "sha256": "8ba3b3cbca5bc7e2ca53d9e42c670ba06301d01c21b1e8115dbc24c158f36811"
+    },
+    {
+      "path": "data\\audit.json",
+      "bytes": 4762,
+      "sha256": "afa911d6f6cfb5dc916ec0eb34946a2ade8f97c7d051b88b10511310161fa150"
+    },
+    {
+      "path": "data\\F-S1_points.csv",
+      "bytes": 744,
+      "sha256": "f265eaf8b4a4aef445b2db25eb6a34798f340cc70f50e9a115085335529fd65c"
+    },
+    {
+      "path": "data\\F-S2_points.csv",
+      "bytes": 1278,
+      "sha256": "12b5c9b627566ba64bea91223eb67cac1c3616187b92cbf684eaea6412365688"
+    },
+    {
+      "path": "data\\F-S3_manifest.json",
+      "bytes": 737,
+      "sha256": "6bdde401cf225d9dd3f01aab283e2840df4d7c0a9e3ade9a8723f43128575d38"
+    },
+    {
+      "path": "data\\full_metrics_100.npz",
+      "bytes": 87410,
+      "sha256": "99d3267d312815833b1e764ee1882506b09813c8742834ac700a0701a8d45aa1"
+    },
+    {
+      "path": "data\\full_metrics_200.npz",
+      "bytes": 87410,
+      "sha256": "ae9ed7a61eef7cedd87440ee919301a14d5b1dea691b5273be8e80647087f542"
+    },
+    {
+      "path": "data\\full_metrics_300.npz",
+      "bytes": 87410,
+      "sha256": "66cd946a662c64ce021f30719b5a13c64f0edaa7cf31577eab217511cb002fbb"
+    },
+    {
+      "path": "data\\full_metrics_400.npz",
+      "bytes": 87410,
+      "sha256": "ca9469d1d208da02a8fd173ae4cf93cce2854d6f42b152882810a7eadd73a12d"
+    },
+    {
+      "path": "data\\full_metrics_500.npz",
+      "bytes": 87410,
+      "sha256": "72fc706bf34b5180b3f9a0298b7297400e774ec2fc35e9b88ae13242a2726834"
+    },
+    {
+      "path": "data\\full_metrics_summary.json",
+      "bytes": 149,
+      "sha256": "0a2a92cb57a6373badfd239044db47b9b0f3ddd3b2ae4a8bdb3f8c6715169d33"
+    },
+    {
+      "path": "data\\payload.csv",
+      "bytes": 312,
+      "sha256": "b1df0caeee3e3b292fd74c2ad86e8947c52440cfcfa5bf9e02f94a119a27f940"
+    },
+    {
+      "path": "data\\per_frame.csv",
+      "bytes": 2817840,
+      "sha256": "bf0082d25fa35dc08ee19ca802ca4fa7272de34a4c259c0dba134a28f960322b"
+    },
+    {
+      "path": "data\\per_rate.csv",
+      "bytes": 1676,
+      "sha256": "731d2e2bdadd31e99be2d24dee84174da1ddbc4dc5f8d571ef877910441940c2"
+    },
+    {
+      "path": "data\\per_rate_detail.csv",
+      "bytes": 8320,
+      "sha256": "bf4183a8aeda9b1ecb3901f0e63af0a1e39105960b34e5752ba71e0afeed8c7e"
+    },
+    {
+      "path": "data\\per_scene.csv",
+      "bytes": 43496,
+      "sha256": "87d47a89986e231b4194d214aae99e923edbbcb730958d6ad6be7f5021805f58"
+    },
+    {
+      "path": "data\\summary.json",
+      "bytes": 15754,
+      "sha256": "741d876f4a6776733ebb337c5aca78a752e806b267409167e876bf23caf2b472"
+    },
+    {
+      "path": "figure_index.csv",
+      "bytes": 1548,
+      "sha256": "d05513740a8654d843db90da9c8519b827ff83cf46e257f9d2bdddeacb5a23f8"
+    },
+    {
+      "path": "figures\\F-S1_ratio_quality.pdf",
+      "bytes": 27955,
+      "sha256": "b6209f8dfb5c2eee9a4e7692baed22d0b30867064454480db737e362969cfa81"
+    },
+    {
+      "path": "figures\\F-S1_ratio_quality.png",
+      "bytes": 146444,
+      "sha256": "12ebaea9234b25acb4796baa362c39a24995f717cbacf96f35cd586aa84896e6"
+    },
+    {
+      "path": "figures\\F-S2_rate_quality.pdf",
+      "bytes": 21013,
+      "sha256": "7c5e760d7ab8967abcf107387ae1ed422f9449c4394f03c4f0595ede63eb2fab"
+    },
+    {
+      "path": "figures\\F-S2_rate_quality.png",
+      "bytes": 140455,
+      "sha256": "cf573d115b34387d4974e0ddd8653e015bfc3d22d8029d5cf94b577404e231b2"
+    },
+    {
+      "path": "figures\\F-S3_qualitative.pdf",
+      "bytes": 2104773,
+      "sha256": "d95c9feed56987140934948ff5906e78df49e6b646b32e9bdb8291ebd67a0cb9"
+    },
+    {
+      "path": "figures\\F-S3_qualitative.png",
+      "bytes": 1948354,
+      "sha256": "b94da76d5c3430f2829821ba444d85c033644c1f9c0cfee38b5e186219be511a"
+    },
+    {
+      "path": "figures\\F-S4_interp.pdf",
+      "bytes": 19909,
+      "sha256": "77e0b0dfa160837021ae7e184fbe53a07eda00477a282bc0c9f78cf587db4aca"
+    },
+    {
+      "path": "figures\\F-S4_interp.png",
+      "bytes": 243693,
+      "sha256": "0f10c9391b3279f9c6d68bfb101874fd2b12e199f5122f5497b342af2cd11d0e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7362,
+      "sha256": "c5119b908c23c83735a0dbae07225ae714628c03d509ad12c6bf417c1fee889f"
+    },
+    {
+      "path": "scripts\\a_s4_interp.py",
+      "bytes": 7819,
+      "sha256": "4cf9c2ceaf6ff7e804e26d5a2da0666344557f1b4810509d327d86f16e3fa219"
+    },
+    {
+      "path": "scripts\\build_systems.py",
+      "bytes": 15887,
+      "sha256": "6eae44a611750e842b5af1a682522d49709078c508ef3595e5b91fb331b1e35a"
+    },
+    {
+      "path": "scripts\\compute_full_metrics.py",
+      "bytes": 4182,
+      "sha256": "1c5fa5aef7dbd71e8842732e827213b8fb6384a2f45fcf7907e11cc3b6c73075"
+    },
+    {
+      "path": "scripts\\figures_system.py",
+      "bytes": 13595,
+      "sha256": "d4423b0715c04578a57af29d7c29516bc23df3d0bfac3e998dfc8898d032c4ab"
+    },
+    {
+      "path": "scripts\\make_manifest.py",
+      "bytes": 3676,
+      "sha256": "6df1995a6dd9c98eea9d08c8525ae2c6f07f60f9032a33e7c84f0136d6f93fd8"
+    }
+  ]
+}

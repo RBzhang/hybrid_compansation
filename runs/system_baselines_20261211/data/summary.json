@@ -1,0 +1,703 @@
+{
+  "methods": {
+    "raw_L5_full": {
+      "n": 13500,
+      "mse_mean": 0.00879643,
+      "ssim_mean": 0.513412,
+      "pooled_psnr": 20.5569,
+      "Q25_pct": 0.0,
+      "Q30_pct": 0.0,
+      "finite_psnr_mean": 21.0709,
+      "is_lossless": false,
+      "L": 5,
+      "scope": "full",
+      "method": "raw"
+    },
+    "sfp_L5_full": {
+      "n": 13500,
+      "mse_mean": 0.00433079,
+      "ssim_mean": 0.69786,
+      "pooled_psnr": 23.6343,
+      "Q25_pct": 0.059,
+      "Q30_pct": 0.0,
+      "finite_psnr_mean": 24.3184,
+      "is_lossless": false,
+      "L": 5,
+      "scope": "full",
+      "method": "sfp"
+    },
+    "gt_L5_full": {
+      "n": 13500,
+      "mse_mean": 0.0,
+      "ssim_mean": 1.0,
+      "pooled_psnr": null,
+      "Q25_pct": 100.0,
+      "Q30_pct": 100.0,
+      "finite_psnr_mean": null,
+      "is_lossless": true,
+      "L": 5,
+      "scope": "full",
+      "method": "gt"
+    },
+    "hybrid_L5_full": {
+      "n": 13500,
+      "mse_mean": 0.00089022,
+      "ssim_mean": 0.932844,
+      "pooled_psnr": 30.505,
+      "Q25_pct": 77.089,
+      "Q30_pct": 39.881,
+      "finite_psnr_mean": 30.653,
+      "is_lossless": false,
+      "L": 5,
+      "scope": "full",
+      "method": "hybrid"
+    },
+    "raw_L5_analog": {
+      "n": 10800,
+      "mse_mean": 0.00879799,
+      "ssim_mean": 0.513403,
+      "pooled_psnr": 20.5562,
+      "Q25_pct": 0.0,
+      "Q30_pct": 0.0,
+      "finite_psnr_mean": 21.0702,
+      "is_lossless": false,
+      "L": 5,
+      "scope": "analog",
+      "method": "raw"
+    },
+    "sfp_L5_analog": {
+      "n": 10800,
+      "mse_mean": 0.00433124,
+      "ssim_mean": 0.697922,
+      "pooled_psnr": 23.6339,
+      "Q25_pct": 0.065,
+      "Q30_pct": 0.0,
+      "finite_psnr_mean": 24.3178,
+      "is_lossless": false,
+      "L": 5,
+      "scope": "analog",
+      "method": "sfp"
+    },
+    "gt_L5_analog": {
+      "n": 10800,
+      "mse_mean": 0.0,
+      "ssim_mean": 1.0,
+      "pooled_psnr": null,
+      "Q25_pct": 100.0,
+      "Q30_pct": 100.0,
+      "finite_psnr_mean": null,
+      "is_lossless": true,
+      "L": 5,
+      "scope": "analog",
+      "method": "gt"
+    },
+    "hybrid_L5_analog": {
+      "n": 10800,
+      "mse_mean": 0.00111278,
+      "ssim_mean": 0.916054,
+      "pooled_psnr": 29.5359,
+      "Q25_pct": 71.361,
+      "Q30_pct": 24.852,
+      "finite_psnr_mean": 30.653,
+      "is_lossless": false,
+      "L": 5,
+      "scope": "analog",
+      "method": "hybrid"
+    },
+    "raw_L10_full": {
+      "n": 13500,
+      "mse_mean": 0.00879643,
+      "ssim_mean": 0.513412,
+      "pooled_psnr": 20.5569,
+      "Q25_pct": 0.0,
+      "Q30_pct": 0.0,
+      "finite_psnr_mean": 21.0709,
+      "is_lossless": false,
+      "L": 10,
+      "scope": "full",
+      "method": "raw"
+    },
+    "sfp_L10_full": {
+      "n": 13500,
+      "mse_mean": 0.00433079,
+      "ssim_mean": 0.69786,
+      "pooled_psnr": 23.6343,
+      "Q25_pct": 0.059,
+      "Q30_pct": 0.0,
+      "finite_psnr_mean": 24.3184,
+      "is_lossless": false,
+      "L": 10,
+      "scope": "full",
+      "method": "sfp"
+    },
+    "gt_L10_full": {
+      "n": 13500,
+      "mse_mean": 0.0,
+      "ssim_mean": 1.0,
+      "pooled_psnr": null,
+      "Q25_pct": 100.0,
+      "Q30_pct": 100.0,
+      "finite_psnr_mean": null,
+      "is_lossless": true,
+      "L": 10,
+      "scope": "full",
+      "method": "gt"
+    },
+    "hybrid_L10_full": {
+      "n": 13500,
+      "mse_mean": 0.00138478,
+      "ssim_mean": 0.898477,
+      "pooled_psnr": 28.5862,
+      "Q25_pct": 55.563,
+      "Q30_pct": 22.57,
+      "finite_psnr_mean": 29.3398,
+      "is_lossless": false,
+      "L": 10,
+      "scope": "full",
+      "method": "hybrid"
+    },
+    "raw_L10_analog": {
+      "n": 12150,
+      "mse_mean": 0.00879859,
+      "ssim_mean": 0.513427,
+      "pooled_psnr": 20.5559,
+      "Q25_pct": 0.0,
+      "Q30_pct": 0.0,
+      "finite_psnr_mean": 21.0692,
+      "is_lossless": false,
+      "L": 10,
+      "scope": "analog",
+      "method": "raw"
+    },
+    "sfp_L10_analog": {
+      "n": 12150,
+      "mse_mean": 0.00433121,
+      "ssim_mean": 0.697877,
+      "pooled_psnr": 23.6339,
+      "Q25_pct": 0.058,
+      "Q30_pct": 0.0,
+      "finite_psnr_mean": 24.3173,
+      "is_lossless": false,
+      "L": 10,
+      "scope": "analog",
+      "method": "sfp"
+    },
+    "gt_L10_analog": {
+      "n": 12150,
+      "mse_mean": 0.0,
+      "ssim_mean": 1.0,
+      "pooled_psnr": null,
+      "Q25_pct": 100.0,
+      "Q30_pct": 100.0,
+      "finite_psnr_mean": null,
+      "is_lossless": true,
+      "L": 10,
+      "scope": "analog",
+      "method": "gt"
+    },
+    "hybrid_L10_analog": {
+      "n": 12150,
+      "mse_mean": 0.00153865,
+      "ssim_mean": 0.887197,
+      "pooled_psnr": 28.1286,
+      "Q25_pct": 50.626,
+      "Q30_pct": 13.967,
+      "finite_psnr_mean": 29.3398,
+      "is_lossless": false,
+      "L": 10,
+      "scope": "analog",
+      "method": "hybrid"
+    },
+    "raw_L20_full": {
+      "n": 13500,
+      "mse_mean": 0.00879643,
+      "ssim_mean": 0.513412,
+      "pooled_psnr": 20.5569,
+      "Q25_pct": 0.0,
+      "Q30_pct": 0.0,
+      "finite_psnr_mean": 21.0709,
+      "is_lossless": false,
+      "L": 20,
+      "scope": "full",
+      "method": "raw"
+    },
+    "sfp_L20_full": {
+      "n": 13500,
+      "mse_mean": 0.00433079,
+      "ssim_mean": 0.69786,
+      "pooled_psnr": 23.6343,
+      "Q25_pct": 0.059,
+      "Q30_pct": 0.0,
+      "finite_psnr_mean": 24.3184,
+      "is_lossless": false,
+      "L": 20,
+      "scope": "full",
+      "method": "sfp"
+    },
+    "gt_L20_full": {
+      "n": 13500,
+      "mse_mean": 0.0,
+      "ssim_mean": 1.0,
+      "pooled_psnr": null,
+      "Q25_pct": 100.0,
+      "Q30_pct": 100.0,
+      "finite_psnr_mean": null,
+      "is_lossless": true,
+      "L": 20,
+      "scope": "full",
+      "method": "gt"
+    },
+    "hybrid_L20_full": {
+      "n": 13500,
+      "mse_mean": 0.00195961,
+      "ssim_mean": 0.85864,
+      "pooled_psnr": 27.0783,
+      "Q25_pct": 36.815,
+      "Q30_pct": 12.022,
+      "finite_psnr_mean": 28.0907,
+      "is_lossless": false,
+      "L": 20,
+      "scope": "full",
+      "method": "hybrid"
+    },
+    "raw_L20_analog": {
+      "n": 12825,
+      "mse_mean": 0.00879557,
+      "ssim_mean": 0.513426,
+      "pooled_psnr": 20.5574,
+      "Q25_pct": 0.0,
+      "Q30_pct": 0.0,
+      "finite_psnr_mean": 21.0711,
+      "is_lossless": false,
+      "L": 20,
+      "scope": "analog",
+      "method": "raw"
+    },
+    "sfp_L20_analog": {
+      "n": 12825,
+      "mse_mean": 0.00433019,
+      "ssim_mean": 0.697888,
+      "pooled_psnr": 23.6349,
+      "Q25_pct": 0.062,
+      "Q30_pct": 0.0,
+      "finite_psnr_mean": 24.319,
+      "is_lossless": false,
+      "L": 20,
+      "scope": "analog",
+      "method": "sfp"
+    },
+    "gt_L20_analog": {
+      "n": 12825,
+      "mse_mean": 0.0,
+      "ssim_mean": 1.0,
+      "pooled_psnr": null,
+      "Q25_pct": 100.0,
+      "Q30_pct": 100.0,
+      "finite_psnr_mean": null,
+      "is_lossless": true,
+      "L": 20,
+      "scope": "analog",
+      "method": "gt"
+    },
+    "hybrid_L20_analog": {
+      "n": 12825,
+      "mse_mean": 0.00206275,
+      "ssim_mean": 0.8512,
+      "pooled_psnr": 26.8555,
+      "Q25_pct": 33.489,
+      "Q30_pct": 7.392,
+      "finite_psnr_mean": 28.0907,
+      "is_lossless": false,
+      "L": 20,
+      "scope": "analog",
+      "method": "hybrid"
+    }
+  },
+  "paired": {
+    "hybrid5_minus_raw_full": {
+      "ssim": {
+        "mean": 0.419431,
+        "ci95": [
+          0.405862,
+          0.432933
+        ],
+        "scenes": 27,
+        "frames": 13500
+      },
+      "mse": {
+        "mean": -0.007906,
+        "ci95": [
+          -0.008835,
+          -0.007017
+        ],
+        "scenes": 27,
+        "frames": 13500
+      },
+      "note": ""
+    },
+    "hybrid5_minus_sfp_full": {
+      "ssim": {
+        "mean": 0.234983,
+        "ci95": [
+          0.213703,
+          0.256617
+        ],
+        "scenes": 27,
+        "frames": 13500
+      },
+      "mse": {
+        "mean": -0.003441,
+        "ci95": [
+          -0.003906,
+          -0.002979
+        ],
+        "scenes": 27,
+        "frames": 13500
+      },
+      "note": ""
+    },
+    "hybrid5_minus_gt_full": {
+      "ssim": {
+        "mean": -0.067156,
+        "ci95": [
+          -0.076537,
+          -0.058725
+        ],
+        "scenes": 27,
+        "frames": 13500
+      },
+      "mse": {
+        "mean": 0.00089,
+        "ci95": [
+          0.000727,
+          0.001071
+        ],
+        "scenes": 27,
+        "frames": 13500
+      },
+      "note": "GT pair is a reference, its own metric is exact and carries no CI"
+    },
+    "hybrid5_minus_raw_analog": {
+      "ssim": {
+        "mean": 0.402651,
+        "ci95": [
+          0.388066,
+          0.417238
+        ],
+        "scenes": 27,
+        "frames": 10800
+      },
+      "mse": {
+        "mean": -0.007685,
+        "ci95": [
+          -0.00859,
+          -0.006815
+        ],
+        "scenes": 27,
+        "frames": 10800
+      },
+      "note": ""
+    },
+    "hybrid5_minus_sfp_analog": {
+      "ssim": {
+        "mean": 0.218133,
+        "ci95": [
+          0.196709,
+          0.239894
+        ],
+        "scenes": 27,
+        "frames": 10800
+      },
+      "mse": {
+        "mean": -0.003218,
+        "ci95": [
+          -0.003664,
+          -0.00278
+        ],
+        "scenes": 27,
+        "frames": 10800
+      },
+      "note": ""
+    },
+    "hybrid5_minus_gt_analog": {
+      "ssim": {
+        "mean": -0.083946,
+        "ci95": [
+          -0.095671,
+          -0.073406
+        ],
+        "scenes": 27,
+        "frames": 10800
+      },
+      "mse": {
+        "mean": 0.001113,
+        "ci95": [
+          0.000909,
+          0.001339
+        ],
+        "scenes": 27,
+        "frames": 10800
+      },
+      "note": "GT pair is a reference, its own metric is exact and carries no CI"
+    },
+    "hybrid10_minus_raw_full": {
+      "ssim": {
+        "mean": 0.385065,
+        "ci95": [
+          0.370503,
+          0.400321
+        ],
+        "scenes": 27,
+        "frames": 13500
+      },
+      "mse": {
+        "mean": -0.007412,
+        "ci95": [
+          -0.008302,
+          -0.006576
+        ],
+        "scenes": 27,
+        "frames": 13500
+      },
+      "note": ""
+    },
+    "hybrid10_minus_sfp_full": {
+      "ssim": {
+        "mean": 0.200617,
+        "ci95": [
+          0.179619,
+          0.222104
+        ],
+        "scenes": 27,
+        "frames": 13500
+      },
+      "mse": {
+        "mean": -0.002946,
+        "ci95": [
+          -0.003376,
+          -0.002527
+        ],
+        "scenes": 27,
+        "frames": 13500
+      },
+      "note": ""
+    },
+    "hybrid10_minus_gt_full": {
+      "ssim": {
+        "mean": -0.101523,
+        "ci95": [
+          -0.115163,
+          -0.08858
+        ],
+        "scenes": 27,
+        "frames": 13500
+      },
+      "mse": {
+        "mean": 0.001385,
+        "ci95": [
+          0.001132,
+          0.00166
+        ],
+        "scenes": 27,
+        "frames": 13500
+      },
+      "note": "GT pair is a reference, its own metric is exact and carries no CI"
+    },
+    "hybrid10_minus_raw_analog": {
+      "ssim": {
+        "mean": 0.37377,
+        "ci95": [
+          0.358344,
+          0.38991
+        ],
+        "scenes": 27,
+        "frames": 12150
+      },
+      "mse": {
+        "mean": -0.00726,
+        "ci95": [
+          -0.008129,
+          -0.006441
+        ],
+        "scenes": 27,
+        "frames": 12150
+      },
+      "note": ""
+    },
+    "hybrid10_minus_sfp_analog": {
+      "ssim": {
+        "mean": 0.18932,
+        "ci95": [
+          0.168032,
+          0.211502
+        ],
+        "scenes": 27,
+        "frames": 12150
+      },
+      "mse": {
+        "mean": -0.002793,
+        "ci95": [
+          -0.003215,
+          -0.002386
+        ],
+        "scenes": 27,
+        "frames": 12150
+      },
+      "note": ""
+    },
+    "hybrid10_minus_gt_analog": {
+      "ssim": {
+        "mean": -0.112803,
+        "ci95": [
+          -0.127958,
+          -0.098422
+        ],
+        "scenes": 27,
+        "frames": 12150
+      },
+      "mse": {
+        "mean": 0.001539,
+        "ci95": [
+          0.001257,
+          0.001845
+        ],
+        "scenes": 27,
+        "frames": 12150
+      },
+      "note": "GT pair is a reference, its own metric is exact and carries no CI"
+    },
+    "hybrid20_minus_raw_full": {
+      "ssim": {
+        "mean": 0.345228,
+        "ci95": [
+          0.328147,
+          0.363635
+        ],
+        "scenes": 27,
+        "frames": 13500
+      },
+      "mse": {
+        "mean": -0.006837,
+        "ci95": [
+          -0.007676,
+          -0.006055
+        ],
+        "scenes": 27,
+        "frames": 13500
+      },
+      "note": ""
+    },
+    "hybrid20_minus_sfp_full": {
+      "ssim": {
+        "mean": 0.16078,
+        "ci95": [
+          0.139873,
+          0.183628
+        ],
+        "scenes": 27,
+        "frames": 13500
+      },
+      "mse": {
+        "mean": -0.002371,
+        "ci95": [
+          -0.002782,
+          -0.001991
+        ],
+        "scenes": 27,
+        "frames": 13500
+      },
+      "note": ""
+    },
+    "hybrid20_minus_gt_full": {
+      "ssim": {
+        "mean": -0.14136,
+        "ci95": [
+          -0.159814,
+          -0.123584
+        ],
+        "scenes": 27,
+        "frames": 13500
+      },
+      "mse": {
+        "mean": 0.00196,
+        "ci95": [
+          0.001614,
+          0.002334
+        ],
+        "scenes": 27,
+        "frames": 13500
+      },
+      "note": "GT pair is a reference, its own metric is exact and carries no CI"
+    },
+    "hybrid20_minus_raw_analog": {
+      "ssim": {
+        "mean": 0.337774,
+        "ci95": [
+          0.319967,
+          0.356694
+        ],
+        "scenes": 27,
+        "frames": 12825
+      },
+      "mse": {
+        "mean": -0.006733,
+        "ci95": [
+          -0.007563,
+          -0.005961
+        ],
+        "scenes": 27,
+        "frames": 12825
+      },
+      "note": ""
+    },
+    "hybrid20_minus_sfp_analog": {
+      "ssim": {
+        "mean": 0.153312,
+        "ci95": [
+          0.132238,
+          0.176567
+        ],
+        "scenes": 27,
+        "frames": 12825
+      },
+      "mse": {
+        "mean": -0.002267,
+        "ci95": [
+          -0.002678,
+          -0.001894
+        ],
+        "scenes": 27,
+        "frames": 12825
+      },
+      "note": ""
+    },
+    "hybrid20_minus_gt_analog": {
+      "ssim": {
+        "mean": -0.1488,
+        "ci95": [
+          -0.168225,
+          -0.130089
+        ],
+        "scenes": 27,
+        "frames": 12825
+      },
+      "mse": {
+        "mean": 0.002063,
+        "ci95": [
+          0.001699,
+          0.002456
+        ],
+        "scenes": 27,
+        "frames": 12825
+      },
+      "note": "GT pair is a reference, its own metric is exact and carries no CI"
+    }
+  },
+  "definitions": {
+    "Q25": "MSE <= 10^-2.5 (PSNR>=25) AND SSIM>=0.90",
+    "Q30": "MSE <= 10^-3 (PSNR>=30) AND SSIM>=0.95",
+    "pooled_psnr": "10log10(1/mean MSE); null (infinite) for the lossless GT row",
+    "finite_psnr_mean": "mean of per-frame PSNR over frames with MSE>0",
+    "ci": "27 scenes, scene-cluster bootstrap 5000, seed 20261211"
+  }
+}
