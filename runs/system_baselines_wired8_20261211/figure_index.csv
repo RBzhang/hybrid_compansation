@@ -1,0 +1,4 @@
+figure_id,old_path,new_path,x_label,y_label,units,coverage,statistic,source,acceptance
+WS2-8,runs/system_baselines_wired7_20261211/fig_ws2_full_video_metrics.pdf,runs/system_baselines_wired8_20261211/fig_ws2_wired8_full_video.pdf,Attenuation (dB),SSIM / mean MSE / Q25,dimensionless / MSE / %,"eight wired conditions, full 2700/condition",full-video metrics; GT lossless,"summary.json, per_condition.csv",pass; 30 dB included
+WS3-8-selected,runs/system_baselines_wired7_20261211/fig_ws3_qualitative.pdf,runs/system_baselines_wired8_20261211/fig_ws3_wired8_selected.pdf,image columns,image rows,n/a,selected 0/50/60 dB,four-system legend,system_baselines_wired7_20261211,pass; selected
+WS3-8-neg30,none,runs/system_baselines_wired8_20261211/fig_ws3_wired8_neg30.png,image columns,image rows,n/a,one -30 dB median sample,qualitative,runs/paper_figures_wired8_20261211/qualitative_neg30,pass; single sample

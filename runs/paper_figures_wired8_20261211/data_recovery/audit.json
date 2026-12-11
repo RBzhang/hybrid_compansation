@@ -1,0 +1,177 @@
+{
+  "task": "wired8-recover-neg30",
+  "status": "pass",
+  "baseline_commit": "ccbe710521779911987b3f75fbd192f148b0e12f",
+  "raw_source": {
+    "path": "C:\\baidunetdiskdownload\\analog_video\\receivedImage_-30dB",
+    "files": 27000,
+    "bytes": 1584306000,
+    "dims": [
+      320,
+      180
+    ],
+    "mode": "L",
+    "bad_files": 0,
+    "inventory_entry": "receivedImage_-30dB/",
+    "inventory_files": 27000,
+    "inventory_bytes": 1584306000,
+    "sample_hash_checks": [
+      {
+        "archive": "receivedImage_-30dB/019/received_analog_01969.bmp",
+        "local": "C:\\baidunetdiskdownload\\kfm_restore_baseline\\data\\metaiot_received_dataset\\noisy\\-30dB\\019\\00000069.bmp",
+        "match": true
+      },
+      {
+        "archive": "receivedImage_-30dB/033/received_analog_03318.bmp",
+        "local": "C:\\baidunetdiskdownload\\kfm_restore_baseline\\data\\metaiot_received_dataset\\noisy\\-30dB\\033\\00000018.bmp",
+        "match": true
+      },
+      {
+        "archive": "receivedImage_-30dB/056/received_analog_05691.bmp",
+        "local": "C:\\baidunetdiskdownload\\kfm_restore_baseline\\data\\metaiot_received_dataset\\noisy\\-30dB\\056\\00000091.bmp",
+        "match": true
+      },
+      {
+        "archive": "receivedImage_-30dB/067/received_analog_06749.bmp",
+        "local": "C:\\baidunetdiskdownload\\kfm_restore_baseline\\data\\metaiot_received_dataset\\noisy\\-30dB\\067\\00000049.bmp",
+        "match": true
+      },
+      {
+        "archive": "receivedImage_-30dB/077/received_analog_07780.bmp",
+        "local": "C:\\baidunetdiskdownload\\kfm_restore_baseline\\data\\metaiot_received_dataset\\noisy\\-30dB\\077\\00000080.bmp",
+        "match": true
+      },
+      {
+        "archive": "receivedImage_-30dB/091/received_analog_09139.bmp",
+        "local": "C:\\baidunetdiskdownload\\kfm_restore_baseline\\data\\metaiot_received_dataset\\noisy\\-30dB\\091\\00000039.bmp",
+        "match": true
+      },
+      {
+        "archive": "receivedImage_-30dB/119/received_analog_11961.bmp",
+        "local": "C:\\baidunetdiskdownload\\kfm_restore_baseline\\data\\metaiot_received_dataset\\noisy\\-30dB\\119\\00000061.bmp",
+        "match": true
+      },
+      {
+        "archive": "receivedImage_-30dB/122/received_analog_12278.bmp",
+        "local": "C:\\baidunetdiskdownload\\kfm_restore_baseline\\data\\metaiot_received_dataset\\noisy\\-30dB\\122\\00000078.bmp",
+        "match": true
+      },
+      {
+        "archive": "receivedImage_-30dB/127/received_analog_12775.bmp",
+        "local": "C:\\baidunetdiskdownload\\kfm_restore_baseline\\data\\metaiot_received_dataset\\noisy\\-30dB\\127\\00000075.bmp",
+        "match": true
+      },
+      {
+        "archive": "receivedImage_-30dB/148/received_analog_14892.bmp",
+        "local": "C:\\baidunetdiskdownload\\kfm_restore_baseline\\data\\metaiot_received_dataset\\noisy\\-30dB\\148\\00000092.bmp",
+        "match": true
+      },
+      {
+        "archive": "receivedImage_-30dB/156/received_analog_15611.bmp",
+        "local": "C:\\baidunetdiskdownload\\kfm_restore_baseline\\data\\metaiot_received_dataset\\noisy\\-30dB\\156\\00000011.bmp",
+        "match": true
+      },
+      {
+        "archive": "receivedImage_-30dB/159/received_analog_15926.bmp",
+        "local": "C:\\baidunetdiskdownload\\kfm_restore_baseline\\data\\metaiot_received_dataset\\noisy\\-30dB\\159\\00000026.bmp",
+        "match": true
+      },
+      {
+        "archive": "receivedImage_-30dB/162/received_analog_16269.bmp",
+        "local": "C:\\baidunetdiskdownload\\kfm_restore_baseline\\data\\metaiot_received_dataset\\noisy\\-30dB\\162\\00000069.bmp",
+        "match": true
+      },
+      {
+        "archive": "receivedImage_-30dB/200/received_analog_20024.bmp",
+        "local": "C:\\baidunetdiskdownload\\kfm_restore_baseline\\data\\metaiot_received_dataset\\noisy\\-30dB\\200\\00000024.bmp",
+        "match": true
+      },
+      {
+        "archive": "receivedImage_-30dB/232/received_analog_23268.bmp",
+        "local": "C:\\baidunetdiskdownload\\kfm_restore_baseline\\data\\metaiot_received_dataset\\noisy\\-30dB\\232\\00000068.bmp",
+        "match": true
+      },
+      {
+        "archive": "receivedImage_-30dB/244/received_analog_24423.bmp",
+        "local": "C:\\baidunetdiskdownload\\kfm_restore_baseline\\data\\metaiot_received_dataset\\noisy\\-30dB\\244\\00000023.bmp",
+        "match": true
+      },
+      {
+        "archive": "receivedImage_-30dB/248/received_analog_24838.bmp",
+        "local": "C:\\baidunetdiskdownload\\kfm_restore_baseline\\data\\metaiot_received_dataset\\noisy\\-30dB\\248\\00000038.bmp",
+        "match": true
+      },
+      {
+        "archive": "receivedImage_-30dB/249/received_analog_24925.bmp",
+        "local": "C:\\baidunetdiskdownload\\kfm_restore_baseline\\data\\metaiot_received_dataset\\noisy\\-30dB\\249\\00000025.bmp",
+        "match": true
+      },
+      {
+        "archive": "receivedImage_-30dB/257/received_analog_25708.bmp",
+        "local": "C:\\baidunetdiskdownload\\kfm_restore_baseline\\data\\metaiot_received_dataset\\noisy\\-30dB\\257\\00000008.bmp",
+        "match": true
+      },
+      {
+        "archive": "receivedImage_-30dB/264/received_analog_26499.bmp",
+        "local": "C:\\baidunetdiskdownload\\kfm_restore_baseline\\data\\metaiot_received_dataset\\noisy\\-30dB\\264\\00000099.bmp",
+        "match": true
+      }
+    ],
+    "all_sample_hashes_match": true
+  },
+  "recovery": {
+    "copied_frames": 27000,
+    "copy_mismatch": 0,
+    "local_path": "C:\\baidunetdiskdownload\\kfm_restore_baseline\\data\\metaiot_received_dataset\\noisy\\-30dB",
+    "naming": "analog_video global index seq*100+frame -> local frame with 8 digits",
+    "source_clean_identity": {
+      "checked": 27000,
+      "mismatch": 0
+    }
+  },
+  "omission_reason": "The original archive contains 27,000 real -30 dB frames, while the project metadata/conditions.json whitelist and the dataset README listed only 0/-10/-20/-40/-50/-60/-70/wireless. The condition was therefore omitted by the manifest/export whitelist, not missing from the capture. No interpolation or relabeling was used.",
+  "manifest": {
+    "path": "C:\\baidunetdiskdownload\\kfm_restore_baseline\\data\\metaiot_received_dataset\\metadata_wired8",
+    "records_total": 216000,
+    "records_by_split": {
+      "train": 172800,
+      "val": 21600,
+      "test": 21600
+    },
+    "condition_counts": {
+      "0dB": 27000,
+      "-10dB": 27000,
+      "-20dB": 27000,
+      "-40dB": 27000,
+      "-50dB": 27000,
+      "-60dB": 27000,
+      "-70dB": 27000,
+      "-30dB": 27000
+    },
+    "duplicates": 0,
+    "missing_files": 0,
+    "sequence_overlaps": {
+      "train_val": [],
+      "train_test": [],
+      "val_test": []
+    },
+    "test_reference_frames": 2160,
+    "test_simulated_frames": 19440,
+    "expected_test": {
+      "reference": 2160,
+      "simulated": 19440,
+      "total": 21600
+    }
+  },
+  "array_cache": {
+    "clean": "C:\\baidunetdiskdownload\\kfm_restore_baseline\\data\\array_cache_wired8_neg30\\clean.npy",
+    "noisy": "C:\\baidunetdiskdownload\\kfm_restore_baseline\\data\\array_cache_wired8_neg30\\noisy\\-30dB.npy",
+    "clean_sha256": "157d0afb2a24280ff13f7f6531adfffa7bfa7d0ce1e6e980feb9876b8469ddc2",
+    "noisy_sha256": "91e2543ebffb51994c9f53df65f80a8615eca1390e0a40009d047c1544e174d8"
+  },
+  "hashes": {
+    "C:\\baidunetdiskdownload\\kfm_restore_baseline\\data\\metaiot_received_dataset\\metadata_wired8\\train.jsonl": "1cd9188a30f8c3f242375337232528838d8b1b2c39bd7ce2a4679a63630e91f5",
+    "C:\\baidunetdiskdownload\\kfm_restore_baseline\\data\\metaiot_received_dataset\\metadata_wired8\\val.jsonl": "ca8a3fea6822ea483dd8ff085f2117e4d5d56341c71f7d77958ad4a0683bb962",
+    "C:\\baidunetdiskdownload\\kfm_restore_baseline\\data\\metaiot_received_dataset\\metadata_wired8\\test.jsonl": "626dec6b4c0f5b829f38c8eb9621b485b7ce87991d9fde7b127824a5f754d4cc"
+  }
+}

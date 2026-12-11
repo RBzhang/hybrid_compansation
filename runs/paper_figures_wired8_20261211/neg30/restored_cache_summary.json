@@ -1,0 +1,15 @@
+{
+  "condition": "-30dB",
+  "checkpoint": "runs/nafnet_neg30_v1/best.pt",
+  "arch": "single",
+  "neighbors": "-2,-1,1,2",
+  "previous_cache": null,
+  "frames_written": 27000,
+  "shape": [
+    270,
+    100,
+    180,
+    320
+  ],
+  "note": "Key frames keep the clean image; non-Key frames are the single-reference model output"
+}

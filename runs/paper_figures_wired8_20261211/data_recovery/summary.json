@@ -1,0 +1,26 @@
+{
+  "dataset_name": "metaiot_received_dataset_wired8",
+  "num_sequences": 270,
+  "frames_per_sequence": 100,
+  "conditions": [
+    "0dB",
+    "-10dB",
+    "-20dB",
+    "-30dB",
+    "-40dB",
+    "-50dB",
+    "-60dB",
+    "-70dB"
+  ],
+  "gop": 10,
+  "last_key_index": 90,
+  "split_policy": "sequence-level 80/10/10",
+  "records_by_split": {
+    "train": 172800,
+    "val": 21600,
+    "test": 21600
+  },
+  "records_total": 216000,
+  "wired_only": true,
+  "note": "Versioned manifest adding the recovered -30 dB condition; original metadata/ untouched. wireless excluded."
+}

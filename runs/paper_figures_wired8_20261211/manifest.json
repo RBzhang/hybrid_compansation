@@ -1,0 +1,73 @@
+{
+  "task": "wired8-paper-results",
+  "baseline_commit": "ccbe710521779911987b3f75fbd192f148b0e12f",
+  "code_commit": "f845c035d8564971866797b56be0acad991fdd6c",
+  "created_utc": "2026-12-11T10:32:20+00:00",
+  "conditions": {
+    "0dB": 0,
+    "-10dB": 10,
+    "-20dB": 20,
+    "-30dB": 30,
+    "-40dB": 40,
+    "-50dB": 50,
+    "-60dB": 60,
+    "-70dB": 70
+  },
+  "data_recovery": "data_recovery/audit.json",
+  "checkpoints": {
+    "praf": "C:\\baidunetdiskdownload\\kfm_restore_baseline\\runs\\window_v3_mixed_distill_nofilm_heavy_275k\\best.pt",
+    "nafnet_neg30": "C:\\baidunetdiskdownload\\kfm_restore_baseline\\runs\\nafnet_neg30_v1\\best.pt",
+    "sha256": {
+      "praf": "ff571dda64fa9e4cc5f24d77a76a785b9f564aa550c142b2f4066b7676b9e34d",
+      "nafnet_neg30": "50173eeb667c41b318be0338b7e1b7e3a180708a0ebb2eeb71f13faf7e90198b"
+    }
+  },
+  "outputs": [
+    "audit.json",
+    "figure_index.csv",
+    "fig_w1_wired8_panel.pdf",
+    "fig_w1_wired8_panel.png",
+    "fig_w3_wired8_joint.pdf",
+    "fig_w3_wired8_joint.png",
+    "fig_w6_wired8_correlation.pdf",
+    "fig_w6_wired8_correlation.png",
+    "fig_w6_wired8_ecdf.pdf",
+    "fig_w6_wired8_ecdf.png",
+    "fig_w6_wired8_rho.pdf",
+    "fig_w6_wired8_rho.png",
+    "fig_w6_wired8_scene_gain.pdf",
+    "fig_w6_wired8_scene_gain.png",
+    "manifest.json",
+    "README.md",
+    "summary.json",
+    "w1_wired8.csv",
+    "w3_per_condition.csv",
+    "w3_scene_stats_wired8.csv",
+    "data_recovery/audit.json",
+    "data_recovery/conditions.json",
+    "data_recovery/README.md",
+    "data_recovery/source_inventory.csv",
+    "data_recovery/summary.json",
+    "neg30/frames_neg30.csv",
+    "neg30/nafnet_training.json",
+    "neg30/praf_test_neg30.json",
+    "neg30/restored_cache_summary.json",
+    "neg30/scenes_neg30.csv",
+    "neg30/summary.json",
+    "neg30/warped_cache_summary.json",
+    "qualitative_neg30/neg30dB_high.png",
+    "qualitative_neg30/neg30dB_low.png",
+    "qualitative_neg30/neg30dB_manifest.json",
+    "qualitative_neg30/neg30dB_median.png",
+    "w4_selected7/data.csv",
+    "w4_selected7/fig_w4_selected7.pdf",
+    "w4_selected7/fig_w4_selected7.png",
+    "w4_selected7/README.md"
+  ],
+  "notes": [
+    "W1/W3/W6 eight-condition complete",
+    "specialist -30 missing",
+    "W4 selected seven-condition",
+    "no retraining of the shared PRAF-S"
+  ]
+}

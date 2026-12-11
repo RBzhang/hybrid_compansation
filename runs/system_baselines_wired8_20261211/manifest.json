@@ -1,0 +1,37 @@
+{
+  "task": "system-baselines-wired8",
+  "baseline_commit": "ccbe710521779911987b3f75fbd192f148b0e12f",
+  "code_commit": "f845c035d8564971866797b56be0acad991fdd6c",
+  "conditions": {
+    "0dB": 0,
+    "-10dB": 10,
+    "-20dB": 20,
+    "-30dB": 30,
+    "-40dB": 40,
+    "-50dB": 50,
+    "-60dB": 60,
+    "-70dB": 70
+  },
+  "checkpoint_sha256": {
+    "praf": "ff571dda64fa9e4cc5f24d77a76a785b9f564aa550c142b2f4066b7676b9e34d",
+    "nafnet_neg30": "50173eeb667c41b318be0338b7e1b7e3a180708a0ebb2eeb71f13faf7e90198b"
+  },
+  "outputs": [
+    "audit.json",
+    "figure_index.csv",
+    "fig_ws2_wired8_full_video.pdf",
+    "fig_ws2_wired8_full_video.png",
+    "fig_ws3_wired8_neg30.png",
+    "fig_ws3_wired8_selected.pdf",
+    "fig_ws3_wired8_selected.png",
+    "frames_full.csv",
+    "manifest.json",
+    "payload.csv",
+    "per_condition.csv",
+    "per_scene.csv",
+    "README.md",
+    "summary.json"
+  ],
+  "no_training": false,
+  "w_s4": "deferred"
+}

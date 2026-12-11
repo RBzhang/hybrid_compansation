@@ -1,0 +1,116 @@
+{
+  "condition": "-30dB",
+  "attenuation_db": 30,
+  "frames_full": 2700,
+  "frames_simulated": 2430,
+  "frames_reference": 270,
+  "aggregates": {
+    "raw/full": {
+      "method": "raw",
+      "scope": "full",
+      "n": 2700,
+      "ssim": 0.69922,
+      "mse": 0.004719903,
+      "pooled_psnr": 23.2607,
+      "mean_frame_psnr_finite": 23.4548,
+      "q25": 0.0,
+      "q30": 0.0,
+      "lossless_frames": 0
+    },
+    "raw/simulated": {
+      "method": "raw",
+      "scope": "simulated",
+      "n": 2430,
+      "ssim": 0.699378,
+      "mse": 0.004715286,
+      "pooled_psnr": 23.2649,
+      "mean_frame_psnr_finite": 23.4593,
+      "q25": 0.0,
+      "q30": 0.0,
+      "lossless_frames": 0
+    },
+    "sfp/full": {
+      "method": "sfp",
+      "scope": "full",
+      "n": 2700,
+      "ssim": 0.902474,
+      "mse": 0.001702421,
+      "pooled_psnr": 27.6893,
+      "mean_frame_psnr_finite": 30.214,
+      "q25": 0.858519,
+      "q30": 0.155926,
+      "lossless_frames": 0
+    },
+    "sfp/simulated": {
+      "method": "sfp",
+      "scope": "simulated",
+      "n": 2430,
+      "ssim": 0.902515,
+      "mse": 0.00169968,
+      "pooled_psnr": 27.6963,
+      "mean_frame_psnr_finite": 30.2124,
+      "q25": 0.858848,
+      "q30": 0.154733,
+      "lossless_frames": 0
+    },
+    "hybrid/full": {
+      "method": "hybrid",
+      "scope": "full",
+      "n": 2700,
+      "ssim": 0.927029,
+      "mse": 0.001384231,
+      "pooled_psnr": 28.5879,
+      "mean_frame_psnr_finite": 31.4888,
+      "q25": 0.88963,
+      "q30": 0.702222,
+      "lossless_frames": 270
+    },
+    "hybrid/simulated": {
+      "method": "hybrid",
+      "scope": "simulated",
+      "n": 2430,
+      "ssim": 0.918921,
+      "mse": 0.001538035,
+      "pooled_psnr": 28.1303,
+      "mean_frame_psnr_finite": 31.4888,
+      "q25": 0.877366,
+      "q30": 0.669136,
+      "lossless_frames": 0
+    },
+    "ideal/full": {
+      "method": "ideal",
+      "scope": "full",
+      "n": 2700,
+      "ssim": 1.0,
+      "mse": 0.0,
+      "pooled_psnr": null,
+      "mean_frame_psnr_finite": null,
+      "q25": 1.0,
+      "q30": 1.0,
+      "lossless_frames": 2700
+    },
+    "ideal/simulated": {
+      "method": "ideal",
+      "scope": "simulated",
+      "n": 2430,
+      "ssim": 1.0,
+      "mse": 0.0,
+      "pooled_psnr": null,
+      "mean_frame_psnr_finite": null,
+      "q25": 1.0,
+      "q30": 1.0,
+      "lossless_frames": 2430
+    }
+  },
+  "hashes": {
+    "nafnet": "50173eeb667c41b318be0338b7e1b7e3a180708a0ebb2eeb71f13faf7e90198b",
+    "praf_dump": "a6c39e8fbed9f2d1ec5ba3cf4b3e1aa3488b2ceb9076401e966fd2b284506320",
+    "clean": "157d0afb2a24280ff13f7f6531adfffa7bfa7d0ce1e6e980feb9876b8469ddc2",
+    "noisy": "91e2543ebffb51994c9f53df65f80a8615eca1390e0a40009d047c1544e174d8"
+  },
+  "notes": [
+    "PRAF-S condition id is not in the original map; the loader falls back to 0. The final model is no-FiLM and the A1 ablation showed a very small condition-id effect.",
+    "Reference frames use GT for Hybrid/Ideal by definition; Analog+SFP never reads GT.",
+    "The new NAFNet is trained for 10k steps on -30 dB only, train split, val-selected best."
+  ]
+}

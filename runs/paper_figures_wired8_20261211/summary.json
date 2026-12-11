@@ -1,0 +1,370 @@
+{
+  "task": "wired8-prague-results",
+  "baseline_commit": "ccbe710521779911987b3f75fbd192f148b0e12f",
+  "conditions": [
+    "0dB",
+    "-10dB",
+    "-20dB",
+    "-30dB",
+    "-40dB",
+    "-50dB",
+    "-60dB",
+    "-70dB"
+  ],
+  "attenuation_db": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70
+  ],
+  "w1": [
+    {
+      "condition": "0dB",
+      "attenuation_db": 0,
+      "frames": 2430,
+      "raw_psnr": 23.0071,
+      "sfp_psnr": 31.895,
+      "specialist_psnr": 33.3988,
+      "praf_psnr": 33.4249,
+      "paired_gain_db": 1.5299,
+      "scene_ci95_low": 1.3585,
+      "scene_ci95_high": 1.717,
+      "frame_ci95_low": 1.5007,
+      "frame_ci95_high": 1.5586,
+      "win_rate": 0.9872,
+      "sfp_ssim": 0.9465,
+      "specialist_ssim": 0.9601,
+      "praf_ssim": 0.9598,
+      "sfp_q25": 0.9786,
+      "specialist_q25": 0.9802,
+      "praf_q25": 0.9802
+    },
+    {
+      "condition": "-10dB",
+      "attenuation_db": 10,
+      "frames": 2430,
+      "raw_psnr": 23.0426,
+      "sfp_psnr": 31.8286,
+      "specialist_psnr": 33.2698,
+      "praf_psnr": 33.3222,
+      "paired_gain_db": 1.4936,
+      "scene_ci95_low": 1.3146,
+      "scene_ci95_high": 1.689,
+      "frame_ci95_low": 1.4631,
+      "frame_ci95_high": 1.5245,
+      "win_rate": 0.9765,
+      "sfp_ssim": 0.9434,
+      "specialist_ssim": 0.9569,
+      "praf_ssim": 0.9571,
+      "sfp_q25": 0.9679,
+      "specialist_q25": 0.9708,
+      "praf_q25": 0.9704
+    },
+    {
+      "condition": "-20dB",
+      "attenuation_db": 20,
+      "frames": 2430,
+      "raw_psnr": 23.3011,
+      "sfp_psnr": 31.8677,
+      "specialist_psnr": 33.3897,
+      "praf_psnr": 33.1786,
+      "paired_gain_db": 1.3109,
+      "scene_ci95_low": 1.1503,
+      "scene_ci95_high": 1.4866,
+      "frame_ci95_low": 1.2827,
+      "frame_ci95_high": 1.3397,
+      "win_rate": 0.9856,
+      "sfp_ssim": 0.9437,
+      "specialist_ssim": 0.9588,
+      "praf_ssim": 0.9565,
+      "sfp_q25": 0.9667,
+      "specialist_q25": 0.9745,
+      "praf_q25": 0.9724
+    },
+    {
+      "condition": "-30dB",
+      "attenuation_db": 30,
+      "frames": 2430,
+      "raw_psnr": 23.4593,
+      "sfp_psnr": 30.2124,
+      "specialist_psnr": "",
+      "praf_psnr": 31.4888,
+      "paired_gain_db": 1.2764,
+      "scene_ci95_low": 1.1042,
+      "scene_ci95_high": 1.4646,
+      "frame_ci95_low": 1.2418,
+      "frame_ci95_high": 1.312,
+      "win_rate": 0.8979,
+      "sfp_ssim": 0.902515,
+      "specialist_ssim": "",
+      "praf_ssim": 0.918921,
+      "sfp_q25": 0.858848,
+      "specialist_q25": "",
+      "praf_q25": 0.877366
+    },
+    {
+      "condition": "-40dB",
+      "attenuation_db": 40,
+      "frames": 2430,
+      "raw_psnr": 23.2354,
+      "sfp_psnr": 31.5322,
+      "specialist_psnr": 33.0214,
+      "praf_psnr": 32.8922,
+      "paired_gain_db": 1.36,
+      "scene_ci95_low": 1.1888,
+      "scene_ci95_high": 1.5493,
+      "frame_ci95_low": 1.3298,
+      "frame_ci95_high": 1.3907,
+      "win_rate": 0.9749,
+      "sfp_ssim": 0.9373,
+      "specialist_ssim": 0.9527,
+      "praf_ssim": 0.9534,
+      "sfp_q25": 0.9605,
+      "specialist_q25": 0.9737,
+      "praf_q25": 0.9728
+    },
+    {
+      "condition": "-50dB",
+      "attenuation_db": 50,
+      "frames": 2430,
+      "raw_psnr": 22.9839,
+      "sfp_psnr": 29.8446,
+      "specialist_psnr": 31.793,
+      "praf_psnr": 31.6527,
+      "paired_gain_db": 1.8081,
+      "scene_ci95_low": 1.6108,
+      "scene_ci95_high": 2.0274,
+      "frame_ci95_low": 1.7724,
+      "frame_ci95_high": 1.8443,
+      "win_rate": 0.9811,
+      "sfp_ssim": 0.9045,
+      "specialist_ssim": 0.9381,
+      "praf_ssim": 0.9374,
+      "sfp_q25": 0.7049,
+      "specialist_q25": 0.9527,
+      "praf_q25": 0.9486
+    },
+    {
+      "condition": "-60dB",
+      "attenuation_db": 60,
+      "frames": 2430,
+      "raw_psnr": 20.0564,
+      "sfp_psnr": 27.213,
+      "specialist_psnr": 29.6354,
+      "praf_psnr": 29.5247,
+      "paired_gain_db": 2.3117,
+      "scene_ci95_low": 2.0408,
+      "scene_ci95_high": 2.6187,
+      "frame_ci95_low": 2.2628,
+      "frame_ci95_high": 2.3587,
+      "win_rate": 0.9802,
+      "sfp_ssim": 0.8207,
+      "specialist_ssim": 0.8975,
+      "praf_ssim": 0.8951,
+      "sfp_q25": 0.0016,
+      "specialist_q25": 0.5663,
+      "praf_q25": 0.5333
+    },
+    {
+      "condition": "-70dB",
+      "attenuation_db": 70,
+      "frames": 2430,
+      "raw_psnr": 14.9231,
+      "sfp_psnr": 23.1318,
+      "specialist_psnr": 25.5141,
+      "praf_psnr": 25.4698,
+      "paired_gain_db": 2.3379,
+      "scene_ci95_low": 1.9558,
+      "scene_ci95_high": 2.7816,
+      "frame_ci95_low": 2.2623,
+      "frame_ci95_high": 2.4183,
+      "win_rate": 0.9202,
+      "sfp_ssim": 0.6586,
+      "specialist_ssim": 0.7896,
+      "praf_ssim": 0.7862,
+      "sfp_q25": 0.0,
+      "specialist_q25": 0.063,
+      "praf_q25": 0.0687
+    }
+  ],
+  "w3_per_condition": {
+    "0dB": {
+      "frames": 2430,
+      "scenes": 27,
+      "frame_delta_psnr": 1.5299,
+      "frame_ci95": [
+        1.5012,
+        1.56
+      ],
+      "scene_ci95": [
+        1.3539,
+        1.7198
+      ],
+      "frame_win_rate": 0.9872,
+      "frame_delta_ssim": 0.01334,
+      "q25_sfp": 0.9786,
+      "q25_praf": 0.9802,
+      "scene_mean_min": 0.9115,
+      "scene_mean_max": 2.9446
+    },
+    "-10dB": {
+      "frames": 2430,
+      "scenes": 27,
+      "frame_delta_psnr": 1.4936,
+      "frame_ci95": [
+        1.4627,
+        1.5248
+      ],
+      "scene_ci95": [
+        1.3121,
+        1.6946
+      ],
+      "frame_win_rate": 0.9765,
+      "frame_delta_ssim": 0.01369,
+      "q25_sfp": 0.9679,
+      "q25_praf": 0.9704,
+      "scene_mean_min": 0.8837,
+      "scene_mean_max": 2.8904
+    },
+    "-20dB": {
+      "frames": 2430,
+      "scenes": 27,
+      "frame_delta_psnr": 1.3109,
+      "frame_ci95": [
+        1.2828,
+        1.3396
+      ],
+      "scene_ci95": [
+        1.1458,
+        1.4919
+      ],
+      "frame_win_rate": 0.9856,
+      "frame_delta_ssim": 0.01274,
+      "q25_sfp": 0.9667,
+      "q25_praf": 0.9724,
+      "scene_mean_min": 0.7093,
+      "scene_mean_max": 2.6645
+    },
+    "-30dB": {
+      "frames": 2430,
+      "scenes": 27,
+      "frame_delta_psnr": 1.2765,
+      "frame_ci95": [
+        1.2418,
+        1.312
+      ],
+      "scene_ci95": [
+        1.1042,
+        1.4646
+      ],
+      "frame_win_rate": 0.8979,
+      "frame_delta_ssim": 0.01641,
+      "q25_sfp": 0.8588,
+      "q25_praf": 0.8774,
+      "scene_mean_min": 0.7403,
+      "scene_mean_max": 2.5754
+    },
+    "-40dB": {
+      "frames": 2430,
+      "scenes": 27,
+      "frame_delta_psnr": 1.36,
+      "frame_ci95": [
+        1.3299,
+        1.3905
+      ],
+      "scene_ci95": [
+        1.1843,
+        1.5539
+      ],
+      "frame_win_rate": 0.9749,
+      "frame_delta_ssim": 0.01607,
+      "q25_sfp": 0.9605,
+      "q25_praf": 0.9728,
+      "scene_mean_min": 0.7347,
+      "scene_mean_max": 2.7408
+    },
+    "-50dB": {
+      "frames": 2430,
+      "scenes": 27,
+      "frame_delta_psnr": 1.8081,
+      "frame_ci95": [
+        1.7719,
+        1.8446
+      ],
+      "scene_ci95": [
+        1.6039,
+        2.0335
+      ],
+      "frame_win_rate": 0.9811,
+      "frame_delta_ssim": 0.03281,
+      "q25_sfp": 0.7049,
+      "q25_praf": 0.9486,
+      "scene_mean_min": 1.1092,
+      "scene_mean_max": 3.3237
+    },
+    "-60dB": {
+      "frames": 2430,
+      "scenes": 27,
+      "frame_delta_psnr": 2.3117,
+      "frame_ci95": [
+        2.2616,
+        2.3615
+      ],
+      "scene_ci95": [
+        2.0299,
+        2.6101
+      ],
+      "frame_win_rate": 0.9802,
+      "frame_delta_ssim": 0.07435,
+      "q25_sfp": 0.0016,
+      "q25_praf": 0.5333,
+      "scene_mean_min": 1.1966,
+      "scene_mean_max": 4.617
+    },
+    "-70dB": {
+      "frames": 2430,
+      "scenes": 27,
+      "frame_delta_psnr": 2.3379,
+      "frame_ci95": [
+        2.2578,
+        2.4183
+      ],
+      "scene_ci95": [
+        1.9367,
+        2.8028
+      ],
+      "frame_win_rate": 0.9202,
+      "frame_delta_ssim": 0.12768,
+      "q25_sfp": 0.0,
+      "q25_praf": 0.0687,
+      "scene_mean_min": 1.0566,
+      "scene_mean_max": 5.7309
+    }
+  },
+  "w3_joint": {
+    "point_estimate_db": 1.6786,
+    "scene_cluster_ci95": [
+      1.4683,
+      1.9147
+    ],
+    "draws": 5000,
+    "seed": 20261211
+  },
+  "w6_rho": {
+    "0dB": 0.0606,
+    "-10dB": 0.1063,
+    "-20dB": 0.177,
+    "-30dB": 0.3138,
+    "-40dB": 0.2516,
+    "-50dB": 0.3461,
+    "-60dB": 0.7174,
+    "-70dB": 0.8667
+  },
+  "w4": "selected seven-condition diagnostics; -30 dB not extended in this round",
+  "specialist": "-30 dB specialist/FiLM comparison not trained; -30 dB uses fixed PRAF-S + new matched NAFNet",
+  "system": "see runs/system_baselines_wired8_20261211"
+}

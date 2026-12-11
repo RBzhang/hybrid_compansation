@@ -1,0 +1,67 @@
+{
+  "task": "system-baselines-wired8",
+  "status": "pass",
+  "counts": {
+    "full": 21600,
+    "simulated": 19440,
+    "reference": 2160,
+    "per_condition": 2700,
+    "scenes": 27
+  },
+  "gt": {
+    "hybrid_reference": "GT",
+    "ideal_all": "GT",
+    "analog_sfp": "noisy-only NAFNet; all 2700 frames",
+    "existing_restored_caches": "7/7 existing restored caches had 100% of Key positions equal to GT (build_restored_cache init); not used for Analog+SFP",
+    "neg30_analog_sfp": "new NAFNet inference on all 2700 noisy frames; no GT/Key input; 0/270 exact GT matches at Key positions"
+  },
+  "checkpoint_sha256": {
+    "praf": "ff571dda64fa9e4cc5f24d77a76a785b9f564aa550c142b2f4066b7676b9e34d",
+    "nafnet_neg30": "50173eeb667c41b318be0338b7e1b7e3a180708a0ebb2eeb71f13faf7e90198b"
+  },
+  "figures": [
+    "runs/system_baselines_wired8_20261211/fig_ws2_wired8_full_video.pdf",
+    "runs/system_baselines_wired8_20261211/fig_ws3_wired8_selected.pdf",
+    "runs/system_baselines_wired8_20261211/fig_ws3_wired8_neg30.png"
+  ],
+  "notes": [
+    "GT lossless stored as null+is_lossless in JSON / inf in CSV",
+    "no digital PHY/throughput/power claims"
+  ],
+  "identity": {
+    "full": 21600,
+    "simulated": 19440,
+    "reference": 2160,
+    "per_condition": 2700,
+    "scenes": 27,
+    "duplicates": 0,
+    "missing": 0
+  },
+  "figure_checks": {
+    "fig_ws2_wired8_full_video": {
+      "png_pixels": [
+        2227,
+        798
+      ],
+      "pdf_bytes": 19415,
+      "status": "pass"
+    },
+    "fig_ws3_wired8_neg30": {
+      "png_pixels": [
+        1280,
+        536
+      ],
+      "pdf_bytes": 0,
+      "status": "missing_pdf"
+    },
+    "fig_ws3_wired8_selected": {
+      "png_pixels": [
+        2607,
+        1416
+      ],
+      "pdf_bytes": 188208,
+      "status": "pass"
+    }
+  },
+  "code_commit": "f845c035d8564971866797b56be0acad991fdd6c"
+}
