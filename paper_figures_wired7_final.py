@@ -317,16 +317,18 @@ def plot_w4(plt, out: Path) -> list[str]:
 
 def plot_w6(plt, out: Path) -> list[str]:
     rows = read_csv(ROOT / SECOND / "w3r_scene_stats" / "scene_stats.csv")
-    focus = ["0dB", "-50dB", "-60dB", "-70dB"]
+    all_conditions = list(COLD)
+    focus = ["0dB", "-50dB", "-60dB", "-70dB"]  # selected correlation facets only
     for row in rows:
         row["A"] = A_BY_CONDITION[row["condition"]]
         row["mean_delta_psnr"] = float(row["mean_delta_psnr"])
         row["q25_praf"] = float(row["q25_praf"])
     per = read_json(ROOT / SECOND / "w3r_scene_stats" / "summary.json")["per_condition"]
 
-    fig, ax = plt.subplots(figsize=(5.0, 2.8), constrained_layout=True)
+    # full seven-condition scene-gain panel, single-column size
+    fig, ax = plt.subplots(figsize=(3.5, 2.2), constrained_layout=True)
     rng = np.random.default_rng(20261210)
-    for name in focus:
+    for name in all_conditions:
         values = np.array([row["mean_delta_psnr"] for row in rows if row["condition"] == name])
         A = A_BY_CONDITION[name]
         bp = ax.boxplot([values], positions=[A], widths=4.0, showfliers=False,
@@ -334,50 +336,60 @@ def plot_w6(plt, out: Path) -> list[str]:
         bp["boxes"][0].set_facecolor(COLORS["praf"])
         bp["boxes"][0].set_alpha(0.30)
         bp["boxes"][0].set_edgecolor("k")
-        ax.scatter(A + rng.uniform(-1.2, 1.2, values.size), values, s=7,
+        ax.scatter(A + rng.uniform(-1.2, 1.2, values.size), values, s=4,
                    color=COLORS["praf"], alpha=0.8, linewidths=0, zorder=2)
         lo, hi = per[name]["scene_ci95"]
         mean = per[name]["frame_delta_psnr"]
         ax.errorbar(A, mean, yerr=[[mean - lo], [hi - mean]], fmt="D", color="k",
-                    ms=3, capsize=2, lw=0.8, zorder=3)
-    axis_attenuation(ax, "Scene mean PSNR gain (dB)", "Per-scene gain (27 scenes per point)",
-                     ticks=[0, 10, 20, 40, 50, 60, 70])
-    ax.set_title("Box = scene distribution; diamond = mean with 95% scene CI", loc="left", fontsize=6.5)
+                    ms=2.5, capsize=1.5, lw=0.7, zorder=3)
+    axis_attenuation(ax, "Scene mean PSNR gain (dB)", ticks=[0, 10, 20, 40, 50, 60, 70])
+    ax.set_xlim(-4, 74)
     outputs = base.save_figure(fig, out, "fig_w6_final_scene_gain")
 
-    fig2, axes = plt.subplots(2, 2, figsize=(5.6, 4.6), constrained_layout=True)
+    # Pearson rho over all seven conditions (not only the selected facets)
     rho_values = {}
+    for name in all_conditions:
+        subset = [row for row in rows if row["condition"] == name]
+        x = np.array([row["mean_delta_psnr"] for row in subset])
+        y = 100.0 * np.array([row["q25_praf"] for row in subset])
+        rho_values[name] = float(np.corrcoef(x, y)[0, 1])
+
+    # selected-condition facets; explicitly labelled as selected
+    fig2, axes = plt.subplots(2, 2, figsize=(5.6, 4.6), constrained_layout=True)
     for ax, name in zip(axes.ravel(), focus):
         subset = [row for row in rows if row["condition"] == name]
         x = np.array([row["mean_delta_psnr"] for row in subset])
         y = 100.0 * np.array([row["q25_praf"] for row in subset])
-        rho = float(np.corrcoef(x, y)[0, 1])
-        rho_values[name] = rho
         ax.scatter(x, y, s=10, color=COLORS["praf"], alpha=0.8, linewidths=0)
         ax.set_xlabel("Scene mean \u0394PSNR (dB)")
         ax.set_ylabel("Q25 (%)")
-        ax.set_title(f"A={A_BY_CONDITION[name]} dB  (Pearson r={rho:.2f})", loc="left")
+        ax.set_title(f"A={A_BY_CONDITION[name]} dB (selected)  r={rho_values[name]:.2f}",
+                     loc="left")
     outputs += base.save_figure(fig2, out, "fig_w6_final_correlation")
 
-    fig3, ax = plt.subplots(figsize=(3.5, 2.4), constrained_layout=True)
+    fig3, ax = plt.subplots(figsize=(3.5, 2.2), constrained_layout=True)
     ax.axhline(0, color="0.4", lw=0.6, ls=":")
-    ax.plot([A_BY_CONDITION[name] for name in focus],
-            [rho_values[name] for name in focus], "-o", color=COLORS["praf"],
-            mfc=COLORS["praf"], mec="k", mew=0.4)
-    axis_attenuation(ax, "Pearson r (scene gain vs Q25)")
+    ax.plot([A_BY_CONDITION[name] for name in all_conditions],
+            [rho_values[name] for name in all_conditions], "-o", color=COLORS["praf"],
+            mfc=COLORS["praf"], mec="k", mew=0.4, ms=3.5)
+    axis_attenuation(ax, "Pearson r (scene gain vs Q25)",
+                     ticks=[0, 10, 20, 40, 50, 60, 70])
+    ax.set_xlim(-4, 74)
     ax.set_ylim(-0.05, 1.05)
     outputs += base.save_figure(fig3, out, "fig_w6_final_rho")
 
-    fig4, ax = plt.subplots(figsize=(3.8, 2.6), constrained_layout=True)
-    for name in focus:
+    # full seven-condition ECDF
+    fig4, ax = plt.subplots(figsize=(3.5, 2.6), constrained_layout=True)
+    colors = plt.cm.viridis(np.linspace(0.05, 0.90, len(all_conditions)))
+    styles = ["-", (0, (4, 2)), (0, (1, 1)), (0, (5, 1, 1, 1)),
+              (0, (2, 1, 2, 1)), (0, (6, 2)), (0, (3, 1, 1, 1))]
+    for color, style, name in zip(colors, styles, all_conditions):
         values = np.sort([row["mean_delta_psnr"] for row in rows if row["condition"] == name])
-        ax.plot(values, np.arange(1, values.size + 1) / values.size, color=COLORS["praf"],
-                ls={"0dB": "-", "-50dB": (0, (4, 2)), "-60dB": (0, (1, 1)),
-                    "-70dB": (0, (5, 1, 1, 1))}[name],
-                label=f"A={A_BY_CONDITION[name]}")
+        ax.plot(values, np.arange(1, values.size + 1) / values.size, color=color,
+                ls=style, lw=1.0, label=f"A={A_BY_CONDITION[name]}")
     ax.set_xlabel("Scene mean \u0394PSNR (dB)")
     ax.set_ylabel("Cumulative probability")
-    ax.legend(loc="lower right", ncol=2)
+    ax.legend(loc="lower right", ncol=2, fontsize=5.6)
     outputs += base.save_figure(fig4, out, "fig_w6_final_ecdf")
     return outputs
 
