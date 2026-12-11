@@ -1,5 +1,7 @@
 # 第三轮：统一论文图表与最后的统计修正（feat/analog-v3）
 
+> 2026-12-11 新增系统级对照：[SYSTEM_BASELINE_COMPARISON_20261211.md](SYSTEM_BASELINE_COMPARISON_20261211.md)。仅现有真实模拟数据和GT理想数字上界，不重训、不新采集，只向本分支交付。
+
 2026-12-10；基线 ea69550342540bef18e33b92dfe532ae7f976ba7。先阅读同目录 [全稿绘图规范](PAPER_FIGURE_PRESENTATION_STANDARD.md)。本轮不扩大研究范围，以最后整理为目标；不重训、不换权重、不覆盖旧实验、不纳入wireless。仅在本分支工作，所有交付只提交并push origin feat/analog-v3；不访问、不修改、不通知论文主仓库，不跨分支合并。新产物 runs/paper_figures_final_20261210/，原两轮目录保留。P0为论文图表及统计，P1为可选计时补测，不阻塞P0。
 
 ## P0：图表清单
