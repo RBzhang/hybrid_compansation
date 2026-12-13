@@ -1,6 +1,6 @@
 {
   "task": "docs/ATTENUATION_300KSPS_TRAINING_TEST_PLAN_20261213.md §4.2 / §7",
-  "generated": "2026-12-13T21:40:42+0800",
+  "generated": "2026-12-13T21:41:42+0800",
   "rules": {
     "prior": "teacher-only: every frame including Key positions stores the SFP output; no GT is ever written into the prior",
     "neighbours": "six analogue neighbours t-3..t+3 warped by offline Farneback flow estimated from the teacher-only restored target",

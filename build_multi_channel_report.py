@@ -158,6 +158,35 @@ def main() -> None:
         writer.writerows(rows)
     print(f"per_condition.csv: {len(rows)} rows")
 
+    # per-scene table (same dumps, scene granularity) for the scene-level analysis
+    scene_rows: list[dict] = []
+    for entry in manifest["runs"]:
+        data = load_dump(Path(entry["samples"]), entry.get("gop"))
+        for condition_id, methods in data.items():
+            attenuation = attenuation_of(condition_id)
+            for method, arrays in methods.items():
+                for scene in np.unique(arrays["scene"]):
+                    mask = arrays["scene"] == scene
+                    scene_rows.append({
+                        "tag": entry["tag"],
+                        "gop": entry.get("gop"),
+                        "condition_id": condition_id,
+                        "attenuation_db": "" if attenuation is None else int(attenuation),
+                        "method": method,
+                        "scene": f"{int(scene):03d}",
+                        "frames": int(mask.sum()),
+                        "psnr_mean": float(arrays["psnr"][mask].mean()),
+                        "ssim_mean": float(arrays["ssim"][mask].mean()),
+                        "mse_mean": float(arrays["mse"][mask].mean()),
+                        "q25_rate": float(arrays["q25"][mask].mean()),
+                    })
+    if scene_rows:
+        with open(out_dir / "metrics" / "per_scene.csv", "w", encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=list(scene_rows[0]))
+            writer.writeheader()
+            writer.writerows(scene_rows)
+        print(f"per_scene.csv: {len(scene_rows)} rows")
+
     # paired comparisons: recompute the scene-cluster delta from the same dumps
     paired_rows: list[dict] = []
     for pair in manifest.get("paired", []):
@@ -394,6 +423,13 @@ def main() -> None:
             "Pure Analog and Analog+SFP are 0%-digital systems; Ideal Digital is exact (GT)."
         )
 
+    extra_captions = out_dir / "figures" / "F-AT5_captions.json"
+    if extra_captions.exists():
+        try:
+            for key, value in json.loads(extra_captions.read_text(encoding="utf-8")).items():
+                captions.append(f"{key} | {value}")
+        except Exception:  # noqa: BLE001
+            pass
     (out_dir / "figures" / "captions.md").write_text(
         "# Figure captions (draft)\n\n" + "\n\n".join(captions) + "\n", encoding="utf-8"
     )

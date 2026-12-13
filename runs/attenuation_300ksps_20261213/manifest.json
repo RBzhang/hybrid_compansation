@@ -1,8 +1,8 @@
 {
   "task": "docs/ATTENUATION_300KSPS_TRAINING_TEST_PLAN_20261213.md",
-  "generated": "2026-12-13T21:40:42+0800",
+  "generated": "2026-12-13T21:41:42+0800",
   "source_commits": {
-    "this_repo": "592493982f1b1b1ebcd96772e9a3a45e7cbe7c5c",
+    "this_repo": "24af3ec54732255ca3a098c180fbccf162300b79",
     "receive_analysis_repo": "hybrid_receive@58a2025f2412ab2204bc31b920502340f212da26"
   },
   "data_roots": {
