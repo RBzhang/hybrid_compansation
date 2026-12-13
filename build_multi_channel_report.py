@@ -303,6 +303,7 @@ def main() -> None:
                            bbox_inches="tight", pad_inches=0.05)
         plt.close(figure)
 
+    primary_tag = manifest["runs"][0]["tag"] if manifest.get("runs") else ""
     main_curves = {tag: methods for tag, methods in curve.items()
                    if families.get(tag, "main") == "main"}
     density_curves = {tag: methods for tag, methods in curve.items()
@@ -322,8 +323,8 @@ def main() -> None:
             hi = [np.mean([item["upper"] for item in values[x]]) for x in xs]
             label = method if len(main_curves) == 1 else f"{method} ({tag})"
             style = dict(color=colors.get(method, None), marker=markers.get(method, "o"),
-                         capsize=2, lw=1.2, ms=3.5, ls="-" if tag.startswith("a1") else "--",
-                         alpha=1.0 if tag.startswith("a1") else 0.75, label=label)
+                         capsize=2, lw=1.2, ms=3.5, ls="-" if primary_tag == tag else "--",
+                         alpha=1.0 if primary_tag == tag else 0.75, label=label)
             for axis, keep in ((left, lambda x: x <= 5), (right, lambda x: x >= 55)):
                 keep_x = [x for x in xs if keep(x)]
                 if not keep_x:
@@ -371,8 +372,8 @@ def main() -> None:
                 label = method if len(main_curves) == 1 else f"{method} ({tag})"
                 axis.plot(xs, ys, color=colors.get(method, None),
                           marker=markers.get(method, "o"), lw=1.2, ms=3.5,
-                          ls="-" if tag.startswith("a1") else "--",
-                          alpha=1.0 if tag.startswith("a1") else 0.75, label=label)
+                          ls="-" if primary_tag == tag else "--",
+                          alpha=1.0 if primary_tag == tag else 0.75, label=label)
         axis.set_xlabel("attenuation A (dB)")
         axis.set_ylabel(f"{gate.upper()} pass rate (%)")
         axis.grid(alpha=0.25, lw=0.5)
@@ -478,3 +479,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
