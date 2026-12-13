@@ -1,0 +1,4 @@
+{
+  "F-AT5a": "Qualitative panel at the pre-registered median PRAF case (0 dB, L=10): the same scene/frame shown for all five attenuation conditions, columns Raw / SFP / PRAF / GT. Numbers are per-frame PSNR.",
+  "F-AT5b": "Qualitative panel at the pre-registered low-gain (5th percentile) PRAF case, same layout and selection rule."
+}

@@ -1,0 +1,120 @@
+{
+  "rule": "median and 5th-percentile PRAF PSNR at 0 dB (L=10), same scene/frame shown for all five conditions",
+  "gop": 10,
+  "cases": {
+    "median": [
+      {
+        "condition_id": "att_r300_a000",
+        "attenuation_db": 0,
+        "scene": "264",
+        "frame": 36,
+        "psnr": {
+          "raw": 22.825637817382812,
+          "sfp": 27.402732849121094,
+          "praf": 31.264047622680664
+        }
+      },
+      {
+        "condition_id": "att_r300_a060",
+        "attenuation_db": 60,
+        "scene": "264",
+        "frame": 36,
+        "psnr": {
+          "raw": 22.80945587158203,
+          "sfp": 27.316802978515625,
+          "praf": 31.139385223388672
+        }
+      },
+      {
+        "condition_id": "att_r300_a070",
+        "attenuation_db": 70,
+        "scene": "264",
+        "frame": 36,
+        "psnr": {
+          "raw": 22.631908416748047,
+          "sfp": 26.849023818969727,
+          "praf": 30.853912353515625
+        }
+      },
+      {
+        "condition_id": "att_r300_a080",
+        "attenuation_db": 80,
+        "scene": "264",
+        "frame": 36,
+        "psnr": {
+          "raw": 22.158485412597656,
+          "sfp": 25.522014617919922,
+          "praf": 29.792497634887695
+        }
+      },
+      {
+        "condition_id": "att_r300_a090",
+        "attenuation_db": 90,
+        "scene": "264",
+        "frame": 36,
+        "psnr": {
+          "raw": 17.96758460998535,
+          "sfp": 23.459789276123047,
+          "praf": 27.772932052612305
+        }
+      }
+    ],
+    "low": [
+      {
+        "condition_id": "att_r300_a000",
+        "attenuation_db": 0,
+        "scene": "258",
+        "frame": 65,
+        "psnr": {
+          "raw": 21.00640106201172,
+          "sfp": 24.304372787475586,
+          "praf": 26.083133697509766
+        }
+      },
+      {
+        "condition_id": "att_r300_a060",
+        "attenuation_db": 60,
+        "scene": "258",
+        "frame": 65,
+        "psnr": {
+          "raw": 20.881629943847656,
+          "sfp": 24.2075138092041,
+          "praf": 26.040380477905273
+        }
+      },
+      {
+        "condition_id": "att_r300_a070",
+        "attenuation_db": 70,
+        "scene": "258",
+        "frame": 65,
+        "psnr": {
+          "raw": 20.841989517211914,
+          "sfp": 23.83591651916504,
+          "praf": 25.808324813842773
+        }
+      },
+      {
+        "condition_id": "att_r300_a080",
+        "attenuation_db": 80,
+        "scene": "258",
+        "frame": 65,
+        "psnr": {
+          "raw": 20.660802841186523,
+          "sfp": 22.85793113708496,
+          "praf": 24.965763092041016
+        }
+      },
+      {
+        "condition_id": "att_r300_a090",
+        "attenuation_db": 90,
+        "scene": "258",
+        "frame": 65,
+        "psnr": {
+          "raw": 18.625064849853516,
+          "sfp": 21.1636905670166,
+          "praf": 23.303855895996094
+        }
+      }
+    ]
+  }
+}
