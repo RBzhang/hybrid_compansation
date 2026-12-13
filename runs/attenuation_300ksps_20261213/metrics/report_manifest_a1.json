@@ -1,0 +1,122 @@
+{
+  "tag": "a1",
+  "generated": "2026-12-13T20:30:18.0553177+08:00",
+  "sfp": "runs\\attenuation_300ksps_20261213\\a1_sfp_24k\\best.pt",
+  "praf": "runs\\attenuation_300ksps_20261213\\a1_praf_ssim\\best_ema.pt",
+  "gops": [
+    5,
+    10,
+    20
+  ],
+  "conditions": "att_r300_a000,att_r300_a060,att_r300_a070,att_r300_a080,att_r300_a090",
+  "runs": [
+    {
+      "tag": "a1_l5",
+      "split": "test",
+      "gop": 5,
+      "family": "density",
+      "samples": "runs\\attenuation_300ksps_20261213\\metrics\\a1_test_l5.csv.gz"
+    },
+    {
+      "tag": "a1_l10",
+      "split": "test",
+      "gop": 10,
+      "family": "main",
+      "samples": "runs\\attenuation_300ksps_20261213\\metrics\\a1_test_l10.csv.gz"
+    },
+    {
+      "tag": "a1_l20",
+      "split": "test",
+      "gop": 20,
+      "family": "density",
+      "samples": "runs\\attenuation_300ksps_20261213\\metrics\\a1_test_l20.csv.gz"
+    },
+    {
+      "tag": "r0_l10",
+      "split": "test",
+      "gop": 10,
+      "family": "main",
+      "samples": "runs\\attenuation_300ksps_20261213\\metrics\\r0_test_l10.csv.gz"
+    }
+  ],
+  "paired": [
+    {
+      "tag": "a1_l5",
+      "split": "test",
+      "gop": 5,
+      "family": "main",
+      "method_a": "praf",
+      "method_b": "sfp",
+      "samples": "runs\\attenuation_300ksps_20261213\\metrics\\a1_test_l5.csv.gz"
+    },
+    {
+      "tag": "a1_l5",
+      "split": "test",
+      "gop": 5,
+      "family": "main",
+      "method_a": "praf",
+      "method_b": "raw",
+      "samples": "runs\\attenuation_300ksps_20261213\\metrics\\a1_test_l5.csv.gz"
+    },
+    {
+      "tag": "a1_l10",
+      "split": "test",
+      "gop": 10,
+      "family": "main",
+      "method_a": "praf",
+      "method_b": "sfp",
+      "samples": "runs\\attenuation_300ksps_20261213\\metrics\\a1_test_l10.csv.gz"
+    },
+    {
+      "tag": "a1_l10",
+      "split": "test",
+      "gop": 10,
+      "family": "main",
+      "method_a": "praf",
+      "method_b": "raw",
+      "samples": "runs\\attenuation_300ksps_20261213\\metrics\\a1_test_l10.csv.gz"
+    },
+    {
+      "tag": "a1_l20",
+      "split": "test",
+      "gop": 20,
+      "family": "main",
+      "method_a": "praf",
+      "method_b": "sfp",
+      "samples": "runs\\attenuation_300ksps_20261213\\metrics\\a1_test_l20.csv.gz"
+    },
+    {
+      "tag": "a1_l20",
+      "split": "test",
+      "gop": 20,
+      "family": "main",
+      "method_a": "praf",
+      "method_b": "raw",
+      "samples": "runs\\attenuation_300ksps_20261213\\metrics\\a1_test_l20.csv.gz"
+    },
+    {
+      "tag": "r0_l10",
+      "split": "test",
+      "gop": 10,
+      "family": "main",
+      "method_a": "praf",
+      "method_b": "sfp",
+      "samples": "runs\\attenuation_300ksps_20261213\\metrics\\r0_test_l10.csv.gz"
+    }
+  ],
+  "systems": [
+    "runs\\attenuation_300ksps_20261213\\metrics\\a1_full_video_l5.json",
+    "runs\\attenuation_300ksps_20261213\\metrics\\a1_full_video_l10.json",
+    "runs\\attenuation_300ksps_20261213\\metrics\\a1_full_video_l20.json"
+  ],
+  "reference_only": [
+    "runs\\attenuation_300ksps_20261213\\metrics\\reference_only_l5.json",
+    "runs\\attenuation_300ksps_20261213\\metrics\\reference_only_l10.json",
+    "runs\\attenuation_300ksps_20261213\\metrics\\reference_only_l20.json"
+  ],
+  "density": [
+    5,
+    10,
+    20
+  ]
+}

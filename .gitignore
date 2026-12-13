@@ -39,3 +39,7 @@ runs/paper_figures_revision_20261210/A1R/ref_quality.csv
 
 # Local sandbox ACL repair records (see docs/PROJECT_LAYOUT.md)
 .sandbox_acl_recovery/
+
+# P0 file-hash dump: regenerable 24 MB index, its SHA-256 is recorded in dataset_audit.json
+runs/attenuation_300ksps_20261213/audit/file_hashes.csv.gz
+

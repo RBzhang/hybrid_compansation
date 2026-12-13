@@ -1,0 +1,92 @@
+{
+  "scenes": 27,
+  "conditions": [
+    "att_r300_a000",
+    "att_r300_a060",
+    "att_r300_a070",
+    "att_r300_a080",
+    "att_r300_a090"
+  ],
+  "condition_equal": {
+    "d_psnr": 4.56898961580247,
+    "d_psnr_ci95": [
+      4.123204649304526,
+      5.065573074954733
+    ],
+    "d_ssim": 0.18476302946502057,
+    "d_ssim_ci95": [
+      0.16429776637860083,
+      0.20793871150411525
+    ],
+    "d_mse": -0.0037775292294897123
+  },
+  "per_condition": {
+    "att_r300_a000": {
+      "scenes": 27,
+      "d_psnr": 5.032265237037037,
+      "d_psnr_ci95": [
+        4.5594731128292185,
+        5.560921729454732
+      ],
+      "d_ssim": 0.18812106296296296,
+      "d_mse": -0.0037765586608641973,
+      "win_psnr": 1.0
+    },
+    "att_r300_a060": {
+      "scenes": 27,
+      "d_psnr": 5.043164578189301,
+      "d_psnr_ci95": [
+        4.56422861281893,
+        5.578574962006172
+      ],
+      "d_ssim": 0.1882214851851852,
+      "d_mse": -0.003766013520617285,
+      "win_psnr": 1.0
+    },
+    "att_r300_a070": {
+      "scenes": 27,
+      "d_psnr": 5.112631437037037,
+      "d_psnr_ci95": [
+        4.612639282047324,
+        5.671227117685185
+      ],
+      "d_ssim": 0.18961553168724282,
+      "d_mse": -0.0036874732985185186,
+      "win_psnr": 1.0
+    },
+    "att_r300_a080": {
+      "scenes": 27,
+      "d_psnr": 5.388397200823046,
+      "d_psnr_ci95": [
+        4.769720734526748,
+        6.105259600267489
+      ],
+      "d_ssim": 0.202147041563786,
+      "d_mse": -0.0030921081994238686,
+      "win_psnr": 1.0
+    },
+    "att_r300_a090": {
+      "scenes": 27,
+      "d_psnr": 2.268489625925926,
+      "d_psnr_ci95": [
+        2.092355282921811,
+        2.4527476515020568
+      ],
+      "d_ssim": 0.15571002592592592,
+      "d_mse": -0.004565492468024691,
+      "win_psnr": 0.9946502057613169
+    }
+  },
+  "kind": "paired_scene_cluster_bootstrap",
+  "generated": "2026-12-13T21:35:48+0800",
+  "samples": "runs\\attenuation_300ksps_20261213\\metrics\\r0_test_l10.csv.gz",
+  "method_a": "praf",
+  "method_b": "sfp",
+  "gop": 10,
+  "iterations": 5000,
+  "seed": 20261213,
+  "excluded_identities": 0,
+  "exclude_retransmitted": false,
+  "statistic": "condition-equal mean of per-condition scene-weighted means; scenes resampled jointly across conditions",
+  "seconds": 1.0
+}

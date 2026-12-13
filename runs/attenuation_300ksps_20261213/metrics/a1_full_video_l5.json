@@ -1,0 +1,551 @@
+{
+  "kind": "multi_channel_full_video",
+  "generated": "2026-12-13T20:31:48+0800",
+  "split": "test",
+  "gop": 5,
+  "payload_definition": "uncompressed 8-bit grayscale payload: 75 KiB per frame (320x240x8 bit); counts are defined from the scheduled digital slots, not measured over the air",
+  "conventions": {
+    "gt": "MSE=0, SSIM=1, PSNR=+inf (null + is_lossless)",
+    "full_video_mean_mse": "(sum over simulated slots + 0) / n_total",
+    "full_video_mean_ssim": "(sum over simulated slots + n_reference) / n_total",
+    "pooled_psnr": "10log10(1/full-video mean MSE), distinct from the mean of per-frame PSNR"
+  },
+  "conditions": {
+    "att_r300_a000": {
+      "pixel_rate_ksps": 300,
+      "attenuation_db": 0,
+      "n_total": 2700,
+      "n_reference": 540,
+      "n_simulated": 2160,
+      "systems": {
+        "pure_analog": {
+          "n_total": 2700,
+          "n_reference": 0,
+          "n_simulated": 2700,
+          "mean_mse": 0.008047500163555554,
+          "mean_ssim": 0.5922698914814815,
+          "pooled_psnr": 20.94339005815847,
+          "q25_rate": 0.0,
+          "q30_rate": 0.0,
+          "frames": {
+            "psnr_mean": 21.31074564740741,
+            "ssim_mean": 0.5922698914814815,
+            "mse_mean": 0.008047500163555554
+          },
+          "gt_exact": {
+            "mse": 0.0,
+            "ssim": 1.0,
+            "psnr": null,
+            "is_lossless": true
+          },
+          "payload_kib": 0,
+          "digital_ratio": 0.0
+        },
+        "analog_sfp": {
+          "n_total": 2700,
+          "n_reference": 0,
+          "n_simulated": 2700,
+          "mean_mse": 0.0027950121423333334,
+          "mean_ssim": 0.7970411322222223,
+          "pooled_psnr": 25.536163010738335,
+          "q25_rate": 0.004074074074074074,
+          "q30_rate": 0.0,
+          "frames": {
+            "psnr_mean": 26.014964387407414,
+            "ssim_mean": 0.7970411322222223,
+            "mse_mean": 0.0027950121423333334
+          },
+          "gt_exact": {
+            "mse": 0.0,
+            "ssim": 1.0,
+            "psnr": null,
+            "is_lossless": true
+          },
+          "payload_kib": 0,
+          "digital_ratio": 0.0
+        },
+        "hybrid": {
+          "n_total": 2700,
+          "n_reference": 540,
+          "n_simulated": 2160,
+          "mean_mse": 0.0005401766683703704,
+          "mean_ssim": 0.9602790407407409,
+          "pooled_psnr": 32.67464178047179,
+          "q25_rate": 0.9566666666666667,
+          "q30_rate": 0.6837037037037037,
+          "frames": {
+            "psnr_mean": 32.71647019305556,
+            "ssim_mean": 0.950348800925926,
+            "mse_mean": 0.000675220835462963
+          },
+          "gt_exact": {
+            "mse": 0.0,
+            "ssim": 1.0,
+            "psnr": null,
+            "is_lossless": true
+          },
+          "payload_kib": 40500.0,
+          "digital_ratio": 0.2
+        },
+        "ideal_digital": {
+          "n_total": 2700,
+          "n_reference": 2700,
+          "n_simulated": 0,
+          "mean_mse": 0.0,
+          "mean_ssim": 1.0,
+          "pooled_psnr": null,
+          "q25_rate": 1.0,
+          "q30_rate": 1.0,
+          "frames": {
+            "psnr_mean": null,
+            "ssim_mean": null,
+            "mse_mean": 0.0
+          },
+          "gt_exact": {
+            "mse": 0.0,
+            "ssim": 1.0,
+            "psnr": null,
+            "is_lossless": true
+          },
+          "payload_kib": 202500.0,
+          "digital_ratio": 1.0
+        }
+      }
+    },
+    "att_r300_a060": {
+      "pixel_rate_ksps": 300,
+      "attenuation_db": 60,
+      "n_total": 2700,
+      "n_reference": 540,
+      "n_simulated": 2160,
+      "systems": {
+        "pure_analog": {
+          "n_total": 2700,
+          "n_reference": 0,
+          "n_simulated": 2700,
+          "mean_mse": 0.00804942352474074,
+          "mean_ssim": 0.5915428737037037,
+          "pooled_psnr": 20.942352213698765,
+          "q25_rate": 0.0,
+          "q30_rate": 0.0,
+          "frames": {
+            "psnr_mean": 21.309330035185187,
+            "ssim_mean": 0.5915428737037037,
+            "mse_mean": 0.00804942352474074
+          },
+          "gt_exact": {
+            "mse": 0.0,
+            "ssim": 1.0,
+            "psnr": null,
+            "is_lossless": true
+          },
+          "payload_kib": 0,
+          "digital_ratio": 0.0
+        },
+        "analog_sfp": {
+          "n_total": 2700,
+          "n_reference": 0,
+          "n_simulated": 2700,
+          "mean_mse": 0.0028356167155185186,
+          "mean_ssim": 0.7935467577777778,
+          "pooled_psnr": 25.473524722141878,
+          "q25_rate": 0.002962962962962963,
+          "q30_rate": 0.0,
+          "frames": {
+            "psnr_mean": 25.944451040370375,
+            "ssim_mean": 0.7935467577777778,
+            "mse_mean": 0.0028356167155185186
+          },
+          "gt_exact": {
+            "mse": 0.0,
+            "ssim": 1.0,
+            "psnr": null,
+            "is_lossless": true
+          },
+          "payload_kib": 0,
+          "digital_ratio": 0.0
+        },
+        "hybrid": {
+          "n_total": 2700,
+          "n_reference": 540,
+          "n_simulated": 2160,
+          "mean_mse": 0.0005434680037037038,
+          "mean_ssim": 0.9597788022222222,
+          "pooled_psnr": 32.648260196070666,
+          "q25_rate": 0.952962962962963,
+          "q30_rate": 0.677037037037037,
+          "frames": {
+            "psnr_mean": 32.68572582175926,
+            "ssim_mean": 0.9497235027777778,
+            "mse_mean": 0.0006793350046296297
+          },
+          "gt_exact": {
+            "mse": 0.0,
+            "ssim": 1.0,
+            "psnr": null,
+            "is_lossless": true
+          },
+          "payload_kib": 40500.0,
+          "digital_ratio": 0.2
+        },
+        "ideal_digital": {
+          "n_total": 2700,
+          "n_reference": 2700,
+          "n_simulated": 0,
+          "mean_mse": 0.0,
+          "mean_ssim": 1.0,
+          "pooled_psnr": null,
+          "q25_rate": 1.0,
+          "q30_rate": 1.0,
+          "frames": {
+            "psnr_mean": null,
+            "ssim_mean": null,
+            "mse_mean": 0.0
+          },
+          "gt_exact": {
+            "mse": 0.0,
+            "ssim": 1.0,
+            "psnr": null,
+            "is_lossless": true
+          },
+          "payload_kib": 202500.0,
+          "digital_ratio": 1.0
+        }
+      }
+    },
+    "att_r300_a070": {
+      "pixel_rate_ksps": 300,
+      "attenuation_db": 70,
+      "n_total": 2700,
+      "n_reference": 540,
+      "n_simulated": 2160,
+      "systems": {
+        "pure_analog": {
+          "n_total": 2700,
+          "n_reference": 0,
+          "n_simulated": 2700,
+          "mean_mse": 0.008105453012074073,
+          "mean_ssim": 0.5831534022222222,
+          "pooled_psnr": 20.912227075093583,
+          "q25_rate": 0.0,
+          "q30_rate": 0.0,
+          "frames": {
+            "psnr_mean": 21.271085437777778,
+            "ssim_mean": 0.5831534022222222,
+            "mse_mean": 0.008105453012074073
+          },
+          "gt_exact": {
+            "mse": 0.0,
+            "ssim": 1.0,
+            "psnr": null,
+            "is_lossless": true
+          },
+          "payload_kib": 0,
+          "digital_ratio": 0.0
+        },
+        "analog_sfp": {
+          "n_total": 2700,
+          "n_reference": 0,
+          "n_simulated": 2700,
+          "mean_mse": 0.003108197662185185,
+          "mean_ssim": 0.7723072644444444,
+          "pooled_psnr": 25.074913705446473,
+          "q25_rate": 0.0007407407407407407,
+          "q30_rate": 0.0,
+          "frames": {
+            "psnr_mean": 25.51400722148148,
+            "ssim_mean": 0.7723072644444444,
+            "mse_mean": 0.003108197662185185
+          },
+          "gt_exact": {
+            "mse": 0.0,
+            "ssim": 1.0,
+            "psnr": null,
+            "is_lossless": true
+          },
+          "payload_kib": 0,
+          "digital_ratio": 0.0
+        },
+        "hybrid": {
+          "n_total": 2700,
+          "n_reference": 540,
+          "n_simulated": 2160,
+          "mean_mse": 0.0005814870734074074,
+          "mean_ssim": 0.9561093362962964,
+          "pooled_psnr": 32.35459935295347,
+          "q25_rate": 0.9414814814814815,
+          "q30_rate": 0.6196296296296296,
+          "frames": {
+            "psnr_mean": 32.34440418148149,
+            "ssim_mean": 0.9451366703703704,
+            "mse_mean": 0.0007268588417592593
+          },
+          "gt_exact": {
+            "mse": 0.0,
+            "ssim": 1.0,
+            "psnr": null,
+            "is_lossless": true
+          },
+          "payload_kib": 40500.0,
+          "digital_ratio": 0.2
+        },
+        "ideal_digital": {
+          "n_total": 2700,
+          "n_reference": 2700,
+          "n_simulated": 0,
+          "mean_mse": 0.0,
+          "mean_ssim": 1.0,
+          "pooled_psnr": null,
+          "q25_rate": 1.0,
+          "q30_rate": 1.0,
+          "frames": {
+            "psnr_mean": null,
+            "ssim_mean": null,
+            "mse_mean": 0.0
+          },
+          "gt_exact": {
+            "mse": 0.0,
+            "ssim": 1.0,
+            "psnr": null,
+            "is_lossless": true
+          },
+          "payload_kib": 202500.0,
+          "digital_ratio": 1.0
+        }
+      }
+    },
+    "att_r300_a080": {
+      "pixel_rate_ksps": 300,
+      "attenuation_db": 80,
+      "n_total": 2700,
+      "n_reference": 540,
+      "n_simulated": 2160,
+      "systems": {
+        "pure_analog": {
+          "n_total": 2700,
+          "n_reference": 0,
+          "n_simulated": 2700,
+          "mean_mse": 0.008764718578,
+          "mean_ssim": 0.518307607037037,
+          "pooled_psnr": 20.57262023892356,
+          "q25_rate": 0.0,
+          "q30_rate": 0.0,
+          "frames": {
+            "psnr_mean": 20.877816621111112,
+            "ssim_mean": 0.518307607037037,
+            "mse_mean": 0.008764718578
+          },
+          "gt_exact": {
+            "mse": 0.0,
+            "ssim": 1.0,
+            "psnr": null,
+            "is_lossless": true
+          },
+          "payload_kib": 0,
+          "digital_ratio": 0.0
+        },
+        "analog_sfp": {
+          "n_total": 2700,
+          "n_reference": 0,
+          "n_simulated": 2700,
+          "mean_mse": 0.004237869422777777,
+          "mean_ssim": 0.6976578237037038,
+          "pooled_psnr": 23.728524288995807,
+          "q25_rate": 0.0,
+          "q30_rate": 0.0,
+          "frames": {
+            "psnr_mean": 24.086295932222225,
+            "ssim_mean": 0.6976578237037038,
+            "mse_mean": 0.004237869422777777
+          },
+          "gt_exact": {
+            "mse": 0.0,
+            "ssim": 1.0,
+            "psnr": null,
+            "is_lossless": true
+          },
+          "payload_kib": 0,
+          "digital_ratio": 0.0
+        },
+        "hybrid": {
+          "n_total": 2700,
+          "n_reference": 540,
+          "n_simulated": 2160,
+          "mean_mse": 0.0007957017529629629,
+          "mean_ssim": 0.9392603796296296,
+          "pooled_psnr": 30.99249685169657,
+          "q25_rate": 0.8381481481481482,
+          "q30_rate": 0.397037037037037,
+          "frames": {
+            "psnr_mean": 30.866322972222218,
+            "ssim_mean": 0.924075474537037,
+            "mse_mean": 0.0009946271912037036
+          },
+          "gt_exact": {
+            "mse": 0.0,
+            "ssim": 1.0,
+            "psnr": null,
+            "is_lossless": true
+          },
+          "payload_kib": 40500.0,
+          "digital_ratio": 0.2
+        },
+        "ideal_digital": {
+          "n_total": 2700,
+          "n_reference": 2700,
+          "n_simulated": 0,
+          "mean_mse": 0.0,
+          "mean_ssim": 1.0,
+          "pooled_psnr": null,
+          "q25_rate": 1.0,
+          "q30_rate": 1.0,
+          "frames": {
+            "psnr_mean": null,
+            "ssim_mean": null,
+            "mse_mean": 0.0
+          },
+          "gt_exact": {
+            "mse": 0.0,
+            "ssim": 1.0,
+            "psnr": null,
+            "is_lossless": true
+          },
+          "payload_kib": 202500.0,
+          "digital_ratio": 1.0
+        }
+      }
+    },
+    "att_r300_a090": {
+      "pixel_rate_ksps": 300,
+      "attenuation_db": 90,
+      "n_total": 2700,
+      "n_reference": 540,
+      "n_simulated": 2160,
+      "systems": {
+        "pure_analog": {
+          "n_total": 2700,
+          "n_reference": 0,
+          "n_simulated": 2700,
+          "mean_mse": 0.015368626001222224,
+          "mean_ssim": 0.31038761296296297,
+          "pooled_psnr": 18.133649579238572,
+          "q25_rate": 0.0,
+          "q30_rate": 0.0,
+          "frames": {
+            "psnr_mean": 18.273404527407408,
+            "ssim_mean": 0.31038761296296297,
+            "mse_mean": 0.015368626001222224
+          },
+          "gt_exact": {
+            "mse": 0.0,
+            "ssim": 1.0,
+            "psnr": null,
+            "is_lossless": true
+          },
+          "payload_kib": 0,
+          "digital_ratio": 0.0
+        },
+        "analog_sfp": {
+          "n_total": 2700,
+          "n_reference": 0,
+          "n_simulated": 2700,
+          "mean_mse": 0.006927838975962964,
+          "mean_ssim": 0.5758265114814815,
+          "pooled_psnr": 21.594022151973277,
+          "q25_rate": 0.0,
+          "q30_rate": 0.0,
+          "frames": {
+            "psnr_mean": 21.844464742962963,
+            "ssim_mean": 0.5758265114814815,
+            "mse_mean": 0.006927838975962964
+          },
+          "gt_exact": {
+            "mse": 0.0,
+            "ssim": 1.0,
+            "psnr": null,
+            "is_lossless": true
+          },
+          "payload_kib": 0,
+          "digital_ratio": 0.0
+        },
+        "hybrid": {
+          "n_total": 2700,
+          "n_reference": 540,
+          "n_simulated": 2160,
+          "mean_mse": 0.0015157159885185183,
+          "mean_ssim": 0.8903009685185185,
+          "pooled_psnr": 28.193821682122127,
+          "q25_rate": 0.3874074074074074,
+          "q30_rate": 0.20037037037037037,
+          "frames": {
+            "psnr_mean": 27.78302035138889,
+            "ssim_mean": 0.8628762106481481,
+            "mse_mean": 0.001894644985648148
+          },
+          "gt_exact": {
+            "mse": 0.0,
+            "ssim": 1.0,
+            "psnr": null,
+            "is_lossless": true
+          },
+          "payload_kib": 40500.0,
+          "digital_ratio": 0.2
+        },
+        "ideal_digital": {
+          "n_total": 2700,
+          "n_reference": 2700,
+          "n_simulated": 0,
+          "mean_mse": 0.0,
+          "mean_ssim": 1.0,
+          "pooled_psnr": null,
+          "q25_rate": 1.0,
+          "q30_rate": 1.0,
+          "frames": {
+            "psnr_mean": null,
+            "ssim_mean": null,
+            "mse_mean": 0.0
+          },
+          "gt_exact": {
+            "mse": 0.0,
+            "ssim": 1.0,
+            "psnr": null,
+            "is_lossless": true
+          },
+          "payload_kib": 202500.0,
+          "digital_ratio": 1.0
+        }
+      }
+    }
+  },
+  "condition_equal": {
+    "pure_analog": {
+      "mean_mse": 0.00966714425591852,
+      "mean_ssim": 0.5191322774814815,
+      "q25_rate": 0.0,
+      "q30_rate": 0.0,
+      "pooled_psnr_of_mean_mse": 20.14701800691072
+    },
+    "analog_sfp": {
+      "mean_mse": 0.0039809069837555555,
+      "mean_ssim": 0.727275897925926,
+      "q25_rate": 0.0015555555555555553,
+      "q30_rate": 0.0,
+      "pooled_psnr_of_mean_mse": 24.000179698445958
+    },
+    "hybrid": {
+      "mean_mse": 0.0007953098973925924,
+      "mean_ssim": 0.9411457054814815,
+      "q25_rate": 0.8153333333333332,
+      "q30_rate": 0.5155555555555555,
+      "pooled_psnr_of_mean_mse": 30.994636128493415
+    },
+    "ideal_digital": {
+      "mean_mse": 0.0,
+      "mean_ssim": 1.0,
+      "q25_rate": 1.0,
+      "q30_rate": 1.0,
+      "pooled_psnr_of_mean_mse": null
+    }
+  },
+  "seconds": 0.3
+}
