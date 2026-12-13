@@ -16,6 +16,9 @@ param(
     [string]$Splits = "test",
     [int]$SfpBase = 32,
     [int]$PrafBase = 64,
+    [string]$RestoredRoot = "data\multi_channel_restored",
+    [string]$WarpedRoot = "data\multi_channel_warped",
+    [string]$CacheRoot = "data\multi_channel_cache",
     [string]$Root = "runs\attenuation_300ksps_20261213",
     [switch]$SkipAllFrames,
     [switch]$SkipSystems,
@@ -47,7 +50,11 @@ foreach ($split in $Splits.Split(",")) {
             "--out", "$metrics\$base.json"
         )
         if ($Praf) {
-            $evalArgs += @("--praf-checkpoint", $Praf, "--praf-base", "$PrafBase")
+            $evalArgs += @(
+                "--praf-checkpoint", $Praf, "--praf-base", "$PrafBase",
+                "--restored-root", $RestoredRoot, "--warped-root", $WarpedRoot,
+                "--cache-root", $CacheRoot
+            )
         }
         Write-Host "== eval $base =="
         & $py @evalArgs

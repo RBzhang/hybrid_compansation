@@ -103,6 +103,11 @@ def attenuation_of(condition_id: str) -> float | None:
         return None
 
 
+def family_of(condition_id: str) -> str:
+    """orig = historical five rates, att = the new 300 kSPS attenuations."""
+    return "orig" if condition_id.startswith("orig_") else "att"
+
+
 def main() -> None:
     args = parse_args()
     manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
@@ -130,6 +135,7 @@ def main() -> None:
                     "family": family,
                     "gop": entry.get("gop"),
                     "condition_id": condition_id,
+                    "condition_family": family_of(condition_id),
                     "attenuation_db": "" if attenuation is None else int(attenuation),
                     "method": method,
                     "frames": int(psnr.size),
@@ -157,6 +163,40 @@ def main() -> None:
         writer.writeheader()
         writer.writerows(rows)
     print(f"per_condition.csv: {len(rows)} rows")
+
+    # family-level aggregate (needed for the ten-condition U1 model, where the
+    # overall mean mixes two very different difficulty families)
+    family_rows: list[dict] = []
+    for entry in manifest["runs"]:
+        data = load_dump(Path(entry["samples"]), entry.get("gop"))
+        for method_name in {method for methods in data.values() for method in methods}:
+            for family_name in ("att", "orig"):
+                selection = [methods[method_name] for cid, methods in data.items()
+                             if family_of(cid) == family_name and method_name in methods]
+                if not selection:
+                    continue
+                condition_means = [float(item["psnr"].mean()) for item in selection]
+                all_psnr = np.concatenate([item["psnr"] for item in selection])
+                all_ssim = np.concatenate([item["ssim"] for item in selection])
+                all_q25 = np.concatenate([item["q25"] for item in selection])
+                family_rows.append({
+                    "tag": entry["tag"],
+                    "gop": entry.get("gop"),
+                    "family": family_name,
+                    "method": method_name,
+                    "conditions": len(selection),
+                    "frames": int(all_psnr.size),
+                    "psnr_condition_equal": float(np.mean(condition_means)),
+                    "psnr_frame_equal": float(all_psnr.mean()),
+                    "ssim_mean": float(all_ssim.mean()),
+                    "q25_rate": float(all_q25.mean()),
+                })
+    if family_rows:
+        with open(out_dir / "metrics" / "family_summary.csv", "w", encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=list(family_rows[0]))
+            writer.writeheader()
+            writer.writerows(family_rows)
+        print(f"family_summary.csv: {len(family_rows)} rows")
 
     # per-scene table (same dumps, scene granularity) for the scene-level analysis
     scene_rows: list[dict] = []

@@ -53,6 +53,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--scenes", type=int, default=270, help="smoke test: first N scenes")
     parser.add_argument("--keys-only", action="store_true")
     parser.add_argument("--neighbors-only", action="store_true")
+    parser.add_argument("--allow-orig", action="store_true",
+                        help="also build the historical rate conditions (U1); requires a distinct "
+                             "output root, the shipped data/analog_warped is never overwritten")
     parser.add_argument("--force", action="store_true")
     return parser.parse_args()
 
@@ -225,8 +228,13 @@ def main() -> None:
     started = time.perf_counter()
     for cid in conditions:
         spec = condition(cid)
-        if spec.family != "att":
-            raise ValueError(f"{cid}: the historical rates keep data/analog_warped")
+        if spec.family != "att" and not args.allow_orig:
+            raise ValueError(
+                f"{cid}: the historical rates keep data/analog_warped; pass --allow-orig with a "
+                "distinct output root for a ten-condition (U1) rebuild"
+            )
+        if spec.family == "orig" and out.resolve() == Path("data/analog_warped").resolve():
+            raise ValueError("refusing to overwrite the shipped data/analog_warped cache")
         restored_path = restored_root / f"restored_{spec.cache_stem}.npy"
         if not restored_path.exists():
             raise SystemExit(f"{restored_path} missing; build the teacher cache for {cid} first")

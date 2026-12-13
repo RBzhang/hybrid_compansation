@@ -1,0 +1,139 @@
+{
+  "generated": "2026-12-14T04:56:35+0800",
+  "code_commit": "4e8b42ee0f05b5e9cb5e52f0a15630f07e86beb7",
+  "argv": [
+    "train_analog.py",
+    "--dataset",
+    "multi_channel",
+    "--arch",
+    "burstk",
+    "--base",
+    "64",
+    "--conditions",
+    "orig_r100,orig_r200,orig_r300,orig_r400,orig_r500,att_r300_a000,att_r300_a060,att_r300_a070,att_r300_a080,att_r300_a090",
+    "--cache-root",
+    "data/multi_channel_cache",
+    "--analog-cache-root",
+    "data/analog_cache",
+    "--restored-root",
+    "data/multi_channel_restored_u1",
+    "--warped-root",
+    "data/multi_channel_warped_u1",
+    "--gop",
+    "10",
+    "--neighbors=-3,-2,-1,1,2,3",
+    "--family-balance",
+    "--steps",
+    "52000",
+    "--batch-size",
+    "3",
+    "--crop-size",
+    "160",
+    "--lr",
+    "5e-5",
+    "--weight-decay",
+    "1e-4",
+    "--ssim-weight",
+    "0.3",
+    "--hf-weight",
+    "0.1",
+    "--fft-weight",
+    "0.05",
+    "--ema-decay",
+    "0.999",
+    "--ema-start",
+    "48000",
+    "--eval-every",
+    "2000",
+    "--val-subset-per-condition",
+    "200",
+    "--val-batch-size",
+    "3",
+    "--val-crop-size",
+    "128",
+    "--resume",
+    "runs/attenuation_300ksps_20261213/u1_praf/best_ema.pt",
+    "--out",
+    "runs/attenuation_300ksps_20261213/u1_praf_ssim"
+  ],
+  "dataset": "multi_channel",
+  "conditions": [
+    "orig_r100",
+    "orig_r200",
+    "orig_r300",
+    "orig_r400",
+    "orig_r500",
+    "att_r300_a000",
+    "att_r300_a060",
+    "att_r300_a070",
+    "att_r300_a080",
+    "att_r300_a090"
+  ],
+  "train_samples": 194400,
+  "val_samples": 2000,
+  "train_condition_counts": {
+    "orig_r100": 19440,
+    "orig_r200": 19440,
+    "orig_r300": 19440,
+    "orig_r400": 19440,
+    "orig_r500": 19440,
+    "att_r300_a000": 19440,
+    "att_r300_a060": 19440,
+    "att_r300_a070": 19440,
+    "att_r300_a080": 19440,
+    "att_r300_a090": 19440
+  },
+  "val_condition_counts": {
+    "orig_r100": 200,
+    "orig_r200": 200,
+    "orig_r300": 200,
+    "orig_r400": 200,
+    "orig_r500": 200,
+    "att_r300_a000": 200,
+    "att_r300_a060": 200,
+    "att_r300_a070": 200,
+    "att_r300_a080": 200,
+    "att_r300_a090": 200
+  },
+  "gop": 10,
+  "neighbors": [
+    -3,
+    -2,
+    -1,
+    1,
+    2,
+    3
+  ],
+  "warm_start": null,
+  "resume_from": {
+    "path": "runs/attenuation_300ksps_20261213/u1_praf/best_ema.pt",
+    "sha256": "a0a693baadecc47dd77b4ed10eed21a095be4be951f7a84f52ed53c2e3012034",
+    "start_step": 48000
+  },
+  "inputs": {
+    "runs/attenuation_300ksps_20261213/manifest.csv.gz": {
+      "sha256": "4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6",
+      "bytes": 2942307
+    },
+    "runs/attenuation_300ksps_20261213/audit/dataset_audit.json": {
+      "sha256": "d5ff7d5b7c8bd4428e889d484f04d539ae5f59f4c539aeb08c7a6159b167ab3c",
+      "bytes": 66083
+    },
+    "data/multi_channel_cache/summary.json": {
+      "sha256": "c19688e468b67db8f5f74ab92e2272c16e2236d0ec0643c92deaaa3d9d82647c",
+      "bytes": 3359
+    },
+    "data/multi_channel_restored/summary.json": {
+      "sha256": "fe38ede50f4e3575f2f7217f8a3e1c1c5fd218ce20b77791ead12203964468fa",
+      "bytes": 3934
+    },
+    "data/analog_cache/summary.json": {
+      "sha256": "fbad6ebfde05615987a1e6076775c1155083b7dc602316d988429fc52a5b2e46",
+      "bytes": 507
+    },
+    "data/analog_restored/summary.json": {
+      "sha256": "ef52c63e36eb0ad691cb6d6de09340ba29298fc4e8584424072905825170bf8d",
+      "bytes": 395
+    }
+  }
+}

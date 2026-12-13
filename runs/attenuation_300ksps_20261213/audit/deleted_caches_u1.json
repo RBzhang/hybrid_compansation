@@ -1,0 +1,25 @@
+{
+  "reason": "free space for the U1 ten-condition caches (task book §4 U1); every array SHA-256 and the worker verification are preserved in audit/cache_summaries/",
+  "policy": "only this round's caches were deleted; data/analog_* (previous round) was not touched",
+  "deleted": [
+    {
+      "path": "data\\multi_channel_warped",
+      "bytes": 124416007752,
+      "summary_archived": "runs\\attenuation_300ksps_20261213\\audit\\cache_summaries\\multi_channel_warped.summary.json",
+      "rebuild": "python build_multi_channel_warped_cache.py --restored-root data/multi_channel_restored --out data/multi_channel_warped --gops 5,10,20 --offsets=-3,-2,-1,1,2,3 --workers 6"
+    },
+    {
+      "path": "data\\multi_channel_warped_r0",
+      "bytes": 82944006880,
+      "summary_archived": "runs\\attenuation_300ksps_20261213\\audit\\cache_summaries\\multi_channel_warped_r0.summary.json",
+      "rebuild": "run_multi_channel_r0.ps1 (teacher + warped + eval)"
+    },
+    {
+      "path": "data\\multi_channel_restored_r0",
+      "bytes": 10368004555,
+      "summary_archived": "runs\\attenuation_300ksps_20261213\\audit\\cache_summaries\\multi_channel_restored_r0.summary.json",
+      "rebuild": "run_multi_channel_r0.ps1 (teacher + warped + eval)"
+    }
+  ],
+  "freed_bytes": 217728019187
+}

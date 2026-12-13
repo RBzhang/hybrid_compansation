@@ -57,6 +57,9 @@ def parse_args() -> argparse.Namespace:
                         help="which weights of a best.pt/best_ema.pt pair to warm start from")
     parser.add_argument("--arch", default="nafnet", choices=("nafnet", "vanilla", "b0", "v3", "v3j", "burst", "burstk"))
     parser.add_argument("--cache-root", default="data/analog_cache")
+    parser.add_argument("--analog-cache-root", default="data/analog_cache",
+                        help="multi_channel: where the historical rate arrays live "
+                             "(noisy_<rate>.npy); the new attenuations use --cache-root")
     parser.add_argument("--restored-root", default="data/analog_restored")
     parser.add_argument("--warped-root", default="data/analog_warped")
     parser.add_argument("--rates", default="100,200,300,400,500")
@@ -501,6 +504,7 @@ def main() -> None:
             ATT_CONDITIONS,
             BalancedConditionSampler,
             MultiChannelDataset,
+            analog_noisy_overrides,
             multi_channel_collate,
         )
 
@@ -510,6 +514,7 @@ def main() -> None:
             conditions=conditions,
             gop=args.gop,
             cache_root=args.cache_root,
+            noisy_paths=analog_noisy_overrides(conditions, args.analog_cache_root) or None,
             restored_root=args.restored_root if need_refs else None,
             warped_root=args.warped_root if need_refs else None,
             neighbor_offsets=offsets,

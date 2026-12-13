@@ -56,6 +56,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--base", type=int, default=32)
     parser.add_argument("--conditions", default="", help="default = the five att_r300_* conditions")
     parser.add_argument("--cache-root", default="data/multi_channel_cache")
+    parser.add_argument("--analog-cache-root", default="data/analog_cache",
+                        help="where the historical rate arrays live (U1 only)")
     parser.add_argument("--out", default="data/multi_channel_restored")
     parser.add_argument("--gop", type=int, default=10, help="only affects the metadata vector")
     parser.add_argument("--batch-size", type=int, default=8)
@@ -64,6 +66,9 @@ def parse_args() -> argparse.Namespace:
                         help="frames recomputed one-by-one to check the cache (0 disables)")
     parser.add_argument("--allow-partial", action="store_true",
                         help="smoke test only: allow --scenes < 270 (marks the summary partial)")
+    parser.add_argument("--allow-orig", action="store_true",
+                        help="also build the historical rate conditions (U1); requires a distinct "
+                             "output root, the shipped data/analog_restored is never overwritten")
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--device", default="cuda")
     return parser.parse_args()
@@ -140,8 +145,14 @@ def main() -> None:
     conditions = tuple(part.strip() for part in args.conditions.split(",") if part.strip())
     conditions = conditions or ATT_CONDITIONS
     for cid in conditions:
-        if condition(cid).family != "att":
-            raise ValueError(f"{cid}: the historical rates keep their shipped data/analog_restored cache")
+        spec = condition(cid)
+        if spec.family != "att" and not args.allow_orig:
+            raise ValueError(
+                f"{cid}: the historical rates keep their shipped data/analog_restored cache; "
+                "pass --allow-orig with a distinct output root for a ten-condition (U1) rebuild"
+            )
+        if spec.family == "orig" and out.resolve() == Path("data/analog_restored").resolve():
+            raise ValueError("refusing to overwrite the shipped data/analog_restored cache")
 
     checkpoint_path = Path(args.checkpoint)
     checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)
@@ -179,6 +190,9 @@ def main() -> None:
     for cid in conditions:
         spec = condition(cid)
         noisy_path = cache_root / f"noisy_{spec.cache_stem}.npy"
+        if not noisy_path.exists() and spec.family == "orig":
+            # the historical rates keep their arrays in data/analog_cache
+            noisy_path = Path(args.analog_cache_root) / f"noisy_{spec.cache_stem}.npy"
         sources[cid] = {"noisy": {"path": str(noisy_path), "sha256": sha256_file(noisy_path)}}
         noisy = np.load(noisy_path, mmap_mode="r")
         target = out / f"restored_{spec.cache_stem}.npy"

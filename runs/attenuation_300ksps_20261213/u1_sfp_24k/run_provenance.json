@@ -1,0 +1,124 @@
+{
+  "generated": "2026-12-14T00:09:14+0800",
+  "code_commit": "4e8b42ee0f05b5e9cb5e52f0a15630f07e86beb7",
+  "argv": [
+    "train_analog.py",
+    "--dataset",
+    "multi_channel",
+    "--arch",
+    "nafnet",
+    "--base",
+    "32",
+    "--conditions",
+    "orig_r100,orig_r200,orig_r300,orig_r400,orig_r500,att_r300_a000,att_r300_a060,att_r300_a070,att_r300_a080,att_r300_a090",
+    "--cache-root",
+    "data/multi_channel_cache",
+    "--analog-cache-root",
+    "data/analog_cache",
+    "--gop",
+    "10",
+    "--include-keys",
+    "--family-balance",
+    "--steps",
+    "24000",
+    "--batch-size",
+    "16",
+    "--crop-size",
+    "128",
+    "--lr",
+    "1e-4",
+    "--weight-decay",
+    "1e-4",
+    "--hf-weight",
+    "0.1",
+    "--fft-weight",
+    "0.05",
+    "--seed",
+    "1234",
+    "--eval-every",
+    "2000",
+    "--val-subset-per-condition",
+    "200",
+    "--val-batch-size",
+    "8",
+    "--val-crop-size",
+    "0",
+    "--resume",
+    "runs/attenuation_300ksps_20261213/u1_sfp/last.pt",
+    "--out",
+    "runs/attenuation_300ksps_20261213/u1_sfp_24k"
+  ],
+  "dataset": "multi_channel",
+  "conditions": [
+    "orig_r100",
+    "orig_r200",
+    "orig_r300",
+    "orig_r400",
+    "orig_r500",
+    "att_r300_a000",
+    "att_r300_a060",
+    "att_r300_a070",
+    "att_r300_a080",
+    "att_r300_a090"
+  ],
+  "train_samples": 216000,
+  "val_samples": 2000,
+  "train_condition_counts": {
+    "orig_r100": 21600,
+    "orig_r200": 21600,
+    "orig_r300": 21600,
+    "orig_r400": 21600,
+    "orig_r500": 21600,
+    "att_r300_a000": 21600,
+    "att_r300_a060": 21600,
+    "att_r300_a070": 21600,
+    "att_r300_a080": 21600,
+    "att_r300_a090": 21600
+  },
+  "val_condition_counts": {
+    "orig_r100": 200,
+    "orig_r200": 200,
+    "orig_r300": 200,
+    "orig_r400": 200,
+    "orig_r500": 200,
+    "att_r300_a000": 200,
+    "att_r300_a060": 200,
+    "att_r300_a070": 200,
+    "att_r300_a080": 200,
+    "att_r300_a090": 200
+  },
+  "gop": 10,
+  "neighbors": [],
+  "warm_start": null,
+  "resume_from": {
+    "path": "runs/attenuation_300ksps_20261213/u1_sfp/last.pt",
+    "sha256": "2c9f5121b512928778974817ea36e97bbb29daca3aba25721149b319dc3a2727",
+    "start_step": 12000
+  },
+  "inputs": {
+    "runs/attenuation_300ksps_20261213/manifest.csv.gz": {
+      "sha256": "4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6",
+      "bytes": 2942307
+    },
+    "runs/attenuation_300ksps_20261213/audit/dataset_audit.json": {
+      "sha256": "d5ff7d5b7c8bd4428e889d484f04d539ae5f59f4c539aeb08c7a6159b167ab3c",
+      "bytes": 66083
+    },
+    "data/multi_channel_cache/summary.json": {
+      "sha256": "c19688e468b67db8f5f74ab92e2272c16e2236d0ec0643c92deaaa3d9d82647c",
+      "bytes": 3359
+    },
+    "data/multi_channel_restored/summary.json": {
+      "sha256": "fe38ede50f4e3575f2f7217f8a3e1c1c5fd218ce20b77791ead12203964468fa",
+      "bytes": 3934
+    },
+    "data/analog_cache/summary.json": {
+      "sha256": "fbad6ebfde05615987a1e6076775c1155083b7dc602316d988429fc52a5b2e46",
+      "bytes": 507
+    },
+    "data/analog_restored/summary.json": {
+      "sha256": "ef52c63e36eb0ad691cb6d6de09340ba29298fc4e8584424072905825170bf8d",
+      "bytes": 395
+    }
+  }
+}

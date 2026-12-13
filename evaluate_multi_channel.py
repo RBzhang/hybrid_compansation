@@ -44,7 +44,7 @@ from torch.utils.data import DataLoader
 
 from analog_models import build_analog_model, count_parameters
 from losses import ms_ssim_std_per_sample, ssim_per_sample
-from multi_channel_data import MultiChannelDataset, multi_channel_collate
+from multi_channel_data import MultiChannelDataset, analog_noisy_overrides, multi_channel_collate
 from multi_channel_spec import ATT_CONDITIONS, ATT_CAPTURE_ID, CONDITIONS, condition, key_indices
 
 PER_FRAME_COLUMNS = [
@@ -74,6 +74,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--ref-mode", default="normal",
                         choices=("normal", "off", "keys-off", "neighbors-off", "self"))
     parser.add_argument("--cache-root", default="data/multi_channel_cache")
+    parser.add_argument("--analog-cache-root", default="data/analog_cache",
+                        help="where the historical rate arrays live (noisy_<rate>.npy)")
     parser.add_argument("--restored-root", default="data/multi_channel_restored")
     parser.add_argument("--warped-root", default="data/multi_channel_warped")
     parser.add_argument("--batch-size", type=int, default=4)
@@ -224,6 +226,7 @@ def main() -> None:
                 crop_size=0,
                 train=False,
                 cache_root=args.cache_root,
+                noisy_paths=analog_noisy_overrides([condition_id], args.analog_cache_root) or None,
                 restored_root=args.restored_root if need_refs else None,
                 warped_root=args.warped_root if need_refs else None,
                 neighbor_offsets=offsets,
@@ -424,3 +427,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

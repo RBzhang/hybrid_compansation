@@ -44,6 +44,22 @@ from multi_channel_spec import (  # noqa: F401 - re-exported for callers
 )
 
 
+def analog_noisy_overrides(conditions: Iterable[str],
+                           analog_cache_root: str | Path = "data/analog_cache") -> dict[str, Path]:
+    """Noisy-cache paths for the historical rate conditions.
+
+    The five historical rates keep their shipped arrays in ``data/analog_cache``
+    (``noisy_<rate>.npy``), so a ten-condition U1 run has to point those
+    conditions there while the new attenuations use ``data/multi_channel_cache``.
+    """
+    root = Path(analog_cache_root)
+    return {
+        cid: root / f"noisy_{condition(cid).cache_stem}.npy"
+        for cid in conditions
+        if condition(cid).family == "orig"
+    }
+
+
 class MultiChannelDataset(Dataset):
     """Dataset over (scene, condition_id, frame) with the analog reference layout."""
 

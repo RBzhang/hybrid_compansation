@@ -1,0 +1,48 @@
+{
+  "tag": "u1_att",
+  "generated": "2026-12-14T06:12:11.6604623+08:00",
+  "sfp": "runs\\attenuation_300ksps_20261213\\u1_sfp_24k\\best.pt",
+  "praf": "runs\\attenuation_300ksps_20261213\\u1_praf_ssim\\best_ema.pt",
+  "gops": [
+    5,
+    20
+  ],
+  "conditions": "att_r300_a000,att_r300_a060,att_r300_a070,att_r300_a080,att_r300_a090",
+  "runs": [
+    {
+      "tag": "u1_att",
+      "split": "test",
+      "gop": 5,
+      "family": "main",
+      "samples": "runs\\attenuation_300ksps_20261213\\metrics\\u1_att_test_l5.csv.gz"
+    },
+    {
+      "tag": "u1_att",
+      "split": "test",
+      "gop": 20,
+      "family": "main",
+      "samples": "runs\\attenuation_300ksps_20261213\\metrics\\u1_att_test_l20.csv.gz"
+    }
+  ],
+  "paired": [
+    {
+      "tag": "u1_att",
+      "split": "test",
+      "gop": 5,
+      "family": "main",
+      "method_a": "praf",
+      "method_b": "sfp",
+      "samples": "runs\\attenuation_300ksps_20261213\\metrics\\u1_att_test_l5.csv.gz"
+    },
+    {
+      "tag": "u1_att",
+      "split": "test",
+      "gop": 20,
+      "family": "main",
+      "method_a": "praf",
+      "method_b": "sfp",
+      "samples": "runs\\attenuation_300ksps_20261213\\metrics\\u1_att_test_l20.csv.gz"
+    }
+  ],
+  "systems": []
+}

@@ -17,7 +17,7 @@
 | A1 PRAF 训练（§4.3） | **pass** | base64、48k + 4k SSIM、EMA；val 29.78（EMA） |
 | A1 测试矩阵（§5.1–5.2） | **pass** | L=5/10/20 同帧结果 + 配对 CI + 完整系统 + 参考-only + 补采敏感性 |
 | R0 固定权重对照 | **pass** | 历史 SFP/PRAF 在新域自建缓存：PRAF 26.85（A1 29.85，−3.00），跨信道迁移不足 |
-| U1 十条件统一模型 | **deferred** | 需为十条件各建缓存（≈6.5 h 额外算力），见结果文档 §11 |
+| U1 十条件统一模型 | **pass** | 新五档 29.77（A1 29.85，−0.08）、旧五档 29.33（上轮单族 29.34，−0.01）；十条件 PRAF−SFP **+5.12** |
 | P1 消融（§6 G/D 项） | **deferred** | 不阻塞核心实验，见结果文档 §11 |
 
 ## 2. 数据身份（P0 硬门槛，`audit/dataset_audit.json`）
@@ -95,7 +95,12 @@ $py = 'C:\Users\ZY\.conda\envs\kun\python.exe'
 
 密度（同一权重）：L=5/10/20 → **31.13 / 29.85 / 28.27**（等权）。完整视频 SSIM：Hybrid
 0.9411 / 0.9097 / 0.8726，Pure Analog 0.5191，Analog+SFP 0.7273，Ideal Digital 1.0。
-完整表格、CI、图与定性面板见 `metrics/*.csv|json` 与 `figures/`；分析见
+
+**U1 十条件统一模型**（`metrics/u1_*`、`u1/`）：新五档 **29.77**（A1 29.85，−0.08）、旧五档 **29.33**
+（上一轮单族模型 29.34，−0.01），十条件 PRAF−SFP **+5.12 [+4.53, +5.80]**、每档逐帧胜率 100%；
+密度 L=5/10/20 = 31.21 / 29.77 / 28.41。**一个模型覆盖十个条件，代价在 ±0.14 dB 内。**
+
+完整表格、CI、图与定性面板见 `metrics/*.csv|json`、`u1/` 与 `figures/`；分析见
 [`docs/ATTENUATION_300KSPS_TRAINING_RESULTS.md`](../../docs/ATTENUATION_300KSPS_TRAINING_RESULTS.md)。
 
 ## 7. 产物哈希（可复现索引）

@@ -50,9 +50,9 @@ def main() -> None:
     audit = read_json(ROOT / "audit" / "dataset_audit.json")
     cache = read_json(DATA / "multi_channel_cache" / "summary.json")
     restored = read_json(DATA / "multi_channel_restored" / "summary.json")
-    restored_r0 = read_json(DATA / "multi_channel_restored_r0" / "summary.json")
+    restored_u1 = read_json(DATA / "multi_channel_restored_u1" / "summary.json")
     warped = read_json(DATA / "multi_channel_warped" / "summary.json")
-    warped_r0 = read_json(DATA / "multi_channel_warped_r0" / "summary.json")
+    warped_u1 = read_json(DATA / "multi_channel_warped_u1" / "summary.json")
 
     runs = {}
     for run_dir in sorted(path for path in ROOT.iterdir() if path.is_dir()):
@@ -118,9 +118,9 @@ def main() -> None:
         "caches": {
             "images": str(DATA / "multi_channel_cache" / "summary.json"),
             "restored_a1": str(DATA / "multi_channel_restored" / "summary.json"),
-            "restored_r0": str(DATA / "multi_channel_restored_r0" / "summary.json"),
+            "restored_u1": str(DATA / "multi_channel_restored_u1" / "summary.json"),
             "warped_a1": str(DATA / "multi_channel_warped" / "summary.json"),
-            "warped_r0": str(DATA / "multi_channel_warped_r0" / "summary.json"),
+            "warped_u1": str(DATA / "multi_channel_warped_u1" / "summary.json"),
         },
     }
     (ROOT / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False),
@@ -195,16 +195,26 @@ def main() -> None:
             },
         },
         "restored_a1": cache_entry(restored, DATA / "multi_channel_restored"),
-        "restored_r0": cache_entry(restored_r0, DATA / "multi_channel_restored_r0"),
-        "warped_a1": warped_entry(warped, DATA / "multi_channel_warped"),
-        "warped_r0": warped_entry(warped_r0, DATA / "multi_channel_warped_r0"),
+        "restored_u1": cache_entry(restored_u1, DATA / "multi_channel_restored_u1"),
+        "warped_u1": warped_entry(warped_u1, DATA / "multi_channel_warped_u1"),
+        "archived_summaries": {
+            path.name: {"path": str(path), "sha256": sha256(path)}
+            for path in sorted((ROOT / "audit" / "cache_summaries").glob("*.json"))
+        },
+        "deleted_caches": {
+            "record": str(ROOT / "audit" / "deleted_caches_u1.json"),
+            "sha256": sha256(ROOT / "audit" / "deleted_caches_u1.json"),
+            "note": "the A1/R0 reference arrays were removed to make room for the ten-condition "
+                    "U1 caches; their summaries (incl. every array SHA-256) are archived above "
+                    "and each rebuild command is in the deletion record",
+        },
         "reproducibility": {
             "teacher_verification": "each condition re-infers 20 sampled frames one at a time; "
                                     "max |diff| = 1 LSB and zero frames above 1 LSB (batch rounding)",
-            "independent_recompute": "see data/multi_channel_restored/summary.json "
+            "independent_recompute": "see data/multi_channel_restored*/summary.json "
                                      "conditions[*].verify",
-            "cache_hashes": "every array SHA-256 is recorded in the summaries above; the caches "
-                            "are not committed to Git",
+            "cache_hashes": "every array SHA-256 is recorded in the summaries above (live or "
+                            "archived); the cache arrays themselves are not committed to Git",
         },
     }
     (ROOT / "audit" / "cache_provenance.json").write_text(
@@ -221,3 +231,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
