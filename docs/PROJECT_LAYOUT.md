@@ -14,7 +14,7 @@ C:\baidunetdiskdownload\kfm_restore_baseline
 
 ```text
 kfm_restore_baseline/
-├─ data/                                   # 本地数据缓存（不进 Git，约 137 GB）
+├─ data/                                   # 本地数据缓存（不进 Git，约 152 GB，2026-12-13 清理后）
 │  ├─ analog_cache/                        # 11.6 GB：clean + 5 档接收帧 memmap
 │  │  ├─ clean.npy                         #   (270,100,240,320) uint8，GT
 │  │  └─ noisy_{100..500}.npy              #   (270,100,240,320) uint8，实测接收帧
@@ -23,6 +23,9 @@ kfm_restore_baseline/
 │  ├─ analog_warped/                       # 115.9 GB：Farneback 预对齐参考缓存
 │  │  ├─ warped_neighbors_<rate>_6ref.npy  #   (270,100,6,240,320)，t±1/±2/±3
 │  │  └─ warped_keys_<rate>_gop{5,10,20}.npy  # (270,100,2,240,320)，前/后 Key
+│  ├─ xiph_cache/                          # 7.4 GB：Xiph 源数据（扁平索引 + splits/folds）
+│  ├─ xiph_restored/                       # 6.2 GB：Xiph 单 split 的 teacher 先验
+│  ├─ paper_figures_revision_20261210/     # 1.0 GB：仅 teacher/（A-S1 的 SFP 源与重建输入）
 │  └─ gop_metadata/                        # GOP=5/20 的旧 metadata 视图（仅 README/summary）
 ├─ docs/                                   # 项目文档与论文图
 ├─ runs/                                   # 训练配置、指标 JSON、保留的 checkpoint（1.2 GB）
