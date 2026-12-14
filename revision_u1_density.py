@@ -136,9 +136,12 @@ def assemble() -> None:
                 if not selected:
                     continue
                 psnr = np.array([float(row["psnr"]) for row in selected])
+                ssim = np.array([float(row["ssim"]) for row in selected])
                 common_rows.append({
                     "L": gop, "condition_id": cid, "method": method, "frames": len(selected),
-                    "psnr_mean": psnr.mean(),
+                    "psnr_mean": psnr.mean(), "ssim_mean": ssim.mean(),
+                    "q25_rate": float(((psnr >= 25) & (ssim >= 0.90)).mean()),
+                    "q30_rate": float(((psnr >= 30) & (ssim >= 0.95)).mean()),
                     "frames_note": "C = test scene x frame with frame % 5 != 0 (legal at L5/10/20)",
                 })
             # combined dump for cross-L paired bootstrap (method names carry L)
@@ -165,6 +168,27 @@ def assemble() -> None:
             writer.writeheader()
             writer.writerows(rows)
 
+    # family rows (new five / old five / ten equal) on the common-target set
+    family_rows = []
+    for gop in (5, 10, 20):
+        for method in ("raw", "sfp", "praf"):
+            for family_name, prefix in (("new5", "att_"), ("old5", "orig_"),
+                                        ("ten_equal", "")):
+                selected = [row for row in common_rows if row["L"] == gop
+                            and row["method"] == method
+                            and (not prefix or row["condition_id"].startswith(prefix))]
+                if not selected:
+                    continue
+                family_rows.append({
+                    "L": gop, "condition_id": family_name, "method": method,
+                    "frames": selected[0]["frames"] * len(selected),
+                    "psnr_mean": float(np.mean([row["psnr_mean"] for row in selected])),
+                    "ssim_mean": float(np.mean([row["ssim_mean"] for row in selected])),
+                    "q25_rate": float(np.mean([row["q25_rate"] for row in selected])),
+                    "q30_rate": float(np.mean([row["q30_rate"] for row in selected])),
+                    "frames_note": "family equal of condition means on C",
+                })
+    common_rows.extend(family_rows)
     write_csv(M / "u1_per_condition.csv", per_condition_rows)
     write_csv(M / "u1_common_targets.csv", common_rows)
 
