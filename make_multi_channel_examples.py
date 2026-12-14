@@ -89,11 +89,12 @@ def render_sample(condition_id: str, scene: str, frame: int, gop: int, device,
     noisy = batch["noisy"].to(device).float().div_(255.0)
     clean = batch["clean"].to(device).float().div_(255.0)
     meta = batch["meta"].to(device)
+    sfp_meta = batch.get("sfp_meta", batch["meta"]).to(device)
     prior = batch["prior"].to(device).float().div_(255.0)
     neighbors = batch["neighbors"].to(device).float().div_(255.0)
     keys = batch["keys"].to(device).float().div_(255.0)
     with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=device.type == "cuda"):
-        sfp = sfp_model(noisy, meta=meta)["restored"].float().clamp(0, 1)
+        sfp = sfp_model(noisy, meta=sfp_meta)["restored"].float().clamp(0, 1)
         praf = praf_model(noisy, neighbors, keys, meta, prior=prior)["restored"].float().clamp(0, 1)
 
     def psnr(prediction):

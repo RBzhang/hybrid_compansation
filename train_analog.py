@@ -369,23 +369,42 @@ def _git_commit() -> str:
         return "unknown"
 
 
-def _dataset_inputs() -> dict:
-    """Hashes of the caches/configs a run depends on (provenance, not gating)."""
-    watched = [
-        "runs/attenuation_300ksps_20261213/manifest.csv.gz",
-        "runs/attenuation_300ksps_20261213/audit/dataset_audit.json",
-        "data/multi_channel_cache/summary.json",
-        "data/multi_channel_restored/summary.json",
-        "data/multi_channel_warped/summary.json",
-        "data/analog_cache/summary.json",
-        "data/analog_restored/summary.json",
-        "data/analog_warped/summary.json",
+def _val_index_sha(dataset) -> str:
+    """Stable hash of the validation records actually used (condition, scene, frame)."""
+    digest = hashlib.sha256()
+    conditions = getattr(dataset, "conditions", ())
+    records = getattr(dataset, "records", [])
+    for scene, condition_index, frame in records:
+        cid = conditions[condition_index] if condition_index < len(conditions) else "?"
+        digest.update(f"{cid}|{scene}|{frame}\n".encode())
+    return digest.hexdigest()
+
+
+def _dataset_inputs(args) -> dict:
+    """Hashes of the caches a run actually opened (P0-A3: resolve the real paths).
+
+    The previous version watched a fixed list of default (A1) paths, so the G1/G2
+    runs recorded the A1 cache hashes instead of their own caches.  This version
+    resolves every path from the actual arguments.
+    """
+    watched: list[Path] = [
+        Path("runs/attenuation_300ksps_20261213/manifest.csv.gz"),
+        Path("runs/attenuation_300ksps_20261213/audit/dataset_audit.json"),
     ]
+    if args.dataset == "multi_channel":
+        roots = [args.cache_root, args.analog_cache_root]
+        if args.arch in ("v3", "v3j", "burst", "burstk"):
+            roots += [args.restored_root, args.warped_root]
+    else:
+        roots = [args.cache_root, args.restored_root, args.warped_root]
+    for root in roots:
+        if root:
+            watched.append(Path(root) / "summary.json")
     found: dict[str, dict] = {}
-    for path in watched:
-        target = Path(path)
+    for target in watched:
         if target.exists():
-            found[path] = {"sha256": _file_sha256(path), "bytes": target.stat().st_size}
+            found[str(target)] = {"sha256": _file_sha256(str(target)),
+                                  "bytes": target.stat().st_size}
     return found
 
 
@@ -667,7 +686,17 @@ def main() -> None:
              "start_step": start_step}
             if args.resume else None
         ),
-        "inputs": _dataset_inputs(),
+        "split": "train=000-215 / val=216-242 / test=243-269",
+        "val_index_sha256": _val_index_sha(val_set),
+        "ema_decay": args.ema_decay,
+        "ema_start": args.ema_start,
+        "init_weight": args.init_weight if args.init_checkpoint else None,
+        "roots": {
+            key: str(getattr(args, key))
+            for key in ("cache_root", "analog_cache_root", "restored_root", "warped_root")
+            if hasattr(args, key)
+        },
+        "inputs": _dataset_inputs(args),
     }
     (out_dir / "run_provenance.json").write_text(
         json.dumps(provenance, indent=2, ensure_ascii=False), encoding="utf-8"

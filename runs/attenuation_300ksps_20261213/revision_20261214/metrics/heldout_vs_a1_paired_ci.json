@@ -1,0 +1,288 @@
+{
+  "generated": "2026-12-14T22:11:58+0800",
+  "comparisons": {
+    "G1_vs_A1": {
+      "held_out_condition": "att_r300_a070",
+      "frames": 12150,
+      "all_condition_mean_diff": -0.027518775720164368,
+      "all_condition_ci95": [
+        -0.038757631393003325,
+        -0.01652028252880659
+      ],
+      "held_out_diff": -0.15887587119341573,
+      "held_out_ci95": [
+        -0.18683137796296198,
+        -0.13150474940329307
+      ],
+      "per_condition_ci95": {
+        "att_r300_a000": [
+          -0.06175340605967164,
+          -0.0395938038065835
+        ],
+        "att_r300_a060": [
+          -0.05015912643004245,
+          -0.029336161841564283
+        ],
+        "att_r300_a070": [
+          -0.18683137796296198,
+          -0.13150474940329307
+        ],
+        "att_r300_a080": [
+          0.015505584958848245,
+          0.03958226166666668
+        ],
+        "att_r300_a090": [
+          0.07085552587448635,
+          0.09618980791152165
+        ]
+      },
+      "held_out_q25_q30_ssim": {
+        "g": [
+          0.7407407407407407,
+          0.25020576131687244,
+          0.9179350456790124
+        ],
+        "a1": [
+          0.7617283950617284,
+          0.2868312757201646,
+          0.9216400222222221
+        ]
+      },
+      "all_conditions_q25_q30_ssim": {
+        "g": [
+          0.5994238683127572,
+          0.20995884773662551,
+          0.8992813248559672
+        ],
+        "a1": [
+          0.6031275720164609,
+          0.21958847736625514,
+          0.8996875215637861
+        ]
+      }
+    },
+    "G2_vs_A1": {
+      "held_out_condition": "att_r300_a090",
+      "frames": 12150,
+      "all_condition_mean_diff": -0.3915007929218101,
+      "all_condition_ci95": [
+        -0.4427760374094644,
+        -0.34382891795884685
+      ],
+      "held_out_diff": -2.7465172818930044,
+      "held_out_ci95": [
+        -2.981424521862141,
+        -2.527629805751029
+      ],
+      "per_condition_ci95": {
+        "att_r300_a000": [
+          0.2503502186934171,
+          0.2824105504012356
+        ],
+        "att_r300_a060": [
+          0.24342884864197767,
+          0.27427143668724296
+        ],
+        "att_r300_a070": [
+          0.19030701405349626,
+          0.21628899585390765
+        ],
+        "att_r300_a080": [
+          0.033900260936215273,
+          0.0825273523251042
+        ],
+        "att_r300_a090": [
+          -2.981424521862141,
+          -2.527629805751029
+        ]
+      },
+      "held_out_q25_q30_ssim": {
+        "g": [
+          0.0,
+          0.0,
+          0.7202059588477366
+        ],
+        "a1": [
+          0.1102880658436214,
+          0.00041152263374485596,
+          0.8257290958847736
+        ]
+      },
+      "all_conditions_q25_q30_ssim": {
+        "g": [
+          0.5982716049382716,
+          0.24148148148148146,
+          0.8809979
+        ],
+        "a1": [
+          0.6031275720164609,
+          0.21958847736625514,
+          0.8996875215637861
+        ]
+      }
+    }
+  },
+  "record_checks": {
+    "g1_sfp": {
+      "conditions": "att_r300_a000,att_r300_a060,att_r300_a080,att_r300_a090",
+      "held_out": "att_r300_a070",
+      "held_out_in_training_conditions": false,
+      "val_subset_per_condition": 200,
+      "val_conditions_seen": [
+        "att_r300_a000",
+        "att_r300_a060",
+        "att_r300_a080",
+        "att_r300_a090"
+      ],
+      "held_out_in_val_records": false,
+      "val_frames": {
+        "att_r300_a000": 200,
+        "att_r300_a060": 200,
+        "att_r300_a080": 200,
+        "att_r300_a090": 200
+      },
+      "resume_from": null
+    },
+    "g1_sfp_24k": {
+      "conditions": "att_r300_a000,att_r300_a060,att_r300_a080,att_r300_a090",
+      "held_out": "att_r300_a070",
+      "held_out_in_training_conditions": false,
+      "val_subset_per_condition": 200,
+      "val_conditions_seen": [
+        "att_r300_a000",
+        "att_r300_a060",
+        "att_r300_a080",
+        "att_r300_a090"
+      ],
+      "held_out_in_val_records": false,
+      "val_frames": {
+        "att_r300_a000": 200,
+        "att_r300_a060": 200,
+        "att_r300_a080": 200,
+        "att_r300_a090": 200
+      },
+      "resume_from": "runs/attenuation_300ksps_20261213/g1_sfp/last.pt"
+    },
+    "g1_praf": {
+      "conditions": "att_r300_a000,att_r300_a060,att_r300_a080,att_r300_a090",
+      "held_out": "att_r300_a070",
+      "held_out_in_training_conditions": false,
+      "val_subset_per_condition": 200,
+      "val_conditions_seen": [
+        "att_r300_a000",
+        "att_r300_a060",
+        "att_r300_a080",
+        "att_r300_a090"
+      ],
+      "held_out_in_val_records": false,
+      "val_frames": {
+        "att_r300_a000": 200,
+        "att_r300_a060": 200,
+        "att_r300_a080": 200,
+        "att_r300_a090": 200
+      },
+      "resume_from": null
+    },
+    "g1_praf_ssim": {
+      "conditions": "att_r300_a000,att_r300_a060,att_r300_a080,att_r300_a090",
+      "held_out": "att_r300_a070",
+      "held_out_in_training_conditions": false,
+      "val_subset_per_condition": 200,
+      "val_conditions_seen": [
+        "att_r300_a000",
+        "att_r300_a060",
+        "att_r300_a080",
+        "att_r300_a090"
+      ],
+      "held_out_in_val_records": false,
+      "val_frames": {
+        "att_r300_a000": 200,
+        "att_r300_a060": 200,
+        "att_r300_a080": 200,
+        "att_r300_a090": 200
+      },
+      "resume_from": "runs/attenuation_300ksps_20261213/g1_praf/best_ema.pt"
+    },
+    "g2_sfp": {
+      "conditions": "att_r300_a000,att_r300_a060,att_r300_a070,att_r300_a080",
+      "held_out": "att_r300_a090",
+      "held_out_in_training_conditions": false,
+      "val_subset_per_condition": 200,
+      "val_conditions_seen": [
+        "att_r300_a000",
+        "att_r300_a060",
+        "att_r300_a070",
+        "att_r300_a080"
+      ],
+      "held_out_in_val_records": false,
+      "val_frames": {
+        "att_r300_a000": 200,
+        "att_r300_a060": 200,
+        "att_r300_a070": 200,
+        "att_r300_a080": 200
+      },
+      "resume_from": null
+    },
+    "g2_sfp_24k": {
+      "conditions": "att_r300_a000,att_r300_a060,att_r300_a070,att_r300_a080",
+      "held_out": "att_r300_a090",
+      "held_out_in_training_conditions": false,
+      "val_subset_per_condition": 200,
+      "val_conditions_seen": [
+        "att_r300_a000",
+        "att_r300_a060",
+        "att_r300_a070",
+        "att_r300_a080"
+      ],
+      "held_out_in_val_records": false,
+      "val_frames": {
+        "att_r300_a000": 200,
+        "att_r300_a060": 200,
+        "att_r300_a070": 200,
+        "att_r300_a080": 200
+      },
+      "resume_from": "runs/attenuation_300ksps_20261213/g2_sfp/last.pt"
+    },
+    "g2_praf": {
+      "conditions": "att_r300_a000,att_r300_a060,att_r300_a070,att_r300_a080",
+      "held_out": "att_r300_a090",
+      "held_out_in_training_conditions": false,
+      "val_subset_per_condition": 200,
+      "val_conditions_seen": [
+        "att_r300_a000",
+        "att_r300_a060",
+        "att_r300_a070",
+        "att_r300_a080"
+      ],
+      "held_out_in_val_records": false,
+      "val_frames": {
+        "att_r300_a000": 200,
+        "att_r300_a060": 200,
+        "att_r300_a070": 200,
+        "att_r300_a080": 200
+      },
+      "resume_from": null
+    },
+    "g2_praf_ssim": {
+      "conditions": "att_r300_a000,att_r300_a060,att_r300_a070,att_r300_a080",
+      "held_out": "att_r300_a090",
+      "held_out_in_training_conditions": false,
+      "val_subset_per_condition": 200,
+      "val_conditions_seen": [
+        "att_r300_a000",
+        "att_r300_a060",
+        "att_r300_a070",
+        "att_r300_a080"
+      ],
+      "held_out_in_val_records": false,
+      "val_frames": {
+        "att_r300_a000": 200,
+        "att_r300_a060": 200,
+        "att_r300_a070": 200,
+        "att_r300_a080": 200
+      },
+      "resume_from": "runs/attenuation_300ksps_20261213/g2_praf/best_ema.pt"
+    }
+  },
+  "note": "paired scene bootstrap (27 scenes, 5000 draws, seed 20261213); the G1/G2 validation subsets are 200/200 per condition vs A1 400/300 and runs are single-seed, so differences are descriptive, not a strict single-variable test"
+}

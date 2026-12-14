@@ -1,0 +1,42 @@
+{
+  "kind": "reference_only_baselines",
+  "generated": "2026-12-14T20:49:12+0800",
+  "split": "test",
+  "gop": 5,
+  "scenes": 27,
+  "frames_per_scene": 80,
+  "targets": 2160,
+  "rate_dependence": "none: only GT references are read, so the five attenuation conditions share the same predictions and are not independent samples",
+  "caveats": [
+    "low-cost baselines, not a state-of-the-art VFI bound",
+    "they transmit no analogue intermediate frame, so the same reference density is not the same total transmission budget",
+    "tail frames have no future Key; the linear variant falls back to hold-last"
+  ],
+  "methods": {
+    "hold_last": {
+      "frames": 2160,
+      "psnr_mean": 16.908555712305095,
+      "ssim_mean": 0.3963645948338564,
+      "mse_mean": 0.026592778786646332,
+      "mae_255_mean": 25.292964718076917,
+      "pooled_psnr": 15.752362791162561,
+      "q25_rate": 0.018055555555555554,
+      "q30_rate": 0.0032407407407407406,
+      "psnr_p5": 12.365369208556405,
+      "psnr_p95": 24.360470112960332
+    },
+    "linear_two_reference": {
+      "frames": 2160,
+      "psnr_mean": 18.996939396872733,
+      "ssim_mean": 0.4569328889733663,
+      "mse_mean": 0.016519480676827326,
+      "mae_255_mean": 20.14654868123708,
+      "pooled_psnr": 17.820036097234645,
+      "q25_rate": 0.03194444444444444,
+      "q30_rate": 0.0023148148148148147,
+      "psnr_p5": 14.373202163413017,
+      "psnr_p95": 26.693283749880813
+    }
+  },
+  "seconds": 14.1
+}

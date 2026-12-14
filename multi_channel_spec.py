@@ -114,6 +114,38 @@ def condition(cid: str) -> Condition:
         raise ValueError(f"unknown condition_id {cid!r}; choose from {tuple(CONDITIONS)}") from None
 
 
+def build_metadata_for_rate(rate_ksps: int, frame: int, gop: int) -> list[float]:
+    """The 12-D metadata vector of the multi-channel protocol (pure, torch-free).
+
+    Semantics and order are unchanged from the original dataset ``_metadata``:
+    constant, next-valid, distance to the previous Key, distance to the next Key
+    (zero when the tail has no future Key), normalised rate, five rate
+    one-hot entries, tail flag and ``gop/10``.
+
+    ``gop`` here is the *reference schedule whose distances are being encoded*.
+    For the PRAF it is the evaluation L; for the SFP it is the L fixed at the
+    SFP's training time (see :func:`build_metadata` and ``sfp_meta``).
+    """
+    prev_key, next_key, next_valid = key_indices(frame, gop)
+    rate_norm = rate_ksps / float(max(DEFAULT_RATES))
+    one_hot = [1.0 if rate_ksps == item else 0.0 for item in DEFAULT_RATES]
+    return [
+        1.0,
+        float(next_valid),
+        (frame - prev_key) / float(gop),
+        (next_key - frame) / float(gop) if next_valid else 0.0,
+        rate_norm,
+        *one_hot,
+        float(next_valid == 0),
+        gop / 10.0,
+    ]
+
+
+def build_metadata(condition_id: str, frame: int, gop: int) -> list[float]:
+    """Metadata for a (condition, frame) under schedule ``gop``."""
+    return build_metadata_for_rate(condition(condition_id).pixel_rate_ksps, frame, gop)
+
+
 def gop_counts(gop: int) -> dict[str, int]:
     """Target counts per split for one condition (No-Key frames only)."""
     keys = len(range(0, FRAMES, gop))

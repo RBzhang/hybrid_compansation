@@ -1,0 +1,44 @@
+{
+  "note": "specialists are 12k-step single-condition SFPs without FFT; shared A1 SFP is 24k steps over five conditions with FFT; not an identical recipe",
+  "comparisons": {
+    "a000": {
+      "condition_id": "att_r300_a000",
+      "frames": 2430,
+      "specialist_psnr_mean": 26.014484102469133,
+      "shared_psnr_mean": 26.011928486008234,
+      "diff_psnr_mean": 0.0025556164609053613,
+      "diff_ci95": [
+        -0.018101135545267488,
+        0.020130623765432117
+      ],
+      "scenes": 27,
+      "pairing": "same (condition, scene, frame), shared A1 SFP rows"
+    },
+    "a080": {
+      "condition_id": "att_r300_a080",
+      "frames": 2430,
+      "specialist_psnr_mean": 24.052296158436214,
+      "shared_psnr_mean": 24.085130544444443,
+      "diff_psnr_mean": -0.03283438600823047,
+      "diff_ci95": [
+        -0.04913103215020575,
+        -0.01685111137860086
+      ],
+      "scenes": 27,
+      "pairing": "same (condition, scene, frame), shared A1 SFP rows"
+    },
+    "a090": {
+      "condition_id": "att_r300_a090",
+      "frames": 2430,
+      "specialist_psnr_mean": 21.9440000872428,
+      "shared_psnr_mean": 21.843620811111112,
+      "diff_psnr_mean": 0.10037927613168726,
+      "diff_ci95": [
+        0.0767602575823046,
+        0.12889445583333334
+      ],
+      "scenes": 27,
+      "pairing": "same (condition, scene, frame), shared A1 SFP rows"
+    }
+  }
+}

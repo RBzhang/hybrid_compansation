@@ -23,6 +23,7 @@ from torch.utils.data import Dataset
 
 from multi_channel_spec import (  # noqa: F401 - re-exported for callers
     ATT_CONDITIONS,
+    build_metadata,
     ATT_ROOT,
     CONDITIONS,
     DEFAULT_RATES,
@@ -83,6 +84,8 @@ class MultiChannelDataset(Dataset):
         preload: bool = True,
         preload_restored: bool = False,
         shared_arrays: dict | None = None,
+        sfp_meta_gop: int | None = None,
+        scene_list: Iterable[int] | None = None,
     ):
         if split not in SPLITS:
             raise ValueError(f"split must be one of {tuple(SPLITS)}")
@@ -99,6 +102,18 @@ class MultiChannelDataset(Dataset):
         self.train = (split == "train") if train is None else bool(train)
         self.offsets = tuple(int(offset) for offset in neighbor_offsets)
         self.prealigned = bool(prealigned)
+        # SFP metadata is frozen at the SFP checkpoint's training L (P0-A2); the
+        # PRAF keeps the evaluation-L metadata.
+        self.sfp_meta_gop = int(sfp_meta_gop) if sfp_meta_gop is not None else None
+        # Test-scene cache mode: arrays hold only the listed scenes and are indexed
+        # by position in this list (global scene ids stay in the records/output).
+        self._scene_list = (
+            tuple(int(scene) for scene in scene_list) if scene_list is not None else None
+        )
+        self._scene_index = (
+            {scene: position for position, scene in enumerate(self._scene_list)}
+            if self._scene_list is not None else None
+        )
         self.cache_root = Path(cache_root)
         self.restored_root = Path(restored_root) if restored_root else None
         self.warped_root = Path(warped_root) if warped_root else None
@@ -190,28 +205,16 @@ class MultiChannelDataset(Dataset):
         return counts
 
     # -- sampling --------------------------------------------------------
+    def _local(self, scene: int) -> int:
+        return self._scene_index[scene] if self._scene_index is not None else scene
+
     def _frame(self, array: np.ndarray, scene: int, frame: int) -> torch.Tensor:
         frame = int(min(max(frame, 0), FRAMES - 1))
-        return torch.from_numpy(np.array(array[scene, frame])).unsqueeze(0)
+        return torch.from_numpy(np.array(array[self._local(scene), frame])).unsqueeze(0)
 
-    def _metadata(self, cid: str, frame: int) -> torch.Tensor:
-        spec = condition(cid)
-        prev_key, next_key, next_valid = key_indices(frame, self.gop)
-        rate_norm = spec.pixel_rate_ksps / float(max(DEFAULT_RATES))
-        one_hot = [1.0 if spec.pixel_rate_ksps == item else 0.0 for item in DEFAULT_RATES]
-        return torch.tensor(
-            [
-                1.0,
-                float(next_valid),
-                (frame - prev_key) / float(self.gop),
-                (next_key - frame) / float(self.gop) if next_valid else 0.0,
-                rate_norm,
-                *one_hot,
-                float(next_valid == 0),
-                self.gop / 10.0,
-            ],
-            dtype=torch.float32,
-        )
+    def _metadata(self, cid: str, frame: int, gop: int | None = None) -> torch.Tensor:
+        gop = self.gop if gop is None else int(gop)
+        return torch.tensor(build_metadata(cid, frame, gop), dtype=torch.float32)
 
     def __getitem__(self, index: int) -> dict:
         scene, condition_index, frame = self.records[index]
@@ -221,9 +224,9 @@ class MultiChannelDataset(Dataset):
         clean = self._frame(self._clean, scene, frame)
 
         if self.prealigned:
-            neighbors = self._warped_neighbors[cid][scene, frame]
+            neighbors = self._warped_neighbors[cid][self._local(scene), frame]
             neighbors = torch.from_numpy(np.array(neighbors)).unsqueeze(1)
-            keys = self._warped_keys[cid][scene, frame]
+            keys = self._warped_keys[cid][self._local(scene), frame]
             keys = torch.from_numpy(np.array(keys)).unsqueeze(1)
             if neighbors.shape[0] != len(self.offsets):
                 raise ValueError(
@@ -252,7 +255,10 @@ class MultiChannelDataset(Dataset):
             "neighbors": neighbors,
             "keys": keys,
             "ref_masks": None,
-            "meta": self._metadata(cid, frame),
+            "meta": self._metadata(cid, frame, self.gop),
+            "sfp_meta": self._metadata(
+                cid, frame, self.sfp_meta_gop if self.sfp_meta_gop is not None else self.gop
+            ),
             "scene": f"{scene:03d}",
             "sequence_id": scene,
             "frame": frame,
@@ -298,6 +304,7 @@ def multi_channel_collate(batch: list[dict]) -> dict:
         "prior": torch.stack([item["prior"] for item in batch]),
         "neighbors": torch.stack([item["neighbors"] for item in batch]),
         "meta": torch.stack([item["meta"] for item in batch]),
+        "sfp_meta": torch.stack([item["sfp_meta"] for item in batch]),
         "keys": torch.stack([item["keys"] for item in batch])
         if all(item["keys"].shape[0] > 0 for item in batch)
         else None,

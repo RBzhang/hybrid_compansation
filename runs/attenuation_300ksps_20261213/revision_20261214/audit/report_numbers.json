@@ -1,0 +1,199 @@
+{
+  "generated": "revision-report-check",
+  "values": {
+    "a1_density_praf": {
+      "a1_l5": 31.2792,
+      "a1_l10": 29.8484,
+      "a1_l20": 28.4904
+    },
+    "u1_density_praf_new5": {
+      "u1_l5": 31.2096,
+      "u1_l10": 29.7737,
+      "u1_l20": 28.4114
+    },
+    "u1_minus_a1": {
+      "l5": -0.0696,
+      "l10": -0.0747,
+      "l20": -0.079
+    },
+    "a1_l10_praf": {
+      "frames": 36450,
+      "psnr_mean": 29.848447876131686,
+      "ssim_mean": 0.899687521563786,
+      "pooled_psnr": 28.578833798761035,
+      "q25": 0.6031275720164609,
+      "q30": 0.21958847736625514
+    },
+    "a1_sfpfix_l5_praf_minus_sfp": 6.599496593240737,
+    "a1_sfpfix_l20_praf_minus_sfp": 3.810083522729041,
+    "g1_70_praf": 30.65222396954733,
+    "g2_90_praf": 23.957199971604936,
+    "a1_l10_70_praf": 30.81109984074074,
+    "a1_l10_90_praf": 26.70371725349794,
+    "g1_minus_a1_70": -0.1589,
+    "g2_minus_a1_90": -2.7465,
+    "u1_win_rate": {
+      "orig_r100": 99.9588,
+      "orig_r200": 100.0,
+      "orig_r300": 100.0,
+      "orig_r400": 100.0,
+      "orig_r500": 100.0,
+      "att_r300_a000": 100.0,
+      "att_r300_a060": 100.0,
+      "att_r300_a070": 100.0,
+      "att_r300_a080": 100.0,
+      "att_r300_a090": 100.0
+    },
+    "u1_scene_condition_positive": [
+      270,
+      270
+    ],
+    "u1_per_condition_diff_vs_a1": {
+      "att_r300_a000": -0.2029,
+      "att_r300_a060": -0.1875,
+      "att_r300_a070": -0.1319,
+      "att_r300_a080": 0.0445,
+      "att_r300_a090": 0.1039
+    },
+    "d3_fb_fraction_percent": {
+      "000": {
+        "noisy": 36.09,
+        "prior": 34.38,
+        "clean": 34.12
+      },
+      "080": {
+        "noisy": 36.08,
+        "prior": 34.89,
+        "clean": 34.12
+      },
+      "090": {
+        "noisy": 36.63,
+        "prior": 37.01,
+        "clean": 34.12
+      }
+    },
+    "d3_fb_mean_px": {
+      "000": {
+        "noisy": 1.255,
+        "prior": 1.189,
+        "clean": 1.179
+      },
+      "080": {
+        "noisy": 1.22,
+        "prior": 1.202,
+        "clean": 1.179
+      },
+      "090": {
+        "noisy": 1.078,
+        "prior": 1.244,
+        "clean": 1.179
+      }
+    },
+    "d3_oracle_model_db": 0.33,
+    "d1_specialist_sfp": {
+      "a000": 26.014,
+      "a080": 24.052,
+      "a090": 21.944
+    },
+    "d1_shared_a1_sfp": {
+      "000": 26.012,
+      "060": 25.941,
+      "070": 25.514,
+      "080": 24.085,
+      "090": 21.844
+    },
+    "d2_row_sd_0": {
+      "raw": 2.82,
+      "sfp": 0.88,
+      "praf": 0.48
+    },
+    "d2_row_sd_90": {
+      "raw": 6.42,
+      "sfp": 4.56,
+      "praf": 1.31
+    }
+  },
+  "checks": [
+    {
+      "name": "a1_l5 density value in doc",
+      "ok": true,
+      "detail": "31.2792"
+    },
+    {
+      "name": "a1_l10 density value in doc",
+      "ok": true,
+      "detail": "29.8484"
+    },
+    {
+      "name": "a1_l20 density value in doc",
+      "ok": true,
+      "detail": "28.4904"
+    },
+    {
+      "name": "the old wrong A1 density row is gone",
+      "ok": true,
+      "detail": "31.13/29.85/28.27"
+    },
+    {
+      "name": "A1 L10 ref-only PRAF SSIM in doc",
+      "ok": true,
+      "detail": "0.8997"
+    },
+    {
+      "name": "A1 L10 ref-only PRAF Q25 in doc",
+      "ok": true,
+      "detail": "60.3%"
+    },
+    {
+      "name": "A1 L10 ref-only pooled PSNR in doc",
+      "ok": true,
+      "detail": "28.58"
+    },
+    {
+      "name": "G1 held-out diff in doc",
+      "ok": true,
+      "detail": "0.1588"
+    },
+    {
+      "name": "G2 held-out diff in doc",
+      "ok": true,
+      "detail": "2.7465"
+    },
+    {
+      "name": "G2 held-out Q25 note in doc",
+      "ok": true,
+      "detail": "3.5302"
+    },
+    {
+      "name": "D3 0 dB prior FB fraction in doc",
+      "ok": true,
+      "detail": "34.38%"
+    },
+    {
+      "name": "D3 90 dB noisy FB fraction in doc",
+      "ok": true,
+      "detail": "36.63%"
+    },
+    {
+      "name": "SFP-fixed density gains in doc",
+      "ok": true,
+      "detail": "6.60/3.81"
+    },
+    {
+      "name": "U1 win-rate note in doc",
+      "ok": true,
+      "detail": "99.9588%"
+    },
+    {
+      "name": "U1 per-condition 0 dB diff in doc",
+      "ok": true,
+      "detail": "0.203"
+    },
+    {
+      "name": "U1 must not be framed as a positive gain",
+      "ok": true,
+      "detail": "removed claims"
+    }
+  ],
+  "doc": "docs\\ATTENUATION_300KSPS_TRAINING_RESULTS.md"
+}

@@ -1,0 +1,11 @@
+full L10 build: returncode=0 expected_ok=True -> PASS
+keys-only L5,20: returncode=0 expected_ok=True -> PASS
+neighbours and L10 SHA preserved after keys-only: PASS
+keys-only L10 again: returncode=0 expected_ok=True -> PASS
+L10 SHA unchanged on rebuild: PASS
+incompatible teacher: returncode=1 expected_ok=False -> PASS
+flow diagnostic in normal out: returncode=1 expected_ok=False -> PASS
+different offsets: returncode=1 expected_ok=False -> PASS
+different scene list: returncode=1 expected_ok=False -> PASS
+missing array: returncode=1 expected_ok=False -> PASS
+RESULT: PASS (10/10)

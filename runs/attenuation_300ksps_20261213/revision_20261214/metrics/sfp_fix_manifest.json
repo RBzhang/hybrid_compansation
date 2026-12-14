@@ -1,0 +1,42 @@
+{
+  "re_evaluations": {
+    "a1_sfpfix_l5": {
+      "old_dump": "runs\\attenuation_300ksps_20261213\\metrics\\a1_test_l5.csv.gz",
+      "merged_dump": "runs\\attenuation_300ksps_20261213\\revision_20261214\\metrics\\a1_sfpfix_l5.csv.gz",
+      "gop": 5,
+      "sfp_meta_gop": 10
+    },
+    "a1_sfpfix_l20": {
+      "old_dump": "runs\\attenuation_300ksps_20261213\\metrics\\a1_test_l20.csv.gz",
+      "merged_dump": "runs\\attenuation_300ksps_20261213\\revision_20261214\\metrics\\a1_sfpfix_l20.csv.gz",
+      "gop": 20,
+      "sfp_meta_gop": 10
+    },
+    "r0_sfpfix_l10": {
+      "old_dump": "runs\\attenuation_300ksps_20261213\\metrics\\r0_test_l10.csv.gz",
+      "merged_dump": "runs\\attenuation_300ksps_20261213\\revision_20261214\\metrics\\r0_sfpfix_l10.csv.gz",
+      "gop": 10,
+      "sfp_meta_gop": 5
+    }
+  },
+  "regressions": {
+    "u1_l10": {
+      "frames": 24300,
+      "identical": true,
+      "max_abs_psnr_diff": 0.0,
+      "max_abs_ssim_diff": 0.0
+    },
+    "g1_l10": {
+      "frames": 12150,
+      "identical": true,
+      "max_abs_psnr_diff": 0.0,
+      "max_abs_ssim_diff": 0.0
+    },
+    "g2_l10": {
+      "frames": 12150,
+      "identical": true,
+      "max_abs_psnr_diff": 0.0,
+      "max_abs_ssim_diff": 0.0
+    }
+  }
+}

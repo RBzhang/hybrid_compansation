@@ -192,3 +192,47 @@ foreach ($c in 'att_r300_a000','att_r300_a080','att_r300_a090') {
 & $py build_multi_channel_report.py `
   --manifest runs/attenuation_300ksps_20261213/metrics/report_manifest_a1.json
 ```
+
+## 9. 第二轮修订（2026-12-14，P0-A1/A2/A3/B1/B2、P1-A、P1-B、§8）
+
+新代码与输出均在 `runs/attenuation_300ksps_20261213/revision_20261214/`，不覆盖旧文件。
+
+```powershell
+# P0-A2: fixed SFP metadata audit + re-evaluation (PRAF untouched)
+& $py revision_audit_sfp_metadata.py
+& $py revision_reeval_sfp.py                 # A1 L5/L20, R0 L10 + U1/G1/G2 regression
+
+# P0-A3: slot audit / cache manifest v2 / provenance reconciliation / builder tests
+& $py revision_audit_a3.py
+& $py revision_test_cache_builder.py
+
+# P0-B1: U1 ten-condition test caches + density/full-video/reference-only
+& $py revision_prepare_u1_test_cache.py
+& $py revision_u1_density.py
+
+# P0-B2: retransmission sensitivity T/C/W/W-all
+& $py revision_retransmission_sensitivity.py
+
+# §8 supplements
+& $py revision_heldout_vs_a1.py
+& $py revision_d1_ci.py
+
+# P1-A: source ablation M0-M3 (frozen U1, L10, 0/80/90, 27 test scenes)
+& $py revision_source_ablation.py --build --evaluate --assemble
+
+# P1-B: D2 U1 full-test error structure (27 scenes x 5 conditions)
+& $py analyze_multi_channel_error_structure.py `
+  --sfp runs/attenuation_300ksps_20261213/u1_sfp_24k/best.pt `
+  --praf runs/attenuation_300ksps_20261213/u1_praf_ssim/best_ema.pt `
+  --conditions att_r300_a000,att_r300_a060,att_r300_a070,att_r300_a080,att_r300_a090 `
+  --scenes 243,244,245,246,247,248,249,250,251,252,253,254,255,256,257,258,259,260,261,262,263,264,265,266,267,268,269 `
+  --scene-list 243,244,245,246,247,248,249,250,251,252,253,254,255,256,257,258,259,260,261,262,263,264,265,266,267,268,269 `
+  --sfp-meta-gop 10 --cache-root data/multi_channel_u1_test/cache `
+  --analog-cache-root data/multi_channel_u1_test/cache `
+  --restored-root data/multi_channel_u1_test/restored --warped-root data/multi_channel_u1_test/warped `
+  --out runs/attenuation_300ksps_20261213/revision_20261214/metrics/error_structure_u1.json `
+  --csv-out runs/attenuation_300ksps_20261213/revision_20261214/metrics/error_structure.csv `
+  --scene-csv runs/attenuation_300ksps_20261213/revision_20261214/metrics/error_structure_scenes.csv
+& $py revision_d3_distance.py
+& $py revision_check_numbers.py
+```

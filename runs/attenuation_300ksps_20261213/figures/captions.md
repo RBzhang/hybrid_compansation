@@ -10,4 +10,6 @@ F-AT4 | Full-video SSIM of the systems vs A (2,700 frames per condition). Hybrid
 
 F-AT5a | Qualitative panel at the pre-registered median PRAF case (0 dB, L=10): the same scene/frame shown for all five attenuation conditions, columns Raw / SFP / PRAF / GT. Numbers are per-frame PSNR.
 
-F-AT5b | Qualitative panel at the pre-registered low-gain (5th percentile) PRAF case, same layout and selection rule.
+F-AT5b | Qualitative panel at the 5th-percentile **absolute PRAF PSNR** case at 0 dB (scene 258/frame 65): a low-quality frame, **not** a low-gain frame. Same layout and selection rule. PRAF at 0 dB is 26.08 dB.
+
+F-AT5c (revision_20261214/figures/F-AT5_qualitative_low_gain) | Qualitative panel at the **5th-percentile per-frame gain (PRAF − matched SFP)** at 0 dB (scene 251/frame 63), same layout. This is the low-gain sample required by the P0-A1 correction; at 0 dB its PRAF is 26.27 dB and SFP 24.45 dB (gain ≈1.8 dB). A1 weights, L=10, alignment recomputed on the fly from the A1 teacher-only prior.

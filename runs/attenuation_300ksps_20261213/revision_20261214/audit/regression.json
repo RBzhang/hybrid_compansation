@@ -1,0 +1,165 @@
+{
+  "generated": "revision-sfp-metadata-regression",
+  "fixed_meta_error": null,
+  "affected_arms": {
+    "a1_sfpfix_l5": {
+      "old_dump": "runs\\attenuation_300ksps_20261213\\metrics\\a1_test_l5.csv.gz",
+      "merged_dump": "runs\\attenuation_300ksps_20261213\\revision_20261214\\metrics\\a1_sfpfix_l5.csv.gz",
+      "sfp_rows_changed": true,
+      "praf_rows_identical": true,
+      "raw_rows_identical": true,
+      "detail": {
+        "sfp": {
+          "rows": 10800,
+          "identity_sets_equal": true,
+          "max_abs_psnr_diff": 0.39514400000000194,
+          "max_abs_ssim_diff": 0.003827000000000025,
+          "identical": false
+        },
+        "praf": {
+          "rows": 10800,
+          "identity_sets_equal": true,
+          "max_abs_psnr_diff": 0.0,
+          "max_abs_ssim_diff": 0.0,
+          "identical": true
+        },
+        "raw": {
+          "rows": 10800,
+          "identity_sets_equal": true,
+          "max_abs_psnr_diff": 0.0,
+          "max_abs_ssim_diff": 0.0,
+          "identical": true
+        }
+      },
+      "old_sfp_psnr_by_condition": {
+        "att_r300_a000": 26.01771647083333,
+        "att_r300_a060": 25.94520422083333,
+        "att_r300_a070": 25.521036953240746,
+        "att_r300_a080": 24.087218190277778,
+        "att_r300_a090": 21.827618316203704
+      },
+      "new_sfp_psnr_by_condition": {
+        "att_r300_a000": 26.01408825277778,
+        "att_r300_a060": 25.940980337962962,
+        "att_r300_a070": 25.51349762685185,
+        "att_r300_a080": 24.085528113425923,
+        "att_r300_a090": 21.844366222685185
+      }
+    },
+    "a1_sfpfix_l20": {
+      "old_dump": "runs\\attenuation_300ksps_20261213\\metrics\\a1_test_l20.csv.gz",
+      "merged_dump": "runs\\attenuation_300ksps_20261213\\revision_20261214\\metrics\\a1_sfpfix_l20.csv.gz",
+      "sfp_rows_changed": true,
+      "praf_rows_identical": true,
+      "raw_rows_identical": true,
+      "detail": {
+        "sfp": {
+          "rows": 12825,
+          "identity_sets_equal": true,
+          "max_abs_psnr_diff": 0.6874369999999992,
+          "max_abs_ssim_diff": 0.013846999999999943,
+          "identical": false
+        },
+        "praf": {
+          "rows": 12825,
+          "identity_sets_equal": true,
+          "max_abs_psnr_diff": 0.0,
+          "max_abs_ssim_diff": 0.0,
+          "identical": true
+        },
+        "raw": {
+          "rows": 12825,
+          "identity_sets_equal": true,
+          "max_abs_psnr_diff": 0.0,
+          "max_abs_ssim_diff": 0.0,
+          "identical": true
+        }
+      },
+      "old_sfp_psnr_by_condition": {
+        "att_r300_a000": 25.892340317348925,
+        "att_r300_a060": 25.82498309707602,
+        "att_r300_a070": 25.414801140740742,
+        "att_r300_a080": 24.04127800116959,
+        "att_r300_a090": 21.785145067446393
+      },
+      "new_sfp_psnr_by_condition": {
+        "att_r300_a000": 26.014171421442498,
+        "att_r300_a060": 25.942209691617933,
+        "att_r300_a070": 25.5147110877193,
+        "att_r300_a080": 24.086626798440548,
+        "att_r300_a090": 21.84369174269006
+      }
+    },
+    "r0_sfpfix_l10": {
+      "old_dump": "runs\\attenuation_300ksps_20261213\\metrics\\r0_test_l10.csv.gz",
+      "merged_dump": "runs\\attenuation_300ksps_20261213\\revision_20261214\\metrics\\r0_sfpfix_l10.csv.gz",
+      "sfp_rows_changed": true,
+      "praf_rows_identical": true,
+      "raw_rows_identical": true,
+      "detail": {
+        "sfp": {
+          "rows": 12150,
+          "identity_sets_equal": true,
+          "max_abs_psnr_diff": 1.0587440000000008,
+          "max_abs_ssim_diff": 0.019795000000000007,
+          "identical": false
+        },
+        "praf": {
+          "rows": 12150,
+          "identity_sets_equal": true,
+          "max_abs_psnr_diff": 0.0,
+          "max_abs_ssim_diff": 0.0,
+          "identical": true
+        },
+        "raw": {
+          "rows": 12150,
+          "identity_sets_equal": true,
+          "max_abs_psnr_diff": 0.0,
+          "max_abs_ssim_diff": 0.0,
+          "identical": true
+        }
+      },
+      "old_sfp_psnr_by_condition": {
+        "att_r300_a000": 22.63296088148148,
+        "att_r300_a060": 22.64939344979424,
+        "att_r300_a070": 22.779347453909466,
+        "att_r300_a080": 23.719323693004114,
+        "att_r300_a090": 19.618350170781895
+      },
+      "new_sfp_psnr_by_condition": {
+        "att_r300_a000": 22.887124746090535,
+        "att_r300_a060": 22.90504617942387,
+        "att_r300_a070": 23.052050499588475,
+        "att_r300_a080": 23.91686304979424,
+        "att_r300_a090": 19.417693080658434
+      }
+    }
+  },
+  "regressions": {
+    "u1_l10": {
+      "rows": 24300,
+      "identity_sets_equal": true,
+      "max_abs_psnr_diff": 0.0,
+      "max_abs_ssim_diff": 0.0,
+      "identical": true,
+      "status": "pass"
+    },
+    "g1_l10": {
+      "rows": 12150,
+      "identity_sets_equal": true,
+      "max_abs_psnr_diff": 0.0,
+      "max_abs_ssim_diff": 0.0,
+      "identical": true,
+      "status": "pass"
+    },
+    "g2_l10": {
+      "rows": 12150,
+      "identity_sets_equal": true,
+      "max_abs_psnr_diff": 0.0,
+      "max_abs_ssim_diff": 0.0,
+      "identical": true,
+      "status": "pass"
+    }
+  },
+  "note": "affected arms were re-evaluated with --sfp-meta-gop at the SFP training L; PRAF/raw rows must be identical.  G1/G2/U1 regression runs used batch size 4 like the original driver; max |ΔPSNR| = 0 means bit-identical rows."
+}

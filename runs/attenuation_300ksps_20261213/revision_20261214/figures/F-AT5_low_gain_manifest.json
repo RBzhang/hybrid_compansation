@@ -1,0 +1,52 @@
+{
+  "rule": "5th percentile of per-frame gain PRAF-SFP at 0 dB (L=10), same scene/frame across the five attenuation conditions",
+  "scene": "251",
+  "frame": 63,
+  "rows": [
+    {
+      "condition_id": "att_r300_a000",
+      "attenuation_db": 0,
+      "psnr": {
+        "raw": 20.151348114013672,
+        "sfp": 24.452421188354492,
+        "praf": 26.273649215698242
+      }
+    },
+    {
+      "condition_id": "att_r300_a060",
+      "attenuation_db": 60,
+      "psnr": {
+        "raw": 20.106382369995117,
+        "sfp": 24.40462303161621,
+        "praf": 26.167879104614258
+      }
+    },
+    {
+      "condition_id": "att_r300_a070",
+      "attenuation_db": 70,
+      "psnr": {
+        "raw": 20.23571014404297,
+        "sfp": 23.98757553100586,
+        "praf": 25.85219383239746
+      }
+    },
+    {
+      "condition_id": "att_r300_a080",
+      "attenuation_db": 80,
+      "psnr": {
+        "raw": 19.60101318359375,
+        "sfp": 22.612407684326172,
+        "praf": 24.971216201782227
+      }
+    },
+    {
+      "condition_id": "att_r300_a090",
+      "attenuation_db": 90,
+      "psnr": {
+        "raw": 17.383773803710938,
+        "sfp": 20.63076400756836,
+        "praf": 23.49610137939453
+      }
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "rows": 572400,
+  "targets": 71550,
+  "conditions": [
+    "orig_r100",
+    "orig_r200",
+    "orig_r300",
+    "orig_r400",
+    "orig_r500",
+    "att_r300_a000",
+    "att_r300_a060",
+    "att_r300_a070",
+    "att_r300_a080",
+    "att_r300_a090"
+  ],
+  "test_scenes": [
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259,
+    260,
+    261,
+    262,
+    263,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+  ],
+  "L": [
+    5,
+    10,
+    20
+  ],
+  "slot_counts_by_L_kind": {
+    "5|analog_prior": 97200,
+    "5|digital_gt": 75600,
+    "10|analog_prior": 129600,
+    "10|digital_gt": 64800,
+    "20|analog_prior": 145800,
+    "20|digital_gt": 59400
+  },
+  "targets_with_duplicate_neighbour_positions_by_L": {
+    "5": 1350,
+    "10": 1350,
+    "20": 1350
+  },
+  "padded_slots_by_L": {
+    "5|0": 127170,
+    "5|1": 2430,
+    "10|0": 143370,
+    "10|1": 2430,
+    "20|0": 151470,
+    "20|1": 2430
+  },
+  "assertions": {
+    "neighbour_slot_sources_are_teacher_only_prior": true,
+    "digital_gt_only_in_key_slots_or_key_substituted_neighbour_slots": true,
+    "L5_digital_reference_never_used_in_L10_or_L20": true,
+    "GT_only_as_supervision_or_legal_digital_reference": true,
+    "note": "slot sources follow the loader logic; independent forward/warp recompute of a 20-frame sample is in sfp_metadata_audit.json"
+  }
+}

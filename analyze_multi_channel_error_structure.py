@@ -58,6 +58,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--cache-root", default="data/multi_channel_cache")
     parser.add_argument("--out", required=True)
     parser.add_argument("--csv-out", default=None)
+    parser.add_argument("--scene-csv", default=None,
+                        help="per-scene mean structure metrics (for the scene bootstrap)")
+    parser.add_argument("--scenes", default="243,244,245,246",
+                        help="global scene ids, comma separated; default = the fixed 4-scene subset")
+    parser.add_argument("--scene-list", default="",
+                        help="test-scene cache order (global ids); arrays are indexed by it")
+    parser.add_argument("--sfp-meta-gop", type=int, default=None)
     parser.add_argument("--device", default="cuda")
     return parser.parse_args()
 
@@ -117,16 +124,16 @@ def main() -> None:
         "kind": "error_structure",
         "generated": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "subset": {
-            "scenes": list(SCENES),
-            "note": "test scenes 243-246, all non-reference frames at L=%d (360 frames per "
-                    "condition); recomputed on this subset, not the upstream 270-scene table"
-                    % args.gop,
+            "scenes": [int(x) for x in args.scenes.split(",") if x.strip()],
+            "note": "test-scene subset, all non-reference frames at L=%d; recomputed on this "
+                    "subset, not the upstream 270-scene table" % args.gop,
         },
         "methods": methods,
         "models": {"sfp": args.sfp, "praf": args.praf},
         "conditions": {},
     }
     rows: list[dict] = []
+    scene_rows: list[dict] = []
     for cid in conditions:
         dataset = MultiChannelDataset(
             split="test", conditions=[cid], gop=args.gop, crop_size=0, train=False,
@@ -135,23 +142,28 @@ def main() -> None:
             restored_root=args.restored_root if praf is not None else None,
             warped_root=args.warped_root if praf is not None else None,
             neighbor_offsets=(-3, -2, -1, 1, 2, 3), prealigned=praf is not None, preload=False,
+            sfp_meta_gop=args.sfp_meta_gop,
+            scene_list=tuple(int(x) for x in args.scene_list.split(",") if x.strip()) or None,
         )
+        scene_filter = tuple(int(x) for x in args.scenes.split(",") if x.strip())
         wanted = [
-            index for index, (scene, _, _) in enumerate(dataset.records) if scene in SCENES
+            index for index, (scene, _, _) in enumerate(dataset.records) if scene in scene_filter
         ]
         collected = {method: {"structure": [], "temporal": []} for method in methods}
+        per_scene: dict[tuple[str, int], dict] = {}
         previous: dict[str, tuple[int, np.ndarray]] = {}
         for index in wanted:
             item = dataset[index]
             noisy = item["noisy"].float().unsqueeze(0).div_(255.0).to(device)
             clean = item["clean"].float().unsqueeze(0).div_(255.0).to(device)
             meta = item["meta"].float().unsqueeze(0).to(device)
+            sfp_meta = item.get("sfp_meta", item["meta"]).float().unsqueeze(0).to(device)
             prior = item["prior"].float().unsqueeze(0).div_(255.0).to(device)
             neighbors = item["neighbors"].float().unsqueeze(0).div_(255.0).to(device)
             keys = item["keys"].float().unsqueeze(0).div_(255.0).to(device)
             with torch.autocast(device_type=device.type, dtype=torch.float16,
                                 enabled=device.type == "cuda"):
-                sfp_out = sfp(noisy, meta=meta)["restored"].float().clamp(0, 1)
+                sfp_out = sfp(noisy, meta=sfp_meta)["restored"].float().clamp(0, 1)
                 praf_out = (praf(noisy, neighbors, keys, meta, prior=prior)["restored"].float().clamp(0, 1)
                             if praf is not None else None)
             predictions = {"raw": noisy, "sfp": sfp_out}
@@ -162,11 +174,24 @@ def main() -> None:
             for method, prediction in predictions.items():
                 pred_np = prediction[0, 0].detach().cpu().numpy()
                 residual = pred_np - gt_np
-                collected[method]["structure"].append(structure_metrics(residual, gt_np))
+                metrics_here = structure_metrics(residual, gt_np)
+                collected[method]["structure"].append(metrics_here)
+                bucket = per_scene.setdefault((method, int(item["sequence_id"])), {
+                    "residual_lag1_horizontal": [], "residual_lag1_vertical": [],
+                    "row_mean_error_sd_gray": [], "rmse_low_gray": [], "rmse_high_gray": [],
+                    "temporal": []})
+                for key in ("residual_lag1_horizontal", "residual_lag1_vertical",
+                            "row_mean_error_sd_gray", "rmse_low_gray", "rmse_high_gray"):
+                    bucket[key].append(metrics_here[key])
                 last = previous.get(method)
                 if last is not None and frame == last[0] + 1:
                     temporal = np.abs((pred_np - last[1]) - (gt_np - previous[f"{method}_gt"]))
                     collected[method]["temporal"].append(float(temporal.mean() * 255.0))
+                    per_scene.setdefault((method, int(item["sequence_id"])), {
+                        "residual_lag1_horizontal": [], "residual_lag1_vertical": [],
+                        "row_mean_error_sd_gray": [], "rmse_low_gray": [],
+                        "rmse_high_gray": [], "temporal": []})["temporal"].append(
+                            float(temporal.mean() * 255.0))
                 previous[method] = (frame, pred_np)
                 previous[f"{method}_gt"] = gt_np
 
@@ -195,6 +220,16 @@ def main() -> None:
                 "grey_bin_bias_0_31": entry["methods"][method]["grey_bin_bias_gray"].get("0-31"),
                 "grey_bin_bias_224_255": entry["methods"][method]["grey_bin_bias_gray"].get("224-255"),
             })
+        for (method, scene_id), bucket in per_scene.items():
+            scene_rows.append({
+                "condition_id": cid, "method": method, "scene": f"{scene_id:03d}",
+                "frames": len(bucket["rmse_high_gray"]) + len(bucket["temporal"]),
+                **{key: float(np.mean(bucket[key])) for key in
+                   ("residual_lag1_horizontal", "residual_lag1_vertical",
+                    "row_mean_error_sd_gray", "rmse_low_gray", "rmse_high_gray")},
+                "temporal_difference_error_gray": float(np.mean(bucket["temporal"]))
+                if bucket["temporal"] else None,
+            })
         result["conditions"][cid] = entry
         print(f"{cid}: " + "  ".join(
             f"{method}: rowSD={entry['methods'][method]['row_mean_error_sd_gray']:.2f} "
@@ -210,6 +245,11 @@ def main() -> None:
             writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
             writer.writeheader()
             writer.writerows(rows)
+    if args.scene_csv and scene_rows:
+        with open(args.scene_csv, "w", encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=list(scene_rows[0]))
+            writer.writeheader()
+            writer.writerows(scene_rows)
     print(json.dumps({"out": args.out, "seconds": result["seconds"]}))
 
 

@@ -51,7 +51,7 @@ PER_FRAME_COLUMNS = [
     "condition_id", "family", "pixel_rate_ksps", "attenuation_db", "capture_id",
     "split", "scene", "frame", "gop", "include_keys", "target_is_key",
     "prev_key", "next_key", "next_valid", "neighbour_positions",
-    "neighbour_key_substituted", "key_sources", "method",
+    "neighbour_key_substituted", "key_sources", "method", "sfp_meta_gop",
     "psnr", "ssim", "mse", "mae", "q25", "q30",
 ]
 
@@ -64,6 +64,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--neighbors", default="-3,-2,-1,1,2,3")
     parser.add_argument("--methods", default="raw,sfp,praf")
     parser.add_argument("--sfp-checkpoint", default=None)
+    parser.add_argument("--sfp-meta-gop", type=int, default=None,
+                        help="L of the metadata the SFP was trained with; inferred from the "
+                             "checkpoint args / prior summary when omitted (never the test L)")
+    parser.add_argument("--scene-list", default="",
+                        help="test-scene cache mode: comma-separated global scene ids, in "
+                             "the order the arrays hold them")
     parser.add_argument("--praf-checkpoint", default=None)
     parser.add_argument("--sfp-base", type=int, default=32)
     parser.add_argument("--praf-base", type=int, default=64)
@@ -109,6 +115,7 @@ def load_model(checkpoint_path: str, arch: str, base: int, num_neighbors: int, d
         "selection_metric": checkpoint.get("selection_metric"),
         "train_conditions": checkpoint.get("train_conditions"),
         "warm_start": checkpoint.get("warm_start"),
+        "train_gop": (checkpoint.get("args") or {}).get("gop"),
     }
     return model, info
 
@@ -187,6 +194,49 @@ def main() -> None:
         praf_model, praf_info = load_model(
             args.praf_checkpoint, args.praf_arch, args.praf_base, len(offsets), device
         )
+    sfp_meta_gop = None
+    if "sfp" in methods:
+        candidates = {}
+        if sfp_info.get("train_gop"):
+            candidates["checkpoint args gop"] = int(sfp_info["train_gop"])
+        prior_summary = Path(args.restored_root) / "summary.json"
+        if prior_summary.exists() and not args.include_keys:
+            try:
+                summary = json.loads(prior_summary.read_text(encoding="utf-8"))
+                # only trust the prior summary when it was built by *this* SFP
+                if (summary.get("checkpoint_sha256") == sfp_info.get("sha256")
+                        and summary.get("gop_for_metadata") is not None):
+                    candidates["prior summary gop_for_metadata"] = int(
+                        summary["gop_for_metadata"]
+                    )
+            except Exception:  # noqa: BLE001
+                pass
+        if args.sfp_meta_gop is not None:
+            sfp_meta_gop = int(args.sfp_meta_gop)
+            conflicting = {
+                source: value for source, value in candidates.items() if value != sfp_meta_gop
+            }
+            if conflicting:
+                raise SystemExit(
+                    f"--sfp-meta-gop {sfp_meta_gop} conflicts with {conflicting}"
+                )
+        else:
+            if len(set(candidates.values())) > 1:
+                raise SystemExit(
+                    "the SFP metadata gop is inconsistent across sources: "
+                    f"{candidates}; pass --sfp-meta-gop explicitly"
+                )
+            if not candidates:
+                raise SystemExit(
+                    "cannot determine the SFP metadata gop: the checkpoint has no args.gop "
+                    "and no prior summary was found; pass --sfp-meta-gop explicitly "
+                    "(never default to the test L)"
+                )
+            sfp_meta_gop = next(iter(candidates.values()))
+        sfp_info["sfp_meta_gop"] = sfp_meta_gop
+    scene_list = tuple(
+        int(part) for part in args.scene_list.split(",") if part.strip()
+    ) or None
 
     started = time.perf_counter()
     result = {
@@ -199,6 +249,8 @@ def main() -> None:
         "ref_mode": args.ref_mode,
         "methods": list(methods),
         "models": {"sfp": sfp_info, "praf": praf_info},
+        "sfp_meta_gop": sfp_meta_gop,
+        "scene_list": list(scene_list) if scene_list else None,
         "metric_protocol": {
             "psnr": "per-frame PSNR mean (0-255 MSE); pooled PSNR is reported separately",
             "ssim": "11-pixel Gaussian window, sigma 1.5, data range [0,1]",
@@ -233,6 +285,8 @@ def main() -> None:
                 prealigned=need_refs,
                 include_keys=bool(args.include_keys),
                 preload=False,
+                sfp_meta_gop=sfp_meta_gop,
+                scene_list=scene_list,
             )
             if args.limit_scenes:
                 scenes = sorted({record[0] for record in dataset.records})[: args.limit_scenes]
@@ -252,6 +306,9 @@ def main() -> None:
                     noisy = batch["noisy"].to(device).float().div_(255.0)
                     clean = batch["clean"].to(device).float().div_(255.0)
                     meta = batch["meta"].to(device)
+                    sfp_meta = (
+                        batch["sfp_meta"].to(device) if "sfp_meta" in batch else meta
+                    )
                     prior = (
                         batch["prior"].to(device).float().div_(255.0) if need_refs else None
                     )
@@ -279,7 +336,7 @@ def main() -> None:
                     if "sfp" in methods:
                         with torch.autocast(device_type=device.type, dtype=torch.float16,
                                             enabled=device.type == "cuda"):
-                            outputs["sfp"] = sfp_model(noisy, meta=meta)["restored"]
+                            outputs["sfp"] = sfp_model(noisy, meta=sfp_meta)["restored"]
                     if "praf" in methods:
                         with torch.autocast(device_type=device.type, dtype=torch.float16,
                                             enabled=device.type == "cuda"):
@@ -338,6 +395,7 @@ def main() -> None:
                                     identity["neighbour_positions"],
                                     identity["neighbour_key_substituted"],
                                     identity["key_sources"], method,
+                                    "" if sfp_meta_gop is None else sfp_meta_gop,
                                     round(psnr, 6), round(ssim, 6),
                                     round(float(values["mse"][index]), 10),
                                     round(float(values["mae"][index]), 6),

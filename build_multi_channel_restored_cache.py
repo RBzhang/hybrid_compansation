@@ -42,6 +42,7 @@ from multi_channel_spec import (
     FRAMES,
     HEIGHT,
     META_DIM,
+    build_metadata_for_rate,
     WIDTH,
     condition,
     key_indices,
@@ -91,23 +92,6 @@ def git_commit() -> str:
         return "unknown"
 
 
-def meta_vector(rate_ksps: int, frame: int, gop: int) -> list[float]:
-    """The 12-D metadata vector of :meth:`MultiChannelDataset._metadata`."""
-    prev_key, next_key, next_valid = key_indices(frame, gop)
-    rate_norm = rate_ksps / 500.0
-    one_hot = [1.0 if rate_ksps == item else 0.0 for item in (100, 200, 300, 400, 500)]
-    return [
-        1.0,
-        float(next_valid),
-        (frame - prev_key) / float(gop),
-        (next_key - frame) / float(gop) if next_valid else 0.0,
-        rate_norm,
-        *one_hot,
-        float(next_valid == 0),
-        gop / 10.0,
-    ]
-
-
 @torch.no_grad()
 def infer(model, noisy: np.ndarray, rate_ksps: int, gop: int, device, batch_size: int,
           start_frame: int = 0) -> np.ndarray:
@@ -123,7 +107,7 @@ def infer(model, noisy: np.ndarray, rate_ksps: int, gop: int, device, batch_size
         tensor = torch.from_numpy(np.array(chunk, copy=True)).float().div_(255.0).unsqueeze(1).to(device)
         frames = range(start_frame + start, start_frame + start + chunk.shape[0])
         meta = torch.tensor(
-            [meta_vector(rate_ksps, frame, gop) for frame in frames],
+            [build_metadata_for_rate(rate_ksps, frame, gop) for frame in frames],
             dtype=torch.float32,
             device=device,
         )

@@ -1,0 +1,72 @@
+{
+  "generated": "2026-12-14T20:32:06+0800",
+  "gop": 10,
+  "scenes": [
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259,
+    260,
+    261,
+    262,
+    263,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+  ],
+  "conditions": [
+    "att_r300_a000",
+    "att_r300_a080",
+    "att_r300_a090"
+  ],
+  "proxy": "linear interpolation of the L=10 clean Keys, hold-last at the tail; never reads a non-reference GT frame",
+  "proxy_prior": "frozen U1 SFP (raw 24k) applied to the proxy sequence",
+  "files": {
+    "proxy_frames": "614da570de9f5f1d431f0a7a6129216c0c7f47d116e0174c8144452be7cd78d9",
+    "proxy_prior": "b1b6cbce3bcc5bd13648c5d3d4b44cc9717444ff3be60f8264c0d69c7a881417",
+    "m1_neighbors": {
+      "att_r300_a000": "885c99a5781cee8a008a994daf33a74d8d8e40cf52495db63216e4dc78bb2f7b",
+      "att_r300_a080": "79ab2144aaa200e0b6227068f50545165fd09f42d6ce9b86e67b9baf2e5a556f",
+      "att_r300_a090": "6fd89d70c902a4b2abf2b6a2c1eea8c8161f0a1d33663059ab31a88f85a6a397"
+    },
+    "m23_neighbors": {
+      "att_r300_a000": "458ed94e5886de04b5c79a3b166d92c47d3bff4b797af28cd0ceb461b039ae96",
+      "att_r300_a080": "458ed94e5886de04b5c79a3b166d92c47d3bff4b797af28cd0ceb461b039ae96",
+      "att_r300_a090": "458ed94e5886de04b5c79a3b166d92c47d3bff4b797af28cd0ceb461b039ae96"
+    },
+    "keys": {
+      "att_r300_a000": "80420829bdcb797ede2ad13d987e43cfcd66336f90411b5c8cc81f64dbf1b045",
+      "att_r300_a080": "80420829bdcb797ede2ad13d987e43cfcd66336f90411b5c8cc81f64dbf1b045",
+      "att_r300_a090": "80420829bdcb797ede2ad13d987e43cfcd66336f90411b5c8cc81f64dbf1b045"
+    }
+  },
+  "derivation": {
+    "M1": "target=proxy; prior=proxy prior; 6 neighbours=real teacher prior warped with proxy-target flow; 2 keys=GT warped with proxy-target flow",
+    "M2": "target=real noisy; prior=real teacher prior; 6 neighbours=proxy prior warped with proxy-target flow; keys as M1 (proxy-target flow)",
+    "M3": "target=proxy; prior=proxy prior; neighbours as M2; keys as M1",
+    "flows": "Farneback estimated between proxy prior target and proxy prior/GT reference only; no real analogue image enters the flow"
+  },
+  "assertions": {
+    "M3_reads_no_real_analogue_observation": true,
+    "digital_references_are_GT_in_all_variants": true,
+    "proxy_never_reads_non_reference_GT": true,
+    "provenance": "all M3 inputs are byte-identical to proxy arrays listed above"
+  },
+  "seconds": 321.9
+}

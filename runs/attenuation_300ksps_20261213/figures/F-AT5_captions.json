@@ -1,4 +1,5 @@
 {
   "F-AT5a": "Qualitative panel at the pre-registered median PRAF case (0 dB, L=10): the same scene/frame shown for all five attenuation conditions, columns Raw / SFP / PRAF / GT. Numbers are per-frame PSNR.",
-  "F-AT5b": "Qualitative panel at the pre-registered low-gain (5th percentile) PRAF case, same layout and selection rule."
+  "F-AT5b": "Qualitative panel at the 5th-percentile ABSOLUTE PRAF PSNR case at 0 dB (scene 258/frame 65): a low-quality frame, not a low-gain frame; same layout and selection rule. PRAF at 0 dB is 26.08 dB.",
+  "F-AT5c": "Qualitative panel at the 5th-percentile per-frame gain (PRAF - matched SFP) at 0 dB (scene 251/frame 63), A1 weights, L=10; low-gain sample required by the P0-A1 correction (PRAF 26.27 dB, SFP 24.45 dB at 0 dB). File: revision_20261214/figures/F-AT5_qualitative_low_gain.{png,pdf}."
 }

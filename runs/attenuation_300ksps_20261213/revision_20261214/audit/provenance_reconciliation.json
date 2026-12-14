@@ -1,0 +1,1143 @@
+{
+  "generated": "2026-12-14T22:20:10+0800",
+  "note": "no historical provenance is back-filled; mismatches are reported as corrections",
+  "helper_fixed_in": "train_analog.py _dataset_inputs(args) resolves the actual roots",
+  "runs": {
+    "a1_praf": {
+      "actual_args": {
+        "dataset": "multi_channel",
+        "cache_root": "data/multi_channel_cache",
+        "restored_root": "data/multi_channel_restored",
+        "warped_root": "data/multi_channel_warped",
+        "conditions": "att_r300_a000,att_r300_a060,att_r300_a070,att_r300_a080,att_r300_a090",
+        "gop": 10
+      },
+      "recorded_inputs": {
+        "runs/attenuation_300ksps_20261213/manifest.csv.gz": {
+          "sha256": "4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6",
+          "bytes": 2942307
+        },
+        "runs/attenuation_300ksps_20261213/audit/dataset_audit.json": {
+          "sha256": "d5ff7d5b7c8bd4428e889d484f04d539ae5f59f4c539aeb08c7a6159b167ab3c",
+          "bytes": 66083
+        },
+        "data/multi_channel_cache/summary.json": {
+          "sha256": "c19688e468b67db8f5f74ab92e2272c16e2236d0ec0643c92deaaa3d9d82647c",
+          "bytes": 3359
+        },
+        "data/multi_channel_restored/summary.json": {
+          "sha256": "fe38ede50f4e3575f2f7217f8a3e1c1c5fd218ce20b77791ead12203964468fa",
+          "bytes": 3934
+        },
+        "data/multi_channel_warped/summary.json": {
+          "sha256": "ad5b0c8d6d422daf9e9cd764d96c007d43b0fb653c36c40c237ed189ebf485f7",
+          "bytes": 5551
+        },
+        "data/analog_cache/summary.json": {
+          "sha256": "fbad6ebfde05615987a1e6076775c1155083b7dc602316d988429fc52a5b2e46",
+          "bytes": 507
+        },
+        "data/analog_restored/summary.json": {
+          "sha256": "ef52c63e36eb0ad691cb6d6de09340ba29298fc4e8584424072905825170bf8d",
+          "bytes": 395
+        }
+      },
+      "recorded_resume": null,
+      "recorded_warm_start": null,
+      "recorded_conditions": [
+        "att_r300_a000",
+        "att_r300_a060",
+        "att_r300_a070",
+        "att_r300_a080",
+        "att_r300_a090"
+      ],
+      "mismatches": [],
+      "correction": "none"
+    },
+    "a1_praf_ssim": {
+      "actual_args": {
+        "dataset": "multi_channel",
+        "cache_root": "data/multi_channel_cache",
+        "restored_root": "data/multi_channel_restored",
+        "warped_root": "data/multi_channel_warped",
+        "conditions": "att_r300_a000,att_r300_a060,att_r300_a070,att_r300_a080,att_r300_a090",
+        "gop": 10,
+        "resume": "runs/attenuation_300ksps_20261213/a1_praf/best_ema.pt"
+      },
+      "recorded_inputs": {
+        "runs/attenuation_300ksps_20261213/manifest.csv.gz": {
+          "sha256": "4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6",
+          "bytes": 2942307
+        },
+        "runs/attenuation_300ksps_20261213/audit/dataset_audit.json": {
+          "sha256": "d5ff7d5b7c8bd4428e889d484f04d539ae5f59f4c539aeb08c7a6159b167ab3c",
+          "bytes": 66083
+        },
+        "data/multi_channel_cache/summary.json": {
+          "sha256": "c19688e468b67db8f5f74ab92e2272c16e2236d0ec0643c92deaaa3d9d82647c",
+          "bytes": 3359
+        },
+        "data/multi_channel_restored/summary.json": {
+          "sha256": "fe38ede50f4e3575f2f7217f8a3e1c1c5fd218ce20b77791ead12203964468fa",
+          "bytes": 3934
+        },
+        "data/multi_channel_warped/summary.json": {
+          "sha256": "d998af0860d2d1bdf14d8783c7fce865efb18b74f7e1a19c3c326a3f7d964a78",
+          "bytes": 5192
+        },
+        "data/analog_cache/summary.json": {
+          "sha256": "fbad6ebfde05615987a1e6076775c1155083b7dc602316d988429fc52a5b2e46",
+          "bytes": 507
+        },
+        "data/analog_restored/summary.json": {
+          "sha256": "ef52c63e36eb0ad691cb6d6de09340ba29298fc4e8584424072905825170bf8d",
+          "bytes": 395
+        }
+      },
+      "recorded_resume": {
+        "path": "runs/attenuation_300ksps_20261213/a1_praf/best_ema.pt",
+        "sha256": "280141cf0a68eb56424cd731daf3b1cf3cb39b4886c4e8ee8c42a36f06e43085",
+        "start_step": 48000
+      },
+      "recorded_warm_start": null,
+      "recorded_conditions": [
+        "att_r300_a000",
+        "att_r300_a060",
+        "att_r300_a070",
+        "att_r300_a080",
+        "att_r300_a090"
+      ],
+      "mismatches": [],
+      "correction": "none"
+    },
+    "a1_sfp": {
+      "actual_args": {
+        "dataset": "multi_channel",
+        "cache_root": "data/multi_channel_cache",
+        "restored_root": "data/analog_restored",
+        "warped_root": "data/analog_warped",
+        "conditions": "att_r300_a000,att_r300_a060,att_r300_a070,att_r300_a080,att_r300_a090",
+        "gop": 10
+      },
+      "recorded_inputs": {
+        "runs/attenuation_300ksps_20261213/manifest.csv.gz": {
+          "sha256": "4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6",
+          "bytes": 2942307
+        },
+        "runs/attenuation_300ksps_20261213/audit/dataset_audit.json": {
+          "sha256": "d5ff7d5b7c8bd4428e889d484f04d539ae5f59f4c539aeb08c7a6159b167ab3c",
+          "bytes": 66083
+        },
+        "data/multi_channel_cache/summary.json": {
+          "sha256": "c19688e468b67db8f5f74ab92e2272c16e2236d0ec0643c92deaaa3d9d82647c",
+          "bytes": 3359
+        },
+        "data/analog_cache/summary.json": {
+          "sha256": "fbad6ebfde05615987a1e6076775c1155083b7dc602316d988429fc52a5b2e46",
+          "bytes": 507
+        },
+        "data/analog_restored/summary.json": {
+          "sha256": "ef52c63e36eb0ad691cb6d6de09340ba29298fc4e8584424072905825170bf8d",
+          "bytes": 395
+        }
+      },
+      "recorded_resume": null,
+      "recorded_warm_start": null,
+      "recorded_conditions": [
+        "att_r300_a000",
+        "att_r300_a060",
+        "att_r300_a070",
+        "att_r300_a080",
+        "att_r300_a090"
+      ],
+      "mismatches": [],
+      "correction": "none"
+    },
+    "a1_sfp_24k": {
+      "actual_args": {
+        "dataset": "multi_channel",
+        "cache_root": "data/multi_channel_cache",
+        "restored_root": "data/analog_restored",
+        "warped_root": "data/analog_warped",
+        "conditions": "att_r300_a000,att_r300_a060,att_r300_a070,att_r300_a080,att_r300_a090",
+        "gop": 10,
+        "resume": "runs/attenuation_300ksps_20261213/a1_sfp/last.pt"
+      },
+      "recorded_inputs": {
+        "runs/attenuation_300ksps_20261213/manifest.csv.gz": {
+          "sha256": "4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6",
+          "bytes": 2942307
+        },
+        "runs/attenuation_300ksps_20261213/audit/dataset_audit.json": {
+          "sha256": "d5ff7d5b7c8bd4428e889d484f04d539ae5f59f4c539aeb08c7a6159b167ab3c",
+          "bytes": 66083
+        },
+        "data/multi_channel_cache/summary.json": {
+          "sha256": "c19688e468b67db8f5f74ab92e2272c16e2236d0ec0643c92deaaa3d9d82647c",
+          "bytes": 3359
+        },
+        "data/analog_cache/summary.json": {
+          "sha256": "fbad6ebfde05615987a1e6076775c1155083b7dc602316d988429fc52a5b2e46",
+          "bytes": 507
+        },
+        "data/analog_restored/summary.json": {
+          "sha256": "ef52c63e36eb0ad691cb6d6de09340ba29298fc4e8584424072905825170bf8d",
+          "bytes": 395
+        }
+      },
+      "recorded_resume": {
+        "path": "runs/attenuation_300ksps_20261213/a1_sfp/last.pt",
+        "sha256": "31e3471f36f3d004e5a3ef2aab97f7bb849dbae65a0d1a316e4df8654bfb5691",
+        "start_step": 12000
+      },
+      "recorded_warm_start": null,
+      "recorded_conditions": [
+        "att_r300_a000",
+        "att_r300_a060",
+        "att_r300_a070",
+        "att_r300_a080",
+        "att_r300_a090"
+      ],
+      "mismatches": [],
+      "correction": "none"
+    },
+    "d1_sfp_a000": {
+      "actual_args": {
+        "dataset": "multi_channel",
+        "cache_root": "data/multi_channel_cache",
+        "analog_cache_root": "data/analog_cache",
+        "restored_root": "data/analog_restored",
+        "warped_root": "data/analog_warped",
+        "conditions": "att_r300_a000",
+        "gop": 10
+      },
+      "recorded_inputs": {
+        "runs/attenuation_300ksps_20261213/manifest.csv.gz": {
+          "sha256": "4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6",
+          "bytes": 2942307
+        },
+        "runs/attenuation_300ksps_20261213/audit/dataset_audit.json": {
+          "sha256": "d5ff7d5b7c8bd4428e889d484f04d539ae5f59f4c539aeb08c7a6159b167ab3c",
+          "bytes": 66083
+        },
+        "data/multi_channel_cache/summary.json": {
+          "sha256": "c19688e468b67db8f5f74ab92e2272c16e2236d0ec0643c92deaaa3d9d82647c",
+          "bytes": 3359
+        },
+        "data/multi_channel_restored/summary.json": {
+          "sha256": "fe38ede50f4e3575f2f7217f8a3e1c1c5fd218ce20b77791ead12203964468fa",
+          "bytes": 3934
+        },
+        "data/multi_channel_warped/summary.json": {
+          "sha256": "53d9574297bf97ec460634d774f5f1ee90cd84f5d27c15a1ecfa48f415cba131",
+          "bytes": 3802
+        },
+        "data/analog_cache/summary.json": {
+          "sha256": "fbad6ebfde05615987a1e6076775c1155083b7dc602316d988429fc52a5b2e46",
+          "bytes": 507
+        },
+        "data/analog_restored/summary.json": {
+          "sha256": "ef52c63e36eb0ad691cb6d6de09340ba29298fc4e8584424072905825170bf8d",
+          "bytes": 395
+        }
+      },
+      "recorded_resume": null,
+      "recorded_warm_start": null,
+      "recorded_conditions": [
+        "att_r300_a000"
+      ],
+      "mismatches": [],
+      "correction": "none"
+    },
+    "d1_sfp_a080": {
+      "actual_args": {
+        "dataset": "multi_channel",
+        "cache_root": "data/multi_channel_cache",
+        "analog_cache_root": "data/analog_cache",
+        "restored_root": "data/analog_restored",
+        "warped_root": "data/analog_warped",
+        "conditions": "att_r300_a080",
+        "gop": 10
+      },
+      "recorded_inputs": {
+        "runs/attenuation_300ksps_20261213/manifest.csv.gz": {
+          "sha256": "4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6",
+          "bytes": 2942307
+        },
+        "runs/attenuation_300ksps_20261213/audit/dataset_audit.json": {
+          "sha256": "d5ff7d5b7c8bd4428e889d484f04d539ae5f59f4c539aeb08c7a6159b167ab3c",
+          "bytes": 66083
+        },
+        "data/multi_channel_cache/summary.json": {
+          "sha256": "c19688e468b67db8f5f74ab92e2272c16e2236d0ec0643c92deaaa3d9d82647c",
+          "bytes": 3359
+        },
+        "data/multi_channel_restored/summary.json": {
+          "sha256": "fe38ede50f4e3575f2f7217f8a3e1c1c5fd218ce20b77791ead12203964468fa",
+          "bytes": 3934
+        },
+        "data/multi_channel_warped/summary.json": {
+          "sha256": "53d9574297bf97ec460634d774f5f1ee90cd84f5d27c15a1ecfa48f415cba131",
+          "bytes": 3802
+        },
+        "data/analog_cache/summary.json": {
+          "sha256": "fbad6ebfde05615987a1e6076775c1155083b7dc602316d988429fc52a5b2e46",
+          "bytes": 507
+        },
+        "data/analog_restored/summary.json": {
+          "sha256": "ef52c63e36eb0ad691cb6d6de09340ba29298fc4e8584424072905825170bf8d",
+          "bytes": 395
+        }
+      },
+      "recorded_resume": null,
+      "recorded_warm_start": null,
+      "recorded_conditions": [
+        "att_r300_a080"
+      ],
+      "mismatches": [],
+      "correction": "none"
+    },
+    "d1_sfp_a090": {
+      "actual_args": {
+        "dataset": "multi_channel",
+        "cache_root": "data/multi_channel_cache",
+        "analog_cache_root": "data/analog_cache",
+        "restored_root": "data/analog_restored",
+        "warped_root": "data/analog_warped",
+        "conditions": "att_r300_a090",
+        "gop": 10
+      },
+      "recorded_inputs": {
+        "runs/attenuation_300ksps_20261213/manifest.csv.gz": {
+          "sha256": "4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6",
+          "bytes": 2942307
+        },
+        "runs/attenuation_300ksps_20261213/audit/dataset_audit.json": {
+          "sha256": "d5ff7d5b7c8bd4428e889d484f04d539ae5f59f4c539aeb08c7a6159b167ab3c",
+          "bytes": 66083
+        },
+        "data/multi_channel_cache/summary.json": {
+          "sha256": "c19688e468b67db8f5f74ab92e2272c16e2236d0ec0643c92deaaa3d9d82647c",
+          "bytes": 3359
+        },
+        "data/multi_channel_restored/summary.json": {
+          "sha256": "fe38ede50f4e3575f2f7217f8a3e1c1c5fd218ce20b77791ead12203964468fa",
+          "bytes": 3934
+        },
+        "data/multi_channel_warped/summary.json": {
+          "sha256": "53d9574297bf97ec460634d774f5f1ee90cd84f5d27c15a1ecfa48f415cba131",
+          "bytes": 3802
+        },
+        "data/analog_cache/summary.json": {
+          "sha256": "fbad6ebfde05615987a1e6076775c1155083b7dc602316d988429fc52a5b2e46",
+          "bytes": 507
+        },
+        "data/analog_restored/summary.json": {
+          "sha256": "ef52c63e36eb0ad691cb6d6de09340ba29298fc4e8584424072905825170bf8d",
+          "bytes": 395
+        }
+      },
+      "recorded_resume": null,
+      "recorded_warm_start": null,
+      "recorded_conditions": [
+        "att_r300_a090"
+      ],
+      "mismatches": [],
+      "correction": "none"
+    },
+    "g1_praf": {
+      "actual_args": {
+        "dataset": "multi_channel",
+        "cache_root": "data/multi_channel_cache",
+        "analog_cache_root": "data/analog_cache",
+        "restored_root": "data/multi_channel_restored_g1",
+        "warped_root": "data/multi_channel_warped_g1",
+        "conditions": "att_r300_a000,att_r300_a060,att_r300_a080,att_r300_a090",
+        "gop": 10
+      },
+      "recorded_inputs": {
+        "runs/attenuation_300ksps_20261213/manifest.csv.gz": {
+          "sha256": "4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6",
+          "bytes": 2942307
+        },
+        "runs/attenuation_300ksps_20261213/audit/dataset_audit.json": {
+          "sha256": "d5ff7d5b7c8bd4428e889d484f04d539ae5f59f4c539aeb08c7a6159b167ab3c",
+          "bytes": 66083
+        },
+        "data/multi_channel_cache/summary.json": {
+          "sha256": "c19688e468b67db8f5f74ab92e2272c16e2236d0ec0643c92deaaa3d9d82647c",
+          "bytes": 3359
+        },
+        "data/multi_channel_restored/summary.json": {
+          "sha256": "fe38ede50f4e3575f2f7217f8a3e1c1c5fd218ce20b77791ead12203964468fa",
+          "bytes": 3934
+        },
+        "data/multi_channel_warped/summary.json": {
+          "sha256": "53d9574297bf97ec460634d774f5f1ee90cd84f5d27c15a1ecfa48f415cba131",
+          "bytes": 3802
+        },
+        "data/analog_cache/summary.json": {
+          "sha256": "fbad6ebfde05615987a1e6076775c1155083b7dc602316d988429fc52a5b2e46",
+          "bytes": 507
+        },
+        "data/analog_restored/summary.json": {
+          "sha256": "ef52c63e36eb0ad691cb6d6de09340ba29298fc4e8584424072905825170bf8d",
+          "bytes": 395
+        }
+      },
+      "recorded_resume": null,
+      "recorded_warm_start": null,
+      "recorded_conditions": [
+        "att_r300_a000",
+        "att_r300_a060",
+        "att_r300_a080",
+        "att_r300_a090"
+      ],
+      "mismatches": [
+        {
+          "actual_root": "data/multi_channel_restored_g1",
+          "recorded_inputs": [
+            "runs/attenuation_300ksps_20261213/manifest.csv.gz",
+            "runs/attenuation_300ksps_20261213/audit/dataset_audit.json",
+            "data/multi_channel_cache/summary.json",
+            "data/multi_channel_restored/summary.json",
+            "data/multi_channel_warped/summary.json",
+            "data/analog_cache/summary.json",
+            "data/analog_restored/summary.json"
+          ],
+          "issue": "the old provenance helper watched fixed A1 default paths, so the actual root was not recorded"
+        },
+        {
+          "actual_root": "data/multi_channel_warped_g1",
+          "recorded_inputs": [
+            "runs/attenuation_300ksps_20261213/manifest.csv.gz",
+            "runs/attenuation_300ksps_20261213/audit/dataset_audit.json",
+            "data/multi_channel_cache/summary.json",
+            "data/multi_channel_restored/summary.json",
+            "data/multi_channel_warped/summary.json",
+            "data/analog_cache/summary.json",
+            "data/analog_restored/summary.json"
+          ],
+          "issue": "the old provenance helper watched fixed A1 default paths, so the actual root was not recorded"
+        }
+      ],
+      "correction": "see revision audit/provenance_reconciliation.json; the legacy run_provenance inputs entry for this run described the default A1 roots, not the roots it actually used (evidenced by config.json and the archived summaries). The historical hashes of the actual A1 roots cannot be re-read after the cleanup."
+    },
+    "g1_praf_ssim": {
+      "actual_args": {
+        "dataset": "multi_channel",
+        "cache_root": "data/multi_channel_cache",
+        "analog_cache_root": "data/analog_cache",
+        "restored_root": "data/multi_channel_restored_g1",
+        "warped_root": "data/multi_channel_warped_g1",
+        "conditions": "att_r300_a000,att_r300_a060,att_r300_a080,att_r300_a090",
+        "gop": 10,
+        "resume": "runs/attenuation_300ksps_20261213/g1_praf/best_ema.pt"
+      },
+      "recorded_inputs": {
+        "runs/attenuation_300ksps_20261213/manifest.csv.gz": {
+          "sha256": "4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6",
+          "bytes": 2942307
+        },
+        "runs/attenuation_300ksps_20261213/audit/dataset_audit.json": {
+          "sha256": "d5ff7d5b7c8bd4428e889d484f04d539ae5f59f4c539aeb08c7a6159b167ab3c",
+          "bytes": 66083
+        },
+        "data/multi_channel_cache/summary.json": {
+          "sha256": "c19688e468b67db8f5f74ab92e2272c16e2236d0ec0643c92deaaa3d9d82647c",
+          "bytes": 3359
+        },
+        "data/multi_channel_restored/summary.json": {
+          "sha256": "fe38ede50f4e3575f2f7217f8a3e1c1c5fd218ce20b77791ead12203964468fa",
+          "bytes": 3934
+        },
+        "data/multi_channel_warped/summary.json": {
+          "sha256": "53d9574297bf97ec460634d774f5f1ee90cd84f5d27c15a1ecfa48f415cba131",
+          "bytes": 3802
+        },
+        "data/analog_cache/summary.json": {
+          "sha256": "fbad6ebfde05615987a1e6076775c1155083b7dc602316d988429fc52a5b2e46",
+          "bytes": 507
+        },
+        "data/analog_restored/summary.json": {
+          "sha256": "ef52c63e36eb0ad691cb6d6de09340ba29298fc4e8584424072905825170bf8d",
+          "bytes": 395
+        }
+      },
+      "recorded_resume": {
+        "path": "runs/attenuation_300ksps_20261213/g1_praf/best_ema.pt",
+        "sha256": "4f47187f2e4cc5da25760e4b075d50acd00ad38385ef822b93f0d50ee6745c33",
+        "start_step": 48000
+      },
+      "recorded_warm_start": null,
+      "recorded_conditions": [
+        "att_r300_a000",
+        "att_r300_a060",
+        "att_r300_a080",
+        "att_r300_a090"
+      ],
+      "mismatches": [
+        {
+          "actual_root": "data/multi_channel_restored_g1",
+          "recorded_inputs": [
+            "runs/attenuation_300ksps_20261213/manifest.csv.gz",
+            "runs/attenuation_300ksps_20261213/audit/dataset_audit.json",
+            "data/multi_channel_cache/summary.json",
+            "data/multi_channel_restored/summary.json",
+            "data/multi_channel_warped/summary.json",
+            "data/analog_cache/summary.json",
+            "data/analog_restored/summary.json"
+          ],
+          "issue": "the old provenance helper watched fixed A1 default paths, so the actual root was not recorded"
+        },
+        {
+          "actual_root": "data/multi_channel_warped_g1",
+          "recorded_inputs": [
+            "runs/attenuation_300ksps_20261213/manifest.csv.gz",
+            "runs/attenuation_300ksps_20261213/audit/dataset_audit.json",
+            "data/multi_channel_cache/summary.json",
+            "data/multi_channel_restored/summary.json",
+            "data/multi_channel_warped/summary.json",
+            "data/analog_cache/summary.json",
+            "data/analog_restored/summary.json"
+          ],
+          "issue": "the old provenance helper watched fixed A1 default paths, so the actual root was not recorded"
+        }
+      ],
+      "correction": "see revision audit/provenance_reconciliation.json; the legacy run_provenance inputs entry for this run described the default A1 roots, not the roots it actually used (evidenced by config.json and the archived summaries). The historical hashes of the actual A1 roots cannot be re-read after the cleanup."
+    },
+    "g1_sfp": {
+      "actual_args": {
+        "dataset": "multi_channel",
+        "cache_root": "data/multi_channel_cache",
+        "analog_cache_root": "data/analog_cache",
+        "restored_root": "data/analog_restored",
+        "warped_root": "data/analog_warped",
+        "conditions": "att_r300_a000,att_r300_a060,att_r300_a080,att_r300_a090",
+        "gop": 10
+      },
+      "recorded_inputs": {
+        "runs/attenuation_300ksps_20261213/manifest.csv.gz": {
+          "sha256": "4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6",
+          "bytes": 2942307
+        },
+        "runs/attenuation_300ksps_20261213/audit/dataset_audit.json": {
+          "sha256": "d5ff7d5b7c8bd4428e889d484f04d539ae5f59f4c539aeb08c7a6159b167ab3c",
+          "bytes": 66083
+        },
+        "data/multi_channel_cache/summary.json": {
+          "sha256": "c19688e468b67db8f5f74ab92e2272c16e2236d0ec0643c92deaaa3d9d82647c",
+          "bytes": 3359
+        },
+        "data/multi_channel_restored/summary.json": {
+          "sha256": "fe38ede50f4e3575f2f7217f8a3e1c1c5fd218ce20b77791ead12203964468fa",
+          "bytes": 3934
+        },
+        "data/multi_channel_warped/summary.json": {
+          "sha256": "53d9574297bf97ec460634d774f5f1ee90cd84f5d27c15a1ecfa48f415cba131",
+          "bytes": 3802
+        },
+        "data/analog_cache/summary.json": {
+          "sha256": "fbad6ebfde05615987a1e6076775c1155083b7dc602316d988429fc52a5b2e46",
+          "bytes": 507
+        },
+        "data/analog_restored/summary.json": {
+          "sha256": "ef52c63e36eb0ad691cb6d6de09340ba29298fc4e8584424072905825170bf8d",
+          "bytes": 395
+        }
+      },
+      "recorded_resume": null,
+      "recorded_warm_start": null,
+      "recorded_conditions": [
+        "att_r300_a000",
+        "att_r300_a060",
+        "att_r300_a080",
+        "att_r300_a090"
+      ],
+      "mismatches": [],
+      "correction": "none"
+    },
+    "g1_sfp_24k": {
+      "actual_args": {
+        "dataset": "multi_channel",
+        "cache_root": "data/multi_channel_cache",
+        "analog_cache_root": "data/analog_cache",
+        "restored_root": "data/analog_restored",
+        "warped_root": "data/analog_warped",
+        "conditions": "att_r300_a000,att_r300_a060,att_r300_a080,att_r300_a090",
+        "gop": 10,
+        "resume": "runs/attenuation_300ksps_20261213/g1_sfp/last.pt"
+      },
+      "recorded_inputs": {
+        "runs/attenuation_300ksps_20261213/manifest.csv.gz": {
+          "sha256": "4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6",
+          "bytes": 2942307
+        },
+        "runs/attenuation_300ksps_20261213/audit/dataset_audit.json": {
+          "sha256": "d5ff7d5b7c8bd4428e889d484f04d539ae5f59f4c539aeb08c7a6159b167ab3c",
+          "bytes": 66083
+        },
+        "data/multi_channel_cache/summary.json": {
+          "sha256": "c19688e468b67db8f5f74ab92e2272c16e2236d0ec0643c92deaaa3d9d82647c",
+          "bytes": 3359
+        },
+        "data/multi_channel_restored/summary.json": {
+          "sha256": "fe38ede50f4e3575f2f7217f8a3e1c1c5fd218ce20b77791ead12203964468fa",
+          "bytes": 3934
+        },
+        "data/multi_channel_warped/summary.json": {
+          "sha256": "53d9574297bf97ec460634d774f5f1ee90cd84f5d27c15a1ecfa48f415cba131",
+          "bytes": 3802
+        },
+        "data/analog_cache/summary.json": {
+          "sha256": "fbad6ebfde05615987a1e6076775c1155083b7dc602316d988429fc52a5b2e46",
+          "bytes": 507
+        },
+        "data/analog_restored/summary.json": {
+          "sha256": "ef52c63e36eb0ad691cb6d6de09340ba29298fc4e8584424072905825170bf8d",
+          "bytes": 395
+        }
+      },
+      "recorded_resume": {
+        "path": "runs/attenuation_300ksps_20261213/g1_sfp/last.pt",
+        "sha256": "de79cd222cb736c79d6367a37116140e8eecc673c601aa60466488e08c8a3166",
+        "start_step": 12000
+      },
+      "recorded_warm_start": null,
+      "recorded_conditions": [
+        "att_r300_a000",
+        "att_r300_a060",
+        "att_r300_a080",
+        "att_r300_a090"
+      ],
+      "mismatches": [],
+      "correction": "none"
+    },
+    "g2_praf": {
+      "actual_args": {
+        "dataset": "multi_channel",
+        "cache_root": "data/multi_channel_cache",
+        "analog_cache_root": "data/analog_cache",
+        "restored_root": "data/multi_channel_restored_g2",
+        "warped_root": "data/multi_channel_warped_g2",
+        "conditions": "att_r300_a000,att_r300_a060,att_r300_a070,att_r300_a080",
+        "gop": 10
+      },
+      "recorded_inputs": {
+        "runs/attenuation_300ksps_20261213/manifest.csv.gz": {
+          "sha256": "4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6",
+          "bytes": 2942307
+        },
+        "runs/attenuation_300ksps_20261213/audit/dataset_audit.json": {
+          "sha256": "d5ff7d5b7c8bd4428e889d484f04d539ae5f59f4c539aeb08c7a6159b167ab3c",
+          "bytes": 66083
+        },
+        "data/multi_channel_cache/summary.json": {
+          "sha256": "c19688e468b67db8f5f74ab92e2272c16e2236d0ec0643c92deaaa3d9d82647c",
+          "bytes": 3359
+        },
+        "data/multi_channel_restored/summary.json": {
+          "sha256": "fe38ede50f4e3575f2f7217f8a3e1c1c5fd218ce20b77791ead12203964468fa",
+          "bytes": 3934
+        },
+        "data/analog_cache/summary.json": {
+          "sha256": "fbad6ebfde05615987a1e6076775c1155083b7dc602316d988429fc52a5b2e46",
+          "bytes": 507
+        },
+        "data/analog_restored/summary.json": {
+          "sha256": "ef52c63e36eb0ad691cb6d6de09340ba29298fc4e8584424072905825170bf8d",
+          "bytes": 395
+        }
+      },
+      "recorded_resume": null,
+      "recorded_warm_start": null,
+      "recorded_conditions": [
+        "att_r300_a000",
+        "att_r300_a060",
+        "att_r300_a070",
+        "att_r300_a080"
+      ],
+      "mismatches": [
+        {
+          "actual_root": "data/multi_channel_restored_g2",
+          "recorded_inputs": [
+            "runs/attenuation_300ksps_20261213/manifest.csv.gz",
+            "runs/attenuation_300ksps_20261213/audit/dataset_audit.json",
+            "data/multi_channel_cache/summary.json",
+            "data/multi_channel_restored/summary.json",
+            "data/analog_cache/summary.json",
+            "data/analog_restored/summary.json"
+          ],
+          "issue": "the old provenance helper watched fixed A1 default paths, so the actual root was not recorded"
+        },
+        {
+          "actual_root": "data/multi_channel_warped_g2",
+          "recorded_inputs": [
+            "runs/attenuation_300ksps_20261213/manifest.csv.gz",
+            "runs/attenuation_300ksps_20261213/audit/dataset_audit.json",
+            "data/multi_channel_cache/summary.json",
+            "data/multi_channel_restored/summary.json",
+            "data/analog_cache/summary.json",
+            "data/analog_restored/summary.json"
+          ],
+          "issue": "the old provenance helper watched fixed A1 default paths, so the actual root was not recorded"
+        }
+      ],
+      "correction": "see revision audit/provenance_reconciliation.json; the legacy run_provenance inputs entry for this run described the default A1 roots, not the roots it actually used (evidenced by config.json and the archived summaries). The historical hashes of the actual A1 roots cannot be re-read after the cleanup."
+    },
+    "g2_praf_ssim": {
+      "actual_args": {
+        "dataset": "multi_channel",
+        "cache_root": "data/multi_channel_cache",
+        "analog_cache_root": "data/analog_cache",
+        "restored_root": "data/multi_channel_restored_g2",
+        "warped_root": "data/multi_channel_warped_g2",
+        "conditions": "att_r300_a000,att_r300_a060,att_r300_a070,att_r300_a080",
+        "gop": 10,
+        "resume": "runs/attenuation_300ksps_20261213/g2_praf/best_ema.pt"
+      },
+      "recorded_inputs": {
+        "runs/attenuation_300ksps_20261213/manifest.csv.gz": {
+          "sha256": "4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6",
+          "bytes": 2942307
+        },
+        "runs/attenuation_300ksps_20261213/audit/dataset_audit.json": {
+          "sha256": "d5ff7d5b7c8bd4428e889d484f04d539ae5f59f4c539aeb08c7a6159b167ab3c",
+          "bytes": 66083
+        },
+        "data/multi_channel_cache/summary.json": {
+          "sha256": "c19688e468b67db8f5f74ab92e2272c16e2236d0ec0643c92deaaa3d9d82647c",
+          "bytes": 3359
+        },
+        "data/multi_channel_restored/summary.json": {
+          "sha256": "fe38ede50f4e3575f2f7217f8a3e1c1c5fd218ce20b77791ead12203964468fa",
+          "bytes": 3934
+        },
+        "data/multi_channel_warped/summary.json": {
+          "sha256": "53d9574297bf97ec460634d774f5f1ee90cd84f5d27c15a1ecfa48f415cba131",
+          "bytes": 3802
+        },
+        "data/analog_cache/summary.json": {
+          "sha256": "fbad6ebfde05615987a1e6076775c1155083b7dc602316d988429fc52a5b2e46",
+          "bytes": 507
+        },
+        "data/analog_restored/summary.json": {
+          "sha256": "ef52c63e36eb0ad691cb6d6de09340ba29298fc4e8584424072905825170bf8d",
+          "bytes": 395
+        }
+      },
+      "recorded_resume": {
+        "path": "runs/attenuation_300ksps_20261213/g2_praf/best_ema.pt",
+        "sha256": "90fdd737c079bfc2439bb9e2c058870599df99090194627c8542b09e22a14f09",
+        "start_step": 48000
+      },
+      "recorded_warm_start": null,
+      "recorded_conditions": [
+        "att_r300_a000",
+        "att_r300_a060",
+        "att_r300_a070",
+        "att_r300_a080"
+      ],
+      "mismatches": [
+        {
+          "actual_root": "data/multi_channel_restored_g2",
+          "recorded_inputs": [
+            "runs/attenuation_300ksps_20261213/manifest.csv.gz",
+            "runs/attenuation_300ksps_20261213/audit/dataset_audit.json",
+            "data/multi_channel_cache/summary.json",
+            "data/multi_channel_restored/summary.json",
+            "data/multi_channel_warped/summary.json",
+            "data/analog_cache/summary.json",
+            "data/analog_restored/summary.json"
+          ],
+          "issue": "the old provenance helper watched fixed A1 default paths, so the actual root was not recorded"
+        },
+        {
+          "actual_root": "data/multi_channel_warped_g2",
+          "recorded_inputs": [
+            "runs/attenuation_300ksps_20261213/manifest.csv.gz",
+            "runs/attenuation_300ksps_20261213/audit/dataset_audit.json",
+            "data/multi_channel_cache/summary.json",
+            "data/multi_channel_restored/summary.json",
+            "data/multi_channel_warped/summary.json",
+            "data/analog_cache/summary.json",
+            "data/analog_restored/summary.json"
+          ],
+          "issue": "the old provenance helper watched fixed A1 default paths, so the actual root was not recorded"
+        }
+      ],
+      "correction": "see revision audit/provenance_reconciliation.json; the legacy run_provenance inputs entry for this run described the default A1 roots, not the roots it actually used (evidenced by config.json and the archived summaries). The historical hashes of the actual A1 roots cannot be re-read after the cleanup."
+    },
+    "g2_sfp": {
+      "actual_args": {
+        "dataset": "multi_channel",
+        "cache_root": "data/multi_channel_cache",
+        "analog_cache_root": "data/analog_cache",
+        "restored_root": "data/analog_restored",
+        "warped_root": "data/analog_warped",
+        "conditions": "att_r300_a000,att_r300_a060,att_r300_a070,att_r300_a080",
+        "gop": 10
+      },
+      "recorded_inputs": {
+        "runs/attenuation_300ksps_20261213/manifest.csv.gz": {
+          "sha256": "4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6",
+          "bytes": 2942307
+        },
+        "runs/attenuation_300ksps_20261213/audit/dataset_audit.json": {
+          "sha256": "d5ff7d5b7c8bd4428e889d484f04d539ae5f59f4c539aeb08c7a6159b167ab3c",
+          "bytes": 66083
+        },
+        "data/multi_channel_cache/summary.json": {
+          "sha256": "c19688e468b67db8f5f74ab92e2272c16e2236d0ec0643c92deaaa3d9d82647c",
+          "bytes": 3359
+        },
+        "data/multi_channel_restored/summary.json": {
+          "sha256": "fe38ede50f4e3575f2f7217f8a3e1c1c5fd218ce20b77791ead12203964468fa",
+          "bytes": 3934
+        },
+        "data/analog_cache/summary.json": {
+          "sha256": "fbad6ebfde05615987a1e6076775c1155083b7dc602316d988429fc52a5b2e46",
+          "bytes": 507
+        },
+        "data/analog_restored/summary.json": {
+          "sha256": "ef52c63e36eb0ad691cb6d6de09340ba29298fc4e8584424072905825170bf8d",
+          "bytes": 395
+        }
+      },
+      "recorded_resume": null,
+      "recorded_warm_start": null,
+      "recorded_conditions": [
+        "att_r300_a000",
+        "att_r300_a060",
+        "att_r300_a070",
+        "att_r300_a080"
+      ],
+      "mismatches": [],
+      "correction": "none"
+    },
+    "g2_sfp_24k": {
+      "actual_args": {
+        "dataset": "multi_channel",
+        "cache_root": "data/multi_channel_cache",
+        "analog_cache_root": "data/analog_cache",
+        "restored_root": "data/analog_restored",
+        "warped_root": "data/analog_warped",
+        "conditions": "att_r300_a000,att_r300_a060,att_r300_a070,att_r300_a080",
+        "gop": 10,
+        "resume": "runs/attenuation_300ksps_20261213/g2_sfp/last.pt"
+      },
+      "recorded_inputs": {
+        "runs/attenuation_300ksps_20261213/manifest.csv.gz": {
+          "sha256": "4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6",
+          "bytes": 2942307
+        },
+        "runs/attenuation_300ksps_20261213/audit/dataset_audit.json": {
+          "sha256": "d5ff7d5b7c8bd4428e889d484f04d539ae5f59f4c539aeb08c7a6159b167ab3c",
+          "bytes": 66083
+        },
+        "data/multi_channel_cache/summary.json": {
+          "sha256": "c19688e468b67db8f5f74ab92e2272c16e2236d0ec0643c92deaaa3d9d82647c",
+          "bytes": 3359
+        },
+        "data/multi_channel_restored/summary.json": {
+          "sha256": "fe38ede50f4e3575f2f7217f8a3e1c1c5fd218ce20b77791ead12203964468fa",
+          "bytes": 3934
+        },
+        "data/analog_cache/summary.json": {
+          "sha256": "fbad6ebfde05615987a1e6076775c1155083b7dc602316d988429fc52a5b2e46",
+          "bytes": 507
+        },
+        "data/analog_restored/summary.json": {
+          "sha256": "ef52c63e36eb0ad691cb6d6de09340ba29298fc4e8584424072905825170bf8d",
+          "bytes": 395
+        }
+      },
+      "recorded_resume": {
+        "path": "runs/attenuation_300ksps_20261213/g2_sfp/last.pt",
+        "sha256": "2ee5f0dcf878af2f5256c51dcf5efc9fc00201f20384b757a81ac70c4be567e1",
+        "start_step": 12000
+      },
+      "recorded_warm_start": null,
+      "recorded_conditions": [
+        "att_r300_a000",
+        "att_r300_a060",
+        "att_r300_a070",
+        "att_r300_a080"
+      ],
+      "mismatches": [],
+      "correction": "none"
+    },
+    "u1_praf": {
+      "actual_args": {
+        "dataset": "multi_channel",
+        "cache_root": "data/multi_channel_cache",
+        "analog_cache_root": "data/analog_cache",
+        "restored_root": "data/multi_channel_restored_u1",
+        "warped_root": "data/multi_channel_warped_u1",
+        "conditions": "orig_r100,orig_r200,orig_r300,orig_r400,orig_r500,att_r300_a000,att_r300_a060,att_r300_a070,att_r300_a080,att_r300_a090",
+        "gop": 10
+      },
+      "recorded_inputs": {
+        "runs/attenuation_300ksps_20261213/manifest.csv.gz": {
+          "sha256": "4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6",
+          "bytes": 2942307
+        },
+        "runs/attenuation_300ksps_20261213/audit/dataset_audit.json": {
+          "sha256": "d5ff7d5b7c8bd4428e889d484f04d539ae5f59f4c539aeb08c7a6159b167ab3c",
+          "bytes": 66083
+        },
+        "data/multi_channel_cache/summary.json": {
+          "sha256": "c19688e468b67db8f5f74ab92e2272c16e2236d0ec0643c92deaaa3d9d82647c",
+          "bytes": 3359
+        },
+        "data/multi_channel_restored/summary.json": {
+          "sha256": "fe38ede50f4e3575f2f7217f8a3e1c1c5fd218ce20b77791ead12203964468fa",
+          "bytes": 3934
+        },
+        "data/analog_cache/summary.json": {
+          "sha256": "fbad6ebfde05615987a1e6076775c1155083b7dc602316d988429fc52a5b2e46",
+          "bytes": 507
+        },
+        "data/analog_restored/summary.json": {
+          "sha256": "ef52c63e36eb0ad691cb6d6de09340ba29298fc4e8584424072905825170bf8d",
+          "bytes": 395
+        }
+      },
+      "recorded_resume": null,
+      "recorded_warm_start": null,
+      "recorded_conditions": [
+        "orig_r100",
+        "orig_r200",
+        "orig_r300",
+        "orig_r400",
+        "orig_r500",
+        "att_r300_a000",
+        "att_r300_a060",
+        "att_r300_a070",
+        "att_r300_a080",
+        "att_r300_a090"
+      ],
+      "mismatches": [
+        {
+          "actual_root": "data/multi_channel_restored_u1",
+          "recorded_inputs": [
+            "runs/attenuation_300ksps_20261213/manifest.csv.gz",
+            "runs/attenuation_300ksps_20261213/audit/dataset_audit.json",
+            "data/multi_channel_cache/summary.json",
+            "data/multi_channel_restored/summary.json",
+            "data/analog_cache/summary.json",
+            "data/analog_restored/summary.json"
+          ],
+          "issue": "the old provenance helper watched fixed A1 default paths, so the actual root was not recorded"
+        },
+        {
+          "actual_root": "data/multi_channel_warped_u1",
+          "recorded_inputs": [
+            "runs/attenuation_300ksps_20261213/manifest.csv.gz",
+            "runs/attenuation_300ksps_20261213/audit/dataset_audit.json",
+            "data/multi_channel_cache/summary.json",
+            "data/multi_channel_restored/summary.json",
+            "data/analog_cache/summary.json",
+            "data/analog_restored/summary.json"
+          ],
+          "issue": "the old provenance helper watched fixed A1 default paths, so the actual root was not recorded"
+        }
+      ],
+      "correction": "see revision audit/provenance_reconciliation.json; the legacy run_provenance inputs entry for this run described the default A1 roots, not the roots it actually used (evidenced by config.json and the archived summaries). The historical hashes of the actual A1 roots cannot be re-read after the cleanup."
+    },
+    "u1_praf_ssim": {
+      "actual_args": {
+        "dataset": "multi_channel",
+        "cache_root": "data/multi_channel_cache",
+        "analog_cache_root": "data/analog_cache",
+        "restored_root": "data/multi_channel_restored_u1",
+        "warped_root": "data/multi_channel_warped_u1",
+        "conditions": "orig_r100,orig_r200,orig_r300,orig_r400,orig_r500,att_r300_a000,att_r300_a060,att_r300_a070,att_r300_a080,att_r300_a090",
+        "gop": 10,
+        "resume": "runs/attenuation_300ksps_20261213/u1_praf/best_ema.pt"
+      },
+      "recorded_inputs": {
+        "runs/attenuation_300ksps_20261213/manifest.csv.gz": {
+          "sha256": "4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6",
+          "bytes": 2942307
+        },
+        "runs/attenuation_300ksps_20261213/audit/dataset_audit.json": {
+          "sha256": "d5ff7d5b7c8bd4428e889d484f04d539ae5f59f4c539aeb08c7a6159b167ab3c",
+          "bytes": 66083
+        },
+        "data/multi_channel_cache/summary.json": {
+          "sha256": "c19688e468b67db8f5f74ab92e2272c16e2236d0ec0643c92deaaa3d9d82647c",
+          "bytes": 3359
+        },
+        "data/multi_channel_restored/summary.json": {
+          "sha256": "fe38ede50f4e3575f2f7217f8a3e1c1c5fd218ce20b77791ead12203964468fa",
+          "bytes": 3934
+        },
+        "data/analog_cache/summary.json": {
+          "sha256": "fbad6ebfde05615987a1e6076775c1155083b7dc602316d988429fc52a5b2e46",
+          "bytes": 507
+        },
+        "data/analog_restored/summary.json": {
+          "sha256": "ef52c63e36eb0ad691cb6d6de09340ba29298fc4e8584424072905825170bf8d",
+          "bytes": 395
+        }
+      },
+      "recorded_resume": {
+        "path": "runs/attenuation_300ksps_20261213/u1_praf/best_ema.pt",
+        "sha256": "a0a693baadecc47dd77b4ed10eed21a095be4be951f7a84f52ed53c2e3012034",
+        "start_step": 48000
+      },
+      "recorded_warm_start": null,
+      "recorded_conditions": [
+        "orig_r100",
+        "orig_r200",
+        "orig_r300",
+        "orig_r400",
+        "orig_r500",
+        "att_r300_a000",
+        "att_r300_a060",
+        "att_r300_a070",
+        "att_r300_a080",
+        "att_r300_a090"
+      ],
+      "mismatches": [
+        {
+          "actual_root": "data/multi_channel_restored_u1",
+          "recorded_inputs": [
+            "runs/attenuation_300ksps_20261213/manifest.csv.gz",
+            "runs/attenuation_300ksps_20261213/audit/dataset_audit.json",
+            "data/multi_channel_cache/summary.json",
+            "data/multi_channel_restored/summary.json",
+            "data/analog_cache/summary.json",
+            "data/analog_restored/summary.json"
+          ],
+          "issue": "the old provenance helper watched fixed A1 default paths, so the actual root was not recorded"
+        },
+        {
+          "actual_root": "data/multi_channel_warped_u1",
+          "recorded_inputs": [
+            "runs/attenuation_300ksps_20261213/manifest.csv.gz",
+            "runs/attenuation_300ksps_20261213/audit/dataset_audit.json",
+            "data/multi_channel_cache/summary.json",
+            "data/multi_channel_restored/summary.json",
+            "data/analog_cache/summary.json",
+            "data/analog_restored/summary.json"
+          ],
+          "issue": "the old provenance helper watched fixed A1 default paths, so the actual root was not recorded"
+        }
+      ],
+      "correction": "see revision audit/provenance_reconciliation.json; the legacy run_provenance inputs entry for this run described the default A1 roots, not the roots it actually used (evidenced by config.json and the archived summaries). The historical hashes of the actual A1 roots cannot be re-read after the cleanup."
+    },
+    "u1_sfp": {
+      "actual_args": {
+        "dataset": "multi_channel",
+        "cache_root": "data/multi_channel_cache",
+        "analog_cache_root": "data/analog_cache",
+        "restored_root": "data/analog_restored",
+        "warped_root": "data/analog_warped",
+        "conditions": "orig_r100,orig_r200,orig_r300,orig_r400,orig_r500,att_r300_a000,att_r300_a060,att_r300_a070,att_r300_a080,att_r300_a090",
+        "gop": 10
+      },
+      "recorded_inputs": {
+        "runs/attenuation_300ksps_20261213/manifest.csv.gz": {
+          "sha256": "4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6",
+          "bytes": 2942307
+        },
+        "runs/attenuation_300ksps_20261213/audit/dataset_audit.json": {
+          "sha256": "d5ff7d5b7c8bd4428e889d484f04d539ae5f59f4c539aeb08c7a6159b167ab3c",
+          "bytes": 66083
+        },
+        "data/multi_channel_cache/summary.json": {
+          "sha256": "c19688e468b67db8f5f74ab92e2272c16e2236d0ec0643c92deaaa3d9d82647c",
+          "bytes": 3359
+        },
+        "data/multi_channel_restored/summary.json": {
+          "sha256": "fe38ede50f4e3575f2f7217f8a3e1c1c5fd218ce20b77791ead12203964468fa",
+          "bytes": 3934
+        },
+        "data/analog_cache/summary.json": {
+          "sha256": "fbad6ebfde05615987a1e6076775c1155083b7dc602316d988429fc52a5b2e46",
+          "bytes": 507
+        },
+        "data/analog_restored/summary.json": {
+          "sha256": "ef52c63e36eb0ad691cb6d6de09340ba29298fc4e8584424072905825170bf8d",
+          "bytes": 395
+        }
+      },
+      "recorded_resume": null,
+      "recorded_warm_start": null,
+      "recorded_conditions": [
+        "orig_r100",
+        "orig_r200",
+        "orig_r300",
+        "orig_r400",
+        "orig_r500",
+        "att_r300_a000",
+        "att_r300_a060",
+        "att_r300_a070",
+        "att_r300_a080",
+        "att_r300_a090"
+      ],
+      "mismatches": [],
+      "correction": "none"
+    },
+    "u1_sfp_24k": {
+      "actual_args": {
+        "dataset": "multi_channel",
+        "cache_root": "data/multi_channel_cache",
+        "analog_cache_root": "data/analog_cache",
+        "restored_root": "data/analog_restored",
+        "warped_root": "data/analog_warped",
+        "conditions": "orig_r100,orig_r200,orig_r300,orig_r400,orig_r500,att_r300_a000,att_r300_a060,att_r300_a070,att_r300_a080,att_r300_a090",
+        "gop": 10,
+        "resume": "runs/attenuation_300ksps_20261213/u1_sfp/last.pt"
+      },
+      "recorded_inputs": {
+        "runs/attenuation_300ksps_20261213/manifest.csv.gz": {
+          "sha256": "4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6",
+          "bytes": 2942307
+        },
+        "runs/attenuation_300ksps_20261213/audit/dataset_audit.json": {
+          "sha256": "d5ff7d5b7c8bd4428e889d484f04d539ae5f59f4c539aeb08c7a6159b167ab3c",
+          "bytes": 66083
+        },
+        "data/multi_channel_cache/summary.json": {
+          "sha256": "c19688e468b67db8f5f74ab92e2272c16e2236d0ec0643c92deaaa3d9d82647c",
+          "bytes": 3359
+        },
+        "data/multi_channel_restored/summary.json": {
+          "sha256": "fe38ede50f4e3575f2f7217f8a3e1c1c5fd218ce20b77791ead12203964468fa",
+          "bytes": 3934
+        },
+        "data/analog_cache/summary.json": {
+          "sha256": "fbad6ebfde05615987a1e6076775c1155083b7dc602316d988429fc52a5b2e46",
+          "bytes": 507
+        },
+        "data/analog_restored/summary.json": {
+          "sha256": "ef52c63e36eb0ad691cb6d6de09340ba29298fc4e8584424072905825170bf8d",
+          "bytes": 395
+        }
+      },
+      "recorded_resume": {
+        "path": "runs/attenuation_300ksps_20261213/u1_sfp/last.pt",
+        "sha256": "2c9f5121b512928778974817ea36e97bbb29daca3aba25721149b319dc3a2727",
+        "start_step": 12000
+      },
+      "recorded_warm_start": null,
+      "recorded_conditions": [
+        "orig_r100",
+        "orig_r200",
+        "orig_r300",
+        "orig_r400",
+        "orig_r500",
+        "att_r300_a000",
+        "att_r300_a060",
+        "att_r300_a070",
+        "att_r300_a080",
+        "att_r300_a090"
+      ],
+      "mismatches": [],
+      "correction": "none"
+    }
+  }
+}
