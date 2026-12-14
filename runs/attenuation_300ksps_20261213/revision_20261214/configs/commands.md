@@ -62,3 +62,7 @@ foreach ($L in 5,10,20) {
 }
 & $py revision_figures.py
 ```
+
+```powershell
+& $py revision_retransmission_models.py     # U1 L5/10/20 + G1/G2 L10 masks
+```

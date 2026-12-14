@@ -1,0 +1,92 @@
+{
+  "scenes": 27,
+  "conditions": [
+    "att_r300_a000",
+    "att_r300_a060",
+    "att_r300_a070",
+    "att_r300_a080",
+    "att_r300_a090"
+  ],
+  "condition_equal": {
+    "d_psnr": 6.585374891393824,
+    "d_psnr_ci95": [
+      5.992697178206066,
+      7.242900911577124
+    ],
+    "d_ssim": 0.2002655732460243,
+    "d_ssim_ci95": [
+      0.18093727795111453,
+      0.22052447624800153
+    ],
+    "d_mse": -0.003011382355528531
+  },
+  "per_condition": {
+    "att_r300_a000": {
+      "scenes": 27,
+      "d_psnr": 6.644538334892423,
+      "d_psnr_ci95": [
+        5.9936410697592,
+        7.37034971018616
+      ],
+      "d_ssim": 0.15548899158091675,
+      "d_mse": -0.0021780572556594946,
+      "win_psnr": 1.0
+    },
+    "att_r300_a060": {
+      "scenes": 27,
+      "d_psnr": 6.693757415809167,
+      "d_psnr_ci95": [
+        6.031070257153647,
+        7.434107150152086
+      ],
+      "d_ssim": 0.15834994246959772,
+      "d_mse": -0.0022139200048175867,
+      "win_psnr": 1.0
+    },
+    "att_r300_a070": {
+      "scenes": 27,
+      "d_psnr": 6.7859708587464915,
+      "d_psnr_ci95": [
+        6.1369511568830815,
+        7.50938849484054
+      ],
+      "d_ssim": 0.17406851777362023,
+      "d_mse": -0.0024177969069223574,
+      "win_psnr": 1.0
+    },
+    "att_r300_a080": {
+      "scenes": 27,
+      "d_psnr": 6.775538362956032,
+      "d_psnr_ci95": [
+        6.1659441548971605,
+        7.453854824937526
+      ],
+      "d_ssim": 0.2246058877455566,
+      "d_mse": -0.0032048729607109454,
+      "win_psnr": 1.0
+    },
+    "att_r300_a090": {
+      "scenes": 27,
+      "d_psnr": 6.027069484565014,
+      "d_psnr_ci95": [
+        5.617487201819867,
+        6.4516926477777625
+      ],
+      "d_ssim": 0.2888145266604302,
+      "d_mse": -0.005042264649532273,
+      "win_psnr": 1.0
+    }
+  },
+  "kind": "paired_scene_cluster_bootstrap",
+  "generated": "2026-12-14T22:24:13+0800",
+  "samples": "runs\\attenuation_300ksps_20261213\\revision_20261214\\metrics\\u1_per_frame_l5.csv.gz",
+  "method_a": "praf",
+  "method_b": "sfp",
+  "gop": 5,
+  "iterations": 5000,
+  "seed": 20261213,
+  "excluded_identities": 110,
+  "exclude_retransmitted": false,
+  "statistic": "condition-equal mean of per-condition scene-weighted means; scenes resampled jointly across conditions",
+  "seconds": 1.0
+}

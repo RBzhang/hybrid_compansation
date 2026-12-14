@@ -109,3 +109,6 @@ flow 由代理 prior 目标估计，数字参考全程 GT。条件等权 PRAF：
   原有图像缓存与 teacher-only 先验保留。C: 剩余约 392 GiB。
 - 未完成（任务书可选/不阻塞交付）：学习式 reference-only 基线训练、80 dB 留出（G3）、
   严格匹配配方的专用 SFP、GT-flow 的 U1 诊断、27 场景 D3 全量补算（现有 4 场景 684 对已足够）。
+
+- **补采协议跨模型**（`metrics/retransmission_sensitivity_models*.csv`）：U1 L5/10/20 与 G1/G2 L10
+  的 T/C/W/W-all 与各自主表差均 ≤0.03 dB。
