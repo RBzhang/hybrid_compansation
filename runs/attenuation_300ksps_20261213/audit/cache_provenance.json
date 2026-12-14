@@ -398,256 +398,12 @@
     ]
   },
   "warped_g1": {
-    "summary": {
-      "path": "data\\multi_channel_warped_g1\\summary.json",
-      "sha256": "160c153e159e856705e31cb856a9497ff8eb4b8fc8e5c538ed04e6cd6912872a"
-    },
-    "flow": "Farneback scale 0.5 from the teacher-only restored target",
-    "offsets": [
-      -3,
-      -2,
-      -1,
-      1,
-      2,
-      3
-    ],
-    "gops": [
-      10
-    ],
-    "teacher_cache": {
-      "path": "data\\multi_channel_restored_g1",
-      "sha256": "d37e6f9ac8014e0f568088e6476769ca7d3a25da0b5b277f82e1ad4eed8b194c",
-      "teacher_only": true,
-      "checkpoint_sha256": "ed74029706d7e15dde2d9c05f780ad4d2a03be9cb32c5e77c14655e6c26faaf0"
-    },
-    "conditions": {
-      "att_r300_a000": {
-        "neighbours": {
-          "path": "data\\multi_channel_warped_g1\\warped_neighbors_att_r300_a000_6ref.npy",
-          "sha256": "28940301bc50f1710e2b81c2d675874e12390bead66726e0947b26b3f732fa0a",
-          "offsets": [
-            -3,
-            -2,
-            -1,
-            1,
-            2,
-            3
-          ]
-        },
-        "keys": {
-          "10": {
-            "path": "data\\multi_channel_warped_g1\\warped_keys_att_r300_a000_gop10.npy",
-            "sha256": "7b6572bdac5be255548fb15b4352195c3bf783847aeea37d0127367611568ea4"
-          }
-        }
-      },
-      "att_r300_a060": {
-        "neighbours": {
-          "path": "data\\multi_channel_warped_g1\\warped_neighbors_att_r300_a060_6ref.npy",
-          "sha256": "8f45e48dfaf54e20f765652b32934e6b0f7c1e912e219a3f1ee23c4f32a86785",
-          "offsets": [
-            -3,
-            -2,
-            -1,
-            1,
-            2,
-            3
-          ]
-        },
-        "keys": {
-          "10": {
-            "path": "data\\multi_channel_warped_g1\\warped_keys_att_r300_a060_gop10.npy",
-            "sha256": "965b3ea8e1f5618aec05c3c68a1a4eb0013c30025809c0e2d7b187f0e6b1bfcd"
-          }
-        }
-      },
-      "att_r300_a070": {
-        "neighbours": {
-          "path": "data\\multi_channel_warped_g1\\warped_neighbors_att_r300_a070_6ref.npy",
-          "sha256": "e159a4e9b32d16f7ac8d1c716071cd927901c5296479882a29d379252a93daaf",
-          "offsets": [
-            -3,
-            -2,
-            -1,
-            1,
-            2,
-            3
-          ]
-        },
-        "keys": {
-          "10": {
-            "path": "data\\multi_channel_warped_g1\\warped_keys_att_r300_a070_gop10.npy",
-            "sha256": "cad1a232bb871411662a743432edb6d602281607931c7eb6c3eb267c2c08499d"
-          }
-        }
-      },
-      "att_r300_a080": {
-        "neighbours": {
-          "path": "data\\multi_channel_warped_g1\\warped_neighbors_att_r300_a080_6ref.npy",
-          "sha256": "7fd0af94860438e1a3151c5d78fd2712ef2161fc9b561fc9d0c863d103bc6749",
-          "offsets": [
-            -3,
-            -2,
-            -1,
-            1,
-            2,
-            3
-          ]
-        },
-        "keys": {
-          "10": {
-            "path": "data\\multi_channel_warped_g1\\warped_keys_att_r300_a080_gop10.npy",
-            "sha256": "3acefd6b27e2dee15704ba24893172418dc5b4a50e373dd3d584425f9f767d44"
-          }
-        }
-      },
-      "att_r300_a090": {
-        "neighbours": {
-          "path": "data\\multi_channel_warped_g1\\warped_neighbors_att_r300_a090_6ref.npy",
-          "sha256": "b8c0cbb7fed62503f2c27869ebb3f4edfad2407d2b5277a0e8626f86d2b4010f",
-          "offsets": [
-            -3,
-            -2,
-            -1,
-            1,
-            2,
-            3
-          ]
-        },
-        "keys": {
-          "10": {
-            "path": "data\\multi_channel_warped_g1\\warped_keys_att_r300_a090_gop10.npy",
-            "sha256": "2a77f567d77f409f97a1914b5a89a6da74a059a1240616906a0d7cfa22298619"
-          }
-        }
-      }
-    }
+    "status": "deleted_20261214",
+    "archived_summary": "audit/cache_summaries/multi_channel_warped_g1.summary.json"
   },
   "warped_g2": {
-    "summary": {
-      "path": "data\\multi_channel_warped_g2\\summary.json",
-      "sha256": "40bb8c715a2ae2620d87ad8bf50f3f6c0bfd9145d1dd2a71d956cad5b5c64607"
-    },
-    "flow": "Farneback scale 0.5 from the teacher-only restored target",
-    "offsets": [
-      -3,
-      -2,
-      -1,
-      1,
-      2,
-      3
-    ],
-    "gops": [
-      10
-    ],
-    "teacher_cache": {
-      "path": "data\\multi_channel_restored_g2",
-      "sha256": "46f7d46e0285f209603757760d2609c185a4cc245e217f34b93390a6c9d5443a",
-      "teacher_only": true,
-      "checkpoint_sha256": "d6729f7401c98de966ba9d2f180ce2e20676d87b492bd11f15acd7399d135226"
-    },
-    "conditions": {
-      "att_r300_a000": {
-        "neighbours": {
-          "path": "data\\multi_channel_warped_g2\\warped_neighbors_att_r300_a000_6ref.npy",
-          "sha256": "b567fddfde018889e9683d7bf28901a65f7b3ddff41b8b046ff4efed32db123d",
-          "offsets": [
-            -3,
-            -2,
-            -1,
-            1,
-            2,
-            3
-          ]
-        },
-        "keys": {
-          "10": {
-            "path": "data\\multi_channel_warped_g2\\warped_keys_att_r300_a000_gop10.npy",
-            "sha256": "2e4664ffae425e5cdd929050f26a7d17ff6152993a6d13bd1879b22bb0a6aabb"
-          }
-        }
-      },
-      "att_r300_a060": {
-        "neighbours": {
-          "path": "data\\multi_channel_warped_g2\\warped_neighbors_att_r300_a060_6ref.npy",
-          "sha256": "2574d857eee077d43cd6990bb3566f0edea2661cbcfb8cb825bad42dd9f171d2",
-          "offsets": [
-            -3,
-            -2,
-            -1,
-            1,
-            2,
-            3
-          ]
-        },
-        "keys": {
-          "10": {
-            "path": "data\\multi_channel_warped_g2\\warped_keys_att_r300_a060_gop10.npy",
-            "sha256": "c10a1fa24b283007682fb49ef8aec1d115106b74af132f030e88e1bb1e33c084"
-          }
-        }
-      },
-      "att_r300_a070": {
-        "neighbours": {
-          "path": "data\\multi_channel_warped_g2\\warped_neighbors_att_r300_a070_6ref.npy",
-          "sha256": "0c76d4fbb846f86d646ac09b93c8933b92e2a3858f406a96c4d63fec3c99a9d2",
-          "offsets": [
-            -3,
-            -2,
-            -1,
-            1,
-            2,
-            3
-          ]
-        },
-        "keys": {
-          "10": {
-            "path": "data\\multi_channel_warped_g2\\warped_keys_att_r300_a070_gop10.npy",
-            "sha256": "35395b3507d4f3dfdd8587f5951ffddd01839b78e394af1875e5784438f269fd"
-          }
-        }
-      },
-      "att_r300_a080": {
-        "neighbours": {
-          "path": "data\\multi_channel_warped_g2\\warped_neighbors_att_r300_a080_6ref.npy",
-          "sha256": "7cd0824f6b3ef75fb27e6939d87a5b26190df02bba7ec2d30d4f5dfdea7bd013",
-          "offsets": [
-            -3,
-            -2,
-            -1,
-            1,
-            2,
-            3
-          ]
-        },
-        "keys": {
-          "10": {
-            "path": "data\\multi_channel_warped_g2\\warped_keys_att_r300_a080_gop10.npy",
-            "sha256": "b67a1f8f727fba361d9ddd32316060b977529ec7185f8b82ba38d6db1e0ca6f0"
-          }
-        }
-      },
-      "att_r300_a090": {
-        "neighbours": {
-          "path": "data\\multi_channel_warped_g2\\warped_neighbors_att_r300_a090_6ref.npy",
-          "sha256": "5db783d8b613abf70b66d19e2b18e1c6e079bc85430cdadd9315798877be8c8a",
-          "offsets": [
-            -3,
-            -2,
-            -1,
-            1,
-            2,
-            3
-          ]
-        },
-        "keys": {
-          "10": {
-            "path": "data\\multi_channel_warped_g2\\warped_keys_att_r300_a090_gop10.npy",
-            "sha256": "41ff9fc108e7d0c3f82c77bc72549a1e4a62d36e712d21dd06cb4d07329ed377"
-          }
-        }
-      }
-    }
+    "status": "deleted_20261214",
+    "archived_summary": "audit/cache_summaries/multi_channel_warped_g2.summary.json"
   },
   "archived_summaries": {
     "multi_channel_restored.summary.json": {
@@ -680,5 +436,42 @@
     "teacher_verification": "each condition re-infers 20 sampled frames one at a time; max |diff| = 1 LSB and zero frames above 1 LSB (batch rounding)",
     "independent_recompute": "see data/multi_channel_restored*/summary.json conditions[*].verify",
     "cache_hashes": "every array SHA-256 is recorded in the summaries above (live or archived); the cache arrays themselves are not committed to Git"
+  },
+  "deletion_records": {
+    "deleted_caches_u1.json": {
+      "path": "runs\\attenuation_300ksps_20261213\\audit\\deleted_caches_u1.json",
+      "sha256": "bc7a602d1fef6607aeee54ee8bb9b10c621e20534eaaa70f338915bd47f3c5ac"
+    },
+    "deleted_caches_p1.json": {
+      "path": "runs\\attenuation_300ksps_20261213\\audit\\deleted_caches_p1.json",
+      "sha256": "7860a9817d4d358ed478bc69e350f690fc55241239727d1a7e60df4b7f1f3ff0"
+    },
+    "deleted_caches_20261214.json": {
+      "path": "runs\\attenuation_300ksps_20261213\\audit\\deleted_caches_20261214.json",
+      "sha256": "3466efcd6bc6eb9c0de93bfdb3145967b73e196541a96945657ea85cb40a7edb"
+    }
+  },
+  "reference_caches_status": {
+    "note": "every warped reference cache was deleted after its evaluation (2026-12-14); the teacher-only priors, image caches and data/analog_cache stay as rebuild inputs",
+    "warped_a1": {
+      "status": "deleted_20261214",
+      "archived_summary": "audit/cache_summaries/multi_channel_warped.summary.json"
+    },
+    "warped_u1": {
+      "status": "deleted_20261214",
+      "archived_summary": "audit/cache_summaries/multi_channel_warped_u1.summary.json"
+    },
+    "warped_g1": {
+      "status": "deleted_20261214",
+      "archived_summary": "audit/cache_summaries/multi_channel_warped_g1.summary.json"
+    },
+    "warped_g2": {
+      "status": "deleted_20261214",
+      "archived_summary": "audit/cache_summaries/multi_channel_warped_g2.summary.json"
+    },
+    "analog_warped": {
+      "status": "deleted_20261214",
+      "archived_summary": "audit/cache_summaries/analog_warped.summary.json"
+    }
   }
 }

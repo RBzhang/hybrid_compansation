@@ -1,7 +1,7 @@
 {
   "kind": "multi_channel_warped_cache",
-  "generated": "2026-12-13T17:38:38+0800",
-  "code_commit": "37d719968fc42c418f7d778b74734e6f7e6e9f44",
+  "generated": "2026-12-14T11:03:12+0800",
+  "code_commit": "ec10256a4511c0bf8f898bdf07e1b52f0d4347e6",
   "flow": "Farneback scale 0.5 from the teacher-only restored target",
   "offsets": [
     -3,
@@ -12,8 +12,7 @@
     3
   ],
   "gops": [
-    5,
-    20
+    10
   ],
   "scenes": 270,
   "teacher_cache": {
@@ -28,23 +27,16 @@
         "path": "data\\multi_channel_restored\\restored_att_r300_a000.npy",
         "sha256": "ac7db06dde3dd5c0a1ae4188ba014d3d12c1bd102f9f9c3cbbe6b0b5914f33fa"
       },
+      "flow_source": "restored",
       "neighbors": null,
       "keys": {
-        "5": {
-          "path": "data\\multi_channel_warped\\warped_keys_att_r300_a000_gop5.npy",
-          "sha256": "e2faabfd81eced70ce60f433c382fb20e2685986518e4fa02a37292183f60e0a",
+        "10": {
+          "path": "data\\multi_channel_warped\\warped_keys_att_r300_a000_gop10.npy",
+          "sha256": "7bfa716666782d00a07553ff3e62d42876c57e905ae5500940fdfd1db882151d",
           "bytes": 4147200128,
           "reused": false,
-          "gop": 5,
-          "seconds": 103.6
-        },
-        "20": {
-          "path": "data\\multi_channel_warped\\warped_keys_att_r300_a000_gop20.npy",
-          "sha256": "69657489b4fc187dd6a3c458891f11ce232ed2f74996906c80b0e5001b75145e",
-          "bytes": 4147200128,
-          "reused": false,
-          "gop": 20,
-          "seconds": 99.1
+          "gop": 10,
+          "seconds": 104.8
         }
       }
     },
@@ -53,23 +45,16 @@
         "path": "data\\multi_channel_restored\\restored_att_r300_a060.npy",
         "sha256": "b7d7904c410573ba0c722759c89e2b31dc26e69a9b8c79c8aa2072919074648c"
       },
+      "flow_source": "restored",
       "neighbors": null,
       "keys": {
-        "5": {
-          "path": "data\\multi_channel_warped\\warped_keys_att_r300_a060_gop5.npy",
-          "sha256": "2db68778833c5cec4749145afc7f38f47597c30ada8939a8cc395fe46e6e510f",
+        "10": {
+          "path": "data\\multi_channel_warped\\warped_keys_att_r300_a060_gop10.npy",
+          "sha256": "c36eb09304c9f8d37e1121cd103fd8eccae3aa5fc925ffbbd68007d472a89823",
           "bytes": 4147200128,
           "reused": false,
-          "gop": 5,
-          "seconds": 98.5
-        },
-        "20": {
-          "path": "data\\multi_channel_warped\\warped_keys_att_r300_a060_gop20.npy",
-          "sha256": "fbae653fd6bd0cfd82b879c969d82e7b8553c59e0e2cdee81024fa4edb5d776a",
-          "bytes": 4147200128,
-          "reused": false,
-          "gop": 20,
-          "seconds": 97.1
+          "gop": 10,
+          "seconds": 98.9
         }
       }
     },
@@ -78,23 +63,16 @@
         "path": "data\\multi_channel_restored\\restored_att_r300_a070.npy",
         "sha256": "95bbd47196de807d1ae80a5512eed37f3d5754bbdda3c4165a08c06d22e246ec"
       },
+      "flow_source": "restored",
       "neighbors": null,
       "keys": {
-        "5": {
-          "path": "data\\multi_channel_warped\\warped_keys_att_r300_a070_gop5.npy",
-          "sha256": "baaec6d99e6a265b58b8f92f8143363728b716570af8698a612f262e847859c3",
+        "10": {
+          "path": "data\\multi_channel_warped\\warped_keys_att_r300_a070_gop10.npy",
+          "sha256": "e143e456962ab779df6a67e075cbf743911f8086427d5a8819df5fa4907b3b4f",
           "bytes": 4147200128,
           "reused": false,
-          "gop": 5,
-          "seconds": 114.1
-        },
-        "20": {
-          "path": "data\\multi_channel_warped\\warped_keys_att_r300_a070_gop20.npy",
-          "sha256": "78198d926152fb01550a0bf0ff1b2e7a0b7ed9334d09278b9c516fa54f634841",
-          "bytes": 4147200128,
-          "reused": false,
-          "gop": 20,
-          "seconds": 97.8
+          "gop": 10,
+          "seconds": 96.7
         }
       }
     },
@@ -103,23 +81,16 @@
         "path": "data\\multi_channel_restored\\restored_att_r300_a080.npy",
         "sha256": "2df42f4d239e46ebf70bd939fbbcb90bbe5322f9856e29c9ce0dc2e60d9ff797"
       },
+      "flow_source": "restored",
       "neighbors": null,
       "keys": {
-        "5": {
-          "path": "data\\multi_channel_warped\\warped_keys_att_r300_a080_gop5.npy",
-          "sha256": "2d42fcb2c79fab27eabde3d928b2e983e0ccdbe79a22f798c97b4053cdd50e5e",
+        "10": {
+          "path": "data\\multi_channel_warped\\warped_keys_att_r300_a080_gop10.npy",
+          "sha256": "7d896f3c8494acd0efca50bfaa13a8fe54ddddd5f1d36d8e982c4213a28fa71a",
           "bytes": 4147200128,
           "reused": false,
-          "gop": 5,
-          "seconds": 98.5
-        },
-        "20": {
-          "path": "data\\multi_channel_warped\\warped_keys_att_r300_a080_gop20.npy",
-          "sha256": "ac84413a33502d18b349562754248b8d07220b0fb3466df8a5edf0b01ea02e52",
-          "bytes": 4147200128,
-          "reused": false,
-          "gop": 20,
-          "seconds": 99.0
+          "gop": 10,
+          "seconds": 97.2
         }
       }
     },
@@ -128,27 +99,20 @@
         "path": "data\\multi_channel_restored\\restored_att_r300_a090.npy",
         "sha256": "bba768715ec7c32326e47153a842459b55ec75907408e49358e1577cf39ec667"
       },
+      "flow_source": "restored",
       "neighbors": null,
       "keys": {
-        "5": {
-          "path": "data\\multi_channel_warped\\warped_keys_att_r300_a090_gop5.npy",
-          "sha256": "2d47ccbb070021c9baf91e1177b1807aa4d3166342305ff0952dacf7e3558a83",
+        "10": {
+          "path": "data\\multi_channel_warped\\warped_keys_att_r300_a090_gop10.npy",
+          "sha256": "48989ad7a4d36262ef8a67d8f94bd67ca8849c1b2f7e4488743492c2fbb04a83",
           "bytes": 4147200128,
           "reused": false,
-          "gop": 5,
-          "seconds": 98.9
-        },
-        "20": {
-          "path": "data\\multi_channel_warped\\warped_keys_att_r300_a090_gop20.npy",
-          "sha256": "74cc9fc714e73842dd4ca1f5f423898ea26e96abbeb7677852cc5b2d38c43ab8",
-          "bytes": 4147200128,
-          "reused": false,
-          "gop": 20,
-          "seconds": 97.0
+          "gop": 10,
+          "seconds": 96.8
         }
       }
     }
   },
-  "seconds": 1014.6,
+  "seconds": 505.2,
   "complete": true
 }

@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-14",
+  "reason": "space cleanup requested after the P1 ablations: every evaluation is finished, so only the generating code, the results and the rebuild inputs were kept",
+  "policy": "reference (warped) caches deleted; teacher-only priors, image caches, data/analog_cache, data/xiph_* kept as rebuild inputs; nothing under runs/ was deleted",
+  "deleted": [
+    {
+      "path": "data\\multi_channel_warped",
+      "bytes": 82944005082,
+      "files": 11,
+      "reason": "A1 five-condition L=5/10/20 reference cache (evaluations in metrics/a1_*)",
+      "rebuild": "python build_multi_channel_warped_cache.py --cache-root data/multi_channel_cache --restored-root data/multi_channel_restored --out data/multi_channel_warped --gops 5,10,20 --offsets=-3,-2,-1,1,2,3 --workers 6",
+      "summary_archived": "runs\\attenuation_300ksps_20261213\\audit\\cache_summaries\\multi_channel_warped.summary.json"
+    },
+    {
+      "path": "data\\multi_channel_warped_g1",
+      "bytes": 82944007050,
+      "files": 11,
+      "reason": "G1 (70 dB held out) L=10 reference cache (metrics/g1_*)",
+      "rebuild": "python build_multi_channel_warped_cache.py --cache-root data/multi_channel_cache --restored-root data/multi_channel_restored_g1 --out data/multi_channel_warped_g1 --gops 10 --offsets=-3,-2,-1,1,2,3 --workers 6",
+      "summary_archived": "runs\\attenuation_300ksps_20261213\\audit\\cache_summaries\\multi_channel_warped_g1.summary.json"
+    },
+    {
+      "path": "data\\multi_channel_warped_g2",
+      "bytes": 82944007049,
+      "files": 11,
+      "reason": "G2 (90 dB held out) L=10 reference cache (metrics/g2_*)",
+      "rebuild": "python build_multi_channel_warped_cache.py --cache-root data/multi_channel_cache --restored-root data/multi_channel_restored_g2 --out data/multi_channel_warped_g2 --gops 10 --offsets=-3,-2,-1,1,2,3 --workers 6",
+      "summary_archived": "runs\\attenuation_300ksps_20261213\\audit\\cache_summaries\\multi_channel_warped_g2.summary.json"
+    },
+    {
+      "path": "data\\analog_warped",
+      "bytes": 124416002560,
+      "files": 20,
+      "reason": "previous-round (MetaIoT/analog baseline) reference cache; its evaluations are finished and committed, rebuildable from data/analog_restored",
+      "rebuild": "python build_analog_warped_cache.py --cache-root data/analog_cache --restored-root data/analog_restored --out data/analog_warped --rates 100,200,300,400,500 --gop 5 (repeat --keys-only for gop 10/20)",
+      "summary_archived": null
+    }
+  ],
+  "freed_bytes": 373248021741
+}

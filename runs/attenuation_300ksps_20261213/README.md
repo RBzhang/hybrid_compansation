@@ -34,7 +34,7 @@
 | GT | `receivedImage/GT_320x240`，27,000 张 8-bit 灰度 PNG，缺失 0 |
 | 帧头 / JSON | 320×240 / 8-bit；`pixel_rate_hz` 逐档匹配（新档全部 300,000）；`frame_byte_slots=100000`；`scan_order=serpentine`；问题 0 |
 | 划分 | train 000–215 / val 216–242 / test 243–269，三者交集为空，十个条件共享 |
-| 哈希 | 567,000 个文件的 SHA-256（图像 + 逐帧 JSON）；索引哈希见 §5 |
+| 哈希 | 567,000 个文件的 SHA-256（图像 + 逐帧 JSON）；索引哈希见 §7 |
 | 90 dB 补采 | 275 条（V1 273 / V2 2），目标帧全部存在；按 split：train 220 / val 29 / test 26 |
 | 旧缓存桥接 | `data/analog_cache` 的 clean 与 5 档 noisy 与原始 BMP/PNG **逐位相同**（13.8 万帧全查，mismatch 0） |
 
@@ -87,7 +87,7 @@ $py = 'C:\Users\ZY\.conda\envs\kun\python.exe'
   --out runs/attenuation_300ksps_20261213/a1_sfp
 ```
 
-## 6. 主要结果（L=10，测试集，每档 2,430 非参考帧）
+## 5. 主要结果（L=10，测试集，每档 2,430 非参考帧）
 
 | A (dB) | Raw | SFP | **PRAF** | PRAF−SFP | SSIM（PRAF） | Q25 | A1−R0（PRAF） |
 |---:|---:|---:|---:|---:|---:|---:|---:|
@@ -108,14 +108,42 @@ $py = 'C:\Users\ZY\.conda\envs\kun\python.exe'
 完整表格、CI、图与定性面板见 `metrics/*.csv|json`、`u1/` 与 `figures/`；分析见
 [`docs/ATTENUATION_300KSPS_TRAINING_RESULTS.md`](../../docs/ATTENUATION_300KSPS_TRAINING_RESULTS.md)。
 
+## 6. 存储状态（2026-12-14 清理后）
+
+评测已全部完成，按"只留生成代码与结果、中间缓存可删"的原则清理：
+
+| 已删除（参考缓存） | 大小 | 删除记录 / 摘要归档 |
+|---|---:|---|
+| `data/multi_channel_warped`（A1，L5/10/20） | 77.2 GiB | `audit/cache_summaries/multi_channel_warped.summary.json` |
+| `data/multi_channel_warped_g1` | 77.2 GiB | `audit/cache_summaries/multi_channel_warped_g1.summary.json` |
+| `data/multi_channel_warped_g2` | 77.2 GiB | `audit/cache_summaries/multi_channel_warped_g2.summary.json` |
+| `data/analog_warped`（上一轮历史基线） | 115.9 GiB | `audit/cache_summaries/analog_warped.summary.json` |
+| `data/multi_channel_warped_u1`（更早） | 193.1 GiB | `audit/cache_summaries/multi_channel_warped_u1.summary.json` |
+
+共释放约 **540 GiB**，删除清单与逐条重建命令在 `audit/deleted_caches_{u1,p1,20261214}.json`，
+`audit/cache_provenance.json` 的 `reference_caches_status` 标注了每个已删缓存的归档摘要。
+
+**保留**（重建输入，约 93 GiB）：`data/multi_channel_cache`（clean + 5 档衰减 11.6 GiB）、
+`data/multi_channel_restored{,_g1,_g2,_u1}`（teacher-only 先验 48.4 GiB）、`data/analog_cache` 与
+`data/analog_restored`（21.3 GiB）、`data/xiph_cache`/`xiph_restored`（13.6 GiB）、
+`data/paper_figures_revision_20261210`（1.0 GiB）。所有 `runs/` 结果、逐帧 dump、图与权重未动。
+
+重建任一参考缓存只需其先验（约 15 分钟/5 条件/单 L）：
+`python build_multi_channel_warped_cache.py --restored-root data/multi_channel_restored --out data/multi_channel_warped --gops 10 "--offsets=-3,-2,-1,1,2,3" --workers 6`
+（G1/G2 换对应 `_g1`/`_g2` 根目录）。若连先验也要删，可由检查点重建（约 37 分钟/五条件）：
+`python build_multi_channel_restored_cache.py --checkpoint <run>/best.pt --arch nafnet --base 32 --gop 10 --conditions <五档> --out data/multi_channel_restored`
+（G1/G2/U1 换对应输出根目录；U1 是十档，需加 `--allow-orig`。）
+
 ## 7. 产物哈希（可复现索引）
+
+| 文件 | SHA-256 |
 |---|---|
 | `manifest.csv.gz` | `4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6` |
 | `audit/file_hashes.csv.gz`（本地保留，24.8 MB） | `1df488c54d580b01bf479ba9c75469fbb0fd2d968dea87440bc388f45668925f` |
 | `audit/300KSPS_90dB_retransmission_sources.csv` | `6fc0d0a9040c3ead…`（完整值见 `dataset_audit.json`） |
 | `data/multi_channel_cache/summary.json` | 见该文件的 `arrays[*].sha256` |
 
-## 6. 需要固定下来的协议细节
+## 8. 需要固定下来的协议细节
 
 - **先验与 L 无关**：SFP 的 12 维元数据里含 GOP 派生字段（Key 距离、`gop/10`），训练时固定
   `gop=10`；`build_multi_channel_restored_cache.py` 推理时也固定同一 gop。单帧先验因此是
@@ -126,4 +154,7 @@ $py = 'C:\Users\ZY\.conda\envs\kun\python.exe'
   采样/报告/选 checkpoint，不进入网络。
 - **teacher-only**：先验缓存对 Key 位置也存 teacher 输出；当前 L 的 clean Key 在 loader 里替换
   邻居槽，L=5 的参考不会写进 L=10 的模拟位置。
+
+
+
 

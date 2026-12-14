@@ -9,6 +9,13 @@ C:\baidunetdiskdownload\kfm_restore_baseline
 > 本文件在 2026-12-06 按当前磁盘实际内容重写。旧版本描述的是 MetaIoT 数据线
 > （`metaiot_received_dataset`、`array_cache_*`、`array_cache_warped_*`），该数据
 > 与缓存已不在本地；旧线的代码与结论保留，见 `docs/PROJECT_SUMMARY.md`。
+>
+> **2026-12-14 更新**：下文列出的 `data/analog_warped`（115.9 GB）以及本轮新增的
+> `data/multi_channel_warped*` 参考缓存都已删除（评测完成，重建命令见
+> [`runs/attenuation_300ksps_20261213/README.md`](../runs/attenuation_300ksps_20261213/README.md) §6
+> 与 `runs/attenuation_300ksps_20261213/audit/deleted_caches_*.json`）。保留的是 teacher-only
+> 先验（`data/analog_restored`、`data/multi_channel_restored*`）与图像源缓存
+> （`data/analog_cache`、`data/multi_channel_cache`、`data/xiph_*`）作为重建输入。
 
 ## 1. 当前目录树
 
