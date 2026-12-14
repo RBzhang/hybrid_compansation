@@ -182,7 +182,9 @@ SFP 的逐帧输出与测试 L 无关，条件等权 SFP≈24.68）；Key 越密
 
 （Hybrid 行为 A1 PRAF 在 L=10 的 12,150 个非参考测试帧上的汇总：逐帧 PSNR 均值 29.85、
 SSIM 均值 0.8997、pooled PSNR 28.58、Q25 60.31%；原表的 0.928 / 80.3% 是 0 dB 单档数字，
-不是五档汇总。来源 `metrics/a1_test_l10.csv.gz`，模型哈希见 `metrics/a1_test_l10.json`。）
+不是五档汇总。来源 `metrics/a1_test_l10.csv.gz`，模型哈希见 `metrics/a1_test_l10.json`；
+hold-last / 线性插值两行来源 `metrics/reference_only_l10.json`（A1 L=10、27 场景 × 90 目标，
+帧单位 dB/SSIM，逐帧均值；参考-only 与条件无关，五档不复用为独立样本）。）
 
 **结论**：仅靠稀疏 GT 参考本身（插值）只有 17 dB 量级，**学习式融合 + 模拟观测贡献了绝大部分质量**
 （+12.5 dB）；这些是低成本基线，不是先进 VFI 上界，且它们不发送中间模拟帧，同参考密度 ≠ 同总传输预算。
