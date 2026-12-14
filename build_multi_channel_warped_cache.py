@@ -43,6 +43,8 @@ from multi_channel_spec import ATT_CONDITIONS, FRAMES, HEIGHT, WIDTH, condition,
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache-root", default="data/multi_channel_cache")
+    parser.add_argument("--analog-cache-root", default="data/analog_cache",
+                        help="historical rate arrays (--flow-source noisy with --allow-orig)")
     parser.add_argument("--restored-root", default="data/multi_channel_restored")
     parser.add_argument("--out", default="data/multi_channel_warped")
     parser.add_argument("--conditions", default="", help="default = the five att_r300_* conditions")
@@ -56,6 +58,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--allow-orig", action="store_true",
                         help="also build the historical rate conditions (U1); requires a distinct "
                              "output root, the shipped data/analog_warped is never overwritten")
+    parser.add_argument("--flow-source", default="restored", choices=("restored", "clean", "noisy"),
+                        help="which image the Farneback flow is estimated from (D3 diagnostic: "
+                             "restored = shipped recipe, clean = GT-target oracle, noisy = raw target)")
     parser.add_argument("--force", action="store_true")
     return parser.parse_args()
 
@@ -102,8 +107,9 @@ def warp_image(image: np.ndarray, flow: np.ndarray) -> np.ndarray:
     )
 
 
-def build_neighbors(scenes_array, restored, out: Path, stem: str, offsets: tuple[int, ...],
-                    flow_scale: float, workers: int, scenes: int, force: bool) -> dict:
+def build_neighbors(scenes_array, restored, flow_array, out: Path, stem: str,
+                    offsets: tuple[int, ...], flow_scale: float, workers: int, scenes: int,
+                    force: bool) -> dict:
     target = out / f"warped_neighbors_{stem}_{len(offsets)}ref.npy"
     if target.exists() and not force:
         print(f"skip {target.name} (exists)", flush=True)
@@ -117,7 +123,7 @@ def build_neighbors(scenes_array, restored, out: Path, stem: str, offsets: tuple
 
     def process(scene: int) -> None:
         for frame in range(FRAMES):
-            source = np.asarray(restored[scene, frame], dtype=np.float32)
+            source = np.asarray(flow_array[scene, frame], dtype=np.float32)
             for index, offset in enumerate(offsets):
                 position = int(min(max(frame + offset, 0), FRAMES - 1))
                 reference = np.asarray(restored[scene, position], dtype=np.float32)
@@ -146,8 +152,8 @@ def build_neighbors(scenes_array, restored, out: Path, stem: str, offsets: tuple
     }
 
 
-def build_keys(clean, restored, out: Path, stem: str, gop: int, flow_scale: float,
-               workers: int, scenes: int, force: bool) -> dict:
+def build_keys(clean, restored, flow_array, out: Path, stem: str, gop: int,
+               flow_scale: float, workers: int, scenes: int, force: bool) -> dict:
     target = out / f"warped_keys_{stem}_gop{gop}.npy"
     if target.exists() and not force:
         print(f"skip {target.name} (exists)", flush=True)
@@ -165,7 +171,7 @@ def build_keys(clean, restored, out: Path, stem: str, gop: int, flow_scale: floa
             # (same estimator as the neighbours).  Only the warped image source
             # is the clean GT Key at this L's own prev/next positions, so an
             # L=5 reference can never enter an L=10 slot.
-            source = np.asarray(restored[scene, frame], dtype=np.float32)
+            source = np.asarray(flow_array[scene, frame], dtype=np.float32)
             prev_key, next_key, _ = key_indices(frame, gop)
             for index, key_index in enumerate((prev_key, next_key)):
                 reference = np.asarray(clean[scene, key_index], dtype=np.float32)
@@ -239,20 +245,30 @@ def main() -> None:
         if not restored_path.exists():
             raise SystemExit(f"{restored_path} missing; build the teacher cache for {cid} first")
         restored = np.load(restored_path, mmap_mode="r")
+        if args.flow_source == "clean":
+            flow_array = clean
+        elif args.flow_source == "noisy":
+            noisy_path = Path(args.cache_root) / f"noisy_{spec.cache_stem}.npy"
+            if not noisy_path.exists():
+                noisy_path = Path(args.analog_cache_root) / f"noisy_{spec.cache_stem}.npy"
+            flow_array = np.load(noisy_path, mmap_mode="r")
+        else:
+            flow_array = restored
         entry: dict = {
             "restored": {"path": str(restored_path), "sha256": sha256_file(restored_path)},
+            "flow_source": args.flow_source,
             "neighbors": None,
             "keys": {},
         }
         if not args.keys_only:
             entry["neighbors"] = build_neighbors(
-                clean.shape[0], restored, out, spec.cache_stem, offsets,
+                clean.shape[0], restored, flow_array, out, spec.cache_stem, offsets,
                 args.flow_scale, args.workers, scenes, args.force,
             )
         if not args.neighbors_only:
             for gop in gops:
                 entry["keys"][str(gop)] = build_keys(
-                    clean, restored, out, spec.cache_stem, gop, args.flow_scale,
+                    clean, restored, flow_array, out, spec.cache_stem, gop, args.flow_scale,
                     args.workers, scenes, args.force,
                 )
         del restored
@@ -275,4 +291,6 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
 

@@ -1,0 +1,110 @@
+{
+  "kind": "multi_channel_eval",
+  "generated": "2026-12-14T18:17:27+0800",
+  "split": "test",
+  "gop": 10,
+  "offsets": [
+    -3,
+    -2,
+    -1,
+    1,
+    2,
+    3
+  ],
+  "include_keys": false,
+  "ref_mode": "normal",
+  "methods": [
+    "sfp"
+  ],
+  "models": {
+    "sfp": {
+      "path": "runs/attenuation_300ksps_20261213/d1_sfp_a080/best.pt",
+      "sha256": "727543a99c99f7bdb816ea807f3abadc565fff995e7de3758cc03b0b2e413e9a",
+      "arch": "nafnet",
+      "base": 32,
+      "params_m": 1.679,
+      "step": 12000,
+      "weight": "raw",
+      "best_val_psnr": 24.765410361289977,
+      "selection_metric": "psnr_condition_equal",
+      "train_conditions": [
+        "att_r300_a080"
+      ],
+      "warm_start": null
+    },
+    "praf": null
+  },
+  "metric_protocol": {
+    "psnr": "per-frame PSNR mean (0-255 MSE); pooled PSNR is reported separately",
+    "ssim": "11-pixel Gaussian window, sigma 1.5, data range [0,1]",
+    "q25": "PSNR >= 25 dB and SSIM >= 0.90",
+    "q30": "PSNR >= 30 dB and SSIM >= 0.95",
+    "mse": "[0,1] normalised"
+  },
+  "conditions": {
+    "att_r300_a080": {
+      "family": "att",
+      "pixel_rate_ksps": 300,
+      "attenuation_db": 80,
+      "capture_id": "att300_20261213",
+      "frames": 2430,
+      "methods": {
+        "sfp": {
+          "count": 2430,
+          "psnr": {
+            "mean": 24.052296169893243,
+            "median": 23.71857261657715,
+            "p5": 21.79420938491821,
+            "p95": 27.474689197540282,
+            "min": 19.894187927246094,
+            "max": 29.071975708007812
+          },
+          "ssim": {
+            "mean": 0.6955242811897655,
+            "median": 0.7018570601940155,
+            "p5": 0.5861284583806992,
+            "p95": 0.7958733469247817,
+            "min": 0.5160338282585144,
+            "max": 0.8519847989082336
+          },
+          "mse": {
+            "mean": 0.0042688049758792136
+          },
+          "mae_255": {
+            "mean": 10.754856399646021
+          },
+          "grad_corr": {
+            "mean": 0.8630215032355776
+          },
+          "hf_ratio": {
+            "mean": 0.6570514928288911
+          },
+          "input_psnr": {
+            "mean": 20.876421138779126,
+            "median": 20.584115028381348,
+            "p5": 18.49569778442383,
+            "p95": 24.213686180114745,
+            "min": 16.95421600341797,
+            "max": 26.142505645751953
+          },
+          "pooled_psnr_from_mse": 23.69693685869329,
+          "acceptance": {
+            "q25_rate": 0.0,
+            "q30_rate": 0.0,
+            "worse_than_input_rate": 0.0
+          }
+        }
+      }
+    }
+  },
+  "condition_equal": {
+    "sfp": {
+      "conditions": 1,
+      "psnr_mean": 24.052296169893243,
+      "per_condition": {
+        "att_r300_a080": 24.052296169893243
+      }
+    }
+  },
+  "seconds": 42.7
+}

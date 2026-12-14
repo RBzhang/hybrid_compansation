@@ -1,0 +1,13 @@
+{
+  "reason": "free space for the P1 ablations (G1/G2 each need a fresh five-condition reference cache); the U1 evaluations are finished and their per-frame dumps are committed",
+  "policy": "only this round's reference arrays were deleted; data/analog_* and the teacher-only priors (data/multi_channel_restored*) were kept",
+  "deleted": [
+    {
+      "path": "data\\multi_channel_warped_u1",
+      "bytes": 207360013822,
+      "summary_archived": "runs\\attenuation_300ksps_20261213\\audit\\cache_summaries\\multi_channel_warped_u1.summary.json",
+      "rebuild": "run_multi_channel_u1.ps1 -Sfp runs/attenuation_300ksps_20261213/u1_sfp_24k/best.pt"
+    }
+  ],
+  "freed_bytes": 207360013822
+}

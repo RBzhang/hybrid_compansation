@@ -52,7 +52,10 @@ def main() -> None:
     restored = read_json(DATA / "multi_channel_restored" / "summary.json")
     restored_u1 = read_json(DATA / "multi_channel_restored_u1" / "summary.json")
     warped = read_json(DATA / "multi_channel_warped" / "summary.json")
-    warped_u1 = read_json(DATA / "multi_channel_warped_u1" / "summary.json")
+    restored_g1 = read_json(DATA / "multi_channel_restored_g1" / "summary.json")
+    restored_g2 = read_json(DATA / "multi_channel_restored_g2" / "summary.json")
+    warped_g1 = read_json(DATA / "multi_channel_warped_g1" / "summary.json")
+    warped_g2 = read_json(DATA / "multi_channel_warped_g2" / "summary.json")
 
     runs = {}
     for run_dir in sorted(path for path in ROOT.iterdir() if path.is_dir()):
@@ -196,7 +199,10 @@ def main() -> None:
         },
         "restored_a1": cache_entry(restored, DATA / "multi_channel_restored"),
         "restored_u1": cache_entry(restored_u1, DATA / "multi_channel_restored_u1"),
-        "warped_u1": warped_entry(warped_u1, DATA / "multi_channel_warped_u1"),
+        "restored_g1": cache_entry(restored_g1, DATA / "multi_channel_restored_g1"),
+        "restored_g2": cache_entry(restored_g2, DATA / "multi_channel_restored_g2"),
+        "warped_g1": warped_entry(warped_g1, DATA / "multi_channel_warped_g1"),
+        "warped_g2": warped_entry(warped_g2, DATA / "multi_channel_warped_g2"),
         "archived_summaries": {
             path.name: {"path": str(path), "sha256": sha256(path)}
             for path in sorted((ROOT / "audit" / "cache_summaries").glob("*.json"))
@@ -231,4 +237,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 

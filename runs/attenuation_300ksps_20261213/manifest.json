@@ -1,8 +1,8 @@
 {
   "task": "docs/ATTENUATION_300KSPS_TRAINING_TEST_PLAN_20261213.md",
-  "generated": "2026-12-14T06:15:21+0800",
+  "generated": "2026-12-14T18:58:03+0800",
   "source_commits": {
-    "this_repo": "4e8b42ee0f05b5e9cb5e52f0a15630f07e86beb7",
+    "this_repo": "ec10256a4511c0bf8f898bdf07e1b52f0d4347e6",
     "receive_analysis_repo": "hybrid_receive@58a2025f2412ab2204bc31b920502340f212da26"
   },
   "data_roots": {
@@ -994,6 +994,2014 @@
         },
         "last.pt": {
           "sha256": "6e3b07f860e87c03e7adbf06797f18e0f9d29b46d5acadb74038c79c81cd480a",
+          "bytes": 20529317
+        }
+      }
+    },
+    "d1_sfp_a000": {
+      "config": {
+        "dataset": "multi_channel",
+        "fold": null,
+        "conditions": "att_r300_a000",
+        "family_balance": false,
+        "no_balanced_sampler": false,
+        "val_subset_per_condition": 400,
+        "include_keys": true,
+        "init_checkpoint": null,
+        "init_weight": "ema",
+        "arch": "nafnet",
+        "cache_root": "data/multi_channel_cache",
+        "analog_cache_root": "data/analog_cache",
+        "restored_root": "data/analog_restored",
+        "warped_root": "data/analog_warped",
+        "rates": "100,200,300,400,500",
+        "gop": 10,
+        "steps": 12000,
+        "batch_size": 16,
+        "crop_size": 128,
+        "base": 32,
+        "neighbors": "-1,1",
+        "lr": 0.0002,
+        "weight_decay": 0.0001,
+        "ssim_weight": 0.0,
+        "hf_weight": 0.1,
+        "fft_weight": 0.0,
+        "ref_dropout": 0.0,
+        "key_shuffle_prob": 0.0,
+        "prior_dropout": 0.0,
+        "ref_mismatch": 0.0,
+        "key_degrade": false,
+        "key_noise_prob": 0.5,
+        "key_noise_psnr": "20,40",
+        "key_quant_prob": 0.3,
+        "key_quant_bits": "3,7",
+        "key_drop_prob": 0.3,
+        "key_drop_fraction": "0.0,0.25",
+        "key_shift_prob": 0.3,
+        "key_rotate_prob": 0.2,
+        "key_occlude_prob": 0.2,
+        "key_occlude_fraction": "0.05,0.3",
+        "val_key_degrade": false,
+        "val_key_psnr": 30.0,
+        "val_key_seed": 7,
+        "occlusion": false,
+        "key_variant": "",
+        "photo_weight": 0.5,
+        "flow_tv_weight": 0.01,
+        "rel_weight": 0.0,
+        "rel_tau": 0.08,
+        "ema_decay": 0.0,
+        "ema_start": 1000,
+        "eval_every": 3000,
+        "val_batches": 0,
+        "val_crop_size": 0,
+        "val_batch_size": 8,
+        "seed": 1234,
+        "device": "cuda",
+        "no_preload": false,
+        "resume": null,
+        "out": "runs/attenuation_300ksps_20261213/d1_sfp_a000"
+      },
+      "config_sha256": "9fbf5739cd467bb16ff895229a9ced9ed56c5614152c0a1deed3b24d034539f5",
+      "provenance": {
+        "generated": "2026-12-14T17:05:58+0800",
+        "code_commit": "ec10256a4511c0bf8f898bdf07e1b52f0d4347e6",
+        "argv": [
+          "train_analog.py",
+          "--dataset",
+          "multi_channel",
+          "--arch",
+          "nafnet",
+          "--base",
+          "32",
+          "--conditions",
+          "att_r300_a000",
+          "--cache-root",
+          "data/multi_channel_cache",
+          "--gop",
+          "10",
+          "--include-keys",
+          "--steps",
+          "12000",
+          "--batch-size",
+          "16",
+          "--crop-size",
+          "128",
+          "--lr",
+          "2e-4",
+          "--weight-decay",
+          "1e-4",
+          "--hf-weight",
+          "0.1",
+          "--fft-weight",
+          "0",
+          "--seed",
+          "1234",
+          "--eval-every",
+          "3000",
+          "--val-subset-per-condition",
+          "400",
+          "--val-batch-size",
+          "8",
+          "--val-crop-size",
+          "0",
+          "--out",
+          "runs/attenuation_300ksps_20261213/d1_sfp_a000"
+        ],
+        "dataset": "multi_channel",
+        "conditions": [
+          "att_r300_a000"
+        ],
+        "train_samples": 21600,
+        "val_samples": 400,
+        "train_condition_counts": {
+          "att_r300_a000": 21600
+        },
+        "val_condition_counts": {
+          "att_r300_a000": 400
+        },
+        "gop": 10,
+        "neighbors": [],
+        "warm_start": null,
+        "resume_from": null,
+        "inputs": {
+          "runs/attenuation_300ksps_20261213/manifest.csv.gz": {
+            "sha256": "4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6",
+            "bytes": 2942307
+          },
+          "runs/attenuation_300ksps_20261213/audit/dataset_audit.json": {
+            "sha256": "d5ff7d5b7c8bd4428e889d484f04d539ae5f59f4c539aeb08c7a6159b167ab3c",
+            "bytes": 66083
+          },
+          "data/multi_channel_cache/summary.json": {
+            "sha256": "c19688e468b67db8f5f74ab92e2272c16e2236d0ec0643c92deaaa3d9d82647c",
+            "bytes": 3359
+          },
+          "data/multi_channel_restored/summary.json": {
+            "sha256": "fe38ede50f4e3575f2f7217f8a3e1c1c5fd218ce20b77791ead12203964468fa",
+            "bytes": 3934
+          },
+          "data/multi_channel_warped/summary.json": {
+            "sha256": "53d9574297bf97ec460634d774f5f1ee90cd84f5d27c15a1ecfa48f415cba131",
+            "bytes": 3802
+          },
+          "data/analog_cache/summary.json": {
+            "sha256": "fbad6ebfde05615987a1e6076775c1155083b7dc602316d988429fc52a5b2e46",
+            "bytes": 507
+          },
+          "data/analog_restored/summary.json": {
+            "sha256": "ef52c63e36eb0ad691cb6d6de09340ba29298fc4e8584424072905825170bf8d",
+            "bytes": 395
+          }
+        }
+      },
+      "checkpoints": {
+        "best.pt": {
+          "sha256": "10579329960edf43b4f67d03cf1f1f6e0cf5030da7e2911d9f615f6720b110db",
+          "bytes": 20524965
+        },
+        "last.pt": {
+          "sha256": "dcb66739ed4ab5076c464e7c0d8251994f8d062a53d636fa2219e0c084464fb0",
+          "bytes": 20524965
+        }
+      }
+    },
+    "d1_sfp_a080": {
+      "config": {
+        "dataset": "multi_channel",
+        "fold": null,
+        "conditions": "att_r300_a080",
+        "family_balance": false,
+        "no_balanced_sampler": false,
+        "val_subset_per_condition": 400,
+        "include_keys": true,
+        "init_checkpoint": null,
+        "init_weight": "ema",
+        "arch": "nafnet",
+        "cache_root": "data/multi_channel_cache",
+        "analog_cache_root": "data/analog_cache",
+        "restored_root": "data/analog_restored",
+        "warped_root": "data/analog_warped",
+        "rates": "100,200,300,400,500",
+        "gop": 10,
+        "steps": 12000,
+        "batch_size": 16,
+        "crop_size": 128,
+        "base": 32,
+        "neighbors": "-1,1",
+        "lr": 0.0002,
+        "weight_decay": 0.0001,
+        "ssim_weight": 0.0,
+        "hf_weight": 0.1,
+        "fft_weight": 0.0,
+        "ref_dropout": 0.0,
+        "key_shuffle_prob": 0.0,
+        "prior_dropout": 0.0,
+        "ref_mismatch": 0.0,
+        "key_degrade": false,
+        "key_noise_prob": 0.5,
+        "key_noise_psnr": "20,40",
+        "key_quant_prob": 0.3,
+        "key_quant_bits": "3,7",
+        "key_drop_prob": 0.3,
+        "key_drop_fraction": "0.0,0.25",
+        "key_shift_prob": 0.3,
+        "key_rotate_prob": 0.2,
+        "key_occlude_prob": 0.2,
+        "key_occlude_fraction": "0.05,0.3",
+        "val_key_degrade": false,
+        "val_key_psnr": 30.0,
+        "val_key_seed": 7,
+        "occlusion": false,
+        "key_variant": "",
+        "photo_weight": 0.5,
+        "flow_tv_weight": 0.01,
+        "rel_weight": 0.0,
+        "rel_tau": 0.08,
+        "ema_decay": 0.0,
+        "ema_start": 1000,
+        "eval_every": 3000,
+        "val_batches": 0,
+        "val_crop_size": 0,
+        "val_batch_size": 8,
+        "seed": 1234,
+        "device": "cuda",
+        "no_preload": false,
+        "resume": null,
+        "out": "runs/attenuation_300ksps_20261213/d1_sfp_a080"
+      },
+      "config_sha256": "f7fb3272b249b0d1b7d507e4a6972c31fe81c2670e2d54a632258010458701c9",
+      "provenance": {
+        "generated": "2026-12-14T17:42:05+0800",
+        "code_commit": "ec10256a4511c0bf8f898bdf07e1b52f0d4347e6",
+        "argv": [
+          "train_analog.py",
+          "--dataset",
+          "multi_channel",
+          "--arch",
+          "nafnet",
+          "--base",
+          "32",
+          "--conditions",
+          "att_r300_a080",
+          "--cache-root",
+          "data/multi_channel_cache",
+          "--gop",
+          "10",
+          "--include-keys",
+          "--steps",
+          "12000",
+          "--batch-size",
+          "16",
+          "--crop-size",
+          "128",
+          "--lr",
+          "2e-4",
+          "--weight-decay",
+          "1e-4",
+          "--hf-weight",
+          "0.1",
+          "--fft-weight",
+          "0",
+          "--seed",
+          "1234",
+          "--eval-every",
+          "3000",
+          "--val-subset-per-condition",
+          "400",
+          "--val-batch-size",
+          "8",
+          "--val-crop-size",
+          "0",
+          "--out",
+          "runs/attenuation_300ksps_20261213/d1_sfp_a080"
+        ],
+        "dataset": "multi_channel",
+        "conditions": [
+          "att_r300_a080"
+        ],
+        "train_samples": 21600,
+        "val_samples": 400,
+        "train_condition_counts": {
+          "att_r300_a080": 21600
+        },
+        "val_condition_counts": {
+          "att_r300_a080": 400
+        },
+        "gop": 10,
+        "neighbors": [],
+        "warm_start": null,
+        "resume_from": null,
+        "inputs": {
+          "runs/attenuation_300ksps_20261213/manifest.csv.gz": {
+            "sha256": "4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6",
+            "bytes": 2942307
+          },
+          "runs/attenuation_300ksps_20261213/audit/dataset_audit.json": {
+            "sha256": "d5ff7d5b7c8bd4428e889d484f04d539ae5f59f4c539aeb08c7a6159b167ab3c",
+            "bytes": 66083
+          },
+          "data/multi_channel_cache/summary.json": {
+            "sha256": "c19688e468b67db8f5f74ab92e2272c16e2236d0ec0643c92deaaa3d9d82647c",
+            "bytes": 3359
+          },
+          "data/multi_channel_restored/summary.json": {
+            "sha256": "fe38ede50f4e3575f2f7217f8a3e1c1c5fd218ce20b77791ead12203964468fa",
+            "bytes": 3934
+          },
+          "data/multi_channel_warped/summary.json": {
+            "sha256": "53d9574297bf97ec460634d774f5f1ee90cd84f5d27c15a1ecfa48f415cba131",
+            "bytes": 3802
+          },
+          "data/analog_cache/summary.json": {
+            "sha256": "fbad6ebfde05615987a1e6076775c1155083b7dc602316d988429fc52a5b2e46",
+            "bytes": 507
+          },
+          "data/analog_restored/summary.json": {
+            "sha256": "ef52c63e36eb0ad691cb6d6de09340ba29298fc4e8584424072905825170bf8d",
+            "bytes": 395
+          }
+        }
+      },
+      "checkpoints": {
+        "best.pt": {
+          "sha256": "727543a99c99f7bdb816ea807f3abadc565fff995e7de3758cc03b0b2e413e9a",
+          "bytes": 20524965
+        },
+        "last.pt": {
+          "sha256": "164d34dcf87af03647640263d79a8a3ee5be6f65be9a82491d9ebda2932d3fa5",
+          "bytes": 20524965
+        }
+      }
+    },
+    "d1_sfp_a090": {
+      "config": {
+        "dataset": "multi_channel",
+        "fold": null,
+        "conditions": "att_r300_a090",
+        "family_balance": false,
+        "no_balanced_sampler": false,
+        "val_subset_per_condition": 400,
+        "include_keys": true,
+        "init_checkpoint": null,
+        "init_weight": "ema",
+        "arch": "nafnet",
+        "cache_root": "data/multi_channel_cache",
+        "analog_cache_root": "data/analog_cache",
+        "restored_root": "data/analog_restored",
+        "warped_root": "data/analog_warped",
+        "rates": "100,200,300,400,500",
+        "gop": 10,
+        "steps": 12000,
+        "batch_size": 16,
+        "crop_size": 128,
+        "base": 32,
+        "neighbors": "-1,1",
+        "lr": 0.0002,
+        "weight_decay": 0.0001,
+        "ssim_weight": 0.0,
+        "hf_weight": 0.1,
+        "fft_weight": 0.0,
+        "ref_dropout": 0.0,
+        "key_shuffle_prob": 0.0,
+        "prior_dropout": 0.0,
+        "ref_mismatch": 0.0,
+        "key_degrade": false,
+        "key_noise_prob": 0.5,
+        "key_noise_psnr": "20,40",
+        "key_quant_prob": 0.3,
+        "key_quant_bits": "3,7",
+        "key_drop_prob": 0.3,
+        "key_drop_fraction": "0.0,0.25",
+        "key_shift_prob": 0.3,
+        "key_rotate_prob": 0.2,
+        "key_occlude_prob": 0.2,
+        "key_occlude_fraction": "0.05,0.3",
+        "val_key_degrade": false,
+        "val_key_psnr": 30.0,
+        "val_key_seed": 7,
+        "occlusion": false,
+        "key_variant": "",
+        "photo_weight": 0.5,
+        "flow_tv_weight": 0.01,
+        "rel_weight": 0.0,
+        "rel_tau": 0.08,
+        "ema_decay": 0.0,
+        "ema_start": 1000,
+        "eval_every": 3000,
+        "val_batches": 0,
+        "val_crop_size": 0,
+        "val_batch_size": 8,
+        "seed": 1234,
+        "device": "cuda",
+        "no_preload": false,
+        "resume": null,
+        "out": "runs/attenuation_300ksps_20261213/d1_sfp_a090"
+      },
+      "config_sha256": "107653d8c39e7a826ad7f81b179a6c9b84e1ab3883373703fcd238cd2b6dc337",
+      "provenance": {
+        "generated": "2026-12-14T18:18:13+0800",
+        "code_commit": "ec10256a4511c0bf8f898bdf07e1b52f0d4347e6",
+        "argv": [
+          "train_analog.py",
+          "--dataset",
+          "multi_channel",
+          "--arch",
+          "nafnet",
+          "--base",
+          "32",
+          "--conditions",
+          "att_r300_a090",
+          "--cache-root",
+          "data/multi_channel_cache",
+          "--gop",
+          "10",
+          "--include-keys",
+          "--steps",
+          "12000",
+          "--batch-size",
+          "16",
+          "--crop-size",
+          "128",
+          "--lr",
+          "2e-4",
+          "--weight-decay",
+          "1e-4",
+          "--hf-weight",
+          "0.1",
+          "--fft-weight",
+          "0",
+          "--seed",
+          "1234",
+          "--eval-every",
+          "3000",
+          "--val-subset-per-condition",
+          "400",
+          "--val-batch-size",
+          "8",
+          "--val-crop-size",
+          "0",
+          "--out",
+          "runs/attenuation_300ksps_20261213/d1_sfp_a090"
+        ],
+        "dataset": "multi_channel",
+        "conditions": [
+          "att_r300_a090"
+        ],
+        "train_samples": 21600,
+        "val_samples": 400,
+        "train_condition_counts": {
+          "att_r300_a090": 21600
+        },
+        "val_condition_counts": {
+          "att_r300_a090": 400
+        },
+        "gop": 10,
+        "neighbors": [],
+        "warm_start": null,
+        "resume_from": null,
+        "inputs": {
+          "runs/attenuation_300ksps_20261213/manifest.csv.gz": {
+            "sha256": "4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6",
+            "bytes": 2942307
+          },
+          "runs/attenuation_300ksps_20261213/audit/dataset_audit.json": {
+            "sha256": "d5ff7d5b7c8bd4428e889d484f04d539ae5f59f4c539aeb08c7a6159b167ab3c",
+            "bytes": 66083
+          },
+          "data/multi_channel_cache/summary.json": {
+            "sha256": "c19688e468b67db8f5f74ab92e2272c16e2236d0ec0643c92deaaa3d9d82647c",
+            "bytes": 3359
+          },
+          "data/multi_channel_restored/summary.json": {
+            "sha256": "fe38ede50f4e3575f2f7217f8a3e1c1c5fd218ce20b77791ead12203964468fa",
+            "bytes": 3934
+          },
+          "data/multi_channel_warped/summary.json": {
+            "sha256": "53d9574297bf97ec460634d774f5f1ee90cd84f5d27c15a1ecfa48f415cba131",
+            "bytes": 3802
+          },
+          "data/analog_cache/summary.json": {
+            "sha256": "fbad6ebfde05615987a1e6076775c1155083b7dc602316d988429fc52a5b2e46",
+            "bytes": 507
+          },
+          "data/analog_restored/summary.json": {
+            "sha256": "ef52c63e36eb0ad691cb6d6de09340ba29298fc4e8584424072905825170bf8d",
+            "bytes": 395
+          }
+        }
+      },
+      "checkpoints": {
+        "best.pt": {
+          "sha256": "206c17256c73e5a9d5ab1623f98fdf0a073bf92d8bc1c431d56618b964eb070a",
+          "bytes": 20524965
+        },
+        "last.pt": {
+          "sha256": "720fc6d1c0572c5a365b626248983cdcf9fb023ace33c84abd2681ac4b1584bc",
+          "bytes": 20524965
+        }
+      }
+    },
+    "g1_praf": {
+      "config": {
+        "dataset": "multi_channel",
+        "fold": null,
+        "conditions": "att_r300_a000,att_r300_a060,att_r300_a080,att_r300_a090",
+        "family_balance": false,
+        "no_balanced_sampler": false,
+        "val_subset_per_condition": 200,
+        "include_keys": false,
+        "init_checkpoint": null,
+        "init_weight": "ema",
+        "arch": "burstk",
+        "cache_root": "data/multi_channel_cache",
+        "analog_cache_root": "data/analog_cache",
+        "restored_root": "data/multi_channel_restored_g1",
+        "warped_root": "data/multi_channel_warped_g1",
+        "rates": "100,200,300,400,500",
+        "gop": 10,
+        "steps": 48000,
+        "batch_size": 3,
+        "crop_size": 160,
+        "base": 64,
+        "neighbors": "-3,-2,-1,1,2,3",
+        "lr": 0.0002,
+        "weight_decay": 0.0001,
+        "ssim_weight": 0.0,
+        "hf_weight": 0.1,
+        "fft_weight": 0.05,
+        "ref_dropout": 0.0,
+        "key_shuffle_prob": 0.0,
+        "prior_dropout": 0.0,
+        "ref_mismatch": 0.0,
+        "key_degrade": false,
+        "key_noise_prob": 0.5,
+        "key_noise_psnr": "20,40",
+        "key_quant_prob": 0.3,
+        "key_quant_bits": "3,7",
+        "key_drop_prob": 0.3,
+        "key_drop_fraction": "0.0,0.25",
+        "key_shift_prob": 0.3,
+        "key_rotate_prob": 0.2,
+        "key_occlude_prob": 0.2,
+        "key_occlude_fraction": "0.05,0.3",
+        "val_key_degrade": false,
+        "val_key_psnr": 30.0,
+        "val_key_seed": 7,
+        "occlusion": false,
+        "key_variant": "",
+        "photo_weight": 0.5,
+        "flow_tv_weight": 0.01,
+        "rel_weight": 0.0,
+        "rel_tau": 0.08,
+        "ema_decay": 0.999,
+        "ema_start": 1000,
+        "eval_every": 6000,
+        "val_batches": 0,
+        "val_crop_size": 128,
+        "val_batch_size": 3,
+        "seed": 1234,
+        "device": "cuda",
+        "no_preload": false,
+        "resume": null,
+        "out": "runs/attenuation_300ksps_20261213/g1_praf"
+      },
+      "config_sha256": "a8793ab4fdf3e8e3b905fc7ae11176b7f4dc75a30cf0f45a5a95ff6c87359429",
+      "provenance": {
+        "generated": "2026-12-14T14:45:54+0800",
+        "code_commit": "ec10256a4511c0bf8f898bdf07e1b52f0d4347e6",
+        "argv": [
+          "train_analog.py",
+          "--dataset",
+          "multi_channel",
+          "--arch",
+          "burstk",
+          "--base",
+          "64",
+          "--conditions",
+          "att_r300_a000,att_r300_a060,att_r300_a080,att_r300_a090",
+          "--cache-root",
+          "data/multi_channel_cache",
+          "--restored-root",
+          "data/multi_channel_restored_g1",
+          "--warped-root",
+          "data/multi_channel_warped_g1",
+          "--gop",
+          "10",
+          "--neighbors=-3,-2,-1,1,2,3",
+          "--steps",
+          "48000",
+          "--batch-size",
+          "3",
+          "--crop-size",
+          "160",
+          "--lr",
+          "2e-4",
+          "--weight-decay",
+          "1e-4",
+          "--hf-weight",
+          "0.1",
+          "--fft-weight",
+          "0.05",
+          "--ema-decay",
+          "0.999",
+          "--ema-start",
+          "1000",
+          "--eval-every",
+          "6000",
+          "--val-subset-per-condition",
+          "200",
+          "--val-batch-size",
+          "3",
+          "--val-crop-size",
+          "128",
+          "--seed",
+          "1234",
+          "--out",
+          "runs/attenuation_300ksps_20261213/g1_praf"
+        ],
+        "dataset": "multi_channel",
+        "conditions": [
+          "att_r300_a000",
+          "att_r300_a060",
+          "att_r300_a080",
+          "att_r300_a090"
+        ],
+        "train_samples": 77760,
+        "val_samples": 800,
+        "train_condition_counts": {
+          "att_r300_a000": 19440,
+          "att_r300_a060": 19440,
+          "att_r300_a080": 19440,
+          "att_r300_a090": 19440
+        },
+        "val_condition_counts": {
+          "att_r300_a000": 200,
+          "att_r300_a060": 200,
+          "att_r300_a080": 200,
+          "att_r300_a090": 200
+        },
+        "gop": 10,
+        "neighbors": [
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ],
+        "warm_start": null,
+        "resume_from": null,
+        "inputs": {
+          "runs/attenuation_300ksps_20261213/manifest.csv.gz": {
+            "sha256": "4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6",
+            "bytes": 2942307
+          },
+          "runs/attenuation_300ksps_20261213/audit/dataset_audit.json": {
+            "sha256": "d5ff7d5b7c8bd4428e889d484f04d539ae5f59f4c539aeb08c7a6159b167ab3c",
+            "bytes": 66083
+          },
+          "data/multi_channel_cache/summary.json": {
+            "sha256": "c19688e468b67db8f5f74ab92e2272c16e2236d0ec0643c92deaaa3d9d82647c",
+            "bytes": 3359
+          },
+          "data/multi_channel_restored/summary.json": {
+            "sha256": "fe38ede50f4e3575f2f7217f8a3e1c1c5fd218ce20b77791ead12203964468fa",
+            "bytes": 3934
+          },
+          "data/multi_channel_warped/summary.json": {
+            "sha256": "53d9574297bf97ec460634d774f5f1ee90cd84f5d27c15a1ecfa48f415cba131",
+            "bytes": 3802
+          },
+          "data/analog_cache/summary.json": {
+            "sha256": "fbad6ebfde05615987a1e6076775c1155083b7dc602316d988429fc52a5b2e46",
+            "bytes": 507
+          },
+          "data/analog_restored/summary.json": {
+            "sha256": "ef52c63e36eb0ad691cb6d6de09340ba29298fc4e8584424072905825170bf8d",
+            "bytes": 395
+          }
+        }
+      },
+      "checkpoints": {
+        "best.pt": {
+          "sha256": "da9a852b7a4a6fee4ca4decd6641a9172ffb23f1ed463384fa0303759cabb02b",
+          "bytes": 79416581
+        },
+        "best_ema.pt": {
+          "sha256": "4f47187f2e4cc5da25760e4b075d50acd00ad38385ef822b93f0d50ee6745c33",
+          "bytes": 26481297
+        },
+        "last.pt": {
+          "sha256": "d6f65165069aa9e3f77d668b214ee628772e0e921cbbe84499719df6008453c7",
+          "bytes": 79416581
+        }
+      }
+    },
+    "g1_praf_ssim": {
+      "config": {
+        "dataset": "multi_channel",
+        "fold": null,
+        "conditions": "att_r300_a000,att_r300_a060,att_r300_a080,att_r300_a090",
+        "family_balance": false,
+        "no_balanced_sampler": false,
+        "val_subset_per_condition": 200,
+        "include_keys": false,
+        "init_checkpoint": null,
+        "init_weight": "ema",
+        "arch": "burstk",
+        "cache_root": "data/multi_channel_cache",
+        "analog_cache_root": "data/analog_cache",
+        "restored_root": "data/multi_channel_restored_g1",
+        "warped_root": "data/multi_channel_warped_g1",
+        "rates": "100,200,300,400,500",
+        "gop": 10,
+        "steps": 52000,
+        "batch_size": 3,
+        "crop_size": 160,
+        "base": 64,
+        "neighbors": "-3,-2,-1,1,2,3",
+        "lr": 5e-05,
+        "weight_decay": 0.0001,
+        "ssim_weight": 0.3,
+        "hf_weight": 0.1,
+        "fft_weight": 0.05,
+        "ref_dropout": 0.0,
+        "key_shuffle_prob": 0.0,
+        "prior_dropout": 0.0,
+        "ref_mismatch": 0.0,
+        "key_degrade": false,
+        "key_noise_prob": 0.5,
+        "key_noise_psnr": "20,40",
+        "key_quant_prob": 0.3,
+        "key_quant_bits": "3,7",
+        "key_drop_prob": 0.3,
+        "key_drop_fraction": "0.0,0.25",
+        "key_shift_prob": 0.3,
+        "key_rotate_prob": 0.2,
+        "key_occlude_prob": 0.2,
+        "key_occlude_fraction": "0.05,0.3",
+        "val_key_degrade": false,
+        "val_key_psnr": 30.0,
+        "val_key_seed": 7,
+        "occlusion": false,
+        "key_variant": "",
+        "photo_weight": 0.5,
+        "flow_tv_weight": 0.01,
+        "rel_weight": 0.0,
+        "rel_tau": 0.08,
+        "ema_decay": 0.999,
+        "ema_start": 48000,
+        "eval_every": 2000,
+        "val_batches": 0,
+        "val_crop_size": 128,
+        "val_batch_size": 3,
+        "seed": 1234,
+        "device": "cuda",
+        "no_preload": false,
+        "resume": "runs/attenuation_300ksps_20261213/g1_praf/best_ema.pt",
+        "out": "runs/attenuation_300ksps_20261213/g1_praf_ssim"
+      },
+      "config_sha256": "0bf76558cabaf122f1cbe460c65e3bfb94f7f26e3c1d4d71db2c0c9b61a75b0b",
+      "provenance": {
+        "generated": "2026-12-14T16:39:52+0800",
+        "code_commit": "ec10256a4511c0bf8f898bdf07e1b52f0d4347e6",
+        "argv": [
+          "train_analog.py",
+          "--dataset",
+          "multi_channel",
+          "--arch",
+          "burstk",
+          "--base",
+          "64",
+          "--conditions",
+          "att_r300_a000,att_r300_a060,att_r300_a080,att_r300_a090",
+          "--cache-root",
+          "data/multi_channel_cache",
+          "--restored-root",
+          "data/multi_channel_restored_g1",
+          "--warped-root",
+          "data/multi_channel_warped_g1",
+          "--gop",
+          "10",
+          "--neighbors=-3,-2,-1,1,2,3",
+          "--steps",
+          "52000",
+          "--batch-size",
+          "3",
+          "--crop-size",
+          "160",
+          "--lr",
+          "5e-5",
+          "--weight-decay",
+          "1e-4",
+          "--ssim-weight",
+          "0.3",
+          "--hf-weight",
+          "0.1",
+          "--fft-weight",
+          "0.05",
+          "--ema-decay",
+          "0.999",
+          "--ema-start",
+          "48000",
+          "--eval-every",
+          "2000",
+          "--val-subset-per-condition",
+          "200",
+          "--val-batch-size",
+          "3",
+          "--val-crop-size",
+          "128",
+          "--resume",
+          "runs/attenuation_300ksps_20261213/g1_praf/best_ema.pt",
+          "--out",
+          "runs/attenuation_300ksps_20261213/g1_praf_ssim"
+        ],
+        "dataset": "multi_channel",
+        "conditions": [
+          "att_r300_a000",
+          "att_r300_a060",
+          "att_r300_a080",
+          "att_r300_a090"
+        ],
+        "train_samples": 77760,
+        "val_samples": 800,
+        "train_condition_counts": {
+          "att_r300_a000": 19440,
+          "att_r300_a060": 19440,
+          "att_r300_a080": 19440,
+          "att_r300_a090": 19440
+        },
+        "val_condition_counts": {
+          "att_r300_a000": 200,
+          "att_r300_a060": 200,
+          "att_r300_a080": 200,
+          "att_r300_a090": 200
+        },
+        "gop": 10,
+        "neighbors": [
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ],
+        "warm_start": null,
+        "resume_from": {
+          "path": "runs/attenuation_300ksps_20261213/g1_praf/best_ema.pt",
+          "sha256": "4f47187f2e4cc5da25760e4b075d50acd00ad38385ef822b93f0d50ee6745c33",
+          "start_step": 48000
+        },
+        "inputs": {
+          "runs/attenuation_300ksps_20261213/manifest.csv.gz": {
+            "sha256": "4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6",
+            "bytes": 2942307
+          },
+          "runs/attenuation_300ksps_20261213/audit/dataset_audit.json": {
+            "sha256": "d5ff7d5b7c8bd4428e889d484f04d539ae5f59f4c539aeb08c7a6159b167ab3c",
+            "bytes": 66083
+          },
+          "data/multi_channel_cache/summary.json": {
+            "sha256": "c19688e468b67db8f5f74ab92e2272c16e2236d0ec0643c92deaaa3d9d82647c",
+            "bytes": 3359
+          },
+          "data/multi_channel_restored/summary.json": {
+            "sha256": "fe38ede50f4e3575f2f7217f8a3e1c1c5fd218ce20b77791ead12203964468fa",
+            "bytes": 3934
+          },
+          "data/multi_channel_warped/summary.json": {
+            "sha256": "53d9574297bf97ec460634d774f5f1ee90cd84f5d27c15a1ecfa48f415cba131",
+            "bytes": 3802
+          },
+          "data/analog_cache/summary.json": {
+            "sha256": "fbad6ebfde05615987a1e6076775c1155083b7dc602316d988429fc52a5b2e46",
+            "bytes": 507
+          },
+          "data/analog_restored/summary.json": {
+            "sha256": "ef52c63e36eb0ad691cb6d6de09340ba29298fc4e8584424072905825170bf8d",
+            "bytes": 395
+          }
+        }
+      },
+      "checkpoints": {
+        "best.pt": {
+          "sha256": "b79c937239aabd24be76c0e15c2c6080eb35a2ad6f336dca3d2d66bbdcdb1439",
+          "bytes": 79416645
+        },
+        "best_ema.pt": {
+          "sha256": "59019945e2b54fa5244a3858eadeb92cd50fc5f1c22f8b708455417fc160d84a",
+          "bytes": 26481361
+        },
+        "last.pt": {
+          "sha256": "5e21248aa0d1a129b60560ed7d10fc771e8d399f93fc22a47239295a15d80baa",
+          "bytes": 79416645
+        }
+      }
+    },
+    "g1_sfp": {
+      "config": {
+        "dataset": "multi_channel",
+        "fold": null,
+        "conditions": "att_r300_a000,att_r300_a060,att_r300_a080,att_r300_a090",
+        "family_balance": false,
+        "no_balanced_sampler": false,
+        "val_subset_per_condition": 200,
+        "include_keys": true,
+        "init_checkpoint": null,
+        "init_weight": "ema",
+        "arch": "nafnet",
+        "cache_root": "data/multi_channel_cache",
+        "analog_cache_root": "data/analog_cache",
+        "restored_root": "data/analog_restored",
+        "warped_root": "data/analog_warped",
+        "rates": "100,200,300,400,500",
+        "gop": 10,
+        "steps": 12000,
+        "batch_size": 16,
+        "crop_size": 128,
+        "base": 32,
+        "neighbors": "-1,1",
+        "lr": 0.0002,
+        "weight_decay": 0.0001,
+        "ssim_weight": 0.0,
+        "hf_weight": 0.1,
+        "fft_weight": 0.0,
+        "ref_dropout": 0.0,
+        "key_shuffle_prob": 0.0,
+        "prior_dropout": 0.0,
+        "ref_mismatch": 0.0,
+        "key_degrade": false,
+        "key_noise_prob": 0.5,
+        "key_noise_psnr": "20,40",
+        "key_quant_prob": 0.3,
+        "key_quant_bits": "3,7",
+        "key_drop_prob": 0.3,
+        "key_drop_fraction": "0.0,0.25",
+        "key_shift_prob": 0.3,
+        "key_rotate_prob": 0.2,
+        "key_occlude_prob": 0.2,
+        "key_occlude_fraction": "0.05,0.3",
+        "val_key_degrade": false,
+        "val_key_psnr": 30.0,
+        "val_key_seed": 7,
+        "occlusion": false,
+        "key_variant": "",
+        "photo_weight": 0.5,
+        "flow_tv_weight": 0.01,
+        "rel_weight": 0.0,
+        "rel_tau": 0.08,
+        "ema_decay": 0.0,
+        "ema_start": 1000,
+        "eval_every": 2000,
+        "val_batches": 0,
+        "val_crop_size": 0,
+        "val_batch_size": 8,
+        "seed": 1234,
+        "device": "cuda",
+        "no_preload": false,
+        "resume": null,
+        "out": "runs/attenuation_300ksps_20261213/g1_sfp"
+      },
+      "config_sha256": "7bcd382e3d6fec2f1d119cbe588f821d26659a2348f02cdf2d58a1b0e2862817",
+      "provenance": {
+        "generated": "2026-12-14T12:32:13+0800",
+        "code_commit": "ec10256a4511c0bf8f898bdf07e1b52f0d4347e6",
+        "argv": [
+          "train_analog.py",
+          "--dataset",
+          "multi_channel",
+          "--arch",
+          "nafnet",
+          "--base",
+          "32",
+          "--conditions",
+          "att_r300_a000,att_r300_a060,att_r300_a080,att_r300_a090",
+          "--cache-root",
+          "data/multi_channel_cache",
+          "--gop",
+          "10",
+          "--include-keys",
+          "--steps",
+          "12000",
+          "--batch-size",
+          "16",
+          "--crop-size",
+          "128",
+          "--lr",
+          "2e-4",
+          "--weight-decay",
+          "1e-4",
+          "--hf-weight",
+          "0.1",
+          "--fft-weight",
+          "0",
+          "--seed",
+          "1234",
+          "--eval-every",
+          "2000",
+          "--val-subset-per-condition",
+          "200",
+          "--val-batch-size",
+          "8",
+          "--val-crop-size",
+          "0",
+          "--out",
+          "runs/attenuation_300ksps_20261213/g1_sfp"
+        ],
+        "dataset": "multi_channel",
+        "conditions": [
+          "att_r300_a000",
+          "att_r300_a060",
+          "att_r300_a080",
+          "att_r300_a090"
+        ],
+        "train_samples": 86400,
+        "val_samples": 800,
+        "train_condition_counts": {
+          "att_r300_a000": 21600,
+          "att_r300_a060": 21600,
+          "att_r300_a080": 21600,
+          "att_r300_a090": 21600
+        },
+        "val_condition_counts": {
+          "att_r300_a000": 200,
+          "att_r300_a060": 200,
+          "att_r300_a080": 200,
+          "att_r300_a090": 200
+        },
+        "gop": 10,
+        "neighbors": [],
+        "warm_start": null,
+        "resume_from": null,
+        "inputs": {
+          "runs/attenuation_300ksps_20261213/manifest.csv.gz": {
+            "sha256": "4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6",
+            "bytes": 2942307
+          },
+          "runs/attenuation_300ksps_20261213/audit/dataset_audit.json": {
+            "sha256": "d5ff7d5b7c8bd4428e889d484f04d539ae5f59f4c539aeb08c7a6159b167ab3c",
+            "bytes": 66083
+          },
+          "data/multi_channel_cache/summary.json": {
+            "sha256": "c19688e468b67db8f5f74ab92e2272c16e2236d0ec0643c92deaaa3d9d82647c",
+            "bytes": 3359
+          },
+          "data/multi_channel_restored/summary.json": {
+            "sha256": "fe38ede50f4e3575f2f7217f8a3e1c1c5fd218ce20b77791ead12203964468fa",
+            "bytes": 3934
+          },
+          "data/multi_channel_warped/summary.json": {
+            "sha256": "53d9574297bf97ec460634d774f5f1ee90cd84f5d27c15a1ecfa48f415cba131",
+            "bytes": 3802
+          },
+          "data/analog_cache/summary.json": {
+            "sha256": "fbad6ebfde05615987a1e6076775c1155083b7dc602316d988429fc52a5b2e46",
+            "bytes": 507
+          },
+          "data/analog_restored/summary.json": {
+            "sha256": "ef52c63e36eb0ad691cb6d6de09340ba29298fc4e8584424072905825170bf8d",
+            "bytes": 395
+          }
+        }
+      },
+      "checkpoints": {
+        "best.pt": {
+          "sha256": "a4819282d08ba9b04bfa4d4423c7a05d14394b79d98047699a5949249ef1c2ea",
+          "bytes": 20525093
+        },
+        "last.pt": {
+          "sha256": "de79cd222cb736c79d6367a37116140e8eecc673c601aa60466488e08c8a3166",
+          "bytes": 20525093
+        }
+      }
+    },
+    "g1_sfp_24k": {
+      "config": {
+        "dataset": "multi_channel",
+        "fold": null,
+        "conditions": "att_r300_a000,att_r300_a060,att_r300_a080,att_r300_a090",
+        "family_balance": false,
+        "no_balanced_sampler": false,
+        "val_subset_per_condition": 200,
+        "include_keys": true,
+        "init_checkpoint": null,
+        "init_weight": "ema",
+        "arch": "nafnet",
+        "cache_root": "data/multi_channel_cache",
+        "analog_cache_root": "data/analog_cache",
+        "restored_root": "data/analog_restored",
+        "warped_root": "data/analog_warped",
+        "rates": "100,200,300,400,500",
+        "gop": 10,
+        "steps": 24000,
+        "batch_size": 16,
+        "crop_size": 128,
+        "base": 32,
+        "neighbors": "-1,1",
+        "lr": 0.0001,
+        "weight_decay": 0.0001,
+        "ssim_weight": 0.0,
+        "hf_weight": 0.1,
+        "fft_weight": 0.05,
+        "ref_dropout": 0.0,
+        "key_shuffle_prob": 0.0,
+        "prior_dropout": 0.0,
+        "ref_mismatch": 0.0,
+        "key_degrade": false,
+        "key_noise_prob": 0.5,
+        "key_noise_psnr": "20,40",
+        "key_quant_prob": 0.3,
+        "key_quant_bits": "3,7",
+        "key_drop_prob": 0.3,
+        "key_drop_fraction": "0.0,0.25",
+        "key_shift_prob": 0.3,
+        "key_rotate_prob": 0.2,
+        "key_occlude_prob": 0.2,
+        "key_occlude_fraction": "0.05,0.3",
+        "val_key_degrade": false,
+        "val_key_psnr": 30.0,
+        "val_key_seed": 7,
+        "occlusion": false,
+        "key_variant": "",
+        "photo_weight": 0.5,
+        "flow_tv_weight": 0.01,
+        "rel_weight": 0.0,
+        "rel_tau": 0.08,
+        "ema_decay": 0.0,
+        "ema_start": 1000,
+        "eval_every": 2000,
+        "val_batches": 0,
+        "val_crop_size": 0,
+        "val_batch_size": 8,
+        "seed": 1234,
+        "device": "cuda",
+        "no_preload": false,
+        "resume": "runs/attenuation_300ksps_20261213/g1_sfp/last.pt",
+        "out": "runs/attenuation_300ksps_20261213/g1_sfp_24k"
+      },
+      "config_sha256": "dbe45c9b2e6255286b562f8bbf92d6234ec0803450c6f68a074c3a009ae97b47",
+      "provenance": {
+        "generated": "2026-12-14T13:12:23+0800",
+        "code_commit": "ec10256a4511c0bf8f898bdf07e1b52f0d4347e6",
+        "argv": [
+          "train_analog.py",
+          "--dataset",
+          "multi_channel",
+          "--arch",
+          "nafnet",
+          "--base",
+          "32",
+          "--conditions",
+          "att_r300_a000,att_r300_a060,att_r300_a080,att_r300_a090",
+          "--cache-root",
+          "data/multi_channel_cache",
+          "--gop",
+          "10",
+          "--include-keys",
+          "--steps",
+          "24000",
+          "--batch-size",
+          "16",
+          "--crop-size",
+          "128",
+          "--lr",
+          "1e-4",
+          "--weight-decay",
+          "1e-4",
+          "--hf-weight",
+          "0.1",
+          "--fft-weight",
+          "0.05",
+          "--seed",
+          "1234",
+          "--eval-every",
+          "2000",
+          "--val-subset-per-condition",
+          "200",
+          "--val-batch-size",
+          "8",
+          "--val-crop-size",
+          "0",
+          "--resume",
+          "runs/attenuation_300ksps_20261213/g1_sfp/last.pt",
+          "--out",
+          "runs/attenuation_300ksps_20261213/g1_sfp_24k"
+        ],
+        "dataset": "multi_channel",
+        "conditions": [
+          "att_r300_a000",
+          "att_r300_a060",
+          "att_r300_a080",
+          "att_r300_a090"
+        ],
+        "train_samples": 86400,
+        "val_samples": 800,
+        "train_condition_counts": {
+          "att_r300_a000": 21600,
+          "att_r300_a060": 21600,
+          "att_r300_a080": 21600,
+          "att_r300_a090": 21600
+        },
+        "val_condition_counts": {
+          "att_r300_a000": 200,
+          "att_r300_a060": 200,
+          "att_r300_a080": 200,
+          "att_r300_a090": 200
+        },
+        "gop": 10,
+        "neighbors": [],
+        "warm_start": null,
+        "resume_from": {
+          "path": "runs/attenuation_300ksps_20261213/g1_sfp/last.pt",
+          "sha256": "de79cd222cb736c79d6367a37116140e8eecc673c601aa60466488e08c8a3166",
+          "start_step": 12000
+        },
+        "inputs": {
+          "runs/attenuation_300ksps_20261213/manifest.csv.gz": {
+            "sha256": "4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6",
+            "bytes": 2942307
+          },
+          "runs/attenuation_300ksps_20261213/audit/dataset_audit.json": {
+            "sha256": "d5ff7d5b7c8bd4428e889d484f04d539ae5f59f4c539aeb08c7a6159b167ab3c",
+            "bytes": 66083
+          },
+          "data/multi_channel_cache/summary.json": {
+            "sha256": "c19688e468b67db8f5f74ab92e2272c16e2236d0ec0643c92deaaa3d9d82647c",
+            "bytes": 3359
+          },
+          "data/multi_channel_restored/summary.json": {
+            "sha256": "fe38ede50f4e3575f2f7217f8a3e1c1c5fd218ce20b77791ead12203964468fa",
+            "bytes": 3934
+          },
+          "data/multi_channel_warped/summary.json": {
+            "sha256": "53d9574297bf97ec460634d774f5f1ee90cd84f5d27c15a1ecfa48f415cba131",
+            "bytes": 3802
+          },
+          "data/analog_cache/summary.json": {
+            "sha256": "fbad6ebfde05615987a1e6076775c1155083b7dc602316d988429fc52a5b2e46",
+            "bytes": 507
+          },
+          "data/analog_restored/summary.json": {
+            "sha256": "ef52c63e36eb0ad691cb6d6de09340ba29298fc4e8584424072905825170bf8d",
+            "bytes": 395
+          }
+        }
+      },
+      "checkpoints": {
+        "best.pt": {
+          "sha256": "ed74029706d7e15dde2d9c05f780ad4d2a03be9cb32c5e77c14655e6c26faaf0",
+          "bytes": 20529317
+        },
+        "last.pt": {
+          "sha256": "cc98a55fcff2777bac2c9102ac4c5ab9aad17481c0b7f4ec22e873b6a8c43410",
+          "bytes": 20529317
+        }
+      }
+    },
+    "g2_praf": {
+      "config": {
+        "dataset": "multi_channel",
+        "fold": null,
+        "conditions": "att_r300_a000,att_r300_a060,att_r300_a070,att_r300_a080",
+        "family_balance": false,
+        "no_balanced_sampler": false,
+        "val_subset_per_condition": 200,
+        "include_keys": false,
+        "init_checkpoint": null,
+        "init_weight": "ema",
+        "arch": "burstk",
+        "cache_root": "data/multi_channel_cache",
+        "analog_cache_root": "data/analog_cache",
+        "restored_root": "data/multi_channel_restored_g2",
+        "warped_root": "data/multi_channel_warped_g2",
+        "rates": "100,200,300,400,500",
+        "gop": 10,
+        "steps": 48000,
+        "batch_size": 3,
+        "crop_size": 160,
+        "base": 64,
+        "neighbors": "-3,-2,-1,1,2,3",
+        "lr": 0.0002,
+        "weight_decay": 0.0001,
+        "ssim_weight": 0.0,
+        "hf_weight": 0.1,
+        "fft_weight": 0.05,
+        "ref_dropout": 0.0,
+        "key_shuffle_prob": 0.0,
+        "prior_dropout": 0.0,
+        "ref_mismatch": 0.0,
+        "key_degrade": false,
+        "key_noise_prob": 0.5,
+        "key_noise_psnr": "20,40",
+        "key_quant_prob": 0.3,
+        "key_quant_bits": "3,7",
+        "key_drop_prob": 0.3,
+        "key_drop_fraction": "0.0,0.25",
+        "key_shift_prob": 0.3,
+        "key_rotate_prob": 0.2,
+        "key_occlude_prob": 0.2,
+        "key_occlude_fraction": "0.05,0.3",
+        "val_key_degrade": false,
+        "val_key_psnr": 30.0,
+        "val_key_seed": 7,
+        "occlusion": false,
+        "key_variant": "",
+        "photo_weight": 0.5,
+        "flow_tv_weight": 0.01,
+        "rel_weight": 0.0,
+        "rel_tau": 0.08,
+        "ema_decay": 0.999,
+        "ema_start": 1000,
+        "eval_every": 6000,
+        "val_batches": 0,
+        "val_crop_size": 128,
+        "val_batch_size": 3,
+        "seed": 1234,
+        "device": "cuda",
+        "no_preload": false,
+        "resume": null,
+        "out": "runs/attenuation_300ksps_20261213/g2_praf"
+      },
+      "config_sha256": "4d58bf4c76a2f8994088f31045ee31b60e741c965a634c54a4075975eae675cb",
+      "provenance": {
+        "generated": "2026-12-14T09:53:32+0800",
+        "code_commit": "ec10256a4511c0bf8f898bdf07e1b52f0d4347e6",
+        "argv": [
+          "train_analog.py",
+          "--dataset",
+          "multi_channel",
+          "--arch",
+          "burstk",
+          "--base",
+          "64",
+          "--conditions",
+          "att_r300_a000,att_r300_a060,att_r300_a070,att_r300_a080",
+          "--cache-root",
+          "data/multi_channel_cache",
+          "--restored-root",
+          "data/multi_channel_restored_g2",
+          "--warped-root",
+          "data/multi_channel_warped_g2",
+          "--gop",
+          "10",
+          "--neighbors=-3,-2,-1,1,2,3",
+          "--steps",
+          "48000",
+          "--batch-size",
+          "3",
+          "--crop-size",
+          "160",
+          "--lr",
+          "2e-4",
+          "--weight-decay",
+          "1e-4",
+          "--hf-weight",
+          "0.1",
+          "--fft-weight",
+          "0.05",
+          "--ema-decay",
+          "0.999",
+          "--ema-start",
+          "1000",
+          "--eval-every",
+          "6000",
+          "--val-subset-per-condition",
+          "200",
+          "--val-batch-size",
+          "3",
+          "--val-crop-size",
+          "128",
+          "--seed",
+          "1234",
+          "--out",
+          "runs/attenuation_300ksps_20261213/g2_praf"
+        ],
+        "dataset": "multi_channel",
+        "conditions": [
+          "att_r300_a000",
+          "att_r300_a060",
+          "att_r300_a070",
+          "att_r300_a080"
+        ],
+        "train_samples": 77760,
+        "val_samples": 800,
+        "train_condition_counts": {
+          "att_r300_a000": 19440,
+          "att_r300_a060": 19440,
+          "att_r300_a070": 19440,
+          "att_r300_a080": 19440
+        },
+        "val_condition_counts": {
+          "att_r300_a000": 200,
+          "att_r300_a060": 200,
+          "att_r300_a070": 200,
+          "att_r300_a080": 200
+        },
+        "gop": 10,
+        "neighbors": [
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ],
+        "warm_start": null,
+        "resume_from": null,
+        "inputs": {
+          "runs/attenuation_300ksps_20261213/manifest.csv.gz": {
+            "sha256": "4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6",
+            "bytes": 2942307
+          },
+          "runs/attenuation_300ksps_20261213/audit/dataset_audit.json": {
+            "sha256": "d5ff7d5b7c8bd4428e889d484f04d539ae5f59f4c539aeb08c7a6159b167ab3c",
+            "bytes": 66083
+          },
+          "data/multi_channel_cache/summary.json": {
+            "sha256": "c19688e468b67db8f5f74ab92e2272c16e2236d0ec0643c92deaaa3d9d82647c",
+            "bytes": 3359
+          },
+          "data/multi_channel_restored/summary.json": {
+            "sha256": "fe38ede50f4e3575f2f7217f8a3e1c1c5fd218ce20b77791ead12203964468fa",
+            "bytes": 3934
+          },
+          "data/analog_cache/summary.json": {
+            "sha256": "fbad6ebfde05615987a1e6076775c1155083b7dc602316d988429fc52a5b2e46",
+            "bytes": 507
+          },
+          "data/analog_restored/summary.json": {
+            "sha256": "ef52c63e36eb0ad691cb6d6de09340ba29298fc4e8584424072905825170bf8d",
+            "bytes": 395
+          }
+        }
+      },
+      "checkpoints": {
+        "best.pt": {
+          "sha256": "44c53ff6b82691f20d7aef2635899b732f4e7d78f9b6da32119f2ee5a1f76919",
+          "bytes": 79416581
+        },
+        "best_ema.pt": {
+          "sha256": "90fdd737c079bfc2439bb9e2c058870599df99090194627c8542b09e22a14f09",
+          "bytes": 26481297
+        },
+        "last.pt": {
+          "sha256": "81be5ee707f1b84602ffbe4877360b4967e359884c35d50e9b86e3466df33ea6",
+          "bytes": 79416581
+        }
+      }
+    },
+    "g2_praf_ssim": {
+      "config": {
+        "dataset": "multi_channel",
+        "fold": null,
+        "conditions": "att_r300_a000,att_r300_a060,att_r300_a070,att_r300_a080",
+        "family_balance": false,
+        "no_balanced_sampler": false,
+        "val_subset_per_condition": 200,
+        "include_keys": false,
+        "init_checkpoint": null,
+        "init_weight": "ema",
+        "arch": "burstk",
+        "cache_root": "data/multi_channel_cache",
+        "analog_cache_root": "data/analog_cache",
+        "restored_root": "data/multi_channel_restored_g2",
+        "warped_root": "data/multi_channel_warped_g2",
+        "rates": "100,200,300,400,500",
+        "gop": 10,
+        "steps": 52000,
+        "batch_size": 3,
+        "crop_size": 160,
+        "base": 64,
+        "neighbors": "-3,-2,-1,1,2,3",
+        "lr": 5e-05,
+        "weight_decay": 0.0001,
+        "ssim_weight": 0.3,
+        "hf_weight": 0.1,
+        "fft_weight": 0.05,
+        "ref_dropout": 0.0,
+        "key_shuffle_prob": 0.0,
+        "prior_dropout": 0.0,
+        "ref_mismatch": 0.0,
+        "key_degrade": false,
+        "key_noise_prob": 0.5,
+        "key_noise_psnr": "20,40",
+        "key_quant_prob": 0.3,
+        "key_quant_bits": "3,7",
+        "key_drop_prob": 0.3,
+        "key_drop_fraction": "0.0,0.25",
+        "key_shift_prob": 0.3,
+        "key_rotate_prob": 0.2,
+        "key_occlude_prob": 0.2,
+        "key_occlude_fraction": "0.05,0.3",
+        "val_key_degrade": false,
+        "val_key_psnr": 30.0,
+        "val_key_seed": 7,
+        "occlusion": false,
+        "key_variant": "",
+        "photo_weight": 0.5,
+        "flow_tv_weight": 0.01,
+        "rel_weight": 0.0,
+        "rel_tau": 0.08,
+        "ema_decay": 0.999,
+        "ema_start": 48000,
+        "eval_every": 2000,
+        "val_batches": 0,
+        "val_crop_size": 128,
+        "val_batch_size": 3,
+        "seed": 1234,
+        "device": "cuda",
+        "no_preload": false,
+        "resume": "runs/attenuation_300ksps_20261213/g2_praf/best_ema.pt",
+        "out": "runs/attenuation_300ksps_20261213/g2_praf_ssim"
+      },
+      "config_sha256": "7ef70ffed063d3bf85c30ff0a4d588cf6154e57f4f0f9cd8c97aa6ba24746e4b",
+      "provenance": {
+        "generated": "2026-12-14T12:07:01+0800",
+        "code_commit": "ec10256a4511c0bf8f898bdf07e1b52f0d4347e6",
+        "argv": [
+          "train_analog.py",
+          "--dataset",
+          "multi_channel",
+          "--arch",
+          "burstk",
+          "--base",
+          "64",
+          "--conditions",
+          "att_r300_a000,att_r300_a060,att_r300_a070,att_r300_a080",
+          "--cache-root",
+          "data/multi_channel_cache",
+          "--restored-root",
+          "data/multi_channel_restored_g2",
+          "--warped-root",
+          "data/multi_channel_warped_g2",
+          "--gop",
+          "10",
+          "--neighbors=-3,-2,-1,1,2,3",
+          "--steps",
+          "52000",
+          "--batch-size",
+          "3",
+          "--crop-size",
+          "160",
+          "--lr",
+          "5e-5",
+          "--weight-decay",
+          "1e-4",
+          "--ssim-weight",
+          "0.3",
+          "--hf-weight",
+          "0.1",
+          "--fft-weight",
+          "0.05",
+          "--ema-decay",
+          "0.999",
+          "--ema-start",
+          "48000",
+          "--eval-every",
+          "2000",
+          "--val-subset-per-condition",
+          "200",
+          "--val-batch-size",
+          "3",
+          "--val-crop-size",
+          "128",
+          "--resume",
+          "runs/attenuation_300ksps_20261213/g2_praf/best_ema.pt",
+          "--out",
+          "runs/attenuation_300ksps_20261213/g2_praf_ssim"
+        ],
+        "dataset": "multi_channel",
+        "conditions": [
+          "att_r300_a000",
+          "att_r300_a060",
+          "att_r300_a070",
+          "att_r300_a080"
+        ],
+        "train_samples": 77760,
+        "val_samples": 800,
+        "train_condition_counts": {
+          "att_r300_a000": 19440,
+          "att_r300_a060": 19440,
+          "att_r300_a070": 19440,
+          "att_r300_a080": 19440
+        },
+        "val_condition_counts": {
+          "att_r300_a000": 200,
+          "att_r300_a060": 200,
+          "att_r300_a070": 200,
+          "att_r300_a080": 200
+        },
+        "gop": 10,
+        "neighbors": [
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ],
+        "warm_start": null,
+        "resume_from": {
+          "path": "runs/attenuation_300ksps_20261213/g2_praf/best_ema.pt",
+          "sha256": "90fdd737c079bfc2439bb9e2c058870599df99090194627c8542b09e22a14f09",
+          "start_step": 48000
+        },
+        "inputs": {
+          "runs/attenuation_300ksps_20261213/manifest.csv.gz": {
+            "sha256": "4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6",
+            "bytes": 2942307
+          },
+          "runs/attenuation_300ksps_20261213/audit/dataset_audit.json": {
+            "sha256": "d5ff7d5b7c8bd4428e889d484f04d539ae5f59f4c539aeb08c7a6159b167ab3c",
+            "bytes": 66083
+          },
+          "data/multi_channel_cache/summary.json": {
+            "sha256": "c19688e468b67db8f5f74ab92e2272c16e2236d0ec0643c92deaaa3d9d82647c",
+            "bytes": 3359
+          },
+          "data/multi_channel_restored/summary.json": {
+            "sha256": "fe38ede50f4e3575f2f7217f8a3e1c1c5fd218ce20b77791ead12203964468fa",
+            "bytes": 3934
+          },
+          "data/multi_channel_warped/summary.json": {
+            "sha256": "53d9574297bf97ec460634d774f5f1ee90cd84f5d27c15a1ecfa48f415cba131",
+            "bytes": 3802
+          },
+          "data/analog_cache/summary.json": {
+            "sha256": "fbad6ebfde05615987a1e6076775c1155083b7dc602316d988429fc52a5b2e46",
+            "bytes": 507
+          },
+          "data/analog_restored/summary.json": {
+            "sha256": "ef52c63e36eb0ad691cb6d6de09340ba29298fc4e8584424072905825170bf8d",
+            "bytes": 395
+          }
+        }
+      },
+      "checkpoints": {
+        "best.pt": {
+          "sha256": "3d301d929addbc78acf80e6504748f7bd19e1fa2492ed846d7454e6c29d2781b",
+          "bytes": 79416645
+        },
+        "best_ema.pt": {
+          "sha256": "b928d998e4655734f1667402cb5f0c5643de97790ee56418de7d707b3aff6390",
+          "bytes": 26481361
+        },
+        "last.pt": {
+          "sha256": "a8481d34647dcf7334d82f7c7e8319ce4cea452fd08fcdbdbd7242210625251e",
+          "bytes": 79416645
+        }
+      }
+    },
+    "g2_sfp": {
+      "config": {
+        "dataset": "multi_channel",
+        "fold": null,
+        "conditions": "att_r300_a000,att_r300_a060,att_r300_a070,att_r300_a080",
+        "family_balance": false,
+        "no_balanced_sampler": false,
+        "val_subset_per_condition": 200,
+        "include_keys": true,
+        "init_checkpoint": null,
+        "init_weight": "ema",
+        "arch": "nafnet",
+        "cache_root": "data/multi_channel_cache",
+        "analog_cache_root": "data/analog_cache",
+        "restored_root": "data/analog_restored",
+        "warped_root": "data/analog_warped",
+        "rates": "100,200,300,400,500",
+        "gop": 10,
+        "steps": 12000,
+        "batch_size": 16,
+        "crop_size": 128,
+        "base": 32,
+        "neighbors": "-1,1",
+        "lr": 0.0002,
+        "weight_decay": 0.0001,
+        "ssim_weight": 0.0,
+        "hf_weight": 0.1,
+        "fft_weight": 0.0,
+        "ref_dropout": 0.0,
+        "key_shuffle_prob": 0.0,
+        "prior_dropout": 0.0,
+        "ref_mismatch": 0.0,
+        "key_degrade": false,
+        "key_noise_prob": 0.5,
+        "key_noise_psnr": "20,40",
+        "key_quant_prob": 0.3,
+        "key_quant_bits": "3,7",
+        "key_drop_prob": 0.3,
+        "key_drop_fraction": "0.0,0.25",
+        "key_shift_prob": 0.3,
+        "key_rotate_prob": 0.2,
+        "key_occlude_prob": 0.2,
+        "key_occlude_fraction": "0.05,0.3",
+        "val_key_degrade": false,
+        "val_key_psnr": 30.0,
+        "val_key_seed": 7,
+        "occlusion": false,
+        "key_variant": "",
+        "photo_weight": 0.5,
+        "flow_tv_weight": 0.01,
+        "rel_weight": 0.0,
+        "rel_tau": 0.08,
+        "ema_decay": 0.0,
+        "ema_start": 1000,
+        "eval_every": 2000,
+        "val_batches": 0,
+        "val_crop_size": 0,
+        "val_batch_size": 8,
+        "seed": 1234,
+        "device": "cuda",
+        "no_preload": false,
+        "resume": null,
+        "out": "runs/attenuation_300ksps_20261213/g2_sfp"
+      },
+      "config_sha256": "87d91b19aa59a0199ad6be6d990692696e8cba6cd67ce39e5e0df95a584a81a9",
+      "provenance": {
+        "generated": "2026-12-14T07:38:43+0800",
+        "code_commit": "ec10256a4511c0bf8f898bdf07e1b52f0d4347e6",
+        "argv": [
+          "train_analog.py",
+          "--dataset",
+          "multi_channel",
+          "--arch",
+          "nafnet",
+          "--base",
+          "32",
+          "--conditions",
+          "att_r300_a000,att_r300_a060,att_r300_a070,att_r300_a080",
+          "--cache-root",
+          "data/multi_channel_cache",
+          "--gop",
+          "10",
+          "--include-keys",
+          "--steps",
+          "12000",
+          "--batch-size",
+          "16",
+          "--crop-size",
+          "128",
+          "--lr",
+          "2e-4",
+          "--weight-decay",
+          "1e-4",
+          "--hf-weight",
+          "0.1",
+          "--fft-weight",
+          "0",
+          "--seed",
+          "1234",
+          "--eval-every",
+          "2000",
+          "--val-subset-per-condition",
+          "200",
+          "--val-batch-size",
+          "8",
+          "--val-crop-size",
+          "0",
+          "--out",
+          "runs/attenuation_300ksps_20261213/g2_sfp"
+        ],
+        "dataset": "multi_channel",
+        "conditions": [
+          "att_r300_a000",
+          "att_r300_a060",
+          "att_r300_a070",
+          "att_r300_a080"
+        ],
+        "train_samples": 86400,
+        "val_samples": 800,
+        "train_condition_counts": {
+          "att_r300_a000": 21600,
+          "att_r300_a060": 21600,
+          "att_r300_a070": 21600,
+          "att_r300_a080": 21600
+        },
+        "val_condition_counts": {
+          "att_r300_a000": 200,
+          "att_r300_a060": 200,
+          "att_r300_a070": 200,
+          "att_r300_a080": 200
+        },
+        "gop": 10,
+        "neighbors": [],
+        "warm_start": null,
+        "resume_from": null,
+        "inputs": {
+          "runs/attenuation_300ksps_20261213/manifest.csv.gz": {
+            "sha256": "4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6",
+            "bytes": 2942307
+          },
+          "runs/attenuation_300ksps_20261213/audit/dataset_audit.json": {
+            "sha256": "d5ff7d5b7c8bd4428e889d484f04d539ae5f59f4c539aeb08c7a6159b167ab3c",
+            "bytes": 66083
+          },
+          "data/multi_channel_cache/summary.json": {
+            "sha256": "c19688e468b67db8f5f74ab92e2272c16e2236d0ec0643c92deaaa3d9d82647c",
+            "bytes": 3359
+          },
+          "data/multi_channel_restored/summary.json": {
+            "sha256": "fe38ede50f4e3575f2f7217f8a3e1c1c5fd218ce20b77791ead12203964468fa",
+            "bytes": 3934
+          },
+          "data/analog_cache/summary.json": {
+            "sha256": "fbad6ebfde05615987a1e6076775c1155083b7dc602316d988429fc52a5b2e46",
+            "bytes": 507
+          },
+          "data/analog_restored/summary.json": {
+            "sha256": "ef52c63e36eb0ad691cb6d6de09340ba29298fc4e8584424072905825170bf8d",
+            "bytes": 395
+          }
+        }
+      },
+      "checkpoints": {
+        "best.pt": {
+          "sha256": "05aa1c63f294f4222e433d724025c25f1f9e5f472341d884f646847df61ac3d8",
+          "bytes": 20525093
+        },
+        "last.pt": {
+          "sha256": "2ee5f0dcf878af2f5256c51dcf5efc9fc00201f20384b757a81ac70c4be567e1",
+          "bytes": 20525093
+        }
+      }
+    },
+    "g2_sfp_24k": {
+      "config": {
+        "dataset": "multi_channel",
+        "fold": null,
+        "conditions": "att_r300_a000,att_r300_a060,att_r300_a070,att_r300_a080",
+        "family_balance": false,
+        "no_balanced_sampler": false,
+        "val_subset_per_condition": 200,
+        "include_keys": true,
+        "init_checkpoint": null,
+        "init_weight": "ema",
+        "arch": "nafnet",
+        "cache_root": "data/multi_channel_cache",
+        "analog_cache_root": "data/analog_cache",
+        "restored_root": "data/analog_restored",
+        "warped_root": "data/analog_warped",
+        "rates": "100,200,300,400,500",
+        "gop": 10,
+        "steps": 24000,
+        "batch_size": 16,
+        "crop_size": 128,
+        "base": 32,
+        "neighbors": "-1,1",
+        "lr": 0.0001,
+        "weight_decay": 0.0001,
+        "ssim_weight": 0.0,
+        "hf_weight": 0.1,
+        "fft_weight": 0.05,
+        "ref_dropout": 0.0,
+        "key_shuffle_prob": 0.0,
+        "prior_dropout": 0.0,
+        "ref_mismatch": 0.0,
+        "key_degrade": false,
+        "key_noise_prob": 0.5,
+        "key_noise_psnr": "20,40",
+        "key_quant_prob": 0.3,
+        "key_quant_bits": "3,7",
+        "key_drop_prob": 0.3,
+        "key_drop_fraction": "0.0,0.25",
+        "key_shift_prob": 0.3,
+        "key_rotate_prob": 0.2,
+        "key_occlude_prob": 0.2,
+        "key_occlude_fraction": "0.05,0.3",
+        "val_key_degrade": false,
+        "val_key_psnr": 30.0,
+        "val_key_seed": 7,
+        "occlusion": false,
+        "key_variant": "",
+        "photo_weight": 0.5,
+        "flow_tv_weight": 0.01,
+        "rel_weight": 0.0,
+        "rel_tau": 0.08,
+        "ema_decay": 0.0,
+        "ema_start": 1000,
+        "eval_every": 2000,
+        "val_batches": 0,
+        "val_crop_size": 0,
+        "val_batch_size": 8,
+        "seed": 1234,
+        "device": "cuda",
+        "no_preload": false,
+        "resume": "runs/attenuation_300ksps_20261213/g2_sfp/last.pt",
+        "out": "runs/attenuation_300ksps_20261213/g2_sfp_24k"
+      },
+      "config_sha256": "0a06a879ee878180f2c76ffe4ddd7a8d9268e429238ae0b8e0dfa10a6e84bde1",
+      "provenance": {
+        "generated": "2026-12-14T08:17:02+0800",
+        "code_commit": "ec10256a4511c0bf8f898bdf07e1b52f0d4347e6",
+        "argv": [
+          "train_analog.py",
+          "--dataset",
+          "multi_channel",
+          "--arch",
+          "nafnet",
+          "--base",
+          "32",
+          "--conditions",
+          "att_r300_a000,att_r300_a060,att_r300_a070,att_r300_a080",
+          "--cache-root",
+          "data/multi_channel_cache",
+          "--gop",
+          "10",
+          "--include-keys",
+          "--steps",
+          "24000",
+          "--batch-size",
+          "16",
+          "--crop-size",
+          "128",
+          "--lr",
+          "1e-4",
+          "--weight-decay",
+          "1e-4",
+          "--hf-weight",
+          "0.1",
+          "--fft-weight",
+          "0.05",
+          "--seed",
+          "1234",
+          "--eval-every",
+          "2000",
+          "--val-subset-per-condition",
+          "200",
+          "--val-batch-size",
+          "8",
+          "--val-crop-size",
+          "0",
+          "--resume",
+          "runs/attenuation_300ksps_20261213/g2_sfp/last.pt",
+          "--out",
+          "runs/attenuation_300ksps_20261213/g2_sfp_24k"
+        ],
+        "dataset": "multi_channel",
+        "conditions": [
+          "att_r300_a000",
+          "att_r300_a060",
+          "att_r300_a070",
+          "att_r300_a080"
+        ],
+        "train_samples": 86400,
+        "val_samples": 800,
+        "train_condition_counts": {
+          "att_r300_a000": 21600,
+          "att_r300_a060": 21600,
+          "att_r300_a070": 21600,
+          "att_r300_a080": 21600
+        },
+        "val_condition_counts": {
+          "att_r300_a000": 200,
+          "att_r300_a060": 200,
+          "att_r300_a070": 200,
+          "att_r300_a080": 200
+        },
+        "gop": 10,
+        "neighbors": [],
+        "warm_start": null,
+        "resume_from": {
+          "path": "runs/attenuation_300ksps_20261213/g2_sfp/last.pt",
+          "sha256": "2ee5f0dcf878af2f5256c51dcf5efc9fc00201f20384b757a81ac70c4be567e1",
+          "start_step": 12000
+        },
+        "inputs": {
+          "runs/attenuation_300ksps_20261213/manifest.csv.gz": {
+            "sha256": "4a932f03920d7efd02881315af824ba49044f6fbad4618b428c8c0260feb89b6",
+            "bytes": 2942307
+          },
+          "runs/attenuation_300ksps_20261213/audit/dataset_audit.json": {
+            "sha256": "d5ff7d5b7c8bd4428e889d484f04d539ae5f59f4c539aeb08c7a6159b167ab3c",
+            "bytes": 66083
+          },
+          "data/multi_channel_cache/summary.json": {
+            "sha256": "c19688e468b67db8f5f74ab92e2272c16e2236d0ec0643c92deaaa3d9d82647c",
+            "bytes": 3359
+          },
+          "data/multi_channel_restored/summary.json": {
+            "sha256": "fe38ede50f4e3575f2f7217f8a3e1c1c5fd218ce20b77791ead12203964468fa",
+            "bytes": 3934
+          },
+          "data/analog_cache/summary.json": {
+            "sha256": "fbad6ebfde05615987a1e6076775c1155083b7dc602316d988429fc52a5b2e46",
+            "bytes": 507
+          },
+          "data/analog_restored/summary.json": {
+            "sha256": "ef52c63e36eb0ad691cb6d6de09340ba29298fc4e8584424072905825170bf8d",
+            "bytes": 395
+          }
+        }
+      },
+      "checkpoints": {
+        "best.pt": {
+          "sha256": "d6729f7401c98de966ba9d2f180ce2e20676d87b492bd11f15acd7399d135226",
+          "bytes": 20529317
+        },
+        "last.pt": {
+          "sha256": "d8243c1169f080cf84ffc47437f70c9626482d6988231c097648254755bf13ec",
           "bytes": 20529317
         }
       }

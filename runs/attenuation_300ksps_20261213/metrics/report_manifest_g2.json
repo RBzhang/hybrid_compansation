@@ -1,0 +1,31 @@
+{
+  "tag": "g2",
+  "generated": "2026-12-14T12:29:26.0497083+08:00",
+  "sfp": "runs\\attenuation_300ksps_20261213\\g2_sfp_24k\\best.pt",
+  "praf": "runs\\attenuation_300ksps_20261213\\g2_praf_ssim\\best_ema.pt",
+  "gops": [
+    10
+  ],
+  "conditions": "att_r300_a000,att_r300_a060,att_r300_a070,att_r300_a080,att_r300_a090",
+  "runs": [
+    {
+      "tag": "g2",
+      "split": "test",
+      "gop": 10,
+      "family": "main",
+      "samples": "runs\\attenuation_300ksps_20261213\\metrics\\g2_test_l10.csv.gz"
+    }
+  ],
+  "paired": [
+    {
+      "tag": "g2",
+      "split": "test",
+      "gop": 10,
+      "family": "main",
+      "method_a": "praf",
+      "method_b": "sfp",
+      "samples": "runs\\attenuation_300ksps_20261213\\metrics\\g2_test_l10.csv.gz"
+    }
+  ],
+  "systems": []
+}

@@ -18,7 +18,12 @@
 | A1 测试矩阵（§5.1–5.2） | **pass** | L=5/10/20 同帧结果 + 配对 CI + 完整系统 + 参考-only + 补采敏感性 |
 | R0 固定权重对照 | **pass** | 历史 SFP/PRAF 在新域自建缓存：PRAF 26.85（A1 29.85，−3.00），跨信道迁移不足 |
 | U1 十条件统一模型 | **pass** | 新五档 29.77（A1 29.85，−0.08）、旧五档 29.33（上轮单族 29.34，−0.01）；十条件 PRAF−SFP **+5.12** |
-| P1 消融（§6 G/D 项） | **deferred** | 不阻塞核心实验，见结果文档 §11 |
+| P1-G2 留出 90 dB | **pass** | 90 dB 档 PRAF 23.96（A1 26.70，−2.74、Q25 归零）；其余四档 +0.06~+0.27 |
+| P1-G1 留出 70 dB | **pass** | 70 dB 档 PRAF 30.65（A1 30.81，−0.16）；其余档 −0.05~+0.09，等权 −0.03 |
+| P1-D2 误差结构 | **pass** | `metrics/error_structure_a1.{json,csv}`（Raw/SFP/PRAF 三臂） |
+| P1-D3 估流可靠性 | **pass** | `metrics/alignment_a1.{json,csv}`、`metrics/a1_oracleflow_l10.json`（oracle 仅 +0.33 dB） |
+| P1-D1 专用 SFP | **pass** | 0/80/90 专用 12k SFP vs 共享：+0.002 / −0.033 / +0.10 dB（`metrics/d1_specialist_*.json`） |
+| P1-G3 / D4 / D5 | deferred | 见结果文档 §12.5（D4 前置条件不满足） |
 
 ## 2. 数据身份（P0 硬门槛，`audit/dataset_audit.json`）
 

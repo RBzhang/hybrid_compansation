@@ -1,0 +1,309 @@
+{
+  "kind": "multi_channel_warped_cache",
+  "generated": "2026-12-14T02:44:13+0800",
+  "code_commit": "4e8b42ee0f05b5e9cb5e52f0a15630f07e86beb7",
+  "flow": "Farneback scale 0.5 from the teacher-only restored target",
+  "offsets": [
+    -3,
+    -2,
+    -1,
+    1,
+    2,
+    3
+  ],
+  "gops": [
+    5,
+    20
+  ],
+  "scenes": 270,
+  "teacher_cache": {
+    "path": "data\\multi_channel_restored_u1",
+    "sha256": "cd7e5c3006f8dbf27d3908680a12a44365e943ff9cddd14a051c63663f4666f6",
+    "teacher_only": true,
+    "checkpoint_sha256": "7cab8f1f959d5f41a2d565ea97ac6f9d6368ac438ecaad2a4c55835c23bb0c9c"
+  },
+  "conditions": {
+    "att_r300_a000": {
+      "restored": {
+        "path": "data\\multi_channel_restored_u1\\restored_att_r300_a000.npy",
+        "sha256": "565de3131dc6a99e88bddb71654ab59faa43d4c9ac91b723b368e64533116738"
+      },
+      "neighbors": null,
+      "keys": {
+        "5": {
+          "path": "data\\multi_channel_warped_u1\\warped_keys_att_r300_a000_gop5.npy",
+          "sha256": "181ad4aeb3a5d854079c68f1d5dbf7dcdb4b28e45cb427d6faac90428c1a74a7",
+          "bytes": 4147200128,
+          "reused": false,
+          "gop": 5,
+          "seconds": 49.9
+        },
+        "20": {
+          "path": "data\\multi_channel_warped_u1\\warped_keys_att_r300_a000_gop20.npy",
+          "sha256": "85fcdf8d5ea88d4fc644cffb70a49fc61a08f26464ccb5415a799cc10d29ba70",
+          "bytes": 4147200128,
+          "reused": false,
+          "gop": 20,
+          "seconds": 48.6
+        }
+      }
+    },
+    "att_r300_a060": {
+      "restored": {
+        "path": "data\\multi_channel_restored_u1\\restored_att_r300_a060.npy",
+        "sha256": "aab1f25f229f2360c12b127541f2e4fba7be338025b60e05457874bbdaf4f1fa"
+      },
+      "neighbors": null,
+      "keys": {
+        "5": {
+          "path": "data\\multi_channel_warped_u1\\warped_keys_att_r300_a060_gop5.npy",
+          "sha256": "5ec07bc3e1890016c496f5edce00878bbde62393ea4c04e48611791a8a149ed9",
+          "bytes": 4147200128,
+          "reused": false,
+          "gop": 5,
+          "seconds": 48.6
+        },
+        "20": {
+          "path": "data\\multi_channel_warped_u1\\warped_keys_att_r300_a060_gop20.npy",
+          "sha256": "17a3c6c5c1f1eb065a40322811d5bfc44bf67bed0d3c04c05bb7042e80db3454",
+          "bytes": 4147200128,
+          "reused": false,
+          "gop": 20,
+          "seconds": 48.7
+        }
+      }
+    },
+    "att_r300_a070": {
+      "restored": {
+        "path": "data\\multi_channel_restored_u1\\restored_att_r300_a070.npy",
+        "sha256": "03703b679baec457ff84e4273aae08def76aa8c26899c1898e65ec68c82a25aa"
+      },
+      "neighbors": null,
+      "keys": {
+        "5": {
+          "path": "data\\multi_channel_warped_u1\\warped_keys_att_r300_a070_gop5.npy",
+          "sha256": "65d953e9bb8d1bc10a5fca65f2cff10527ac2f5bdf1bc12bd374eff701794117",
+          "bytes": 4147200128,
+          "reused": false,
+          "gop": 5,
+          "seconds": 48.6
+        },
+        "20": {
+          "path": "data\\multi_channel_warped_u1\\warped_keys_att_r300_a070_gop20.npy",
+          "sha256": "7677fe2bb6e1ebd6cf380b05677a0a06370414492e3d5b7c0b849caaf5925f0a",
+          "bytes": 4147200128,
+          "reused": false,
+          "gop": 20,
+          "seconds": 48.6
+        }
+      }
+    },
+    "att_r300_a080": {
+      "restored": {
+        "path": "data\\multi_channel_restored_u1\\restored_att_r300_a080.npy",
+        "sha256": "81fbcba03f99f0a2c3e852ed5fae5f971fee9d0d5a896ef33fe7cb5c3f0ef15c"
+      },
+      "neighbors": null,
+      "keys": {
+        "5": {
+          "path": "data\\multi_channel_warped_u1\\warped_keys_att_r300_a080_gop5.npy",
+          "sha256": "265ae86561ef1316d79db903f74fec516c40db77e861a5258a60c595ffc3f3bd",
+          "bytes": 4147200128,
+          "reused": false,
+          "gop": 5,
+          "seconds": 52.6
+        },
+        "20": {
+          "path": "data\\multi_channel_warped_u1\\warped_keys_att_r300_a080_gop20.npy",
+          "sha256": "f8a32828dfb82078ebc0cf548863a797f0a2a996ab335b5cfdd6a1ae985f184c",
+          "bytes": 4147200128,
+          "reused": false,
+          "gop": 20,
+          "seconds": 48.4
+        }
+      }
+    },
+    "att_r300_a090": {
+      "restored": {
+        "path": "data\\multi_channel_restored_u1\\restored_att_r300_a090.npy",
+        "sha256": "a5b91b0779d21ea61e3f95c379e1edaa224b090c3f1ce96ae744adeeb3ba75f3"
+      },
+      "neighbors": null,
+      "keys": {
+        "5": {
+          "path": "data\\multi_channel_warped_u1\\warped_keys_att_r300_a090_gop5.npy",
+          "sha256": "82da0eb6d957796e0049314629008bf9df9d1958b70994e5afd6a44d2040eea1",
+          "bytes": 4147200128,
+          "reused": false,
+          "gop": 5,
+          "seconds": 50.2
+        },
+        "20": {
+          "path": "data\\multi_channel_warped_u1\\warped_keys_att_r300_a090_gop20.npy",
+          "sha256": "afe09c1c1582f86b09d70e52be1bee51bd884617c027f39c44273d272b7675ef",
+          "bytes": 4147200128,
+          "reused": false,
+          "gop": 20,
+          "seconds": 51.0
+        }
+      }
+    },
+    "orig_r100": {
+      "restored": {
+        "path": "data\\multi_channel_restored_u1\\restored_100.npy",
+        "sha256": "d4670a85a8d8c62e6a2fd32f966a0d52dd9d8273c4f91d8090e342b3628808cf"
+      },
+      "neighbors": {
+        "path": "data\\multi_channel_warped_u1\\warped_neighbors_100_6ref.npy",
+        "sha256": "50886e2d933088e38ddbacf07a73d6dae87c26dfb2d9280fbbe392294459e6bc",
+        "bytes": 12441600128,
+        "reused": false,
+        "offsets": [
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ],
+        "seconds": 172.7
+      },
+      "keys": {
+        "10": {
+          "path": "data\\multi_channel_warped_u1\\warped_keys_100_gop10.npy",
+          "sha256": "8bf9ace0d43e97db8e4c026f8e11520954f2e5d533a5fa127773031303dbcda6",
+          "bytes": 4147200128,
+          "reused": false,
+          "gop": 10,
+          "seconds": 56.0
+        }
+      }
+    },
+    "orig_r200": {
+      "restored": {
+        "path": "data\\multi_channel_restored_u1\\restored_200.npy",
+        "sha256": "628d451fd2c34307dd3fb860511fe118badc50e3d37c0c241a22738433e8b778"
+      },
+      "neighbors": {
+        "path": "data\\multi_channel_warped_u1\\warped_neighbors_200_6ref.npy",
+        "sha256": "48dda10e3bcf263a1193d085e648068d95563bdf74b7799c4b4894f4499f6739",
+        "bytes": 12441600128,
+        "reused": false,
+        "offsets": [
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ],
+        "seconds": 175.4
+      },
+      "keys": {
+        "10": {
+          "path": "data\\multi_channel_warped_u1\\warped_keys_200_gop10.npy",
+          "sha256": "ecbd9f9e0e68cc3885925873ffdb38bffff48457bf9f4fd9489a4dcd124e5bfa",
+          "bytes": 4147200128,
+          "reused": false,
+          "gop": 10,
+          "seconds": 55.8
+        }
+      }
+    },
+    "orig_r300": {
+      "restored": {
+        "path": "data\\multi_channel_restored_u1\\restored_300.npy",
+        "sha256": "8e22cd3821593501ff24a01f757b9c31d10e3ab0dd80b2d2448f8d65fa615453"
+      },
+      "neighbors": {
+        "path": "data\\multi_channel_warped_u1\\warped_neighbors_300_6ref.npy",
+        "sha256": "65157d541ddf6b8c3b02524ea2ba1b5d713acede796cc2f8c3a0bc657a87d8f5",
+        "bytes": 12441600128,
+        "reused": false,
+        "offsets": [
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ],
+        "seconds": 171.4
+      },
+      "keys": {
+        "10": {
+          "path": "data\\multi_channel_warped_u1\\warped_keys_300_gop10.npy",
+          "sha256": "0cf2a75b1d2cd6a2b4986c396386cf32c7b0e1fde4dcd621508f9ce721880af2",
+          "bytes": 4147200128,
+          "reused": false,
+          "gop": 10,
+          "seconds": 57.2
+        }
+      }
+    },
+    "orig_r400": {
+      "restored": {
+        "path": "data\\multi_channel_restored_u1\\restored_400.npy",
+        "sha256": "518e830aee1e196516524fa46be13c578d88f50171d97591878c84dd11d03804"
+      },
+      "neighbors": {
+        "path": "data\\multi_channel_warped_u1\\warped_neighbors_400_6ref.npy",
+        "sha256": "beab747086d610aef4f80a7e6b018fca2a43861a1c5dedaf0d37ba0f2febe1ea",
+        "bytes": 12441600128,
+        "reused": false,
+        "offsets": [
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ],
+        "seconds": 168.1
+      },
+      "keys": {
+        "10": {
+          "path": "data\\multi_channel_warped_u1\\warped_keys_400_gop10.npy",
+          "sha256": "48ba1329476717919c62070efedb0a15df485fef43d9381dffd1033745719445",
+          "bytes": 4147200128,
+          "reused": false,
+          "gop": 10,
+          "seconds": 55.7
+        }
+      }
+    },
+    "orig_r500": {
+      "restored": {
+        "path": "data\\multi_channel_restored_u1\\restored_500.npy",
+        "sha256": "df1faafa697dbadb00f84c09c3e119a0d1185c6c6154a4cd9d1acf65717f1fcc"
+      },
+      "neighbors": {
+        "path": "data\\multi_channel_warped_u1\\warped_neighbors_500_6ref.npy",
+        "sha256": "46f586bd6c2c166d6db1a7f0feade3d2d65bc161e146b93bdede229a3aac86ac",
+        "bytes": 12441600128,
+        "reused": false,
+        "offsets": [
+          -3,
+          -2,
+          -1,
+          1,
+          2,
+          3
+        ],
+        "seconds": 168.9
+      },
+      "keys": {
+        "10": {
+          "path": "data\\multi_channel_warped_u1\\warped_keys_500_gop10.npy",
+          "sha256": "ff83109f7b8bfc97a3307390b1ad77bad6323eea168ab2ee04bba40ddc8375aa",
+          "bytes": 4147200128,
+          "reused": false,
+          "gop": 10,
+          "seconds": 55.6
+        }
+      }
+    }
+  },
+  "seconds": 503.2,
+  "complete": true
+}
