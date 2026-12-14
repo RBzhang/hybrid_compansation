@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T22:20:10+0800",
+  "generated": "2026-12-14T22:22:46+0800",
   "note": "no historical provenance is back-filled; mismatches are reported as corrections",
   "helper_fixed_in": "train_analog.py _dataset_inputs(args) resolves the actual roots",
   "runs": {

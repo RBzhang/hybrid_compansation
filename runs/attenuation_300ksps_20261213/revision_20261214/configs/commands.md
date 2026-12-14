@@ -50,3 +50,15 @@
 （EMA 52k）、A1 SFP `a1_sfp_24k/best.pt`、A1 PRAF `a1_praf_ssim/best_ema.pt`、R0 SFP
 `analog_nafnet_24k_fft_v1/best.pt`（gop=5）、R0 PRAF `analog_burstk6_base64_48k_ssim_v1/best_ema.pt`；
 SHA-256 见 `../checkpoints_index.csv` 与各 `metrics/*.json` 的 `models` 字段。
+
+```powershell
+# per-scene U1 means and reference-only per-frame/per-scene dumps
+& $py revision_u1_per_scene.py
+foreach ($L in 5,10,20) {
+  & $py reference_only_multi_channel.py --split test --gop $L --cache-root data/multi_channel_cache `
+    --out "runs/attenuation_300ksps_20261213/revision_20261214/metrics/reference_only_l$L.json" `
+    --samples-out "runs/attenuation_300ksps_20261213/revision_20261214/metrics/reference_only_l$L.csv.gz" `
+    --scene-out "runs/attenuation_300ksps_20261213/revision_20261214/metrics/reference_only_l${L}_scenes.csv"
+}
+& $py revision_figures.py
+```

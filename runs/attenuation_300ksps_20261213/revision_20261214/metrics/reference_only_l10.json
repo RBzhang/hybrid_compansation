@@ -1,6 +1,6 @@
 {
   "kind": "reference_only_baselines",
-  "generated": "2026-12-14T21:12:04+0800",
+  "generated": "2026-12-14T22:22:15+0800",
   "split": "test",
   "gop": 10,
   "scenes": 27,
@@ -38,5 +38,5 @@
       "psnr_p95": 24.347572507528007
     }
   },
-  "seconds": 15.5
+  "seconds": 13.4
 }

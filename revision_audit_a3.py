@@ -76,7 +76,8 @@ def slot_audit() -> dict:
                                      position, kind, int(padded),
                                      int(in_key), 1,
                                      "warped_keys_%s_gop%d" % (cid, gop) if in_key
-                                     else "warped_neighbors_%s_6ref" % cid))
+                                     else "warped_neighbors_%s_6ref" % cid,
+                                     "teacher_only_prior"))
                         counts[(gop, kind)] += 1
                         pad_counts[(gop, int(padded))] += 1
                     # duplicate sources within one target (same frame read twice)
@@ -91,7 +92,8 @@ def slot_audit() -> dict:
                     for name, slot_index, key_frame, valid in slots:
                         rows.append((cid, gop, scene, frame, name, None, key_frame, "digital_gt",
                                      0, 0, valid,
-                                     "warped_keys_%s_gop%d" % (cid, gop)))
+                                     "warped_keys_%s_gop%d" % (cid, gop),
+                                     "teacher_only_prior"))
                         counts[(gop, "digital_gt")] += 1
     # write
     out_csv = REV / "audit" / "slot_audit.csv.gz"
@@ -100,7 +102,7 @@ def slot_audit() -> dict:
         writer = csv.writer(handle)
         writer.writerow(["condition_id", "L", "scene", "target_frame", "slot", "offset",
                          "source_frame", "source_kind", "padded", "replaced_by_digital",
-                         "valid", "warp_array"])
+                         "valid", "warp_array", "flow_target_source"])
         writer.writerows(rows)
     summary = {
         "rows": len(rows),
@@ -108,6 +110,7 @@ def slot_audit() -> dict:
         "conditions": conditions,
         "test_scenes": list(SPLITS_TEST),
         "L": [5, 10, 20],
+        "flow_target_source": "teacher-only prior of the target (shipped recipe); the per-model checkpoint hashes are in cache_manifest_v2.json",
         "slot_counts_by_L_kind": {
             f"{gop}|{kind}": value for (gop, kind), value in sorted(counts.items())
         },

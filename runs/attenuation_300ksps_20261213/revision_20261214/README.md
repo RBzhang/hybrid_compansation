@@ -45,6 +45,8 @@ L10−L20 +1.3205 [1.2151,1.4269]、L5−L20 +2.5966 [2.3798,2.8111]。
 完整视频 Hybrid pooled PSNR 30.74 / 28.79 / 27.25（SSIM 0.9375 / 0.9043 / 0.8654）；
 Pure Analog 20.35 / Analog+SFP 23.78 跨 L 相同；参考-only 线性插值 19.00 / 17.33 / 15.84 dB。
 U1 L10 重建与历史 dump 逐帧完全一致（27,000 身份，max|Δ|=0）。
+逐场景均值：`metrics/u1_per_scene.csv`；参考-only 逐帧/逐场景：`metrics/reference_only_l{5,10,20}.csv.gz`
+与 `metrics/reference_only_l{5,10,20}_scenes.csv`（与条件无关，只读 GT 参考）。
 
 ### 3.3 补采敏感性 T/C/W/W-all（P0-B2，A1，L=10）
 

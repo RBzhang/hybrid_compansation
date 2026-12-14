@@ -47,6 +47,7 @@
     10,
     20
   ],
+  "flow_target_source": "teacher-only prior of the target (shipped recipe); the per-model checkpoint hashes are in cache_manifest_v2.json",
   "slot_counts_by_L_kind": {
     "5|analog_prior": 97200,
     "5|digital_gt": 75600,

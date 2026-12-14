@@ -41,6 +41,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--gop", type=int, default=10)
     parser.add_argument("--cache-root", default="data/multi_channel_cache")
     parser.add_argument("--out", required=True)
+    parser.add_argument("--samples-out", default=None,
+                        help="optional per-frame CSV (scene, frame, gop, method, psnr, ssim, mse)")
+    parser.add_argument("--scene-out", default=None,
+                        help="optional per-scene mean CSV")
     parser.add_argument("--device", default="cpu")
     return parser.parse_args()
 
@@ -63,6 +67,7 @@ def main() -> None:
     scenes = [int(name) for name in SPLITS[args.split]]
     methods = ("hold_last", "linear_two_reference")
     collected = {method: {"psnr": [], "ssim": [], "mse": [], "mae": []} for method in methods}
+    per_frame: list[dict] = []
     keys_per_scene = len(range(0, FRAMES, args.gop))
     for scene in scenes:
         for frame in range(FRAMES):
@@ -82,6 +87,9 @@ def main() -> None:
             for method, prediction in predictions.items():
                 prediction = np.clip(prediction, 0.0, 255.0).round().astype(np.uint8)
                 psnr, ssim, mse, mae = metrics(prediction, target, device)
+                per_frame.append({"scene": f"{scene:03d}", "frame": frame, "gop": args.gop,
+                                  "method": method, "psnr": psnr, "ssim": ssim,
+                                  "mse": mse, "mae": mae})
                 collected[method]["psnr"].append(psnr)
                 collected[method]["ssim"].append(ssim)
                 collected[method]["mse"].append(mse)
@@ -125,6 +133,26 @@ def main() -> None:
         }
     result["seconds"] = round(time.perf_counter() - started, 1)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+    if args.samples_out:
+        import csv
+        import gzip
+        with gzip.open(args.samples_out, "wt", encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=list(per_frame[0].keys()))
+            writer.writeheader()
+            writer.writerows(per_frame)
+    if args.scene_out:
+        import csv
+        with open(args.scene_out, "w", encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=["gop", "scene", "method", "frames", "psnr_mean", "ssim_mean", "mse_mean"])
+            writer.writeheader()
+            for method in methods:
+                for scene in sorted({row["scene"] for row in per_frame}):
+                    rows = [row for row in per_frame if row["method"] == method and row["scene"] == scene]
+                    writer.writerow({"gop": args.gop, "scene": scene, "method": method,
+                                     "frames": len(rows),
+                                     "psnr_mean": sum(row["psnr"] for row in rows) / len(rows),
+                                     "ssim_mean": sum(row["ssim"] for row in rows) / len(rows),
+                                     "mse_mean": sum(row["mse"] for row in rows) / len(rows)})
     Path(args.out).write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({method: {key: round(value, 4) for key, value in values.items()
                                if isinstance(value, float)}
