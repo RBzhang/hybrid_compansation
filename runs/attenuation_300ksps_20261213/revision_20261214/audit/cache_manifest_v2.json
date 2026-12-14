@@ -1223,5 +1223,14 @@
       ],
       "schema": 2
     }
+  },
+  "revision_caches_status": {
+    "note": "the two revision-only cache trees were archived and deleted after their evaluations (2026-12-14); the live entries below were captured before that deletion",
+    "record": "audit/deleted_caches_20261214_revision.json",
+    "archived_summaries": "audit/cache_summaries/",
+    "deleted": [
+      "data/multi_channel_u1_test",
+      "data/multi_channel_source_ablation"
+    ]
   }
 }

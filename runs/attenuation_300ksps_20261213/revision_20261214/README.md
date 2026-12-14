@@ -100,3 +100,10 @@ flow 由代理 prior 目标估计，数字参考全程 GT。条件等权 PRAF：
 - U1 与 A1 的差是 −0.07～−0.20 dB，不是正增益，也不构成统计等效证明。
 - 缓存数组在清理后无法重新读取验收；归档 summary 的 SHA 与重建命令是唯一凭据。
 - 训练运行的旧 provenance 记录了默认 A1 路径（G1/G2/U1 PRAF）；已追加纠正，未回填历史证据。
+- **存储**：本轮为固定权重重测新建的两棵缓存树（`data/multi_channel_u1_test` 27.2 GiB、
+  `data/multi_channel_source_ablation` 11.0 GiB）在其评测完成后已归档 summary 并删除
+  （`audit/deleted_caches_20261214_revision.json`、`audit/cache_summaries/`），可用
+  `revision_prepare_u1_test_cache.py` 与 `revision_source_ablation.py --build` 重建；
+  原有图像缓存与 teacher-only 先验保留。C: 剩余约 392 GiB。
+- 未完成（任务书可选/不阻塞交付）：学习式 reference-only 基线训练、80 dB 留出（G3）、
+  严格匹配配方的专用 SFP、GT-flow 的 U1 诊断、27 场景 D3 全量补算（现有 4 场景 684 对已足够）。

@@ -1,0 +1,64 @@
+{
+  "kind": "multi_channel_warped_cache",
+  "schema_version": 2,
+  "flow_source": "proxy_prior",
+  "namespace": "source_ablation",
+  "offsets": [
+    -3,
+    -2,
+    -1,
+    1,
+    2,
+    3
+  ],
+  "gops": [
+    10
+  ],
+  "scene_list": [
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259,
+    260,
+    261,
+    262,
+    263,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+  ],
+  "conditions": [
+    "att_r300_a000",
+    "att_r300_a080",
+    "att_r300_a090"
+  ],
+  "farneback_params": {
+    "pyr_scale": 0.5,
+    "levels": 3,
+    "winsize": 21,
+    "iterations": 5,
+    "poly_n": 7,
+    "poly_sigma": 1.5,
+    "flags": 0,
+    "scale": 0.5
+  },
+  "flow": "Farneback scale 0.5 from the proxy prior target",
+  "note": "proxy content, proxy-target flow",
+  "complete": true
+}

@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-14",
+  "reason": "revision caches are only needed while the fixed-weight re-evaluations run; all dumps and summaries are already archived/committed",
+  "policy": "standard image caches, teacher-only priors and all results were kept",
+  "deleted": [
+    {
+      "path": "data\\multi_channel_u1_test",
+      "bytes": 29237882592,
+      "files": 65,
+      "archived_summaries": [
+        {
+          "source": "data\\multi_channel_u1_test\\summary.json",
+          "archived": "runs\\attenuation_300ksps_20261213\\revision_20261214\\audit\\cache_summaries\\multi_channel_u1_test_summary.json",
+          "sha256": "39a48066c7b4d3e6564bb420b1d66993ee7161c0e06285538ebb1824d4350dbc"
+        },
+        {
+          "source": "data\\multi_channel_u1_test\\cache\\summary.json",
+          "archived": "runs\\attenuation_300ksps_20261213\\revision_20261214\\audit\\cache_summaries\\multi_channel_u1_test_cache_summary.json",
+          "sha256": "f55cdd474550d6a7ce33e842ae758c64807d250c48a2ee6ca478912e581f1622"
+        },
+        {
+          "source": "data\\multi_channel_u1_test\\restored\\summary.json",
+          "archived": "runs\\attenuation_300ksps_20261213\\revision_20261214\\audit\\cache_summaries\\multi_channel_u1_test_restored_summary.json",
+          "sha256": "f776b4fabbc5b94d2a73b8dd893e317b38d3a68d20d557cf8457b34924e343d4"
+        },
+        {
+          "source": "data\\multi_channel_u1_test\\warped\\summary.json",
+          "archived": "runs\\attenuation_300ksps_20261213\\revision_20261214\\audit\\cache_summaries\\multi_channel_u1_test_warped_summary.json",
+          "sha256": "ecffdffed5d0d9ab934e471167d4c2b85a54fe649259fb78856cf792be3c7a43"
+        }
+      ],
+      "rebuild": "U1 ten-condition test-scene cache (27 scenes, L5/10/20); rebuild with revision_prepare_u1_test_cache.py"
+    },
+    {
+      "path": "data\\multi_channel_source_ablation",
+      "bytes": 11819525865,
+      "files": 25,
+      "archived_summaries": [
+        {
+          "source": "data\\multi_channel_source_ablation\\proxy_cache\\summary.json",
+          "archived": "runs\\attenuation_300ksps_20261213\\revision_20261214\\audit\\cache_summaries\\multi_channel_source_ablation_proxy_cache_summary.json",
+          "sha256": "e4338f26e76058979797c24b786283bf5ff5891dc18e20260f14b8450364ab12"
+        },
+        {
+          "source": "data\\multi_channel_source_ablation\\proxy_restored\\summary.json",
+          "archived": "runs\\attenuation_300ksps_20261213\\revision_20261214\\audit\\cache_summaries\\multi_channel_source_ablation_proxy_restored_summary.json",
+          "sha256": "a9faca72b5664b5a41ae0c8916c921e0fec9cb111d1184d850e7bc98bd9168d7"
+        },
+        {
+          "source": "data\\multi_channel_source_ablation\\m1_warped\\summary.json",
+          "archived": "runs\\attenuation_300ksps_20261213\\revision_20261214\\audit\\cache_summaries\\multi_channel_source_ablation_m1_warped_summary.json",
+          "sha256": "eedc6ca272dd07b2622eacb20346c41dc0235f7a6bb7b40625bb0bb2f00b42ec"
+        },
+        {
+          "source": "data\\multi_channel_source_ablation\\m23_warped\\summary.json",
+          "archived": "runs\\attenuation_300ksps_20261213\\revision_20261214\\audit\\cache_summaries\\multi_channel_source_ablation_m23_warped_summary.json",
+          "sha256": "eb482aedff64a996106a5ca2fc7716e1e479cf80426d833496ae20a86be6050a"
+        }
+      ],
+      "rebuild": "P1-A source ablation caches; rebuild with revision_source_ablation.py --build"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "kind": "multi_channel_restored_cache",
+  "schema_version": 2,
+  "generated": "2026-12-14T19:45:21+0800",
+  "teacher_only": true,
+  "checkpoint_sha256": "7cab8f1f959d5f41a2d565ea97ac6f9d6368ac438ecaad2a4c55835c23bb0c9c",
+  "gop_for_metadata": 10,
+  "scene_list": [
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259,
+    260,
+    261,
+    262,
+    263,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+  ],
+  "scenes": 27,
+  "conditions": {
+    "orig_r100": {
+      "array": "restored_100.npy",
+      "sha256": "9ad18a78fb05fd4b2fc55a5d167585fd15932863ddc0120df7e9be0232681963"
+    },
+    "orig_r200": {
+      "array": "restored_200.npy",
+      "sha256": "5b4ddd94babfd67f2975305bce20415f1701824ea818e6bc34aaed018951c11e"
+    },
+    "orig_r300": {
+      "array": "restored_300.npy",
+      "sha256": "db4b5ef6c7b70dd61602920dde45db4397073ff095c6d233417745bb83ad4ab5"
+    },
+    "orig_r400": {
+      "array": "restored_400.npy",
+      "sha256": "ef3b15b180be92b476f66dc5c5eb0b509d1e1ab4624a2846efbde3721b80bada"
+    },
+    "orig_r500": {
+      "array": "restored_500.npy",
+      "sha256": "5f8a0da7408fef1370a6df3edb2b909f5bf1d1f16e6b1cf604f63917d2de6ba2"
+    },
+    "att_r300_a000": {
+      "array": "restored_att_r300_a000.npy",
+      "sha256": "324dd74a7e20fa161f2149f8cb30ec915a1f04140588d738c8b283c3de702345"
+    },
+    "att_r300_a060": {
+      "array": "restored_att_r300_a060.npy",
+      "sha256": "f403a078165042df3827662cac68d307e2b1d2f7612596c6b7eebb6ec368bbc7"
+    },
+    "att_r300_a070": {
+      "array": "restored_att_r300_a070.npy",
+      "sha256": "08e2362fb4d8468e1f60d2449e6f26172a0f9ae29c3a991fa40a624e81ba36ca"
+    },
+    "att_r300_a080": {
+      "array": "restored_att_r300_a080.npy",
+      "sha256": "986189c7f88e86cf1b1dd6a6c293072d2c884c17c47be9e3d075ef406d2d096b"
+    },
+    "att_r300_a090": {
+      "array": "restored_att_r300_a090.npy",
+      "sha256": "18e085c059fa0e3e09b81113625ff3e93c29da672652dcda665f143a4f9ed26f"
+    }
+  },
+  "source": {
+    "root": "data/multi_channel_restored_u1",
+    "summary_sha256": "cd7e5c3006f8dbf27d3908680a12a44365e943ff9cddd14a051c63663f4666f6",
+    "note": "test-scene slice (243-269) of the full U1 teacher-only prior cache"
+  },
+  "complete": true
+}
