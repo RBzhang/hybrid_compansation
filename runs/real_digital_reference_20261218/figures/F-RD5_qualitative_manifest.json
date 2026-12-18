@@ -1,0 +1,98 @@
+{
+  "median": {
+    "scene": "255",
+    "frame": 4,
+    "L": 10,
+    "ref_condition": "digital_3Mbps_90dB",
+    "ref_rate_mbps": 3.0,
+    "ref_attenuation_db": 90,
+    "roi": {
+      "x": 23,
+      "y": 149,
+      "w": 64,
+      "h": 64
+    },
+    "selection": "median hybrid_measured PSNR among non-reference frames",
+    "adjacent_ref_sync_abnormal": false,
+    "psnr": {
+      "GT": "inf",
+      "Raw": 17.920095443725586,
+      "SFP": 20.830455780029297,
+      "Measured digital": 17.428892135620117,
+      "Hybrid (measured ref)": 22.907602310180664,
+      "Hybrid (ideal ref)": 25.195209503173828
+    },
+    "ssim": {
+      "GT": 1.0,
+      "Raw": 0.34588393568992615,
+      "SFP": 0.5506266355514526,
+      "Measured digital": 0.4245724081993103,
+      "Hybrid (measured ref)": 0.6513298153877258,
+      "Hybrid (ideal ref)": 0.7886812686920166
+    }
+  },
+  "low_gain": {
+    "scene": "265",
+    "frame": 31,
+    "L": 10,
+    "ref_condition": "digital_3Mbps_90dB",
+    "ref_rate_mbps": 3.0,
+    "ref_attenuation_db": 90,
+    "roi": {
+      "x": 205,
+      "y": 6,
+      "w": 64,
+      "h": 64
+    },
+    "selection": "minimum (hybrid_measured - analog_sfp) PSNR among non-reference frames",
+    "adjacent_ref_sync_abnormal": false,
+    "psnr": {
+      "GT": "inf",
+      "Raw": 19.57541275024414,
+      "SFP": 25.22161293029785,
+      "Measured digital": 17.24909782409668,
+      "Hybrid (measured ref)": 22.654420852661133,
+      "Hybrid (ideal ref)": 31.337326049804688
+    },
+    "ssim": {
+      "GT": 1.0,
+      "Raw": 0.28670912981033325,
+      "SFP": 0.6743026375770569,
+      "Measured digital": 0.2593235671520233,
+      "Hybrid (measured ref)": 0.45170554518699646,
+      "Hybrid (ideal ref)": 0.8878958225250244
+    }
+  },
+  "sync_abnormal": {
+    "scene": "246",
+    "frame": 78,
+    "L": 10,
+    "ref_condition": "digital_3Mbps_90dB",
+    "ref_rate_mbps": 3.0,
+    "ref_attenuation_db": 90,
+    "roi": {
+      "x": 51,
+      "y": 82,
+      "w": 64,
+      "h": 64
+    },
+    "selection": "median hybrid_measured PSNR among non-reference targets whose adjacent legal refs contain a row-sync-abnormal frame",
+    "adjacent_ref_sync_abnormal": true,
+    "psnr": {
+      "GT": "inf",
+      "Raw": 19.21049690246582,
+      "SFP": 22.173507690429688,
+      "Measured digital": 17.238605499267578,
+      "Hybrid (measured ref)": 23.149330139160156,
+      "Hybrid (ideal ref)": 26.859249114990234
+    },
+    "ssim": {
+      "GT": 1.0,
+      "Raw": 0.3254530131816864,
+      "SFP": 0.5348995327949524,
+      "Measured digital": 0.3718649744987488,
+      "Hybrid (measured ref)": 0.587422788143158,
+      "Hybrid (ideal ref)": 0.8075200319290161
+    }
+  }
+}

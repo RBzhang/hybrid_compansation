@@ -1,0 +1,422 @@
+{
+  "kind": "real_digital_source_audit",
+  "generated": "2026-12-18T15:32:32+0800",
+  "root": "C:\\baidunetdiskdownload\\digital_REDS",
+  "gt_root": "C:\\baidunetdiskdownload\\receivedImage\\GT_320x240",
+  "conditions": {
+    "digital_1Mbps_90dB": {
+      "directory": "C:\\baidunetdiskdownload\\digital_REDS\\digital_1Mbps_90dB",
+      "nominal_rate_mbps": 1.0,
+      "attenuation_db": 90,
+      "expected_scenes": 270,
+      "expected_frames_per_scene": 100,
+      "scene_dirs": 270,
+      "scene_dirs_match_000_269": true,
+      "missing_frames": 0,
+      "frames_scanned": 27000,
+      "missing_bmp": 0,
+      "missing_json": 0,
+      "bad_bmp_header": 0,
+      "bad_dimensions": 0,
+      "bit_rates_seen": {
+        "1000000.0": 27000
+      },
+      "sample_rates_seen": {
+        "5000000.0": 27000
+      },
+      "json_dimensions": {
+        "(320, 240)": 27000
+      },
+      "row_array_lengths": {
+        "240": 27000
+      },
+      "integrity_strings": {
+        "Frame locked; missing row pilots use predicted decisions; no CRC": 27000
+      },
+      "crc_present_frames": 0,
+      "row_sync_abnormal_frames": 0,
+      "row_sync_abnormal_pct": 0.0,
+      "predicted_rows_nonempty_frames": 0,
+      "filled_rows_distribution": {
+        "240": 27000
+      },
+      "frame_correlation_mean": 0.8138862454600002,
+      "duplicate_bmp_hash_groups": 0,
+      "duplicate_bmp_rows": 0,
+      "test_scene_metrics": {
+        "condition": "digital_1Mbps_90dB",
+        "rate_mbps": "1.0",
+        "attenuation_db": "90",
+        "scenes": "27",
+        "frames": "2700",
+        "psnr_mean": "29.05314854374638",
+        "psnr_p50": "29.065776824951172",
+        "ssim7_mean": "0.8838458838506981",
+        "ssim7_p50": "0.8841148018836975",
+        "bitdiff_pct_mean": "0.35884633005401234",
+        "row_sync_abnormal_pct": "0.0",
+        "predicted_rows_nonempty_pct": "0.0",
+        "upstream_all270_psnr": "28.98",
+        "upstream_all270_ssim": "0.8828",
+        "upstream_all270_bitdiff_pct": "0.3658",
+        "upstream_all270_sync_abnormal_pct": "0.0"
+      },
+      "source_marker_fields": "none found in JSON; no retransmission/source marker present in this tree - all frames are primary observations"
+    },
+    "digital_2Mbps_85dB": {
+      "directory": "C:\\baidunetdiskdownload\\digital_REDS\\digital_2Mbps_85dB",
+      "nominal_rate_mbps": 2.0,
+      "attenuation_db": 85,
+      "expected_scenes": 270,
+      "expected_frames_per_scene": 100,
+      "scene_dirs": 270,
+      "scene_dirs_match_000_269": true,
+      "missing_frames": 0,
+      "frames_scanned": 27000,
+      "missing_bmp": 0,
+      "missing_json": 0,
+      "bad_bmp_header": 0,
+      "bad_dimensions": 0,
+      "bit_rates_seen": {
+        "2000000.0": 27000
+      },
+      "sample_rates_seen": {
+        "10000000.0": 27000
+      },
+      "json_dimensions": {
+        "(320, 240)": 27000
+      },
+      "row_array_lengths": {
+        "240": 27000
+      },
+      "integrity_strings": {
+        "Frame locked; missing row pilots use predicted decisions; no CRC": 27000
+      },
+      "crc_present_frames": 0,
+      "row_sync_abnormal_frames": 0,
+      "row_sync_abnormal_pct": 0.0,
+      "predicted_rows_nonempty_frames": 0,
+      "filled_rows_distribution": {
+        "240": 27000
+      },
+      "frame_correlation_mean": 0.8652936010969458,
+      "duplicate_bmp_hash_groups": 0,
+      "duplicate_bmp_rows": 0,
+      "test_scene_metrics": {
+        "condition": "digital_2Mbps_85dB",
+        "rate_mbps": "2.0",
+        "attenuation_db": "85",
+        "scenes": "27",
+        "frames": "2700",
+        "psnr_mean": "43.61834797470658",
+        "psnr_p50": "43.6247444152832",
+        "ssim7_mean": "0.995211980232486",
+        "ssim7_p50": "0.9953562319278717",
+        "bitdiff_pct_mean": "0.013828004436728398",
+        "row_sync_abnormal_pct": "0.0",
+        "predicted_rows_nonempty_pct": "0.0",
+        "upstream_all270_psnr": "43.45",
+        "upstream_all270_ssim": "0.995",
+        "upstream_all270_bitdiff_pct": "0.0146",
+        "upstream_all270_sync_abnormal_pct": "0.0"
+      },
+      "source_marker_fields": "none found in JSON; no retransmission/source marker present in this tree - all frames are primary observations"
+    },
+    "digital_2Mbps_90dB": {
+      "directory": "C:\\baidunetdiskdownload\\digital_REDS\\digital_2Mbps_90dB",
+      "nominal_rate_mbps": 2.0,
+      "attenuation_db": 90,
+      "expected_scenes": 270,
+      "expected_frames_per_scene": 100,
+      "scene_dirs": 270,
+      "scene_dirs_match_000_269": true,
+      "missing_frames": 0,
+      "frames_scanned": 27000,
+      "missing_bmp": 0,
+      "missing_json": 0,
+      "bad_bmp_header": 0,
+      "bad_dimensions": 0,
+      "bit_rates_seen": {
+        "2000000.0": 27000
+      },
+      "sample_rates_seen": {
+        "10000000.0": 27000
+      },
+      "json_dimensions": {
+        "(320, 240)": 27000
+      },
+      "row_array_lengths": {
+        "240": 27000
+      },
+      "integrity_strings": {
+        "Frame locked; missing row pilots use predicted decisions; no CRC": 27000
+      },
+      "crc_present_frames": 0,
+      "row_sync_abnormal_frames": 870,
+      "row_sync_abnormal_pct": 3.222,
+      "predicted_rows_nonempty_frames": 870,
+      "filled_rows_distribution": {
+        "240": 27000
+      },
+      "frame_correlation_mean": 0.7168447832753653,
+      "duplicate_bmp_hash_groups": 0,
+      "duplicate_bmp_rows": 0,
+      "test_scene_metrics": {
+        "condition": "digital_2Mbps_90dB",
+        "rate_mbps": "2.0",
+        "attenuation_db": "90",
+        "scenes": "27",
+        "frames": "2700",
+        "psnr_mean": "19.88622291141086",
+        "psnr_p50": "19.892648696899414",
+        "ssim7_mean": "0.4987000106219892",
+        "ssim7_p50": "0.49805277585983276",
+        "bitdiff_pct_mean": "2.970286518614969",
+        "row_sync_abnormal_pct": "1.925925925925926",
+        "predicted_rows_nonempty_pct": "1.925925925925926",
+        "upstream_all270_psnr": "19.85",
+        "upstream_all270_ssim": "0.5033",
+        "upstream_all270_bitdiff_pct": "2.9997",
+        "upstream_all270_sync_abnormal_pct": "3.22"
+      },
+      "source_marker_fields": "none found in JSON; no retransmission/source marker present in this tree - all frames are primary observations"
+    },
+    "digital_3Mbps_85dB": {
+      "directory": "C:\\baidunetdiskdownload\\digital_REDS\\digital_3Mbps_85dB",
+      "nominal_rate_mbps": 3.0,
+      "attenuation_db": 85,
+      "expected_scenes": 270,
+      "expected_frames_per_scene": 100,
+      "scene_dirs": 270,
+      "scene_dirs_match_000_269": true,
+      "missing_frames": 0,
+      "frames_scanned": 27000,
+      "missing_bmp": 0,
+      "missing_json": 0,
+      "bad_bmp_header": 0,
+      "bad_dimensions": 0,
+      "bit_rates_seen": {
+        "3000000.0": 27000
+      },
+      "sample_rates_seen": {
+        "15000000.0": 27000
+      },
+      "json_dimensions": {
+        "(320, 240)": 27000
+      },
+      "row_array_lengths": {
+        "240": 27000
+      },
+      "integrity_strings": {
+        "Frame locked; missing row pilots use predicted decisions; no CRC": 27000
+      },
+      "crc_present_frames": 0,
+      "row_sync_abnormal_frames": 9,
+      "row_sync_abnormal_pct": 0.033,
+      "predicted_rows_nonempty_frames": 9,
+      "filled_rows_distribution": {
+        "240": 27000
+      },
+      "frame_correlation_mean": 0.8419588445435939,
+      "duplicate_bmp_hash_groups": 0,
+      "duplicate_bmp_rows": 0,
+      "test_scene_metrics": {
+        "condition": "digital_3Mbps_85dB",
+        "rate_mbps": "3.0",
+        "attenuation_db": "85",
+        "scenes": "27",
+        "frames": "2700",
+        "psnr_mean": "34.88162768328631",
+        "psnr_p50": "34.8857479095459",
+        "ssim7_mean": "0.965872403162497",
+        "ssim7_p50": "0.9658806920051575",
+        "bitdiff_pct_mean": "0.09939694251543212",
+        "row_sync_abnormal_pct": "0.07407407407407407",
+        "predicted_rows_nonempty_pct": "0.07407407407407407",
+        "upstream_all270_psnr": "35.08",
+        "upstream_all270_ssim": "0.9674",
+        "upstream_all270_bitdiff_pct": "0.0952",
+        "upstream_all270_sync_abnormal_pct": "0.033"
+      },
+      "source_marker_fields": "none found in JSON; no retransmission/source marker present in this tree - all frames are primary observations"
+    },
+    "digital_3Mbps_90dB": {
+      "directory": "C:\\baidunetdiskdownload\\digital_REDS\\digital_3Mbps_90dB",
+      "nominal_rate_mbps": 3.0,
+      "attenuation_db": 90,
+      "expected_scenes": 270,
+      "expected_frames_per_scene": 100,
+      "scene_dirs": 270,
+      "scene_dirs_match_000_269": true,
+      "missing_frames": 0,
+      "frames_scanned": 27000,
+      "missing_bmp": 0,
+      "missing_json": 0,
+      "bad_bmp_header": 0,
+      "bad_dimensions": 0,
+      "bit_rates_seen": {
+        "3000000.0": 27000
+      },
+      "sample_rates_seen": {
+        "15000000.0": 27000
+      },
+      "json_dimensions": {
+        "(320, 240)": 27000
+      },
+      "row_array_lengths": {
+        "240": 27000
+      },
+      "integrity_strings": {
+        "Frame locked; missing row pilots use predicted decisions; no CRC": 27000
+      },
+      "crc_present_frames": 0,
+      "row_sync_abnormal_frames": 3046,
+      "row_sync_abnormal_pct": 11.281,
+      "predicted_rows_nonempty_frames": 3046,
+      "filled_rows_distribution": {
+        "240": 27000
+      },
+      "frame_correlation_mean": 0.6732450066471469,
+      "duplicate_bmp_hash_groups": 0,
+      "duplicate_bmp_rows": 0,
+      "test_scene_metrics": {
+        "condition": "digital_3Mbps_90dB",
+        "rate_mbps": "3.0",
+        "attenuation_db": "90",
+        "scenes": "27",
+        "frames": "2700",
+        "psnr_mean": "17.362919262780082",
+        "psnr_p50": "17.36326503753662",
+        "ssim7_mean": "0.3694627813663748",
+        "ssim7_p50": "0.3662617653608322",
+        "bitdiff_pct_mean": "5.331839011863426",
+        "row_sync_abnormal_pct": "13.740740740740739",
+        "predicted_rows_nonempty_pct": "13.740740740740739",
+        "upstream_all270_psnr": "17.51",
+        "upstream_all270_ssim": "0.3853",
+        "upstream_all270_bitdiff_pct": "5.1538",
+        "upstream_all270_sync_abnormal_pct": "11.28"
+      },
+      "source_marker_fields": "none found in JSON; no retransmission/source marker present in this tree - all frames are primary observations"
+    },
+    "digital_4Mbps_85": {
+      "directory": "C:\\baidunetdiskdownload\\digital_REDS\\digital_4Mbps_85",
+      "nominal_rate_mbps": 4.0,
+      "attenuation_db": 85,
+      "expected_scenes": 270,
+      "expected_frames_per_scene": 100,
+      "scene_dirs": 270,
+      "scene_dirs_match_000_269": true,
+      "missing_frames": 0,
+      "frames_scanned": 27000,
+      "missing_bmp": 0,
+      "missing_json": 0,
+      "bad_bmp_header": 0,
+      "bad_dimensions": 0,
+      "bit_rates_seen": {
+        "4000000.0": 27000
+      },
+      "sample_rates_seen": {
+        "20000000.0": 27000
+      },
+      "json_dimensions": {
+        "(320, 240)": 27000
+      },
+      "row_array_lengths": {
+        "240": 27000
+      },
+      "integrity_strings": {
+        "Frame locked; missing row pilots use predicted decisions; no CRC": 27000
+      },
+      "crc_present_frames": 0,
+      "row_sync_abnormal_frames": 314,
+      "row_sync_abnormal_pct": 1.163,
+      "predicted_rows_nonempty_frames": 314,
+      "filled_rows_distribution": {
+        "240": 27000
+      },
+      "frame_correlation_mean": 0.8098731190936915,
+      "duplicate_bmp_hash_groups": 0,
+      "duplicate_bmp_rows": 0,
+      "test_scene_metrics": {
+        "condition": "digital_4Mbps_85",
+        "rate_mbps": "4.0",
+        "attenuation_db": "85",
+        "scenes": "27",
+        "frames": "2700",
+        "psnr_mean": "26.225783226578322",
+        "psnr_p50": "26.208389282226562",
+        "ssim7_mean": "0.7983914377291997",
+        "ssim7_p50": "0.7968933880329132",
+        "bitdiff_pct_mean": "0.7144164134837963",
+        "row_sync_abnormal_pct": "0.5185185185185185",
+        "predicted_rows_nonempty_pct": "0.5185185185185185",
+        "upstream_all270_psnr": "28.42",
+        "upstream_all270_ssim": "0.8594",
+        "upstream_all270_bitdiff_pct": "0.4738",
+        "upstream_all270_sync_abnormal_pct": "1.16"
+      },
+      "source_marker_fields": "none found in JSON; no retransmission/source marker present in this tree - all frames are primary observations"
+    },
+    "digital_4Mbps_90dB": {
+      "directory": "C:\\baidunetdiskdownload\\digital_REDS\\digital_4Mbps_90dB",
+      "nominal_rate_mbps": 4.0,
+      "attenuation_db": 90,
+      "expected_scenes": 270,
+      "expected_frames_per_scene": 100,
+      "scene_dirs": 270,
+      "scene_dirs_match_000_269": true,
+      "missing_frames": 0,
+      "frames_scanned": 27000,
+      "missing_bmp": 0,
+      "missing_json": 0,
+      "bad_bmp_header": 0,
+      "bad_dimensions": 0,
+      "bit_rates_seen": {
+        "4000000.0": 27000
+      },
+      "sample_rates_seen": {
+        "20000000.0": 27000
+      },
+      "json_dimensions": {
+        "(320, 240)": 27000
+      },
+      "row_array_lengths": {
+        "240": 27000
+      },
+      "integrity_strings": {
+        "Frame locked; missing row pilots use predicted decisions; no CRC": 27000
+      },
+      "crc_present_frames": 0,
+      "row_sync_abnormal_frames": 20108,
+      "row_sync_abnormal_pct": 74.474,
+      "predicted_rows_nonempty_frames": 20108,
+      "filled_rows_distribution": {
+        "240": 27000
+      },
+      "frame_correlation_mean": 0.6235474055297339,
+      "duplicate_bmp_hash_groups": 0,
+      "duplicate_bmp_rows": 0,
+      "test_scene_metrics": {
+        "condition": "digital_4Mbps_90dB",
+        "rate_mbps": "4.0",
+        "attenuation_db": "90",
+        "scenes": "27",
+        "frames": "2700",
+        "psnr_mean": "15.51642553806305",
+        "psnr_p50": "15.51449966430664",
+        "ssim7_mean": "0.28503994044433867",
+        "ssim7_p50": "0.2808724194765091",
+        "bitdiff_pct_mean": "8.224304591049382",
+        "row_sync_abnormal_pct": "77.18518518518519",
+        "predicted_rows_nonempty_pct": "77.18518518518519",
+        "upstream_all270_psnr": "15.53",
+        "upstream_all270_ssim": "0.2943",
+        "upstream_all270_bitdiff_pct": "8.1902",
+        "upstream_all270_sync_abnormal_pct": "74.47"
+      },
+      "source_marker_fields": "none found in JSON; no retransmission/source marker present in this tree - all frames are primary observations"
+    }
+  },
+  "seconds": 515.2
+}

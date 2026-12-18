@@ -1,0 +1,41 @@
+{
+  "historical_u1_gt_reference_praf_psnr": {
+    "5": 27.908,
+    "10": 26.808,
+    "20": 25.692
+  },
+  "new": {
+    "5": {
+      "praf_psnr_mean_nonref": 27.90840164212963,
+      "frames": 2160
+    },
+    "10": {
+      "praf_psnr_mean_nonref": 26.807642347736625,
+      "frames": 2430
+    },
+    "20": {
+      "praf_psnr_mean_nonref": 25.691998704093564,
+      "frames": 2565
+    }
+  },
+  "per_frame_join": {
+    "5": {
+      "common": 2160,
+      "hist": 2160,
+      "new": 2160,
+      "max_abs_psnr_diff": 4.0000000041118255e-06
+    },
+    "10": {
+      "common": 2430,
+      "hist": 2430,
+      "new": 2430,
+      "max_abs_psnr_diff": 4.000000000559112e-06
+    },
+    "20": {
+      "common": 2565,
+      "hist": 2565,
+      "new": 2565,
+      "max_abs_psnr_diff": 4.000000000559112e-06
+    }
+  }
+}

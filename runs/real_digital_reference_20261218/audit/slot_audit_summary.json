@@ -1,0 +1,41 @@
+{
+  "kind": "real_digital_slot_audit",
+  "rows": 114480,
+  "targets": 14310,
+  "variants": [
+    "measured_3Mbps_90dB",
+    "ideal_GT"
+  ],
+  "L": [
+    5,
+    10,
+    20
+  ],
+  "notes": [
+    "neighbour slots whose anchor position lands on prev/next Key are replaced by the digital key slot exactly as the loader does (replaced_by_digital=1)",
+    "analog neighbour slots are teacher-only prior warps, independent of the reference",
+    "padded=1 when the offset was clamped to [0,99]; duplicated_source=1 when two neighbour slots resolve to the same source frame",
+    "tail: for frames after the last Key next_key==prev_key and valid=0 (hold-last duplicate)",
+    "measured rows carry the SHA-256 of the real digital BMP used as source"
+  ],
+  "counts": {
+    "ideal_GT|L5|key|digital_GT_ideal": 4320,
+    "ideal_GT|L5|neighbour|digital_GT_ideal": 3240,
+    "ideal_GT|L5|neighbour|teacher_only_prior": 9720,
+    "ideal_GT|L10|key|digital_GT_ideal": 4860,
+    "ideal_GT|L10|neighbour|digital_GT_ideal": 1620,
+    "ideal_GT|L10|neighbour|teacher_only_prior": 12960,
+    "ideal_GT|L20|key|digital_GT_ideal": 5130,
+    "ideal_GT|L20|neighbour|digital_GT_ideal": 810,
+    "ideal_GT|L20|neighbour|teacher_only_prior": 14580,
+    "measured_3Mbps_90dB|L5|key|digital_reference_measured": 4320,
+    "measured_3Mbps_90dB|L5|neighbour|digital_reference_measured": 3240,
+    "measured_3Mbps_90dB|L5|neighbour|teacher_only_prior": 9720,
+    "measured_3Mbps_90dB|L10|key|digital_reference_measured": 4860,
+    "measured_3Mbps_90dB|L10|neighbour|digital_reference_measured": 1620,
+    "measured_3Mbps_90dB|L10|neighbour|teacher_only_prior": 12960,
+    "measured_3Mbps_90dB|L20|key|digital_reference_measured": 5130,
+    "measured_3Mbps_90dB|L20|neighbour|digital_reference_measured": 810,
+    "measured_3Mbps_90dB|L20|neighbour|teacher_only_prior": 14580
+  }
+}

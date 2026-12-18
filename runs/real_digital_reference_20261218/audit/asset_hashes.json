@@ -1,0 +1,186 @@
+{
+  "generated": "2026-12-18T16:03:45+0800",
+  "weights": {
+    "u1_sfp_raw24k": {
+      "path": "runs/attenuation_300ksps_20261213/u1_sfp_24k/best.pt",
+      "sha256": "7cab8f1f959d5f41a2d565ea97ac6f9d6368ac438ecaad2a4c55835c23bb0c9c"
+    },
+    "u1_praf_ema52k": {
+      "path": "runs/attenuation_300ksps_20261213/u1_praf_ssim/best_ema.pt",
+      "sha256": "aa8e1c8227ee98fc6f06a0555522a8608c4347d8de3ed1fe56cb156350d13da8"
+    }
+  },
+  "digital_arrays": {
+    "digital_1Mbps_90dB": {
+      "path": "data\\real_digital_reference_20261218\\digital\\digital_1Mbps_90dB.npy",
+      "sha256": "ee6d14a1973cfce12d21add29de9d181a27ab30e8d32017db2f27b8508982141",
+      "bit_rate_mbps": 1.0,
+      "attenuation_db": 90
+    },
+    "digital_2Mbps_85dB": {
+      "path": "data\\real_digital_reference_20261218\\digital\\digital_2Mbps_85dB.npy",
+      "sha256": "d1a0ff5dff0fb729332c448531caa9d969b52f585960ad9023d46bb77de35420",
+      "bit_rate_mbps": 2.0,
+      "attenuation_db": 85
+    },
+    "digital_2Mbps_90dB": {
+      "path": "data\\real_digital_reference_20261218\\digital\\digital_2Mbps_90dB.npy",
+      "sha256": "9a8d66b0a8560ba1cc2230fd3706a332082c27bd41bc69d0396e6594b321ffe5",
+      "bit_rate_mbps": 2.0,
+      "attenuation_db": 90
+    },
+    "digital_3Mbps_85dB": {
+      "path": "data\\real_digital_reference_20261218\\digital\\digital_3Mbps_85dB.npy",
+      "sha256": "6a7ecc5e167b1ac97076a40985f8ba2ae203ff23c05385ea07a49c14118b8192",
+      "bit_rate_mbps": 3.0,
+      "attenuation_db": 85
+    },
+    "digital_3Mbps_90dB": {
+      "path": "data\\real_digital_reference_20261218\\digital\\digital_3Mbps_90dB.npy",
+      "sha256": "aa6c47a763d6c71a5140ff5cfa388ac5b9971f56b67683ee3f719d20d26c3a03",
+      "bit_rate_mbps": 3.0,
+      "attenuation_db": 90
+    },
+    "digital_4Mbps_85": {
+      "path": "data\\real_digital_reference_20261218\\digital\\digital_4Mbps_85.npy",
+      "sha256": "191bcd5874293cec90abe6708aa70e45503b22b74d834b4453b9956988893abe",
+      "bit_rate_mbps": 4.0,
+      "attenuation_db": 85
+    },
+    "digital_4Mbps_90dB": {
+      "path": "data\\real_digital_reference_20261218\\digital\\digital_4Mbps_90dB.npy",
+      "sha256": "f78ea5d02777bef0e82c4806c63f99ab2daa9f8433e0ec5c350fd331f881c623",
+      "bit_rate_mbps": 4.0,
+      "attenuation_db": 90
+    }
+  },
+  "base": {
+    "base/cache/clean.npy": {
+      "path": "data\\real_digital_reference_20261218\\base\\cache\\clean.npy",
+      "sha256": "ecf31a7c94471d30a0a9fa2d6fc58f43db0ea1f2e4f9af82ca83d30d413848c5"
+    },
+    "base/cache/noisy_att_r300_a090.npy": {
+      "path": "data\\real_digital_reference_20261218\\base\\cache\\noisy_att_r300_a090.npy",
+      "sha256": "ef9a60267220edf1c026d4669077e92d6a6ccded91e231431e3f075069747cc6"
+    },
+    "base/restored/restored_att_r300_a090.npy": {
+      "path": "data\\real_digital_reference_20261218\\base\\restored\\restored_att_r300_a090.npy",
+      "sha256": "18e085c059fa0e3e09b81113625ff3e93c29da672652dcda665f143a4f9ed26f"
+    },
+    "base/cache/summary.json": {
+      "path": "data\\real_digital_reference_20261218\\base\\cache\\summary.json",
+      "sha256": "d30d0cc81a278ec13a849ca9b7503c2a0ffa2c5dd21705be9f79041aee7d00ec"
+    },
+    "base/restored/summary.json": {
+      "path": "data\\real_digital_reference_20261218\\base\\restored\\summary.json",
+      "sha256": "2e792577c662dd4557623c2f062b250be1eaece5ec5b2c831a322ae071791031"
+    }
+  },
+  "warped_ideal": {
+    "summary.json": {
+      "path": "data\\real_digital_reference_20261218\\warped_ideal\\summary.json",
+      "sha256": "ff7b024f02f524cae552294ae5343055233773d91f84845102c1570b688a2a07"
+    },
+    "warped_neighbors_att_r300_a090_6ref.npy": {
+      "path": "data\\real_digital_reference_20261218\\warped_ideal\\warped_neighbors_att_r300_a090_6ref.npy",
+      "sha256": "ae90a8cfa9d5a99babee1b892fe49a4bf61ce365ddd3eb6fd7e48baba8504989"
+    },
+    "warped_keys_att_r300_a090_gop5.npy": {
+      "sha256": "259530ecdbc623505b9541b4929eba0a846316ab8af7178193f3e878d43de8f4"
+    },
+    "warped_keys_att_r300_a090_gop10.npy": {
+      "sha256": "3f3fde9d8057b184c75570e471714064fb76c1c64643ee534e9b447fb8382d95"
+    },
+    "warped_keys_att_r300_a090_gop20.npy": {
+      "sha256": "8c3ed4c7704b6e984b87512c8d5ba777b02c7eb2b91cce5089cf26eb648d8126"
+    }
+  },
+  "warped_measured": {
+    "digital_1Mbps_90dB": {
+      "summary.json": "860b5f74753c1ed0d92c0dc2798716268872bb42bf7cc4e81962c04b0e0746cc",
+      "warped_keys_att_r300_a090_gop10.npy": "b9d1e659ae4420dbb5e9e004c9456d89cebe720f211fdaa00f1df6fdd994c037",
+      "warped_neighbors_att_r300_a090_6ref.npy": "ae90a8cfa9d5a99babee1b892fe49a4bf61ce365ddd3eb6fd7e48baba8504989"
+    },
+    "digital_2Mbps_90dB": {
+      "summary.json": "e88a91a1219c90999b4f961dc1c370a4398d51ebcee51a3d64c6284b7df9d318",
+      "warped_keys_att_r300_a090_gop10.npy": "d98b411d9bf67298e33d16a4f1b01e50220476dda1e78bbcca6005ebb7b0346b",
+      "warped_neighbors_att_r300_a090_6ref.npy": "ae90a8cfa9d5a99babee1b892fe49a4bf61ce365ddd3eb6fd7e48baba8504989"
+    },
+    "digital_3Mbps_90dB": {
+      "summary.json": "625e064f56229de1abbcc24a18ae0cacd2415d9e06691d3e8de4ffb50fc67692",
+      "warped_keys_att_r300_a090_gop10.npy": "fc966daf0ac08a2f25e5a316033e842e525553c2ac9fb069071f166226463f7b",
+      "warped_keys_att_r300_a090_gop20.npy": "762632d88714fcb24434752c030e4948927da086b214d3ecac0698b0cc7589c2",
+      "warped_keys_att_r300_a090_gop5.npy": "14bb4e5887d01e6964f9a53885377fc978bc952ce9f976dca050b8ff82b7717a",
+      "warped_neighbors_att_r300_a090_6ref.npy": "ae90a8cfa9d5a99babee1b892fe49a4bf61ce365ddd3eb6fd7e48baba8504989"
+    },
+    "digital_4Mbps_90dB": {
+      "summary.json": "dd59607e6b47ceb6bbebe97f2d5e0b0954e7fb329115b580d7dcef17760f7659",
+      "warped_keys_att_r300_a090_gop10.npy": "4526ad22acb37cbdb4c316e5c688c112b8fd26e3a531fe48d04c09e02f1f2532",
+      "warped_neighbors_att_r300_a090_6ref.npy": "ae90a8cfa9d5a99babee1b892fe49a4bf61ce365ddd3eb6fd7e48baba8504989"
+    }
+  },
+  "key_caches": {
+    "digital_1Mbps_90dB": [
+      [
+        "warped_keys_att_r300_a090_gop10.npy",
+        "b9d1e659ae4420dbb5e9e004c9456d89cebe720f211fdaa00f1df6fdd994c037"
+      ]
+    ],
+    "digital_2Mbps_90dB": [
+      [
+        "warped_keys_att_r300_a090_gop10.npy",
+        "d98b411d9bf67298e33d16a4f1b01e50220476dda1e78bbcca6005ebb7b0346b"
+      ]
+    ],
+    "digital_3Mbps_90dB": [
+      [
+        "warped_keys_att_r300_a090_gop10.npy",
+        "fc966daf0ac08a2f25e5a316033e842e525553c2ac9fb069071f166226463f7b"
+      ],
+      [
+        "warped_keys_att_r300_a090_gop20.npy",
+        "762632d88714fcb24434752c030e4948927da086b214d3ecac0698b0cc7589c2"
+      ],
+      [
+        "warped_keys_att_r300_a090_gop5.npy",
+        "14bb4e5887d01e6964f9a53885377fc978bc952ce9f976dca050b8ff82b7717a"
+      ]
+    ],
+    "digital_4Mbps_90dB": [
+      [
+        "warped_keys_att_r300_a090_gop10.npy",
+        "4526ad22acb37cbdb4c316e5c688c112b8fd26e3a531fe48d04c09e02f1f2532"
+      ]
+    ]
+  },
+  "code_commit": "f9cecb93b6c0c4271701ab45b54591e34e634d1c",
+  "scene_list": [
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259,
+    260,
+    261,
+    262,
+    263,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "tests": {
+    "T1 source audit": true,
+    "T2 digital array == raw BMP pixels": true,
+    "T3 measured digital differs from GT in every frame": true,
+    "T4 teacher-only prior slice": true,
+    "T5 measured key recompute": true,
+    "T6 ideal key recompute": true,
+    "T7 measured keys differ from ideal GT keys": true,
+    "T8 measured key caches distinct across ref/L": true,
+    "T9 loader boundary/tail/collision": true,
+    "T10 validation rejects wrong bit rate / shape / duplicates / missing L": true,
+    "T11 ideal-arm regression": true,
+    "T12 ideal digital arm lossless": true
+  },
+  "all_pass": true
+}

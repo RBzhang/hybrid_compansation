@@ -1,0 +1,24 @@
+{
+  "issue": "In the first full evaluation pass (real_digital_evaluate.py) the all-frames analog_sfp loop passed the noisy chunk instead of the clean GT chunk as the metric target (tensor_metrics(out, chunk) instead of the clean chunk). This made the analog_sfp arm wrong (nonref mean 20.552 dB instead of 21.883 dB) and affected the SFP comparisons, figures and strata.",
+  "fix": "real_digital_fix_sfp.py recomputed analog_sfp with the clean GT target (no autocast, batch 16) and overwrote only the analog_sfp rows of metrics/allframes_analog_sfp.csv.gz; real_digital_evaluate.py was corrected (clean_chunk target restored). Then real_digital_reports.py, real_digital_strata.py, real_digital_tests.py and real_digital_figures.py were re-run.",
+  "verification": {
+    "historical_u1_test_l10_att_r300_a090_sfp_mean": 21.882853163374488,
+    "recomputed_analog_sfp_nonref_mean": 21.88275106218126,
+    "max_absolute_per_frame_psnr_difference_db": 0.006647584594727363,
+    "affected_rows": "analog_sfp only (pure_analog, hybrid_measured, hybrid_ideal, pure_digital_measured unchanged)",
+    "hybrid_ideal_regression_clean": "audit/regression.json (identical per-frame join, max |dPSNR| 4e-6)"
+  },
+  "unaffected": [
+    "hybrid_measured (PRAF with measured-reference keys)",
+    "hybrid_ideal (PRAF with GT keys; equals historical U1 GT-reference dump)",
+    "pure_digital_measured",
+    "pure_analog",
+    "digital_reference_per_frame metrics"
+  ],
+  "final_headline_main_L10_full_video": {
+    "analog_sfp_pooled_psnr": 21.624,
+    "analog_sfp_ssim": 0.5779,
+    "hybrid_measured_pooled_psnr": 21.943,
+    "hybrid_measured_ssim": 0.5815
+  }
+}

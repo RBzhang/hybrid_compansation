@@ -1,0 +1,85 @@
+ref_condition,L,subset,arm_a,arm_b,comparison,scenes,delta_psnr_mean_scene_avg,ci95_lo,ci95_hi,win_rate_scenes
+digital_3Mbps_90dB,5,nonref,hybrid_measured,hybrid_ideal,hybrid_measured - hybrid_ideal,27,-5.135476152314816,-5.637477494212962,-4.635240777291667,0.0
+digital_3Mbps_90dB,5,nonref,hybrid_measured,analog_sfp,hybrid_measured - analog_sfp,27,0.8935752606481481,0.615697193888889,1.154948617060185,0.9259259259259259
+digital_3Mbps_90dB,5,nonref,hybrid_measured,pure_analog,hybrid_measured - pure_analog,27,4.501478591203703,4.34495945625,4.659944375590277,1.0
+digital_3Mbps_90dB,5,nonref,hybrid_measured,pure_digital_measured,hybrid_measured - pure_digital_measured,27,5.411442681481482,5.101972342546297,5.722574286273148,1.0
+digital_3Mbps_90dB,5,nonref,hybrid_ideal,analog_sfp,hybrid_ideal - analog_sfp,27,6.029051412962962,5.621787384050926,6.453046321608797,1.0
+digital_3Mbps_90dB,5,nonref,hybrid_ideal,hybrid_measured,hybrid_ideal - hybrid_measured,27,5.135476152314816,4.647272340891205,5.632725523310185,1.0
+digital_3Mbps_90dB,5,all,hybrid_measured,hybrid_ideal,hybrid_measured - hybrid_ideal,27,-5.135476152314816,-5.6272587043055555,-4.64185090337963,0.0
+digital_3Mbps_90dB,5,all,hybrid_measured,analog_sfp,hybrid_measured - analog_sfp,27,-0.1898822207407407,-0.5077718240648148,0.12307729046296297,0.5185185185185185
+digital_3Mbps_90dB,5,all,hybrid_measured,pure_analog,hybrid_measured - pure_analog,27,3.4186689388888887,3.254809410101852,3.585179458101852,1.0
+digital_3Mbps_90dB,5,all,hybrid_measured,pure_digital_measured,hybrid_measured - pure_digital_measured,27,4.329154145185186,4.080799443675926,4.577309752305554,1.0
+digital_3Mbps_90dB,5,all,hybrid_ideal,analog_sfp,hybrid_ideal - analog_sfp,27,6.029051412962962,5.622706191678241,6.436119593749999,1.0
+digital_3Mbps_90dB,5,all,hybrid_ideal,hybrid_measured,hybrid_ideal - hybrid_measured,27,5.135476152314816,4.656247947708333,5.636287097465277,1.0
+digital_3Mbps_90dB,5,common_C,hybrid_measured,hybrid_ideal,hybrid_measured - hybrid_ideal,27,-5.135476152314816,-5.627890108472221,-4.641719032060186,0.0
+digital_3Mbps_90dB,10,nonref,hybrid_measured,hybrid_ideal,hybrid_measured - hybrid_ideal,27,-3.6609889777777775,-4.127459536069958,-3.2184439378189302,0.0
+digital_3Mbps_90dB,10,nonref,hybrid_measured,analog_sfp,hybrid_measured - analog_sfp,27,1.2639023082304524,1.0728356706378601,1.4441686547119341,1.0
+digital_3Mbps_90dB,10,nonref,hybrid_measured,pure_analog,hybrid_measured - pure_analog,27,4.876391099176955,4.706408524619342,5.051592645946501,1.0
+digital_3Mbps_90dB,10,nonref,hybrid_measured,pure_digital_measured,hybrid_measured - pure_digital_measured,27,5.784397237860082,5.389426212109054,6.189018381800411,1.0
+digital_3Mbps_90dB,10,nonref,hybrid_ideal,analog_sfp,hybrid_ideal - analog_sfp,27,4.924891286008231,4.473785404598766,5.403014436893003,1.0
+digital_3Mbps_90dB,10,nonref,hybrid_ideal,hybrid_measured,hybrid_ideal - hybrid_measured,27,3.6609889777777775,3.20440038255144,4.127134312078189,1.0
+digital_3Mbps_90dB,10,all,hybrid_measured,hybrid_ideal,hybrid_measured - hybrid_ideal,27,-3.6609889777777775,-4.131273630997942,-3.2240595041975317,0.0
+digital_3Mbps_90dB,10,all,hybrid_measured,analog_sfp,hybrid_measured - analog_sfp,27,0.6869211481481481,0.47126322262962955,0.8946275592962964,0.8888888888888888
+digital_3Mbps_90dB,10,all,hybrid_measured,pure_analog,hybrid_measured - pure_analog,27,4.295472307777778,4.144985691916667,4.4480497525,1.0
+digital_3Mbps_90dB,10,all,hybrid_measured,pure_digital_measured,hybrid_measured - pure_digital_measured,27,5.205957514074074,4.846215286907407,5.573765343675926,1.0
+digital_3Mbps_90dB,10,all,hybrid_ideal,analog_sfp,hybrid_ideal - analog_sfp,27,4.924891286008231,4.458130058045268,5.423909601687243,1.0
+digital_3Mbps_90dB,10,all,hybrid_ideal,hybrid_measured,hybrid_ideal - hybrid_measured,27,3.6609889777777775,3.2280721252057614,4.1365001564197525,1.0
+digital_3Mbps_90dB,10,common_C,hybrid_measured,hybrid_ideal,hybrid_measured - hybrid_ideal,27,-3.806443431018519,-4.277604675347222,-3.3493262709490756,0.0
+digital_3Mbps_90dB,20,nonref,hybrid_measured,hybrid_ideal,hybrid_measured - hybrid_ideal,27,-2.5101214327485377,-2.988069984307992,-2.1012952382261205,0.0
+digital_3Mbps_90dB,20,nonref,hybrid_measured,analog_sfp,hybrid_measured - analog_sfp,27,1.2987568237816762,1.1676305616276803,1.4396246026705652,1.0
+digital_3Mbps_90dB,20,nonref,hybrid_measured,pure_analog,hybrid_measured - pure_analog,27,4.912398334892788,4.693970261520469,5.133670248752437,1.0
+digital_3Mbps_90dB,20,nonref,hybrid_measured,pure_digital_measured,hybrid_measured - pure_digital_measured,27,5.819270656920078,5.347426272319687,6.292244513294347,1.0
+digital_3Mbps_90dB,20,nonref,hybrid_ideal,analog_sfp,hybrid_ideal - analog_sfp,27,3.8088782565302144,3.3237817626510733,4.354573262699804,1.0
+digital_3Mbps_90dB,20,nonref,hybrid_ideal,hybrid_measured,hybrid_ideal - hybrid_measured,27,2.5101214327485377,2.087594565974659,2.998962497173489,1.0
+digital_3Mbps_90dB,20,all,hybrid_measured,hybrid_ideal,hybrid_measured - hybrid_ideal,27,-2.5101214327485377,-2.9868147026998053,-2.0898356880311892,0.0
+digital_3Mbps_90dB,20,all,hybrid_measured,analog_sfp,hybrid_measured - analog_sfp,27,1.0092707581481482,0.8664816333055557,1.158496385537037,1.0
+digital_3Mbps_90dB,20,all,hybrid_measured,pure_analog,hybrid_measured - pure_analog,27,4.617821917777778,4.42070991587963,4.8174291121574075,1.0
+digital_3Mbps_90dB,20,all,hybrid_measured,pure_digital_measured,hybrid_measured - pure_digital_measured,27,5.528307124074074,5.087578402564815,5.999703985027779,1.0
+digital_3Mbps_90dB,20,all,hybrid_ideal,analog_sfp,hybrid_ideal - analog_sfp,27,3.8088782565302144,3.3187854543274855,4.331406070243663,1.0
+digital_3Mbps_90dB,20,all,hybrid_ideal,hybrid_measured,hybrid_ideal - hybrid_measured,27,2.5101214327485377,2.0978980185769984,3.0083201042884986,1.0
+digital_3Mbps_90dB,20,common_C,hybrid_measured,hybrid_ideal,hybrid_measured - hybrid_ideal,27,-2.6293675939814816,-3.1025282060300925,-2.2037114730439815,0.0
+digital_1Mbps_90dB,10,nonref,hybrid_measured,hybrid_ideal,hybrid_measured - hybrid_ideal,27,-0.4725740604938271,-0.5567964726234568,-0.3983944650823046,0.0
+digital_1Mbps_90dB,10,nonref,hybrid_measured,analog_sfp,hybrid_measured - analog_sfp,27,4.452317225514403,4.050419818240741,4.878985096018518,1.0
+digital_1Mbps_90dB,10,nonref,hybrid_measured,pure_analog,hybrid_measured - pure_analog,27,8.064806016460906,7.62029245106996,8.529640199156379,1.0
+digital_1Mbps_90dB,10,nonref,hybrid_measured,pure_digital_measured,hybrid_measured - pure_digital_measured,27,-2.718223476131687,-3.4080363866872423,-2.0419416092592595,0.037037037037037035
+digital_1Mbps_90dB,10,nonref,hybrid_ideal,analog_sfp,hybrid_ideal - analog_sfp,27,4.924891286008231,4.4385030697222225,5.421946459495884,1.0
+digital_1Mbps_90dB,10,nonref,hybrid_ideal,hybrid_measured,hybrid_ideal - hybrid_measured,27,0.4725740604938271,0.39768132079218105,0.5588321157304527,1.0
+digital_1Mbps_90dB,10,all,hybrid_measured,hybrid_ideal,hybrid_measured - hybrid_ideal,27,-0.4725740604938271,-0.556133254537037,-0.39782308029835406,0.0
+digital_1Mbps_90dB,10,all,hybrid_measured,analog_sfp,hybrid_measured - analog_sfp,27,4.724792092962963,4.373738522101852,5.117578321370369,1.0
+digital_1Mbps_90dB,10,all,hybrid_measured,pure_analog,hybrid_measured - pure_analog,27,8.333343252592593,7.940323776453703,8.731580161703704,1.0
+digital_1Mbps_90dB,10,all,hybrid_measured,pure_digital_measured,hybrid_measured - pure_digital_measured,27,-2.4464011285185183,-3.0773018901388896,-1.8238412413148155,0.037037037037037035
+digital_1Mbps_90dB,10,all,hybrid_ideal,analog_sfp,hybrid_ideal - analog_sfp,27,4.924891286008231,4.47073713335391,5.431032863333334,1.0
+digital_1Mbps_90dB,10,all,hybrid_ideal,hybrid_measured,hybrid_ideal - hybrid_measured,27,0.4725740604938271,0.3955548933847737,0.555427508302469,1.0
+digital_1Mbps_90dB,10,common_C,hybrid_measured,hybrid_ideal,hybrid_measured - hybrid_ideal,27,-0.49706681481481485,-0.5838138116666668,-0.42049680915509263,0.0
+digital_2Mbps_90dB,10,nonref,hybrid_measured,hybrid_ideal,hybrid_measured - hybrid_ideal,27,-2.620812304115226,-2.994404865915638,-2.2743899183230454,0.0
+digital_2Mbps_90dB,10,nonref,hybrid_measured,analog_sfp,hybrid_measured - analog_sfp,27,2.304078981893004,2.09635290446502,2.5196181608230455,1.0
+digital_2Mbps_90dB,10,nonref,hybrid_measured,pure_analog,hybrid_measured - pure_analog,27,5.916567772839506,5.6984720569032925,6.140045419969135,1.0
+digital_2Mbps_90dB,10,nonref,hybrid_measured,pure_digital_measured,hybrid_measured - pure_digital_measured,27,4.300814363786008,3.8248492471090536,4.737920344382717,1.0
+digital_2Mbps_90dB,10,nonref,hybrid_ideal,analog_sfp,hybrid_ideal - analog_sfp,27,4.924891286008231,4.454165400555556,5.410179769341563,1.0
+digital_2Mbps_90dB,10,nonref,hybrid_ideal,hybrid_measured,hybrid_ideal - hybrid_measured,27,2.620812304115226,2.267915089218107,3.0007938091049375,1.0
+digital_2Mbps_90dB,10,all,hybrid_measured,hybrid_ideal,hybrid_measured - hybrid_ideal,27,-2.620812304115226,-2.9936426919650208,-2.273554345030864,0.0
+digital_2Mbps_90dB,10,all,hybrid_measured,analog_sfp,hybrid_measured - analog_sfp,27,1.8750002996296298,1.6543369790462967,2.0933555889444446,1.0
+digital_2Mbps_90dB,10,all,hybrid_measured,pure_analog,hybrid_measured - pure_analog,27,5.4835514592592585,5.293122432685186,5.6669018053981475,1.0
+digital_2Mbps_90dB,10,all,hybrid_measured,pure_digital_measured,hybrid_measured - pure_digital_measured,27,3.8707329274074076,3.4564877118055555,4.293723503351852,1.0
+digital_2Mbps_90dB,10,all,hybrid_ideal,analog_sfp,hybrid_ideal - analog_sfp,27,4.924891286008231,4.4696725463683125,5.419673047376545,1.0
+digital_2Mbps_90dB,10,all,hybrid_ideal,hybrid_measured,hybrid_ideal - hybrid_measured,27,2.620812304115226,2.2782634408230455,2.9918585293518514,1.0
+digital_2Mbps_90dB,10,common_C,hybrid_measured,hybrid_ideal,hybrid_measured - hybrid_ideal,27,-2.7340333467592592,-3.108489642071759,-2.383946463159722,0.0
+digital_4Mbps_90dB,10,nonref,hybrid_measured,hybrid_ideal,hybrid_measured - hybrid_ideal,27,-4.386679488888889,-4.936738044814815,-3.8818746347427986,0.0
+digital_4Mbps_90dB,10,nonref,hybrid_measured,analog_sfp,hybrid_measured - analog_sfp,27,0.5382117971193416,0.3528912220473251,0.7188034292181068,0.8148148148148148
+digital_4Mbps_90dB,10,nonref,hybrid_measured,pure_analog,hybrid_measured - pure_analog,27,4.1507005880658445,3.990299117067902,4.320879266028806,1.0
+digital_4Mbps_90dB,10,nonref,hybrid_measured,pure_digital_measured,hybrid_measured - pure_digital_measured,27,6.904786241152262,6.5376984261522635,7.311704852170782,1.0
+digital_4Mbps_90dB,10,nonref,hybrid_ideal,analog_sfp,hybrid_ideal - analog_sfp,27,4.924891286008231,4.47173330244856,5.396116176759259,1.0
+digital_4Mbps_90dB,10,nonref,hybrid_ideal,hybrid_measured,hybrid_ideal - hybrid_measured,27,4.386679488888889,3.8842219010493824,4.931690756049382,1.0
+digital_4Mbps_90dB,10,all,hybrid_measured,hybrid_ideal,hybrid_measured - hybrid_ideal,27,-4.386679488888889,-4.8989078913374495,-3.876830876738684,0.0
+digital_4Mbps_90dB,10,all,hybrid_measured,analog_sfp,hybrid_measured - analog_sfp,27,-0.15122253888888884,-0.36345475670370353,0.061782330574074076,0.48148148148148145
+digital_4Mbps_90dB,10,all,hybrid_measured,pure_analog,hybrid_measured - pure_analog,27,3.457328620740741,3.312466680064815,3.6013662151944437,1.0
+digital_4Mbps_90dB,10,all,hybrid_measured,pure_digital_measured,hybrid_measured - pure_digital_measured,27,6.214307617037036,5.8766489863981475,6.566463282157407,1.0
+digital_4Mbps_90dB,10,all,hybrid_ideal,analog_sfp,hybrid_ideal - analog_sfp,27,4.924891286008231,4.467236731687244,5.409601522427984,1.0
+digital_4Mbps_90dB,10,all,hybrid_ideal,hybrid_measured,hybrid_ideal - hybrid_measured,27,4.386679488888889,3.8863757814917688,4.921809405493827,1.0
+digital_4Mbps_90dB,10,common_C,hybrid_measured,hybrid_ideal,hybrid_measured - hybrid_ideal,27,-4.549115009259259,-5.091212783333333,-4.04981114880787,0.0
+digital_3Mbps_90dB,5-10,common_C,hybrid_measured_L5,hybrid_measured_L10,hybrid_measured L5 - L10,27,-0.31159480787037047,-0.41095515731481486,-0.2139521479745371,0.14814814814814814
+digital_3Mbps_90dB,5-10,common_C,hybrid_ideal_L5,hybrid_ideal_L10,hybrid_ideal L5 - L10,27,1.017437913425926,0.8891189458564813,1.134847921585648,1.0
+digital_3Mbps_90dB,10-20,common_C,hybrid_measured_L10,hybrid_measured_L20,hybrid_measured L10 - L20,27,-0.061654464351851825,-0.15100011621527779,0.020711925428240772,0.4444444444444444
+digital_3Mbps_90dB,10-20,common_C,hybrid_ideal_L10,hybrid_ideal_L20,hybrid_ideal L10 - L20,27,1.1154213726851852,1.0068194534722221,1.2235693644328705,1.0
+digital_3Mbps_90dB,5-20,common_C,hybrid_measured_L5,hybrid_measured_L20,hybrid_measured L5 - L20,27,-0.3732492722222222,-0.5584116886805555,-0.18768243642361118,0.2962962962962963
+digital_3Mbps_90dB,5-20,common_C,hybrid_ideal_L5,hybrid_ideal_L20,hybrid_ideal L5 - L20,27,2.132859286111111,1.9040735351388889,2.3472259877314814,1.0
