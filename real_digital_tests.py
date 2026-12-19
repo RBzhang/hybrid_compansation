@@ -153,7 +153,10 @@ def main() -> None:
             import hashlib
 
             h = hashlib.sha256(path.read_bytes()).hexdigest()
-            t8 &= h not in shas
+            # Previous round compared a hash string to the dict's tuple keys,
+            # which made this assertion trivially true. Compare against the
+            # recorded hash values so a stale/duplicated cache is rejected.
+            t8 &= h not in shas.values()
             shas[(ref_name, gop)] = h
     check("T8 measured key caches distinct across ref/L", t8, f"{len(shas)} measured key arrays")
 

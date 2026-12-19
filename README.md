@@ -1,5 +1,7 @@
 # KFM-Restore
 
+> **2026-12-19 最新完成：** 已按[弱数字参考可靠性融合与双向恢复任务书](docs/ROBUST_REFERENCE_FUSION_RESTORATION_TASKS_20261219.md)完成 P0（S0/S1/S2、14/14 防泄漏验收）。新结果与限制见[本轮报告](runs/robust_reference_20261219/README.md)：主条件输出层门控使完整视频 21.94→22.41 dB、非参考负增益帧 9.26%→0%；数字-only 3×3 中值完整视频 26.00 dB，仍是强基线，固定权重模拟反辅在 val 选 w=1 后未获支持，1 Mbps 应优先保留原数字。下方 12-18 待办保留为上一轮记录。
+>
 > **2026-12-18 最新待办：** 上游已保存七组1–4 Mbps数字REDS接收数据（18.9万帧），低衰减观测无误码条件未重复存储；明确板卡时钟约束下五档模拟速率与数字码率的对应关系。下一轮冻结U1，优先在300 kSPS/90 dB使用真实3 Mbps参考帧进行完整视频对照、重新估流及槽级审计；既有GT参考结果保留。详见[真实数字参考帧任务书](docs/REAL_DIGITAL_REFERENCE_TASKS_20261218.md)。下方早期“当前最好结果”为历史实验记录，不替代U1或新任务。
 
 从周期性干净 Key 帧恢复劣化 No-Key 帧的工程：把 NAFNet、B0/B1/B2/B4、
@@ -702,7 +704,6 @@ runs\warp_neg60_cleankey_v2_20k
 runs\neg60_three_model_comparison_v2.json
 runs\paired_significance_neg60_v2.json
 ```
-
 
 
 

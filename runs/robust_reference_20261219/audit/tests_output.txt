@@ -1,0 +1,14 @@
+PASS T1 frozen weights and val-selected configuration median=3 w=1.0 alpha=0.75
+PASS T2 explicit K/A availability mask {"3M_L5": [2160, 540], "3M_L10": [2430, 270], "3M_L20": [2565, 135], "1M_L10": [2430, 270], "2M_L10": [2430, 270], "4M_L10": [2430, 270]}
+PASS T3 SFP prior is frozen teacher-only at A, zero sentinel elsewhere frame%20==0 zero; other frames byte-equal to frozen U1 prior; per-schedule masks retested by loader
+PASS T4 D1 / temporal prior / restored-reference formulas 3M_L5: K=20; 3M_L10: K=10; 3M_L20: K=5; 1M_L10: K=10; 2M_L10: K=10; 4M_L10: K=10; T interior mid-flow exact
+PASS T5 key provenance/hash + actual Farneback/warp recompute 72 exact samples; 12 unique hashes over 18 arrays (R==D1 intentionally at w=1); no stale D reuse; T8 compares hash values
+PASS T6 hidden K analog/prior/features and GT sentinels: real loader+model invariance 3 A samples; poisoned GT/K-prior/K-neighbor/K-key-target arrays never touched; output maxdiff=0
+PASS T7 alpha interpolation identities and edge cases alpha=0/1 bit-exact; empty batch; NaN/Inf/out-of-range/shape rejected
+PASS T8 Farneback/warp direction on synthetic translation MSE 939.65607 -> 115.406227; same actual functions used by builder
+PASS T9 receiver metadata and gate provenance/alpha bounds JSON fields match raw; 3 feature sets present; test alphas finite [0,1] and H1 non-constant
+PASS T10 per-frame completeness, exact arm composition identities, lossless I0 291600 rows; 6 configs x 18 arms x 2700; H2/H3/H4/H5/H6/F identities verified
+PASS T11 full/reference/nonreference aggregation identities MSE split sums, pooled PSNR from mean MSE, SSIM weighted identity; N=2700 with K/A split exact
+PASS T12 scene-cluster pooled-PSNR bootstrap reproducible 768 rows; 5000 draws seed=20261213; recomputed 48 primary contrasts max CI err=7.11e-15 dB
+PASS T13 full-config per-slot source/flow/mask audit 346680 rows = 3 variants x 6 configs x all A targets x 8 slots
+PASS T14 separately built R-reference predictions equal D1 at val-fixed w=1 6/6 test configs byte-identical; negative result: fixed analog blend selected away by val

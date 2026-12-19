@@ -1,0 +1,146 @@
+{
+  "selection_scope": "27 test scenes, 300 kSPS analog/90 dB, measured 3 Mbps/90 dB, L=10, A frames",
+  "gt_use": "display, scoring and post-hoc selection only; never inference input",
+  "roi_rule": "64x64 window maximizing H4-vs-H0 squared-error reduction over GT, smoothing 15x15; fixed ROI per case",
+  "note": "D and D1 at A are offline diagnostics only and are not shown as candidate inputs; H0/H4 use only legal K/A observations.",
+  "cases": [
+    {
+      "case": "median_H4_gain",
+      "selection_rule": "median H4-vs-H0 PSNR gain",
+      "scene": "248",
+      "frame": 72,
+      "is_reference": 0,
+      "roi_xywh": [
+        61,
+        20,
+        64,
+        64
+      ],
+      "metrics": {
+        "raw_psnr": 17.781889,
+        "H0_psnr": 23.014063,
+        "H4_psnr": 24.748284,
+        "H1_psnr": 23.4322,
+        "H5_psnr": 24.748284,
+        "sfp_psnr": 20.873915,
+        "D_psnr": 17.421332,
+        "D1_psnr": 25.672542
+      }
+    },
+    {
+      "case": "worst_H4_gain",
+      "selection_rule": "minimum H4-vs-H0 PSNR gain",
+      "scene": "247",
+      "frame": 98,
+      "is_reference": 0,
+      "roi_xywh": [
+        256,
+        80,
+        64,
+        64
+      ],
+      "metrics": {
+        "raw_psnr": 18.051493,
+        "H0_psnr": 21.997785,
+        "H4_psnr": 22.062544,
+        "H1_psnr": 22.051546,
+        "H5_psnr": 22.080681,
+        "sfp_psnr": 21.227476,
+        "D_psnr": 17.249884,
+        "D1_psnr": 25.629841
+      }
+    },
+    {
+      "case": "sync_abnormal",
+      "selection_rule": "maximum received row-sync/predicted-row diagnostics at adjacent refs",
+      "scene": "268",
+      "frame": 61,
+      "is_reference": 0,
+      "roi_xywh": [
+        218,
+        29,
+        64,
+        64
+      ],
+      "metrics": {
+        "raw_psnr": 18.707783,
+        "H0_psnr": 23.17069,
+        "H4_psnr": 27.122687,
+        "H1_psnr": 24.624137,
+        "H5_psnr": 27.122687,
+        "sfp_psnr": 22.54263,
+        "D_psnr": 17.43401,
+        "D1_psnr": 27.797822
+      }
+    },
+    {
+      "case": "high_quality_ref",
+      "selection_rule": "lowest mean D-vs-GT MSE at adjacent refs (display selection only)",
+      "scene": "269",
+      "frame": 81,
+      "is_reference": 0,
+      "roi_xywh": [
+        256,
+        0,
+        64,
+        64
+      ],
+      "metrics": {
+        "raw_psnr": 19.293652,
+        "H0_psnr": 22.946209,
+        "H4_psnr": 29.527873,
+        "H1_psnr": 26.022727,
+        "H5_psnr": 29.526028,
+        "sfp_psnr": 25.138182,
+        "D_psnr": 17.761971,
+        "D1_psnr": 30.839227
+      }
+    },
+    {
+      "case": "boundary_single_sided",
+      "selection_rule": "first A frame: boundary, only the future A1 legal",
+      "scene": "243",
+      "frame": 1,
+      "is_reference": 0,
+      "roi_xywh": [
+        52,
+        142,
+        64,
+        64
+      ],
+      "metrics": {
+        "raw_psnr": 16.995548,
+        "H0_psnr": 22.238585,
+        "H4_psnr": 25.03995,
+        "H1_psnr": 23.04008,
+        "H5_psnr": 25.03995,
+        "sfp_psnr": 21.004566,
+        "D_psnr": 17.33406,
+        "D1_psnr": 26.422986
+      }
+    },
+    {
+      "case": "low_temporal_confidence",
+      "selection_rule": "lowest mean temporal-prior FB confidence (occlusion/motion proxy, not GT occlusion)",
+      "scene": "266",
+      "frame": 61,
+      "is_reference": 0,
+      "roi_xywh": [
+        74,
+        0,
+        64,
+        64
+      ],
+      "metrics": {
+        "raw_psnr": 20.645731,
+        "H0_psnr": 23.781001,
+        "H4_psnr": 27.995777,
+        "H1_psnr": 25.615995,
+        "H5_psnr": 27.992833,
+        "sfp_psnr": 24.127443,
+        "D_psnr": 17.291875,
+        "D1_psnr": 29.005441
+      }
+    }
+  ]
+}

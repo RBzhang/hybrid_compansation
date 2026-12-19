@@ -1,0 +1,6 @@
+smoke_vs_official D: {'shape': [2, 100, 240, 320], 'exact_equal_official_first2': True, 'max_abs_diff': 0.0}
+smoke_vs_official D1: {'shape': [2, 100, 240, 320], 'exact_equal_official_first2': True, 'max_abs_diff': 0.0}
+smoke_vs_official R: {'shape': [2, 100, 240, 320], 'exact_equal_official_first2': True, 'max_abs_diff': 0.0}
+H0 new/previous full pooled: 21.936323/21.942885
+H0 new/previous nonref mean: 23.136449/23.146653
+within0.02dB: True

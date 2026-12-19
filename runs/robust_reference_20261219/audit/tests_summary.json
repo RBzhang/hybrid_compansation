@@ -1,0 +1,20 @@
+{
+  "tests": {
+    "T1 frozen weights and val-selected configuration": true,
+    "T2 explicit K/A availability mask": true,
+    "T3 SFP prior is frozen teacher-only at A, zero sentinel elsewhere": true,
+    "T4 D1 / temporal prior / restored-reference formulas": true,
+    "T5 key provenance/hash + actual Farneback/warp recompute": true,
+    "T6 hidden K analog/prior/features and GT sentinels: real loader+model invariance": true,
+    "T7 alpha interpolation identities and edge cases": true,
+    "T8 Farneback/warp direction on synthetic translation": true,
+    "T9 receiver metadata and gate provenance/alpha bounds": true,
+    "T10 per-frame completeness, exact arm composition identities, lossless I0": true,
+    "T11 full/reference/nonreference aggregation identities": true,
+    "T12 scene-cluster pooled-PSNR bootstrap reproducible": true,
+    "T13 full-config per-slot source/flow/mask audit": true,
+    "T14 separately built R-reference predictions equal D1 at val-fixed w=1": true
+  },
+  "all_pass": true,
+  "n_tests": 14
+}

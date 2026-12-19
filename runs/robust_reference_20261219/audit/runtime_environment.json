@@ -1,0 +1,16 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "vram_gib": 11.94,
+  "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.13",
+  "torch": "2.11.0+cu128",
+  "wall_time_estimates": {
+    "analog_frame_seconds_300ksps": 0.256,
+    "digital_1Mbps_frame_seconds": 0.6144,
+    "digital_2Mbps_frame_seconds": 0.3072,
+    "digital_3Mbps_frame_seconds": 0.2048,
+    "digital_4Mbps_frame_seconds": 0.1536
+  },
+  "note": "payload/frame-length based estimates; not measured end-to-end latency or equal-budget claim"
+}
