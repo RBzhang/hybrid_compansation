@@ -53,7 +53,7 @@ def main():
     # Low temporal-confidence proxy from the archived K diagnostics.
     dpath = DATA / "reference_restored" / "test" / "T_L10_diagnostics.csv"
     with dpath.open(encoding="utf-8", newline="") as h:
-        dr = [r for r in csv.DictReader(h) if r["mode"] == "two_sided_midpoint" and r["mean_confidence"]]
+        dr = [r for r in csv.DictReader(h) if r["mode"].startswith("two_sided") and r["mean_confidence"]]
     worst = min(dr, key=lambda r: float(r["mean_confidence"]))
     occl_scene = int(worst["scene"]); occl_key = int(worst["key_frame"])
     occl_frame = occl_key + 1 if occl_key + 1 < 100 and (occl_key + 1) % 10 != 0 else occl_key - 1

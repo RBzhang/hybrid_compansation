@@ -30,6 +30,7 @@ from robust_reference_spec import (
     median_ref_path,
     praf_pred_path,
     restored_ref_path,
+    selected_digital_path,
     sfp_eval_path,
     temporal_ref_path,
 )
@@ -40,7 +41,9 @@ SCHEME2 = ("F0_original_PRAF", "F1_SFP_fallback", "F2_fixed_alpha0.75", "F3_dyna
 SCHEME3 = ("H0_D+PRAF(D)", "H1_D+gate(PRAF(D))", "H2_R+PRAF(D)", "H3_D+PRAF(R)",
            "H4_R+PRAF(R)", "H5_R+gate(PRAF(R))", "H6_D1+PRAF(D1)")
 IDEAL = "I0_GT+PRAF(GT)"
-ALL_ARMS = BASELINES + SCHEME2 + SCHEME3 + (IDEAL,)
+B4_ARM = "B4_D_select_digital"
+H7_ARM = "H7_B4+PRAF(B4)"
+ALL_ARMS = BASELINES + (B4_ARM,) + SCHEME2 + SCHEME3 + (H7_ARM, IDEAL)
 
 
 def _kA_mask(gop: int) -> tuple[np.ndarray, np.ndarray]:
@@ -166,6 +169,8 @@ def build_per_frame() -> Path:
             P_D_raw = np.load(praf_pred_path("test", key, gop, "D"), mmap_mode="r")
             P_1_raw = np.load(praf_pred_path("test", key, gop, "D1"), mmap_mode="r")
             P_R_raw = np.load(praf_pred_path("test", key, gop, "R"), mmap_mode="r")
+            Q = np.load(selected_digital_path("test", key), mmap_mode="r")
+            P_B4_raw = np.load(praf_pred_path("test", key, gop, "B4"), mmap_mode="r")
             if not np.array_equal(np.asarray(R)[:, 0::gop], np.asarray(D1)[:, 0::gop]):
                 raise RuntimeError("R_K differs from selected D1_K")
             # PRAF(R) runs through the separately built R-key cache. At selected
@@ -175,9 +180,11 @@ def build_per_frame() -> Path:
             Df = np.asarray(D, dtype=np.float32).reshape(-1, HEIGHT, WIDTH) / 255.0
             D1f = np.asarray(D1, dtype=np.float32).reshape(-1, HEIGHT, WIDTH) / 255.0
             Rf = np.asarray(R, dtype=np.float32).reshape(-1, HEIGHT, WIDTH) / 255.0
+            Qf = np.asarray(Q, dtype=np.float32).reshape(-1, HEIGHT, WIDTH) / 255.0
             P_D = np.asarray(P_D_raw).reshape(-1, HEIGHT, WIDTH)
             P_1 = np.asarray(P_1_raw).reshape(-1, HEIGHT, WIDTH)
             P_R = np.asarray(P_R_raw).reshape(-1, HEIGHT, WIDTH)
+            P_B4 = np.asarray(P_B4_raw).reshape(-1, HEIGHT, WIDTH)
             Sf = np.asarray(S, dtype=np.float32).reshape(-1, HEIGHT, WIDTH)
             Gf = target.astype(np.float32) / 255.0
             alpha_D = _gate_alpha("test", key, gop, "D", 2700)
@@ -199,6 +206,7 @@ def build_per_frame() -> Path:
             m_b2 = metrics_float(Df, target); m_b3 = metrics_float(D1f, target)
             outputs["B2_pure_digital_D"] = ("baseline", m_b2, None)
             outputs["B3_pure_digital_D1median"] = ("baseline", m_b3, None)
+            outputs[B4_ARM] = ("baseline", metrics_float(Qf, target), None)
             # scheme 2
             m_h0 = metrics_float(compose(Df, P_D), target)
             outputs["H0_D+PRAF(D)"] = ("scheme3", m_h0, None)
@@ -229,6 +237,7 @@ def build_per_frame() -> Path:
             m_h5 = metrics_float(y_h5, target)
             outputs["H5_R+gate(PRAF(R))"] = ("scheme3", m_h5, np.where(a_mask, alpha_1, np.nan))
             outputs["H6_D1+PRAF(D1)"] = ("scheme3", m_h4, None)
+            outputs[H7_ARM] = ("fair_hybrid_digital_selector", metrics_float(compose(Qf, P_B4), target), None)
             # emit per arm
             for arm in ALL_ARMS:
                 if arm == "B0_pure_analog_raw":
@@ -242,7 +251,7 @@ def build_per_frame() -> Path:
                 else:
                     stage, m, alpha = outputs[arm]
                 _write_rows(handle, writer, cfg, arm, stage, m, alpha)
-            print(f"assembled {key} L{gop}: {len(outputs)+4} arms, {time.perf_counter()-started:.1f}s", flush=True)
+            print(f"assembled {key} L{gop}: {len(ALL_ARMS)} arms, {time.perf_counter()-started:.1f}s", flush=True)
     return out
 
 

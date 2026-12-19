@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gc
 import hashlib
 import json
 import os
@@ -55,7 +56,10 @@ from robust_reference_spec import (
     prior_path,
     restored_ref_path,
     schedule,
+    selected_digital_path,
     sfp_eval_path,
+    temporal_average_path,
+    temporal_legacy_path,
     temporal_ref_path,
 )
 
@@ -134,10 +138,85 @@ def warp_field(field: np.ndarray, flow: np.ndarray) -> np.ndarray:
     return out
 
 
+def target_to_source_displacement(forward_flow: np.ndarray, tau: float,
+                                  iterations: int = 12) -> np.ndarray:
+    """Solve midpoint target x -> source u displacement w=x-u.
+
+    ``forward_flow`` is Farneback(source, reference), i.e. defined on *source*
+    coordinates and satisfying reference(x + F(x)) ~= source(x).  For an
+    intermediate time fraction tau, u satisfies x = u + tau*F(u).  We solve
+    w = -tau*F(x+w) by fixed-point iteration.  For constant displacement d this
+    returns w=-tau*d; positive tau*d (the historical wrong direction) is not
+    accepted.  General non-rigid/occluded regions are an approximation.
+    """
+    if not 0.0 <= tau <= 1.0:
+        raise ValueError("tau must be in [0,1]")
+    if not np.isfinite(forward_flow).all():
+        raise ValueError("non-finite forward flow")
+    w = np.zeros_like(forward_flow, dtype=np.float32)
+    for _ in range(iterations):
+        w = (-float(tau) * warp_field(forward_flow.astype(np.float32), w)).astype(np.float32)
+    return w
+
+
+def _midpoint_weights(sl: np.ndarray, sr: np.ndarray, flr: np.ndarray, frl: np.ndarray,
+                      tau: float = 0.5, confidence_tau: float = 1.0) -> tuple:
+    """Return target-coordinate source warps, normalized confidence weights, validity and total confidence."""
+    wl = target_to_source_displacement(flr, tau)
+    wr = target_to_source_displacement(frl, 1.0 - tau)
+    gx, gy = np.meshgrid(np.arange(WIDTH, dtype=np.float32), np.arange(HEIGHT, dtype=np.float32))
+    ulx, uly = gx + wl[..., 0], gy + wl[..., 1]
+    urx, ury = gx + wr[..., 0], gy + wr[..., 1]
+    vl = (ulx >= 0) & (ulx <= WIDTH - 1) & (uly >= 0) & (uly <= HEIGHT - 1)
+    vr = (urx >= 0) & (urx <= WIDTH - 1) & (ury >= 0) & (ury <= HEIGHT - 1)
+    left = warp_image(sl, wl); right = warp_image(sr, wr)
+    # Source-coordinate FB cycle error, transported to midpoint samples.
+    err_l = np.sqrt(((flr + warp_field(frl, flr)) ** 2).sum(-1))[..., None]
+    err_r = np.sqrt(((frl + warp_field(flr, frl)) ** 2).sum(-1))[..., None]
+    el = warp_field(err_l, wl)[..., 0]; er = warp_field(err_r, wr)[..., 0]
+    cl = np.exp(-el / confidence_tau) * vl
+    cr = np.exp(-er / confidence_tau) * vr
+    total = cl + cr
+    wl_mid = np.divide(cl, total, out=np.full_like(cl, 0.5), where=total > 1e-12)
+    wr_mid = np.divide(cr, total, out=np.full_like(cr, 0.5), where=total > 1e-12)
+    return left, right, (wl_mid, wr_mid), (vl, vr), total
+
+
+def interpolate_midpoint(sl: np.ndarray, sr: np.ndarray, flr: np.ndarray, frl: np.ndarray,
+                         tau: float = 0.5, confidence_tau: float = 1.0) -> tuple[np.ndarray, dict]:
+    """Production corrected midpoint for nearest legal A neighbours.
+
+    Two-sided interior only. Invalid/low-confidence pixels conservatively use
+    the unaligned two-sided average; R production may additionally choose D on
+    fallback.  A single side is handled by hold in the cache builder, not here.
+    """
+    left, right, weights, valid, total = _midpoint_weights(sl, sr, flr, frl, tau, confidence_tau)
+    wl, wr = weights
+    vl, vr = valid
+    # Where both sides have negligible confidence (out-of-frame, very large FB
+    # error or saturated flow) fall back to the no-alignment bilateral average.
+    avg = 0.5 * (sl.astype(np.float32) + sr.astype(np.float32))
+    fused = wl * left + wr * right
+    conf_floor = total <= 1e-6
+    out = np.where(conf_floor, avg, fused)
+    return np.clip(np.rint(out), 0, 255).astype(np.uint8), {
+        "valid_left_fraction": float(vl.mean()), "valid_right_fraction": float(vr.mean()),
+        "valid_both_fraction": float((vl & vr).mean()), "fallback_fraction": float(conf_floor.mean()),
+        "weight_left_mean": float(wl.mean()), "weight_right_mean": float(wr.mean()),
+    }
+
+
+def interpolate_legacy(sl: np.ndarray, sr: np.ndarray, flr: np.ndarray, frl: np.ndarray) -> np.ndarray:
+    """Archived first-round formula: deliberate wrong-sign diagnostic only."""
+    left_mid = warp_image(sl, 0.5 * flr)
+    right_mid = warp_image(sr, 0.5 * frl)
+    return np.clip(np.rint(0.5 * (left_mid + right_mid)), 0, 255).astype(np.uint8)
+
+
 # ---- stage: fresh digital slices -------------------------------------------
 def stage_digital(splits: list[str]) -> None:
     for split in splits:
-        needed = sorted({key for key, _ in TEST_CONFIGS}) if split == "test" else ["3M"]
+        needed = sorted({key for key, _ in TEST_CONFIGS}) if split in {"test", "val"} else ["3M"]
         for key in needed:
             cond = condition_of(key)
             out = digital_path(split, key)
@@ -329,7 +408,7 @@ def stage_median(splits: list[str]) -> None:
     cfg = json.loads((RUN / "configs" / "val_calibration.json").read_text(encoding="utf-8"))
     k = int(cfg["median_kernel"])
     for split in splits:
-        needed = sorted({key for key, _ in TEST_CONFIGS}) if split == "test" else ["3M"]
+        needed = sorted({key for key, _ in TEST_CONFIGS}) if split in {"test", "val"} else ["3M"]
         for key in needed:
             src = digital_path(split, key)
             out = median_ref_path(split, key)
@@ -361,15 +440,19 @@ def stage_median(splits: list[str]) -> None:
 def stage_temporal(split: str, gops: list[int]) -> None:
     prior = np.load(prior_path(split), mmap_mode="r")
     for gop in gops:
-        out = temporal_ref_path(split, gop)
-        out.parent.mkdir(parents=True, exist_ok=True)
-        diag_path = out.with_name(f"T_L{gop}_diagnostics.csv")
-        if out.exists() and diag_path.exists():
-            print("skip T", split, gop)
+        outs = {"corrected": temporal_ref_path(split, gop),
+                "average": temporal_average_path(split, gop),
+                "legacy_wrong_direction": temporal_legacy_path(split, gop)}
+        diag_path = temporal_ref_path(split, gop).with_name(f"T_L{gop}_diagnostics.csv")
+        if all(p.exists() for p in outs.values()) and diag_path.exists():
+            print("skip T trio", split, gop)
             continue
         started = time.perf_counter()
-        tmp = out.with_suffix(".tmp.npy")
-        array = np.lib.format.open_memmap(tmp, mode="w+", dtype=np.uint8, shape=prior.shape)
+        tmp, arrays = {}, {}
+        for label, out in outs.items():
+            out.parent.mkdir(parents=True, exist_ok=True)
+            tmp[label] = out.with_suffix(".tmp.npy")
+            arrays[label] = np.lib.format.open_memmap(tmp[label], mode="w+", dtype=np.uint8, shape=prior.shape)
         rows = []
         for local in range(prior.shape[0]):
             for key_frame in range(0, FRAMES, gop):
@@ -385,51 +468,87 @@ def stage_temporal(split: str, gops: list[int]) -> None:
                 if sl is not None and sr is not None:
                     flr = farneback(sl, sr, 0.5)
                     frl = farneback(sr, sl, 0.5)
+                    # Legacy confidence/weights retained for the diagnostic only.
                     fb_l = np.sqrt(((flr + warp_field(frl, flr)) ** 2).sum(axis=-1))
                     fb_r = np.sqrt(((frl + warp_field(flr, frl)) ** 2).sum(axis=-1))
-                    tau = 1.0
-                    conf_l = float(np.mean(np.exp(-fb_l / tau)))
-                    conf_r = float(np.mean(np.exp(-fb_r / tau)))
+                    conf_l = float(np.mean(np.exp(-fb_l)))
+                    conf_r = float(np.mean(np.exp(-fb_r)))
                     total = max(conf_l + conf_r, 1e-12)
+                    avg = np.clip(np.rint(0.5 * (sl + sr)), 0, 255).astype(np.uint8)
+                    legacy = interpolate_legacy(sl, sr, flr, frl)
+                    corrected, stats = interpolate_midpoint(sl, sr, flr, frl, tau=0.5, confidence_tau=1.0)
+                    arrays["corrected"][local, key_frame] = corrected
+                    arrays["average"][local, key_frame] = avg
+                    arrays["legacy_wrong_direction"][local, key_frame] = legacy
+                    conf = 2 * conf_l * conf_r / total
+                    fb_mean = float(fb_l.mean() + fb_r.mean()) / 2
                     wl, wr = conf_l / total, conf_r / total
-                    left_mid = warp_image(sl, 0.5 * flr)
-                    right_mid = warp_image(sr, 0.5 * frl)
-                    pred = wl * left_mid + wr * right_mid
-                    conf, fb_mean = 2 * conf_l * conf_r / total, float(fb_l.mean() + fb_r.mean()) / 2
-                    mode = "two_sided_midpoint"
+                    mode = "two_sided_corrected_midflow"
+                    stats.update({"weight_left": stats["weight_left_mean"], "weight_right": stats["weight_right_mean"],
+                                  "mean_confidence": conf, "fallback_fraction": stats["fallback_fraction"]})
                 elif sl is not None:
-                    pred, conf, fb_mean, wl, wr, mode = sl, float("nan"), float("nan"), 1.0, 0.0, "one_sided_left_hold"
+                    hold = np.clip(np.rint(sl), 0, 255).astype(np.uint8)
+                    for arr in arrays.values():
+                        arr[local, key_frame] = hold
+                    conf, fb_mean, wl, wr, mode = float("nan"), float("nan"), 1.0, 0.0, "one_sided_left_hold"
+                    stats = {"valid_left_fraction": 1.0, "valid_right_fraction": 0.0, "valid_both_fraction": 0.0,
+                             "fallback_fraction": 0.0, "weight_left_mean": 1.0, "weight_right_mean": 0.0,
+                             "mean_confidence": float("nan")}
                 else:
-                    pred, conf, fb_mean, wl, wr, mode = sr, float("nan"), float("nan"), 0.0, 1.0, "one_sided_right_hold"
-                array[local, key_frame] = np.clip(np.rint(pred), 0, 255).astype(np.uint8)
+                    hold = np.clip(np.rint(sr), 0, 255).astype(np.uint8)
+                    for arr in arrays.values():
+                        arr[local, key_frame] = hold
+                    conf, fb_mean, wl, wr, mode = float("nan"), float("nan"), 0.0, 1.0, "one_sided_right_hold"
+                    stats = {"valid_left_fraction": 0.0, "valid_right_fraction": 1.0, "valid_both_fraction": 0.0,
+                             "fallback_fraction": 0.0, "weight_left_mean": 0.0, "weight_right_mean": 1.0,
+                             "mean_confidence": float("nan")}
                 rows.append({"split": split, "L": gop, "local_scene": local,
                              "scene": f"{SCENES[split][local]:03d}", "key_frame": key_frame,
                              "left_A_frame": "" if left is None else left,
                              "right_A_frame": "" if right is None else right,
-                             "mode": mode, "weight_left": f"{wl:.8f}", "weight_right": f"{wr:.8f}",
+                             "tau_left": 0.5 if left is not None and right is not None else "",
+                             "mode": mode,
+                             "corrected_weight_left": f"{stats.get('weight_left_mean', stats.get('weight_left', 0)):.8f}",
+                             "corrected_weight_right": f"{stats.get('weight_right_mean', stats.get('weight_right', 0)):.8f}",
+                             "corrected_valid_left_fraction": f"{stats.get('valid_left_fraction', 0):.8f}",
+                             "corrected_valid_right_fraction": f"{stats.get('valid_right_fraction', 0):.8f}",
+                             "corrected_fallback_fraction": f"{stats.get('fallback_fraction', 0):.8f}",
+                             "legacy_weight_left": f"{wl:.8f}", "legacy_weight_right": f"{wr:.8f}",
                              "mean_confidence": "" if np.isnan(conf) else f"{conf:.8f}",
                              "mean_fb_error_px": "" if np.isnan(fb_mean) else f"{fb_mean:.8f}"})
             if (local + 1) % 10 == 0 or local + 1 == prior.shape[0]:
                 print(f"  T {split} L{gop} scenes {local+1}/{prior.shape[0]}", flush=True)
-        array.flush()
-        del array
-        tmp.replace(out)
+        # The loop variable from the one-sided branches can still hold a memmap.
+        if "arr" in locals():
+            del arr
+        for label, out in outs.items():
+            mm = arrays.pop(label); mm.flush()
+            if getattr(mm, "_mmap", None) is not None:
+                mm._mmap.close()
+            del mm; gc.collect(); tmp[label].replace(out)
         with diag_path.open("w", newline="", encoding="utf-8") as handle:
             writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
             writer.writeheader()
             writer.writerows(rows)
-        write_summary(out.with_suffix(".json"), {
-            "kind": "analog_A_spatiotemporal_key_prior", "split": split, "L": gop,
-            "scene_list": list(SCENES[split]),
-            "inputs_only": "strict A SFP prior at nearest legal A neighbours; no D_k, GT, or k-time analog",
-            "temporal_rule": "closest legal A left/right; midpoint half-flow each side; FB-confidence weighted",
-            "one_sided": "hold the only legal A SFP output; no extrapolation",
-            "flow": {"method": "Farneback", "scale": 0.5, "source": "SFP prior at A"},
-            "confidence_tau_px": 1.0, "nonzero_only_at_K": True,
-            "sha256": sha256_file(out), "seconds": round(time.perf_counter() - started, 1),
-            "code_commit": git_commit(),
-        })
-        print("built T", split, gop, f"{time.perf_counter()-started:.1f}s", flush=True)
+        for label, out in outs.items():
+            rule = {
+                "corrected": "target-to-source displacement solved by fixed-point iteration: w=-tau*F(x+w); FB confidence and bounds weights; no wrong-sign approximation",
+                "average": "no alignment; arithmetic average of legal left/right A SFP neighbours (diagnostic ablation)",
+                "legacy_wrong_direction": "archived first-round wrong-sign +0.5*flow diagnostic only; NOT a valid candidate",
+            }[label]
+            write_summary(out.with_suffix(".json"), {
+                "kind": "analog_A_spatiotemporal_key_prior", "variant": label, "split": split, "L": gop,
+                "scene_list": list(SCENES[split]), "tau_interior": 0.5,
+                "inputs_only": "strict A SFP prior at nearest legal A neighbours; no D_k, GT, or k-time analog",
+                "temporal_rule": rule,
+                "one_sided": "hold the only legal A SFP output; no extrapolation",
+                "flow": {"method": "Farneback", "scale": 0.5, "source": "SFP prior at A"},
+                "confidence_tau_px": 1.0, "fixed_point_iterations": 12,
+                "valid_for_candidate": label != "legacy_wrong_direction",
+                "nonzero_only_at_K": True, "sha256": sha256_file(out),
+                "seconds": round(time.perf_counter() - started, 1), "code_commit": git_commit(),
+            })
+        print("built T trio", split, gop, f"{time.perf_counter()-started:.1f}s", flush=True)
 
 
 def stage_restored(split: str, configs: list[tuple[str, int]]) -> None:
@@ -474,6 +593,8 @@ def build_keys(split: str, key: str, gop: int, variant: str, workers: int = 6) -
         source_path = median_ref_path(split, key)
     elif variant == "R":
         source_path = restored_ref_path(split, key, gop)
+    elif variant == "B4":
+        source_path = selected_digital_path(split, key)
     else:
         raise ValueError(variant)
     out = keys_path(split, key, gop, variant)
@@ -598,7 +719,7 @@ def main() -> None:
     p = sub.add_parser("keys")
     p.add_argument("--splits", nargs="+", default=["val", "test"], choices=("train", "val", "test"))
     p.add_argument("--configs", nargs="+", default=["3M_L5", "3M_L10", "3M_L20", "1M_L10", "2M_L10", "4M_L10"])
-    p.add_argument("--variants", nargs="+", default=["D", "D1", "R"], choices=("D", "D1", "R"))
+    p.add_argument("--variants", nargs="+", default=["D", "D1", "R"], choices=("D", "D1", "R", "B4"))
     p.add_argument("--workers", type=int, default=6)
     p = sub.add_parser("neighbors")
     p.add_argument("--splits", nargs="+", default=["val", "test"], choices=("train", "val", "test"))

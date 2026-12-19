@@ -73,7 +73,7 @@ class StrictReferenceDataset(Dataset):
                  local_scenes: list[int] | None = None, verify_hashes: bool = False):
         if split not in SCENES:
             raise ValueError(split)
-        if variant not in {"D", "D1", "R"}:
+        if variant not in {"D", "D1", "R", "B4"}:
             raise ValueError(variant)
         self.split, self.key, self.gop, self.variant = split, key, int(gop), variant
         self.cond = condition_of(key)

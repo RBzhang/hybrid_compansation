@@ -1,0 +1,264 @@
+{
+  "kind": "S0 independent smoke receipt",
+  "configuration": "3M_L10",
+  "scenes": [
+    243,
+    244
+  ],
+  "frames_per_scene": 100,
+  "smoke_vs_official": {
+    "D": {
+      "shape": [
+        2,
+        100,
+        240,
+        320
+      ],
+      "exact_equal_official_first2": true,
+      "max_abs_diff": 0.0
+    },
+    "D1": {
+      "shape": [
+        2,
+        100,
+        240,
+        320
+      ],
+      "exact_equal_official_first2": true,
+      "max_abs_diff": 0.0
+    },
+    "R": {
+      "shape": [
+        2,
+        100,
+        240,
+        320
+      ],
+      "exact_equal_official_first2": true,
+      "max_abs_diff": 0.0
+    }
+  },
+  "baseline_regression_H0": {
+    "new_full_video_pooled_psnr": 21.936322922615183,
+    "previous_full_video_pooled_psnr": 21.94288502337834,
+    "full_abs_diff_db": 0.0065621007631584405,
+    "new_nonref_mean_psnr": 23.136448741738754,
+    "previous_nonref_mean_psnr": 23.14665336995885,
+    "nonref_abs_diff_db": 0.010204628220098044,
+    "within_0.02_db": true
+  },
+  "val_calibration_receipt": {
+    "median_kernel": 3,
+    "median_selection": {
+      "split": "val",
+      "scene_list": [
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242
+      ],
+      "metric": "all-frame pooled PSNR on pure-digital D1 vs GT",
+      "candidates": {
+        "3": {
+          "complete_video_pooled_psnr": 26.464859008789062,
+          "complete_video_ssim": 0.8416916131973267,
+          "frames": 2700
+        },
+        "5": {
+          "complete_video_pooled_psnr": 24.30492401123047,
+          "complete_video_ssim": 0.7497780919075012,
+          "frames": 2700
+        },
+        "7": {
+          "complete_video_pooled_psnr": 23.076919555664062,
+          "complete_video_ssim": 0.6828595399856567,
+          "frames": 2700
+        }
+      },
+      "selected": 3
+    },
+    "blend_weight": 1.0,
+    "blend_weight_selection": {
+      "split": "val",
+      "scene_list": [
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242
+      ],
+      "configuration": "3M_L10",
+      "set": "K reference slots only",
+      "metric": "pooled PSNR of R_K vs clean GT",
+      "candidates": {
+        "0.0": {
+          "frames": 270,
+          "mean_mse": 0.009139510802924633,
+          "pooled_psnr": 20.390769958496094,
+          "ssim_mean": 0.5697234272956848,
+          "mae_mean": 15.12804126739502
+        },
+        "0.25": {
+          "frames": 270,
+          "mean_mse": 0.006134623195976019,
+          "pooled_psnr": 22.122119903564453,
+          "ssim_mean": 0.671533465385437,
+          "mae_mean": 12.33145523071289
+        },
+        "0.5": {
+          "frames": 270,
+          "mean_mse": 0.003984585404396057,
+          "pooled_psnr": 23.996170043945312,
+          "ssim_mean": 0.7561149597167969,
+          "mae_mean": 9.738322257995605
+        },
+        "0.75": {
+          "frames": 270,
+          "mean_mse": 0.002689244458451867,
+          "pooled_psnr": 25.703697204589844,
+          "ssim_mean": 0.8146499991416931,
+          "mae_mean": 7.474441051483154
+        },
+        "1.0": {
+          "frames": 270,
+          "mean_mse": 0.0022487794049084187,
+          "pooled_psnr": 26.480531692504883,
+          "ssim_mean": 0.841852605342865,
+          "mae_mean": 5.916530132293701
+        }
+      },
+      "selected": 1.0,
+      "note": "one fixed weight for all configs; no test-based selection",
+      "reference_slot_direct_comparison": {
+        "D0_original_D": {
+          "frames": 270,
+          "mean_mse": 0.018224768340587616,
+          "pooled_psnr": 17.39337921142578,
+          "ssim_mean": 0.3358805477619171,
+          "mae_mean": 12.947016716003418
+        },
+        "D1_median3": {
+          "frames": 270,
+          "mean_mse": 0.0022487794049084187,
+          "pooled_psnr": 26.480531692504883,
+          "ssim_mean": 0.841852605342865,
+          "mae_mean": 5.916530132293701
+        },
+        "T_average": {
+          "frames": 270,
+          "mean_mse": 0.010973436757922173,
+          "pooled_psnr": 19.596572875976562,
+          "ssim_mean": 0.5077200531959534,
+          "mae_mean": 17.078561782836914
+        },
+        "T_corrected": {
+          "frames": 270,
+          "mean_mse": 0.009139510802924633,
+          "pooled_psnr": 20.390769958496094,
+          "ssim_mean": 0.5697234272956848,
+          "mae_mean": 15.12804126739502
+        },
+        "T_legacy_wrong_direction": {
+          "frames": 270,
+          "mean_mse": 0.014595271088182926,
+          "pooled_psnr": 18.357879638671875,
+          "ssim_mean": 0.4551803171634674,
+          "mae_mean": 20.117822647094727
+        }
+      },
+      "T_corrected_uses": "corrected production midpoint target-to-source displacement; legacy excluded from candidates"
+    },
+    "alpha_fixed": 0.75,
+    "alpha_fixed_selection": {
+      "split": "val",
+      "configuration": "3M_L10",
+      "grid": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "metric": "complete-video pooled PSNR (K=D measured)",
+      "candidates": {
+        "0.0": {
+          "complete_video_pooled_psnr": 21.220710261810368,
+          "complete_video_ssim": 0.5893715323121459,
+          "nonref_psnr_mean": 22.458793928157686,
+          "nonref_ssim": 0.6175371965631046
+        },
+        "0.25": {
+          "complete_video_pooled_psnr": 21.976816835928688,
+          "complete_video_ssim": 0.6281185624886442,
+          "nonref_psnr_mean": 23.485379564507966,
+          "nonref_ssim": 0.6605894523147693
+        },
+        "0.5": {
+          "complete_video_pooled_psnr": 22.445470337058847,
+          "complete_video_ssim": 0.6319810364643733,
+          "nonref_psnr_mean": 24.121484396569567,
+          "nonref_ssim": 0.6648810900655794
+        },
+        "0.75": {
+          "complete_video_pooled_psnr": 22.515755282760956,
+          "complete_video_ssim": 0.6145540636336362,
+          "nonref_psnr_mean": 24.163710154146806,
+          "nonref_ssim": 0.6455177869203159
+        },
+        "1.0": {
+          "complete_video_pooled_psnr": 22.168759021901533,
+          "complete_video_ssim": 0.5856514012040915,
+          "nonref_psnr_mean": 23.616743405995923,
+          "nonref_ssim": 0.6134037175541552
+        }
+      },
+      "selected": 0.75
+    }
+  },
+  "note": "Smoke outputs have separate *_smoke names. Val is used for calibration; test labels are only used for final scoring/oracles."
+}

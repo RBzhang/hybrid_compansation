@@ -32,6 +32,7 @@ from robust_reference_spec import (
     praf_pred_path,
     prior_path,
     restored_ref_path,
+    selected_digital_path,
     sfp_eval_path,
     temporal_ref_path,
 )
@@ -73,12 +74,13 @@ def write_slot_audit() -> None:
               "duplicate_source", "lookahead_frames", "available", "component_flow_cache"]
     use = {"D": "H0,H1,H2,F0,F1,F2,F3,F_oracle; PRAF(D) keys",
            "D1": "H6,B3 pure-digital; D1 reference",
-           "R": "H3,H4,H5; restored-reference keys"}
+           "R": "H3,H4,H5; restored-reference keys",
+           "B4": "H7; fair adaptive D-select digital reference"}
     with gzip.open(path, "wt", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
         for key, gop in TEST_CONFIGS:
-            for variant in ("D", "D1", "R"):
+            for variant in ("D", "D1", "R", "B4"):
                 ks = json.loads(keys_path("test", key, gop, variant).with_suffix(".json").read_text())
                 if variant == "D":
                     source_sha = sha256_file(digital_path("test", key))
@@ -86,6 +88,8 @@ def write_slot_audit() -> None:
                     source_sha = sha256_file(median_ref_path("test", key))
                 else:
                     source_sha = sha256_file(restored_ref_path("test", key, gop))
+                if variant == "B4":
+                    source_sha = sha256_file(selected_digital_path("test", key))
                 for local, scene in enumerate(SCENES["test"]):
                     for target in range(FRAMES):
                         if target % gop == 0:
@@ -178,7 +182,7 @@ def write_runtime() -> None:
                          "seconds_per_frame": seconds / nframes, "lookahead_frames": 0,
                          "wall_time_lookahead_estimate_s": 0.0, "gpu": "CPU Farneback/NumPy",
                          "vram_gib": vram, "precision": "float32 flow -> uint8", "note": note})
-        for variant in ("D", "D1", "R"):
+        for variant in ("D", "D1", "R", "B4"):
             s = json.loads(praf_pred_path("test", key, gop, variant).with_suffix(".json").read_text())
             ksumm = json.loads(keys_path("test", key, gop, variant).with_suffix(".json").read_text())
             rows.append({"component": "keys_farneback_build", "split": "test", "cfg": config_name(key, gop),
@@ -194,6 +198,17 @@ def write_runtime() -> None:
                          "wall_time_lookahead_estimate_s": max(3 * analog_frame_s, (gop - 1) * digital_frame_s),
                          "gpu": gpu, "vram_gib": vram, "precision": "CUDA autocast FP16 -> FP32 storage",
                          "note": "max future next-key distance L-1; future analog neighbours up to 3; bidirectional, not real-time"})
+        # Gate features read T at both adjacent K references. Computing T for
+        # the next K needs the legal A frame one step after that K, so the soft
+        # reliability gate extends the offline look-ahead by one frame (to L).
+        for gate_name in ("F3_H1_D-beta_gate", "H5_R-beta_gate"):
+            rows.append({"component": "gate_feature_lookahead", "split": "test", "cfg": config_name(key, gop),
+                         "variant": gate_name, "frames": s["frames_nonzero_A"] if 's' in locals() else "",
+                         "seconds": "", "seconds_per_frame": "",
+                         "lookahead_frames": gop,
+                         "wall_time_lookahead_estimate_s": max(4 * analog_frame_s, gop * digital_frame_s),
+                         "gpu": "", "vram_gib": vram, "precision": "CPU feature extraction",
+                         "note": "gate uses T at next K; T(next K) uses right A neighbour (next K + 1), so max overall lookahead is L frames; offline non-causal"})
         rows.append({"component": "digital_reference_temporal_restorer", "split": "test", "cfg": config_name(key, gop),
                      "variant": "T/R", "frames": 27 * (100 // gop), "seconds": rsumm["seconds"],
                      "seconds_per_frame": rsumm["seconds"] / (27 * (100 // gop)),
@@ -229,7 +244,7 @@ def write_asset_hashes() -> None:
         assets["predictions"][str(path.relative_to(DATA))] = json.loads(path.read_text())
     for path in sorted((DATA / "reference_restored").glob("test/**/*.json")):
         assets["caches"][str(path.relative_to(DATA))] = json.loads(path.read_text())
-    for name in ("val_calibration.json", "gate_D.json", "gate_D1.json"):
+    for name in ("val_calibration.json", "gate_D.json", "gate_D1.json", "digital_select.json"):
         assets["receipts"][name] = json.loads((RUN / "configs" / name).read_text())
     write_json(RUN / "audit" / "asset_hashes.json", assets)
     print("wrote asset hashes", flush=True)

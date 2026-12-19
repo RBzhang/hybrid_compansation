@@ -15,14 +15,21 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
+import os
 
 ROOT = Path(__file__).resolve().parent
 RAW_ROOT = Path(r"C:\baidunetdiskdownload")
 RAW_DIGITAL = RAW_ROOT / "digital_REDS"
 RAW_ANALOG = RAW_ROOT / "newsample"
 
-DATA = ROOT / "data" / "robust_reference_20261219"
-RUN = ROOT / "runs" / "robust_reference_20261219"
+# The 2026-12-19 P0-fix round is the active namespace. The archived first-round
+# files are never overwritten: set KFM_ROBUST_ROUND=original only when
+# deliberately reproducing that historical output tree.
+ROUND = os.environ.get("KFM_ROBUST_ROUND", "p0fix")
+DATA = ROOT / "data" / ("robust_reference_p0fix_20261219" if ROUND == "p0fix" else "robust_reference_20261219")
+RUN = ROOT / "runs" / ("robust_reference_p0fix_20261219" if ROUND == "p0fix" else "robust_reference_20261219")
+ORIGINAL_DATA = ROOT / "data" / "robust_reference_20261219"
+ORIGINAL_RUN = ROOT / "runs" / "robust_reference_20261219"
 PREV_DATA = ROOT / "data" / "real_digital_reference_20261218"
 PREV_RUN = ROOT / "runs" / "real_digital_reference_20261218"
 
@@ -148,8 +155,20 @@ def median_ref_path(split: str, key: str) -> Path:
     return DATA / "reference_restored" / split / f"{key}_D1_median.npy"
 
 
+def selected_digital_path(split: str, key: str) -> Path:
+    return DATA / "digital_selected" / split / f"{key}_B4.npy"
+
+
 def temporal_ref_path(split: str, gop: int) -> Path:
     return DATA / "reference_restored" / split / f"T_L{gop}.npy"
+
+
+def temporal_average_path(split: str, gop: int) -> Path:
+    return DATA / "reference_restored" / split / f"T_average_L{gop}.npy"
+
+
+def temporal_legacy_path(split: str, gop: int) -> Path:
+    return DATA / "reference_restored" / split / f"T_legacy_L{gop}.npy"
 
 
 def restored_ref_path(split: str, key: str, gop: int) -> Path:

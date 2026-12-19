@@ -1,0 +1,5 @@
+{
+  "predict_only_seconds_per_frame_1M": 0.00011565500171855092,
+  "rates_2M_3M_4M": "fixed median3, no learned gate inference",
+  "note": "receiver-side selection only uses current frame + JSON + configured bit_rate; median filter costs are included in B4/B3 image processing but not separately benchmarked"
+}

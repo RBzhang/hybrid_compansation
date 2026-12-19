@@ -1,0 +1,23 @@
+{
+  "tests": {
+    "T1 frozen weights, new-val T/alpha choices and D-select policy": true,
+    "T2 new namespace K/A availability mask": true,
+    "T3 independent T trio, rebuilt D/D1/R warps byte-equal; frozen predictions reuse hashed": true,
+    "T4 real T-average/T-corrected/legacy and k=0 single-side hold": true,
+    "T5 true-midpoint synthetic perfect flow + actual Farneback production function": true,
+    "T6 real strict loader + frozen PRAF invariant to hidden K analog/prior/GT sentinels": true,
+    "T7 output interpolation alpha=0/1 bit-exact and invalid alpha rejected": true,
+    "T8 corrected-T features independently regenerated; gates refit on val only": true,
+    "T9 new per-frame completeness, F/H composition identities, lossless I0": true,
+    "T10 true subset N, absolute pooled PSNR and cross-table MSE identities independently recomputed": true,
+    "T11 corrected-N cluster bootstrap reproduces point and CI": true,
+    "T12 infinity-aware PSNR win/loss/tie denominators and common finite samples": true,
+    "T13 corrected gate diagnostics: N mask, unfused P vs S, soft down-weight not hard reject": true,
+    "T14 D-select val-only OOF policy, beta bounds, dtype blend and full-frame fairness": true,
+    "T15 full new per-slot audit includes D/D1/R/B4 and legal K/A source frames": true,
+    "T16 original archive preserved; unchanged predictions/regression arms reproduce": true,
+    "T17 runtime receipts include B4/H7 and gate extended look-ahead": true
+  },
+  "all_pass": true,
+  "n_tests": 17
+}

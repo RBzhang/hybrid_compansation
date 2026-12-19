@@ -14,9 +14,13 @@ from robust_reference_spec import (
     FRAMES,
     RUN,
     SCENES,
-    digital_path,
     median_ref_path,
     temporal_ref_path,
+    temporal_average_path,
+    temporal_legacy_path,
+    digital_path,
+    praf_pred_path,
+    sfp_eval_path,
 )
 
 
@@ -39,6 +43,13 @@ def calibrate_blend() -> None:
     clean = np.load(CLEAN, mmap_mode="r")
     target = np.asarray(clean[np.asarray(SCENES["val"])])
     keys = list(range(0, FRAMES, 10))
+    d0 = np.load(digital_path("val", "3M"), mmap_mode="r")
+    tavg = np.load(temporal_average_path("val", 10), mmap_mode="r")
+    tlegacy = np.load(temporal_legacy_path("val", 10), mmap_mode="r")
+    direct = {}
+    for name, arr in (("D0_original_D", d0), ("D1_median3", d1), ("T_average", tavg),
+                      ("T_corrected", t), ("T_legacy_wrong_direction", tlegacy)):
+        direct[name] = pooled_metrics(np.asarray(arr)[:, keys], target[:, keys])
     results = {}
     for w in BLEND_WEIGHT_GRID:
         pred = np.empty((d1.shape[0], len(keys), 240, 320), dtype=np.uint8)
@@ -60,10 +71,43 @@ def calibrate_blend() -> None:
         "set": "K reference slots only", "metric": "pooled PSNR of R_K vs clean GT",
         "candidates": results, "selected": float(best),
         "note": "one fixed weight for all configs; no test-based selection",
+        "reference_slot_direct_comparison": direct,
+        "T_corrected_uses": "corrected production midpoint target-to-source displacement; legacy excluded from candidates",
     }
     write_json(path, cfg)
     print("selected blend weight", best, results[best])
 
 
+def calibrate_alpha() -> None:
+    """F2 fixed scalar alpha on val; same D/S/P as first round, recomputed here."""
+    from robust_reference_metrics import aggregate, metrics_float
+    from robust_reference_spec import ALPHA_GRID, CLEAN as CLEAN_ALL
+    path = RUN / "configs" / "val_calibration.json"
+    cfg = json.loads(path.read_text(encoding="utf-8"))
+    if "alpha_fixed" in cfg:
+        print("alpha already selected", cfg["alpha_fixed"]); return
+    sc = np.asarray(SCENES["val"])
+    target = np.asarray(np.load(CLEAN_ALL, mmap_mode="r")[sc]).reshape(-1, 240, 320)
+    D = np.asarray(np.load(digital_path("val", "3M"))).reshape(-1, 240, 320).astype(np.float32) / 255.0
+    S = np.asarray(np.load(sfp_eval_path("val"))).reshape(-1, 240, 320)
+    P = np.asarray(np.load(praf_pred_path("val", "3M", 10, "D"))).reshape(-1, 240, 320)
+    amask = np.tile(np.array([f % 10 != 0 for f in range(FRAMES)]), len(SCENES["val"])); kmask = ~amask
+    results = {}
+    for alpha in ALPHA_GRID:
+        Y = np.empty_like(P); Y[amask] = np.clip(S[amask] + alpha * (P[amask] - S[amask]), 0, 1); Y[kmask] = D[kmask]
+        m = metrics_float(Y, target); a = aggregate(m); an = aggregate(m, amask)
+        results[str(alpha)] = {"complete_video_pooled_psnr": a["pooled_psnr"],
+                               "complete_video_ssim": a["ssim_mean_allframes"],
+                               "nonref_psnr_mean": an["psnr_mean_finite"], "nonref_ssim": an["ssim_mean_allframes"]}
+    best = max(results, key=lambda x: (results[x]["complete_video_pooled_psnr"], results[x]["complete_video_ssim"]))
+    cfg["alpha_fixed"] = float(best)
+    cfg["alpha_fixed_selection"] = {"split": "val", "configuration": "3M_L10", "grid": list(ALPHA_GRID),
+                                    "metric": "complete-video pooled PSNR (K=D measured)",
+                                    "candidates": results, "selected": float(best)}
+    write_json(path, cfg)
+    print("selected alpha", best)
+
+
 if __name__ == "__main__":
     calibrate_blend()
+    calibrate_alpha()

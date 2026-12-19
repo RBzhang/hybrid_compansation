@@ -96,7 +96,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--split", required=True, choices=("train", "val", "test"))
     parser.add_argument("--configs", nargs="+", default=["3M_L10"])
-    parser.add_argument("--variants", nargs="+", default=["D"], choices=("D", "D1", "R"))
+    parser.add_argument("--variants", nargs="+", default=["D"], choices=("D", "D1", "R", "B4"))
     parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--force", action="store_true")

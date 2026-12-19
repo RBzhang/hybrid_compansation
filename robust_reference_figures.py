@@ -27,6 +27,7 @@ SHORT = {
     "F0_original_PRAF": "F0 original PRAF", "F1_SFP_fallback": "F1 SFP fallback",
     "F2_fixed_alpha0.75": "F2 fixed a=0.75", "F3_dynamic_gate": "F3 dynamic gate",
     "F_oracle_alpha_diagnostic": "F oracle alpha (diag)", "F_oracle_psnr_diagnostic": "F oracle PSNR (diag)",
+    "B4_D_select_digital": "B4 adaptive digital", "H7_B4+PRAF(B4)": "H7 B4+PRAF(B4)",
 }
 
 
@@ -53,12 +54,12 @@ def save(fig, name: str, caption: str, data_tables: str) -> None:
 def main_results(rows: list[dict]) -> None:
     cfg = "3M_L10"
     arms = ["B0_pure_analog_raw", "B1_analog_sfp_fp32", "B2_pure_digital_D", "B3_pure_digital_D1median",
-            "H0_D+PRAF(D)", "H1_D+gate(PRAF(D))", "H4_R+PRAF(R)", "H5_R+gate(PRAF(R))", "H6_D1+PRAF(D1)",
-            "I0_GT+PRAF(GT)"]
+            "B4_D_select_digital", "H0_D+PRAF(D)", "H1_D+gate(PRAF(D))", "H4_R+PRAF(R)", "H5_R+gate(PRAF(R))",
+            "H6_D1+PRAF(D1)", "H7_B4+PRAF(B4)", "I0_GT+PRAF(GT)"]
     lut = {r["arm"]: r for r in rows if r["cfg"] == cfg and r["set"] == "all"}
     x = np.arange(len(arms)); fig, axes = plt.subplots(1, 2, figsize=(14, 5.2))
     ps = [_float(lut[a]["pooled_psnr"]) for a in arms]; ss = [_float(lut[a]["ssim_mean_allframes"]) for a in arms]
-    colors = ["#9e9e9e"] * 4 + ["#4c78a8"] * 5 + ["#e0a800"]
+    colors = ["#9e9e9e"] * 5 + ["#4c78a8"] * 6 + ["#e0a800"]
     axes[0].bar(x, ps, color=colors)
     axes[0].set_ylabel("Pooled PSNR (dB)"); axes[0].set_title("Complete video (2700 frames)")
     axes[1].bar(x, ss, color=colors); axes[1].set_ylabel("Mean SSIM"); axes[1].set_title("Complete video SSIM")
@@ -75,8 +76,8 @@ def main_results(rows: list[dict]) -> None:
 
 def ablation(rows: list[dict]) -> None:
     cfg = "3M_L10"
-    arms = ["B3_pure_digital_D1median", "H0_D+PRAF(D)", "H1_D+gate(PRAF(D))", "H2_R+PRAF(D)",
-            "H3_D+PRAF(R)", "H4_R+PRAF(R)", "H5_R+gate(PRAF(R))", "H6_D1+PRAF(D1)"]
+    arms = ["B3_pure_digital_D1median", "B4_D_select_digital", "H0_D+PRAF(D)", "H1_D+gate(PRAF(D))", "H2_R+PRAF(D)",
+            "H3_D+PRAF(R)", "H4_R+PRAF(R)", "H5_R+gate(PRAF(R))", "H6_D1+PRAF(D1)", "H7_B4+PRAF(B4)"]
     x = np.arange(len(arms)); width = .26
     fig, axes = plt.subplots(1, 2, figsize=(14, 5.0))
     for ax, metric, ylabel in zip(axes, ("pooled_psnr", "ssim_mean_allframes"), ("Pooled PSNR (dB)", "Mean SSIM")):
@@ -97,8 +98,8 @@ def negative_tail() -> None:
     def psr(arm):
         return {(r["scene"], r["frame"]): _float(r["psnr"]) for r in sub if r["arm"] == arm}
     base = psr("B1_analog_sfp_fp32")
-    arms = ["H0_D+PRAF(D)", "H1_D+gate(PRAF(D))", "H4_R+PRAF(R)", "H5_R+gate(PRAF(R))"]
-    colors = ["#4c78a8", "#72b7b2", "#e45756", "#f58518"]
+    arms = ["H0_D+PRAF(D)", "H1_D+gate(PRAF(D))", "H4_R+PRAF(R)", "H5_R+gate(PRAF(R))", "H7_B4+PRAF(B4)"]
+    colors = ["#4c78a8", "#72b7b2", "#e45756", "#f58518", "#54a24b"]
     fig, axes = plt.subplots(1, 2, figsize=(12, 4.6))
     for arm, c in zip(arms, colors):
         p = psr(arm); gains = np.array([p[k] - base[k] for k in sorted(base)])
@@ -122,8 +123,8 @@ def negative_tail() -> None:
 
 def generalization(rows: list[dict]) -> None:
     fig, axes = plt.subplots(1, 2, figsize=(13, 4.8))
-    arms = ["B3_pure_digital_D1median", "H0_D+PRAF(D)", "H1_D+gate(PRAF(D))", "H4_R+PRAF(R)", "H5_R+gate(PRAF(R))"]
-    markers = ["o", "s", "^", "D", "v"]
+    arms = ["B3_pure_digital_D1median", "B4_D_select_digital", "H0_D+PRAF(D)", "H1_D+gate(PRAF(D))", "H4_R+PRAF(R)", "H7_B4+PRAF(B4)"]
+    markers = ["o", "P", "s", "^", "D", "v"]
     left_cfgs = ["1M_L10", "2M_L10", "3M_L10", "4M_L10"]; rates = [1, 2, 3, 4]
     for arm, mk in zip(arms, markers):
         lut = {r["cfg"]: _float(r["pooled_psnr"]) for r in rows if r["set"] == "all" and r["arm"] == arm}

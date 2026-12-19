@@ -1,0 +1,17 @@
+PASS T1 frozen weights, new-val T/alpha choices and D-select policy w=1; alpha fixed .75; 1M val-OOF adaptive beta; 2/3/4M fixed median3
+PASS T2 new namespace K/A availability mask {"3M_L5": [2160, 540], "3M_L10": [2430, 270], "3M_L20": [2565, 135], "1M_L10": [2430, 270], "2M_L10": [2430, 270], "4M_L10": [2430, 270]}
+PASS T3 independent T trio, rebuilt D/D1/R warps byte-equal; frozen predictions reuse hashed corrected T differs archived/avg/legacy; prior/heighbors/D/D1/R cache hashes proven equal before reuse
+PASS T4 real T-average/T-corrected/legacy and k=0 single-side hold val K pooled correct=20.3908 > avg=19.5966 > legacy=18.3579 dB; correct>avg/legacy
+PASS T5 true-midpoint synthetic perfect flow + actual Farneback production function exact zero MSE for positive/negative/horizontal/vertical/2D/zero integer shifts; legacy wrong direction rejected; d(4, 2):C0/A119/L258; d(-4, 2):C0/A128/L275; d(6, 0):C0/A120/L286; FB C=0.00653,avg=124.30,legacy=265.4
+PASS T6 real strict loader + frozen PRAF invariant to hidden K analog/prior/GT sentinels 3 A samples; poison reads=[]; maxdiff=0
+PASS T7 output interpolation alpha=0/1 bit-exact and invalid alpha rejected soft alpha is trust weight, not BER; <0.5 is down-weight only
+PASS T8 corrected-T features independently regenerated; gates refit on val only new gate configs selected combined; T-dependent columns differ archived; no old gate params reused
+PASS T9 new per-frame completeness, F/H composition identities, lossless I0 324000 rows = 6 configs x 20 arms x 2700 incl B4/H7; H4=H6; I0 infinity null/flags
+PASS T10 true subset N, absolute pooled PSNR and cross-table MSE identities independently recomputed all paired rows use count_nonzero(mask): all2700/ref540,270,135/nonref2160,2430,2565/common2160; absolute PSNR matches masked MSE
+PASS T11 corrected-N cluster bootstrap reproduces point and CI 72 contrasts; 5000 draws seed=20261213; max error=0 dB
+PASS T12 infinity-aware PSNR win/loss/tie denominators and common finite samples I0 vs H0 K slots: strict win=1, tie=loss=0, MSE win=1, finite common N=0 for reference; full finite common=nonref N
+PASS T13 corrected gate diagnostics: N mask, unfused P vs S, soft down-weight not hard reject H1/H5 gated arms evaluated against their own unfused P (H0/H4); candidate benefit/harm counts explicit; alpha<.5 reported soft
+PASS T14 D-select val-only OOF policy, beta bounds, dtype blend and full-frame fairness 1M val OOF 29.7665 > raw 29.0892; test B4=30.0144; 2/3/4M B4==median3 bytewise
+PASS T15 full new per-slot audit includes D/D1/R/B4 and legal K/A source frames 462240 rows = 4 variants x6 configs x all A targets x8 slots
+PASS T16 original archive preserved; unchanged predictions/regression arms reproduce old H1 remains 22.404822 in original run; B0/B1/B2/B3/F2/H0/H4/H6/I0 new values equal old within 1e-7 dB
+PASS T17 runtime receipts include B4/H7 and gate extended look-ahead PRAF max lookahead L-1; T-dependent gate reads next-K T which needs next K+1 A -> overall L frames; offline non-causal
